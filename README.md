@@ -6,12 +6,15 @@ A proprietary, fully offline, single-player 3D open-world Android game set in th
 
 ## Current development milestone: first mission prototype
 
-- Godot 4 project using the mobile-friendly Compatibility renderer.
-- Jaguar third-person movement, sprinting, jumping and mouse/touch camera-look input.
+- Godot 4 project using the Compatibility renderer for broad desktop and mobile device support.
+- Jaguar third-person controller with walking, sprinting, jumping, camera look and interaction raycast.
 - Procedurally assembled greybox streets and city blocks for the first Mwangaza City test area.
 - Named landmarks: Mwangaza Central, City Police Station and Bus Terminal.
-- Basic interaction raycast and an information kiosk at the bus terminal.
-- First mission framework: **A Place to Sleep**, with an objective tracker and dialogue panel.
+- Bus-terminal information kiosk with a first-time interaction.
+- First mission framework: **A Place to Sleep**, with an objective tracker and dismissible dialogue panel.
+- First named NPC, Daniel, with a basic low-poly human-shaped placeholder and a three-stage conversation.
+- On-screen touch buttons for movement, sprint, jump and interaction on touchscreen devices.
+- Local save data stored on the device through Godot's `user://` path.
 - Offline-first architecture: no network calls, online accounts, remote assets or online dependencies.
 
 ## Run
@@ -24,11 +27,16 @@ Desktop controls:
 - Space: jump
 - E: interact with an object in front of Jaguar
 - Mouse: camera look
+- F5: save locally
 - Escape: release/capture cursor
 
-## Android status
+On touchscreen devices, the prototype displays on-screen movement, sprint, jump and interaction buttons. Drag on the right side of the screen to look around.
 
-This is an early prototype, not a finished game or Android release. Android export templates, proper touch movement controls, device testing, character art and animation, voice recordings, NPCs, vehicles, missions, saving and performance profiling remain to be implemented.
+## Android and validation status
+
+This is an early prototype, not a finished game or Android release. Android export templates, device testing, proper character art and animation, recorded voice acting, advanced NPC behaviour, vehicles, enterable buildings, expanded missions and performance profiling remain to be implemented.
+
+The repository changes have not yet been run through the Godot editor or tested on a physical Android device. The current NPC and city geometry are development placeholders, not final realistic assets.
 
 ## Project principles
 
