@@ -13,11 +13,19 @@ var look_pitch: float = 0.0
 
 func _ready() -> void:
     add_to_group("player")
+    var saved := SaveManager.load_game()
+    if not saved.is_empty():
+        var position_data: Dictionary = saved.get("player_position", {})
+        if position_data.size() == 3:
+            global_position = Vector3(float(position_data.x), float(position_data.y), float(position_data.z))
+        SaveManager.apply_saved_mission(saved)
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed:
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
+    elif event is InputEventKey and event.keycode == KEY_F5 and event.pressed:
+        SaveManager.save_game(self)
     elif event is InputEventMouseButton and event.pressed:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
