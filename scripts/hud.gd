@@ -81,6 +81,13 @@ func _add_touch_controls(root: Control) -> void:
     _make_action_button(root, "JUMP", "jump", Vector2(-220.0, -82.0), Vector2(86.0, 64.0))
     _make_action_button(root, "SPRINT", "sprint", Vector2(-310.0, -82.0), Vector2(82.0, 64.0))
     _make_action_button(root, "INTERACT", "interact", Vector2(-220.0, -156.0), Vector2(176.0, 58.0))
+    var save_button := Button.new()
+    save_button.text = "SAVE GAME"
+    save_button.custom_minimum_size = Vector2(112.0, 48.0)
+    save_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+    save_button.position = Vector2(-130.0, 18.0)
+    save_button.pressed.connect(_save_local_game)
+    root.add_child(save_button)
 
 func _make_action_button(root: Control, caption: String, action: String, offset: Vector2, button_size: Vector2) -> void:
     var button := Button.new()
@@ -92,6 +99,12 @@ func _make_action_button(root: Control, caption: String, action: String, offset:
     button.button_down.connect(_press_action.bind(action))
     button.button_up.connect(_release_action.bind(action))
     root.add_child(button)
+
+func _save_local_game() -> void:
+    var players := get_tree().get_nodes_in_group("player")
+    if not players.is_empty():
+        SaveManager.save_game(players[0])
+        _on_dialogue_requested("CITY OF LAWS", "Your progress has been saved on this device.")
 
 func _press_action(action: String) -> void:
     Input.action_press(action)
