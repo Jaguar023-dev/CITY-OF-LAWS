@@ -12,6 +12,7 @@ func _ready() -> void:
     _build_roads()
     _build_city_blocks()
     _build_landmarks()
+    _spawn_terminal_attendant()
 
 func _build_ground() -> void:
     var ground := StaticBody3D.new()
@@ -79,24 +80,28 @@ func _create_welcome_interaction() -> void:
     kiosk.name = "BusTerminalInformationKiosk"
     kiosk.position = Vector3(-27.0, 1.2, 11.0)
     add_child(kiosk)
-
     var mesh := MeshInstance3D.new()
     var box := BoxMesh.new()
     box.size = Vector3(1.2, 2.4, 0.35)
     mesh.mesh = box
     mesh.material_override = _material(Color(0.08, 0.22, 0.18))
     kiosk.add_child(mesh)
-
     var collision := CollisionShape3D.new()
     var shape := BoxShape3D.new()
     shape.size = box.size
     collision.shape = shape
     kiosk.add_child(collision)
-
     kiosk.set_script(load("res://scripts/interactable.gd"))
     kiosk.set("interaction_title", "Mwangaza City Information Kiosk")
     kiosk.set("interaction_text", "Welcome to Mwangaza City. If you need somewhere to sleep, ask around the bus terminal. The city is big, but everyone starts somewhere.")
     kiosk.set("mission_update", "Ask around the bus terminal for a place to stay.")
+
+func _spawn_terminal_attendant() -> void:
+    var attendant_script: Script = load("res://scripts/terminal_attendant.gd")
+    var attendant := StaticBody3D.new()
+    attendant.set_script(attendant_script)
+    attendant.position = Vector3(-30.0, 0.0, 15.0)
+    add_child(attendant)
 
 func _labelled_building(label: String, pos: Vector3, size: Vector3, color: Color) -> void:
     var body := StaticBody3D.new()
