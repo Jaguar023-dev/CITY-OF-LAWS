@@ -1,15 +1,21 @@
 extends CanvasLayer
 
-var status_label: Label
 var objective_label: Label
 var dialogue_panel: PanelContainer
 var dialogue_label: Label
+var dialogue_close_button: Button
 
 func _ready() -> void:
+    var root := Control.new()
+    root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(root)
+
     var panel := PanelContainer.new()
     panel.position = Vector2(18.0, 16.0)
     panel.custom_minimum_size = Vector2(410.0, 132.0)
-    add_child(panel)
+    panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    root.add_child(panel)
 
     var content := VBoxContainer.new()
     content.add_theme_constant_override("separation", 5)
@@ -20,7 +26,7 @@ func _ready() -> void:
     title.add_theme_font_size_override("font_size", 19)
     content.add_child(title)
 
-    status_label = Label.new()
+    var status_label := Label.new()
     status_label.text = "JAGUAR  •  NEWCOMER"
     status_label.add_theme_font_size_override("font_size", 14)
     content.add_child(status_label)
@@ -33,27 +39,68 @@ func _ready() -> void:
 
     var controls := Label.new()
     controls.text = "WASD move  •  SHIFT sprint  •  SPACE jump  •  E interact  •  Drag to look"
-    controls.position = Vector2(20.0, -38.0)
     controls.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+    controls.position = Vector2(18.0, -28.0)
     controls.add_theme_font_size_override("font_size", 13)
-    add_child(controls)
+    root.add_child(controls)
 
     dialogue_panel = PanelContainer.new()
     dialogue_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-    dialogue_panel.position = Vector2(-300.0, -155.0)
-    dialogue_panel.custom_minimum_size = Vector2(600.0, 110.0)
+    dialogue_panel.position = Vector2(-300.0, -150.0)
+    dialogue_panel.custom_minimum_size = Vector2(600.0, 112.0)
     dialogue_panel.visible = false
-    add_child(dialogue_panel)
+    dialogue_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+    root.add_child(dialogue_panel)
 
+    var dialogue_content := VBoxContainer.new()
+    dialogue_panel.add_child(dialogue_content)
     dialogue_label = Label.new()
     dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     dialogue_label.add_theme_font_size_override("font_size", 17)
-    dialogue_panel.add_child(dialogue_label)
+    dialogue_content.add_child(dialogue_label)
+    dialogue_close_button = Button.new()
+    dialogue_close_button.text = "Continue"
+    dialogue_close_button.custom_minimum_size = Vector2(110.0, 36.0)
+    dialogue_close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+    dialogue_close_button.pressed.connect(_close_dialogue)
+    dialogue_content.add_child(dialogue_close_button)
 
-    if MissionState:
-        MissionState.objective_changed.connect(_on_objective_changed)
-        MissionState.dialogue_requested.connect(_on_dialogue_requested)
-        _on_objective_changed(MissionState.current_objective)
+    if DisplayServer.is_touchscreen_available():
+        controls.visible = false
+        _add_touch_controls(root)
+
+    MissionState.objective_changed.connect(_on_objective_changed)
+    MissionState.dialogue_requested.connect(_on_dialogue_requested)
+    _on_objective_changed(MissionState.current_objective)
+
+func _add_touch_controls(root: Control) -> void:
+    _make_action_button(root, "↑", "move_forward", Vector2(94.0, -190.0), Vector2(62.0, 62.0))
+    _make_action_button(root, "↓", "move_back", Vector2(94.0, -62.0), Vector2(62.0, 62.0))
+    _make_action_button(root, "←", "move_left", Vector2(28.0, -126.0), Vector2(62.0, 62.0))
+    _make_action_button(root, "→", "move_right", Vector2(160.0, -126.0), Vector2(62.0, 62.0))
+    _make_action_button(root, "JUMP", "jump", Vector2(-220.0, -82.0), Vector2(86.0, 64.0))
+    _make_action_button(root, "SPRINT", "sprint", Vector2(-310.0, -82.0), Vector2(82.0, 64.0))
+    _make_action_button(root, "INTERACT", "interact", Vector2(-220.0, -156.0), Vector2(176.0, 58.0))
+
+func _make_action_button(root: Control, caption: String, action: String, offset: Vector2, button_size: Vector2) -> void:
+    var button := Button.new()
+    button.text = caption
+    button.custom_minimum_size = button_size
+    button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT if offset.x < 0.0 else Control.PRESET_BOTTOM_LEFT)
+    button.position = offset
+    button.add_theme_font_size_override("font_size", 15)
+    button.button_down.connect(_press_action.bind(action))
+    button.button_up.connect(_release_action.bind(action))
+    root.add_child(button)
+
+func _press_action(action: String) -> void:
+    Input.action_press(action)
+
+func _release_action(action: String) -> void:
+    Input.action_release(action)
+
+func _close_dialogue() -> void:
+    dialogue_panel.visible = false
 
 func _on_objective_changed(objective: String) -> void:
     objective_label.text = "FIRST MISSION: A PLACE TO SLEEP\n" + objective
