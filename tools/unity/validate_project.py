@@ -30,6 +30,8 @@ ANIMATION_SETUP = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
 require("Locomotion.controller" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA locomotion controller assignment missing")
 require("defaultAnimationController" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA default animation controller not configured")
 require("Direction" in PLAYER_CONTROLLER.read_text(encoding="utf-8"), "UMA directional locomotion parameter missing")
+camera_code = FOLLOW_CAMERA.read_text(encoding="utf-8")
+require("SphereCastNonAlloc" in camera_code and "height = 0.15f" in camera_code, "mobile follow-camera collision/pivot setup missing")
 require(SOURCE_REGISTER.is_file(), "asset licence register missing")
 
 bootstrap = BOOTSTRAP.read_text(encoding="utf-8")
