@@ -15,10 +15,10 @@ func _ready() -> void:
     travel_axis = travel_axis.normalized()
     _build_vehicle()
     if travel_axis.x > 0.5:
-        rotation.y = PI * 0.5
-    elif travel_axis.x < -0.5:
         rotation.y = -PI * 0.5
-    elif travel_axis.z < -0.5:
+    elif travel_axis.x < -0.5:
+        rotation.y = PI * 0.5
+    elif travel_axis.z > 0.5:
         rotation.y = PI
     else:
         rotation.y = 0.0
