@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Static validation for the Unity migration and bundled offline GLB assets."""
+from pathlib import Path
+import json
+import struct
+
+ROOT = Path(__file__).resolve().parents[2]
+PROJECT = ROOT / "UnityProject"
+MANIFEST = PROJECT / "Packages" / "manifest.json"
+VERSION = PROJECT / "ProjectSettings" / "ProjectVersion.txt"
+BOOTSTRAP = PROJECT / "Assets" / "Scripts" / "JaguarUmaBootstrap.cs"
+EDITOR_MENU = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
+SOURCE_REGISTER = ROOT / "assets" / "external" / "ASSET_SOURCES.md"
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise SystemExit("FAIL: " + message)
+
+manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+dependencies = manifest["dependencies"]
+require("v3.1.7" in dependencies.get("com.umasteeringgroup.uma", ""), "UMA Core must be pinned to v3.1.7")
+require(dependencies.get("com.unity.cloud.gltfast") == "6.21.0", "glTFast 6.21.0 dependency missing")
+require("6000.3.26f1" in VERSION.read_text(encoding="utf-8"), "Unity editor version mismatch")
+require(BOOTSTRAP.is_file() and EDITOR_MENU.is_file(), "Jaguar UMA bootstrap or editor menu missing")
+require(SOURCE_REGISTER.is_file(), "asset licence register missing")
+
+bootstrap = BOOTSTRAP.read_text(encoding="utf-8")
+require("Human Male 3.0" in bootstrap, "Jaguar UMA race is not configured")
+require("GetComponentsInChildren<SkinnedMeshRenderer>" in bootstrap, "Jaguar skinned-mesh verification missing")
+require("No primitive fallback" in bootstrap, "explicit no-fallback failure reporting missing")
+
+expected = {"Characters": 1, "People": 8, "Vehicles": 12, "Buildings": 3}
+for category, minimum in expected.items():
+    folder = PROJECT / "Assets" / "GameAssets" / category
+    models = sorted(folder.glob("*.glb"))
+    require(len(models) >= minimum, f"{category}: expected at least {minimum} GLB files, found {len(models)}")
+    for model in models:
+        raw = model.read_bytes()
+        require(len(raw) >= 20, f"{model.relative_to(ROOT)} is empty/truncated")
+        magic, version, declared_length = struct.unpack_from("<4sII", raw, 0)
+        require(magic == b"glTF", f"{model.relative_to(ROOT)} has invalid GLB magic")
+        require(version == 2, f"{model.relative_to(ROOT)} is not glTF 2.0")
+        require(declared_length == len(raw), f"{model.relative_to(ROOT)} GLB length header mismatch")
+
+print("PASS: Unity project metadata, pinned UMA dependency, Jaguar no-fallback validator and offline GLB assets.")
+for category in expected:
+    count = len(list((PROJECT / "Assets" / "GameAssets" / category).glob("*.glb")))
+    print(f"  {category}: {count} valid GLB model(s)")
+print("NOTE: This is a project/asset check, not a Unity Editor compile or Android runtime test.")
