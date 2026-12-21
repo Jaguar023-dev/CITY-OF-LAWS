@@ -63,7 +63,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
     if route_points.size() >= 2 and blocked_timer <= 0.0:
-        var target := route_points[posmod(route_index, route_points.size())]
+        var target := route_points[route_index % route_points.size()]
         var offset := target - global_position
         offset.y = 0.0
         if offset.length() < 2.4:
