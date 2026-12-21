@@ -57,6 +57,27 @@ jobs:
             curl --fail --location --retry 3 --retry-delay 2 https://mint.gg/examples/library-imports/low-poly-savanna-acacia-tree.glb --output assets/external/vegetation/low-poly-savanna-acacia-tree.glb
           fi
 
+      - name: Download ready-made CC0 rigged NPC models
+        run: |
+          set -euo pipefail
+          mkdir -p assets/external/grab3d-people
+          declare -A models=(
+            [businessman-rigged]="https://grab3d.com/dl/businessman-rigged/businessman-rigged.glb"
+            [business-woman-rigged]="https://grab3d.com/dl/business-woman-rigged/business-woman-rigged.glb"
+            [casual-man-rigged]="https://grab3d.com/dl/casual-man-rigged/casual-man-rigged.glb"
+            [casual-woman-rigged]="https://grab3d.com/dl/casual-woman-rigged/casual-woman-rigged.glb"
+            [doctor-rigged]="https://grab3d.com/dl/doctor-rigged/doctor-rigged.glb"
+            [construction-worker-rigged]="https://grab3d.com/dl/construction-worker-rigged/construction-worker-rigged.glb"
+            [police-officer-rigged]="https://grab3d.com/dl/police-officer-rigged/police-officer-rigged.glb"
+            [judge-rigged]="https://grab3d.com/dl/judge-rigged/judge-rigged.glb"
+          )
+          for name in "${!models[@]}"; do
+            file="assets/external/grab3d-people/$name.glb"
+            if [ ! -s "$file" ]; then
+              curl --fail --location --retry 3 --retry-delay 2 "${models[$name]}" --output "$file"
+            fi
+          done
+
       - name: Check asset staging script syntax
         run: bash -n tools/unity/stage_assets.sh
 
@@ -71,7 +92,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/man-base-character-rigged.glb assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/vehicles/realistic-modern-car.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
+          git add assets/characters/man-base-character-rigged.glb assets/external/grab3d-people/*.glb assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/vehicles/realistic-modern-car.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
           if ! git diff --cached --quiet; then
             git commit -m "Add CC0 civic buildings, traffic and savanna trees"
             git fetch origin unity-migration
