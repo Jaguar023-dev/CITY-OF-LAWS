@@ -8,12 +8,20 @@ var rng := RandomNumberGenerator.new()
 var city_time_hours: float = 8.0
 var city_time_accumulator: float = 0.0
 var external_house_scene: PackedScene
+var external_office_scene: PackedScene
+var external_commercial_scene: PackedScene
 
 func _ready() -> void:
     rng.seed = 20261221
     var house_resource = load("res://assets/external/buildings/1-kanal-house.glb")
     if house_resource is PackedScene:
         external_house_scene = house_resource
+    var office_resource = load("res://assets/external/buildings/modern-office-building.glb")
+    if office_resource is PackedScene:
+        external_office_scene = office_resource
+    var commercial_resource = load("res://assets/external/buildings/modern-commercial-building.glb")
+    if commercial_resource is PackedScene:
+        external_commercial_scene = commercial_resource
     _build_ground()
     _build_roads()
     _build_city_blocks()
@@ -158,6 +166,29 @@ func _build_city_blocks() -> void:
                         house_shape.position.y = 2.6
                         house_collision.add_child(house_shape)
                         add_child(house_collision)
+                        continue
+                # A small curated share of blocks use imported CC0 textured architecture.
+                # Mint's models are delivered as compact miniatures; scale uniformly to city size.
+                var architecture_scene: PackedScene = null
+                if n == 0 and external_office_scene != null and (x == 1 and z == -2 or x == -1 and z == -1):
+                    architecture_scene = external_office_scene
+                elif n == 0 and external_commercial_scene != null and (x == 2 and z == -1 or x == -2 and z == -1):
+                    architecture_scene = external_commercial_scene
+                if architecture_scene != null:
+                    var imported_building := architecture_scene.instantiate() as Node3D
+                    if imported_building != null:
+                        imported_building.name = "ImportedTexturedArchitecture"
+                        imported_building.position = plot_position
+                        imported_building.scale = Vector3.ONE * 10.0
+                        add_child(imported_building)
+                        var imported_collision := StaticBody3D.new()
+                        imported_collision.position = plot_position + Vector3(0.0, 9.5, 0.0)
+                        var imported_shape := CollisionShape3D.new()
+                        var imported_box := BoxShape3D.new()
+                        imported_box.size = Vector3(18.0, 19.0, 16.0)
+                        imported_shape.shape = imported_box
+                        imported_collision.add_child(imported_shape)
+                        add_child(imported_collision)
                         continue
                 var building := StaticBody3D.new()
                 building.position = Vector3(plot_position.x, h / 2.0, plot_position.z)
