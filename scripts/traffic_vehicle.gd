@@ -8,20 +8,31 @@ class_name TrafficVehicle
 @export var vehicle_kind: String = "Sedan"
 
 var route_limit: float = 76.0
-var wheel_nodes: Array[MeshInstance3D] = []
+var wheel_nodes: Array[Node3D] = []
+var using_external_model: bool = false
 var body_root: Node3D
 
 func _ready() -> void:
     travel_axis = travel_axis.normalized()
     _build_vehicle()
-    if travel_axis.x > 0.5:
-        rotation.y = -PI * 0.5
-    elif travel_axis.x < -0.5:
-        rotation.y = PI * 0.5
-    elif travel_axis.z > 0.5:
-        rotation.y = PI
+    if using_external_model:
+        if travel_axis.x > 0.5:
+            rotation.y = PI * 0.5
+        elif travel_axis.x < -0.5:
+            rotation.y = -PI * 0.5
+        elif travel_axis.z > 0.5:
+            rotation.y = 0.0
+        else:
+            rotation.y = PI
     else:
-        rotation.y = 0.0
+        if travel_axis.x > 0.5:
+            rotation.y = -PI * 0.5
+        elif travel_axis.x < -0.5:
+            rotation.y = PI * 0.5
+        elif travel_axis.z > 0.5:
+            rotation.y = PI
+        else:
+            rotation.y = 0.0
 
 func _process(delta: float) -> void:
     global_position += travel_axis * cruise_speed * delta
@@ -40,6 +51,8 @@ func _process(delta: float) -> void:
         wheel.rotate_x(delta * cruise_speed / 0.32)
 
 func _build_vehicle() -> void:
+    if _build_external_vehicle():
+        return
     body_root = Node3D.new()
     add_child(body_root)
     var body_material := _material(paint, 0.28, 0.22)
@@ -139,6 +152,73 @@ func _build_vehicle() -> void:
         for window_z in [-2.2, -1.1, 0.0, 1.1, 2.2]:
             for side in [-1.0, 1.0]:
                 _box(body_root, "BusPassengerWindow", Vector3(side * 1.13, 1.65, window_z), Vector3(0.035, 0.72, 0.82), glass)
+
+func _build_external_vehicle() -> bool:
+    var folder := "res://assets/external/vehicles"
+    var files := DirAccess.get_files_at(folder)
+    if files.is_empty():
+        return false
+
+    var wanted := "sedan"
+    match vehicle_kind.to_lower():
+        "taxi":
+            wanted = "taxi"
+        "police":
+            wanted = "police"
+        "hatchback":
+            wanted = "hatchback"
+        "suv":
+            wanted = "suv"
+        "pickup":
+            wanted = "pickup"
+        "van":
+            wanted = "delivery-van"
+        "truck":
+            wanted = "box-truck"
+        "bus":
+            wanted = "city-bus"
+
+    var chosen := ""
+    for file_name in files:
+        var lower_name := file_name.to_lower()
+        if lower_name.ends_with(".glb") and lower_name.contains(wanted):
+            chosen = file_name
+            break
+    if chosen.is_empty():
+        for file_name in files:
+            if file_name.to_lower().ends_with("sedan-01.glb"):
+                chosen = file_name
+                break
+    if chosen.is_empty():
+        return false
+
+    var packed := load(folder.path_join(chosen)) as PackedScene
+    if packed == null:
+        push_warning("Could not load external vehicle model: " + chosen)
+        return false
+
+    body_root = Node3D.new()
+    body_root.name = "ExternalVehicleModel"
+    add_child(body_root)
+    var model := packed.instantiate() as Node3D
+    if model == null:
+        push_warning("External vehicle root is not Node3D: " + chosen)
+        body_root.queue_free()
+        body_root = null
+        return false
+    body_root.add_child(model)
+    _collect_wheels(model)
+    using_external_model = true
+    return true
+
+
+func _collect_wheels(node: Node) -> void:
+    if node.name in ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"]:
+        if node is Node3D:
+            wheel_nodes.append(node as Node3D)
+    for child in node.get_children():
+        _collect_wheels(child)
+
 
 func _box(parent: Node3D, part_name: String, pos: Vector3, size: Vector3, material: Material) -> void:
     var mesh := MeshInstance3D.new()
