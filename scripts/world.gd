@@ -114,6 +114,32 @@ func _spawn_ambient_population() -> void:
         citizen.position = data.home
         add_child(citizen)
 
+    # Add a larger, mixed population using the same licensed rigged humans.
+    # Residents are placed on sidewalk strips and their daily routes stay on those strips.
+    var sidewalk_x: Array[float] = [-59.0, -49.0, -41.0, -31.0, -23.0, -13.0, -5.0, 5.0, 13.0, 23.0, 31.0, 41.0, 49.0, 59.0]
+    var sidewalk_z: Array[float] = [-45.0, -27.0, -9.0, 9.0, 27.0, 45.0]
+    var extra_jobs: Array[String] = ["Nurse", "Shop assistant", "Office clerk", "Mechanic", "Student", "Security guard", "Market vendor", "Delivery rider", "Teacher", "Construction worker"]
+    var extra_names: Array[String] = ["Wanjiku", "Brian", "Njeri", "Kevin", "Faith", "Daniel", "Zawadi", "Eric", "Mercy", "Collins", "Asha", "Noah", "Ruth", "Dennis", "Imani", "Victor", "Joy", "Hassan", "Alice", "Moses", "Beatrice", "Ethan", "Miriam", "Felix", "Naomi", "Patrick", "Leah", "George", "Diana", "Isaac"]
+    var extra_skin: Array[Color] = [Color(0.25,0.14,0.09), Color(0.34,0.20,0.13), Color(0.42,0.27,0.18), Color(0.29,0.16,0.10), Color(0.37,0.23,0.15)]
+    var extra_clothes: Array[Color] = [Color(0.18,0.30,0.46), Color(0.52,0.22,0.16), Color(0.24,0.36,0.25), Color(0.62,0.52,0.22), Color(0.34,0.25,0.43), Color(0.72,0.72,0.68)]
+    for extra_index in range(30):
+        var side_x := sidewalk_x[extra_index % sidewalk_x.size()]
+        var side_z := sidewalk_z[int(extra_index / sidewalk_x.size()) % sidewalk_z.size()]
+        var home := Vector3(side_x, 0.0, side_z)
+        var work := Vector3(side_x, 0.0, clampf(side_z + 18.0, -55.0, 55.0))
+        var leisure := Vector3(side_x, 0.0, clampf(side_z - 18.0, -55.0, 55.0))
+        var citizen := CharacterBody3D.new()
+        citizen.set_script(citizen_script)
+        citizen.set("citizen_name", extra_names[extra_index])
+        citizen.set("occupation", extra_jobs[extra_index % extra_jobs.size()])
+        citizen.set("home_position", home)
+        citizen.set("work_position", work)
+        citizen.set("leisure_position", leisure)
+        citizen.set("skin_color", extra_skin[extra_index % extra_skin.size()])
+        citizen.set("clothing_color", extra_clothes[extra_index % extra_clothes.size()])
+        citizen.position = home
+        add_child(citizen)
+
 func _build_ground() -> void:
     var ground := StaticBody3D.new()
     ground.name = "Ground"
