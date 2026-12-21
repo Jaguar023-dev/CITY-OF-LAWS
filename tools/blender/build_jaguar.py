@@ -213,6 +213,140 @@ for x in (-0.115,0.115):
 cube("Wristwatch strap", (0.34,-0.04,0.84), (0.09,0.035,0.025), shirt_dark, 0.01)
 uv("Wristwatch face", (0.34,-0.061,0.84), (0.025,0.008,0.025), metal, 20, 12)
 
+
+# Build a humanoid armature and bind the authored mesh components to anatomical bones.
+# Individual components are rigid-weighted in this first rig pass; later refinement can
+# replace these weights with smooth deformation on unified body/clothing meshes.
+bpy.ops.object.select_all(action='DESELECT')
+arm_data = bpy.data.armatures.new("Jaguar_Humanoid_Skeleton")
+armature = bpy.data.objects.new("Jaguar_Rig", arm_data)
+bpy.context.collection.objects.link(armature)
+bpy.context.view_layer.objects.active = armature
+armature.select_set(True)
+bpy.ops.object.mode_set(mode='EDIT')
+
+def make_bone(name, head, tail, parent=None, connected=False):
+    bone = arm_data.edit_bones.new(name)
+    bone.head = head
+    bone.tail = tail
+    if parent:
+        bone.parent = arm_data.edit_bones[parent]
+        bone.use_connect = connected
+    return bone
+
+make_bone("root", (0,0,0.05), (0,0,0.35))
+make_bone("pelvis", (0,0,0.82), (0,0,1.02), "root")
+make_bone("spine", (0,0,1.02), (0,0,1.28), "pelvis")
+make_bone("chest", (0,0,1.28), (0,0,1.43), "spine")
+make_bone("neck", (0,0,1.43), (0,0,1.57), "chest")
+make_bone("head", (0,0,1.57), (0,0,1.84), "neck")
+make_bone("jaw", (0,-0.025,1.60), (0,-0.09,1.56), "head")
+for side, sx in (("L",-1),("R",1)):
+    make_bone("thigh."+side, (sx*0.115,0,0.91), (sx*0.115,0,0.48), "pelvis")
+    make_bone("shin."+side, (sx*0.115,0,0.48), (sx*0.115,0,0.15), "thigh."+side)
+    make_bone("foot."+side, (sx*0.115,0,0.15), (sx*0.115,-0.20,0.08), "shin."+side)
+    make_bone("upper_arm."+side, (sx*0.27,0,1.39), (sx*0.34,0,1.08), "chest")
+    make_bone("forearm."+side, (sx*0.34,0,1.08), (sx*0.35,-0.02,0.83), "upper_arm."+side)
+    make_bone("hand."+side, (sx*0.35,-0.02,0.83), (sx*0.36,-0.07,0.70), "forearm."+side)
+    make_bone("eye."+side, (sx*0.07,-0.12,1.70), (sx*0.07,-0.18,1.70), "head")
+    make_bone("eyelid."+side, (sx*0.07,-0.13,1.72), (sx*0.07,-0.17,1.70), "head")
+    make_bone("brow."+side, (sx*0.07,-0.13,1.75), (sx*0.07,-0.16,1.77), "head")
+bpy.ops.object.mode_set(mode='OBJECT')
+armature.show_in_front = True
+armature.data.display_type = 'OCTAHEDRAL'
+
+def target_bone(obj_name):
+    low = obj_name.lower()
+    if "backpack" in low:
+        return "chest"
+    if "shoe" in low or "sole" in low:
+        return "foot.L" if obj_name.startswith("L ") else "foot.R"
+    if "thigh" in low or "knee" in low or "lower leg" in low or "trouser" in low:
+        side = "L" if obj_name.startswith("L ") else "R" if obj_name.startswith("R ") else None
+        return ("thigh." if "thigh" in low or "trouser" in low else "shin.") + side if side else "pelvis"
+    if "upper sleeve" in low or "shoulder" in low:
+        return "upper_arm.L" if obj_name.startswith("L ") else "upper_arm.R"
+    if "elbow" in low or "forearm" in low:
+        return "forearm.L" if obj_name.startswith("L ") else "forearm.R"
+    if any(k in low for k in ("palm","finger","thumb","wrist","watch")):
+        return "hand.L" if obj_name.startswith("L ") or "left" in low else "hand.R"
+    if "eyebrow" in low:
+        return "brow.L" if obj_name.startswith("L ") else "brow.R"
+    if "upper eyelid" in low:
+        return "eyelid.L" if obj_name.startswith("L ") else "eyelid.R"
+    if any(k in low for k in ("eye socket","eyeball","iris","pupil","eye glint")):
+        return "eye.L" if obj_name.startswith("L ") else "eye.R"
+    if any(k in low for k in ("jaw","chin","upper lip","lower lip","moustache","beard")):
+        return "jaw"
+    if any(k in low for k in ("head","hair","ear","cheek","nose","nostril")):
+        return "head"
+    if "neck" in low or "collar" in low:
+        return "neck"
+    if "shirt" in low or "chest" in low or "torso" in low or "pocket" in low:
+        return "chest"
+    if "arm" in low or "sleeve" in low:
+        return "upper_arm.L" if obj_name.startswith("L ") else "upper_arm.R"
+    return "pelvis"
+
+for obj in list(bpy.context.scene.objects):
+    if obj == armature or obj.type not in {'MESH','CURVE'}:
+        continue
+    if obj.type == 'CURVE':
+        bpy.ops.object.select_all(action='DESELECT')
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.convert(target='MESH')
+    bone_name = target_bone(obj.name)
+    group = obj.vertex_groups.new(name=bone_name)
+    if obj.data.vertices:
+        group.add([v.index for v in obj.data.vertices], 1.0, 'REPLACE')
+    modifier = obj.modifiers.new("Jaguar Armature Deform", 'ARMATURE')
+    modifier.object = armature
+    obj.parent = armature
+    obj.matrix_parent_inverse = armature.matrix_world.inverted()
+
+def add_clip(name, frame_values, pose_values):
+    action = bpy.data.actions.new(name)
+    armature.animation_data_create()
+    armature.animation_data.action = action
+    for frame, values in zip(frame_values, pose_values):
+        for bone_name, rotation in values.items():
+            pose_bone = armature.pose.bones.get(bone_name)
+            if pose_bone:
+                pose_bone.rotation_mode = 'XYZ'
+                pose_bone.rotation_euler = rotation
+                pose_bone.keyframe_insert(data_path="rotation_euler", frame=frame, group=bone_name)
+    bpy.context.scene.frame_start = frame_values[0]
+    bpy.context.scene.frame_end = frame_values[-1]
+    armature.animation_data.action = action
+    bpy.ops.nla.action_pushdown()
+    armature.animation_data.nla_tracks[-1].name = name
+
+add_clip("Idle_Breathing", [1,16,32], [
+    {"chest":(0,0,0),"head":(0,0,0)},
+    {"chest":(0.018,0,0),"head":(0,0.008,0)},
+    {"chest":(0,0,0),"head":(0,0,0)}
+])
+add_clip("Walk_Cycle", [1,9,17,25,33], [
+    {"thigh.L":(0.42,0,0),"thigh.R":(-0.42,0,0),"upper_arm.L":(-0.28,0,0),"upper_arm.R":(0.28,0,0)},
+    {"thigh.L":(0,0,0),"thigh.R":(0,0,0),"upper_arm.L":(0,0,0),"upper_arm.R":(0,0,0)},
+    {"thigh.L":(-0.42,0,0),"thigh.R":(0.42,0,0),"upper_arm.L":(0.28,0,0),"upper_arm.R":(-0.28,0,0)},
+    {"thigh.L":(0,0,0),"thigh.R":(0,0,0),"upper_arm.L":(0,0,0),"upper_arm.R":(0,0,0)},
+    {"thigh.L":(0.42,0,0),"thigh.R":(-0.42,0,0),"upper_arm.L":(-0.28,0,0),"upper_arm.R":(0.28,0,0)}
+])
+add_clip("Run_Cycle", [1,7,13,19,25], [
+    {"thigh.L":(0.72,0,0),"thigh.R":(-0.72,0,0),"upper_arm.L":(-0.58,0,0),"upper_arm.R":(0.58,0,0)},
+    {"thigh.L":(0,0,0),"thigh.R":(0,0,0),"upper_arm.L":(0,0,0),"upper_arm.R":(0,0,0)},
+    {"thigh.L":(-0.72,0,0),"thigh.R":(0.72,0,0),"upper_arm.L":(0.58,0,0),"upper_arm.R":(-0.58,0,0)},
+    {"thigh.L":(0,0,0),"thigh.R":(0,0,0),"upper_arm.L":(0,0,0),"upper_arm.R":(0,0,0)},
+    {"thigh.L":(0.72,0,0),"thigh.R":(-0.72,0,0),"upper_arm.L":(-0.58,0,0),"upper_arm.R":(0.58,0,0)}
+])
+add_clip("Blink_Expression", [1,3,5], [
+    {"eyelid.L":(0,0,0),"eyelid.R":(0,0,0),"brow.L":(0,0,0),"brow.R":(0,0,0)},
+    {"eyelid.L":(0.9,0,0),"eyelid.R":(0.9,0,0),"brow.L":(-0.08,0,0),"brow.R":(-0.08,0,0)},
+    {"eyelid.L":(0,0,0),"eyelid.R":(0,0,0),"brow.L":(0,0,0),"brow.R":(0,0,0)}
+])
+
 # Keep the model rooted at the soles and facing Godot's forward direction (-Z after GLB conversion).
 bpy.ops.object.select_all(action='DESELECT')
 for obj in bpy.context.scene.objects:
@@ -220,4 +354,4 @@ for obj in bpy.context.scene.objects:
         obj.select_set(True)
 bpy.context.view_layer.objects.active = next(o for o in bpy.context.scene.objects if o.type == 'MESH')
 bpy.ops.export_scene.gltf(filepath=output_path,
-                          export_format='GLB', use_selection=True, export_apply=True)
+                          export_format='GLB', use_selection=True, export_apply=True, export_animations=True, export_nla_strips=True)
