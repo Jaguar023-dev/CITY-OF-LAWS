@@ -9,7 +9,7 @@ PROJECT = ROOT / "UnityProject"
 MANIFEST = PROJECT / "Packages" / "manifest.json"
 VERSION = PROJECT / "ProjectSettings" / "ProjectVersion.txt"
 BOOTSTRAP = PROJECT / "Assets" / "Scripts" / "JaguarUmaBootstrap.cs"
-EDITOR_MENU = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
+EDITOR_MENU = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"\nUMA_READINESS = PROJECT / "Assets" / "Editor" / "UmaContentReadiness.cs"
 SCENE_BUILDER = PROJECT / "Assets" / "Editor" / "MwangazaCitySceneBuilder.cs"
 PLAYER_CONTROLLER = PROJECT / "Assets" / "Scripts" / "MwangazaThirdPersonController.cs"
 FOLLOW_CAMERA = PROJECT / "Assets" / "Scripts" / "ThirdPersonFollowCamera.cs"
@@ -31,10 +31,10 @@ dependencies = manifest["dependencies"]
 require("v3.1.7" in dependencies.get("com.umasteeringgroup.uma", ""), "UMA Core must be pinned to v3.1.7")
 require(dependencies.get("com.unity.cloud.gltfast") == "6.21.0", "glTFast 6.21.0 dependency missing")
 require("6000.3.26f1" in VERSION.read_text(encoding="utf-8"), "Unity editor version mismatch")
-require(BOOTSTRAP.is_file() and EDITOR_MENU.is_file(), "Jaguar UMA bootstrap or editor menu missing")
+require(BOOTSTRAP.is_file() and EDITOR_MENU.is_file() and UMA_READINESS.is_file(), "Jaguar UMA bootstrap, editor menu or content readiness validator missing")
 require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file() and NPC_WANDER.is_file() and MINIMAP.is_file() and MISSION.is_file() and MISSION_TRIGGER.is_file() and TRAFFIC.is_file() and SAVE_SYSTEM.is_file() and RUNTIME_SETTINGS.is_file(), "Mwangaza scene builder, NPC, minimap, mission, traffic, save, runtime or mobile controller scripts missing")
 ANIMATION_SETUP = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
-require("Locomotion.controller" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA locomotion controller assignment missing")
+require("Locomotion.controller" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA locomotion controller assignment missing")\nrequire("ValidateRequiredContent" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA setup must block Jaguar creation until content is ready")
 require("defaultAnimationController" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA default animation controller not configured")
 require("Direction" in PLAYER_CONTROLLER.read_text(encoding="utf-8"), "UMA directional locomotion parameter missing")
 player_code = PLAYER_CONTROLLER.read_text(encoding="utf-8")
@@ -73,7 +73,7 @@ require(SOURCE_REGISTER.is_file(), "asset licence register missing")
 bootstrap = BOOTSTRAP.read_text(encoding="utf-8")
 require("Human Male 3.0" in bootstrap, "Jaguar UMA race is not configured")
 require("GetComponentsInChildren<SkinnedMeshRenderer>" in bootstrap, "Jaguar skinned-mesh verification missing")
-require("GetRecipeWardrobeTextCollection" in bootstrap, "Jaguar UMA wardrobe recipe lookup is not using the UMA 3 API")
+require("GetRecipeWardrobeTextCollection" in bootstrap, "Jaguar UMA wardrobe recipe lookup is not using the UMA 3 API")\nrequire("RequiredWardrobe" in bootstrap and "missing.Count > 0" in bootstrap, "Jaguar must fail when any required UMA wardrobe item is missing")\nrequire("animator.avatar.isHuman" in bootstrap and "runtimeAnimatorController == null" in bootstrap, "Jaguar must validate its Humanoid rig and locomotion controller")\nreadiness = UMA_READINESS.read_text(encoding="utf-8")\nfor required_path in ["HumanMale30.asset", "male_tshirt_white_Recipe.asset", "male_sportpants_alt_black_Recipe.asset", "male_shoe_low_white.001_Recipe.asset", "bb_male_haircut_Recipe.asset", "Beard_Goatee_Recipe.asset", "Locomotion.controller"]:\n    require(required_path in readiness, f"UMA 3 content readiness check missing {required_path}")\nrequire("ValidateRequiredContent" in readiness and "GetRecipeWardrobeTextCollection" in readiness, "UMA content readiness must verify the indexed Global Library and wardrobe recipes")
 require("No primitive fallback" in bootstrap, "explicit no-fallback failure reporting missing")
 require("male_tshirt_white_Recipe" in bootstrap and "male_sportpants_alt_black_Recipe" in bootstrap, "Jaguar outfit recipes missing")
 require("bb_male_haircut_Recipe" in bootstrap and "Beard_Goatee_Recipe" in bootstrap, "Jaguar hair/beard recipes missing")
