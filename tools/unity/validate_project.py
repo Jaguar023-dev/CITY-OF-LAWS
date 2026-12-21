@@ -35,6 +35,9 @@ ANIMATION_SETUP = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
 require("Locomotion.controller" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA locomotion controller assignment missing")
 require("defaultAnimationController" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA default animation controller not configured")
 require("Direction" in PLAYER_CONTROLLER.read_text(encoding="utf-8"), "UMA directional locomotion parameter missing")
+player_code = PLAYER_CONTROLLER.read_text(encoding="utf-8")
+require("sprintFingerId" in player_code and "RUN" in player_code and "MOVE" in player_code, "visible Android movement/sprint controls missing")
+require("inSprintZone" in FOLLOW_CAMERA.read_text(encoding="utf-8"), "camera must ignore the sprint touch control")
 scene_builder_code = SCENE_BUILDER.read_text(encoding="utf-8")
 require("CreatePedestrians()" in scene_builder_code and "BuildPedestrianNavigation()" in scene_builder_code, "Mwangaza pedestrian population or navigation setup missing")
 require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
@@ -52,6 +55,7 @@ require("NavMeshAgent" in NPC_WANDER.read_text(encoding="utf-8"), "offline NPC n
 require('surface.layerMask = 1 << 10' in scene_builder_code, "pedestrian NavMesh must be restricted to sidewalk layer")
 require('SetLayerRecursively(GameObject.Find("West Sidewalk"), 10)' in scene_builder_code, "sidewalk navigation layer assignment missing")
 require('new Vector3(-7.6f, 0f' in scene_builder_code, "pedestrian spawn positions are not aligned to sidewalk surfaces")
+require("NavMesh.SamplePosition(agent.transform.position" in scene_builder_code and "agent.Warp(hit.position)" in scene_builder_code, "pedestrians are not snapped onto the baked sidewalk NavMesh")
 require("ConfigurePedestrianAnimation" in scene_builder_code and "AnimatorController.CreateAnimatorControllerAtPath" in scene_builder_code, "NPC locomotion controller generation missing")
 require("IndexOf(\"idle\"" in scene_builder_code and "IndexOf(\"walk\"" in scene_builder_code, "NPC embedded Idle/Walk clip assignment missing")
 camera_code = FOLLOW_CAMERA.read_text(encoding="utf-8")
@@ -89,7 +93,7 @@ for category, minimum in expected.items():
             require(any("idle" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Idle animation clip")
             require(any("walk" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Walk animation clip")
 
-print("PASS: Unity project metadata, UMA/Jaguar configuration, first mission, moving traffic, pedestrian navigation, street furniture and offline GLB assets.")
+print("PASS: Unity project metadata, UMA/Jaguar configuration, first mission, moving traffic, mobile touch controls, pedestrian navigation, street furniture and offline GLB assets.")
 for category in expected:
     count = len(list((PROJECT / "Assets" / "GameAssets" / category).glob("*.glb")))
     print(f"  {category}: {count} valid GLB model(s)")
