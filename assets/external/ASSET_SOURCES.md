@@ -19,6 +19,15 @@ This project is proprietary. Third-party asset files remain under their own lice
 - Attribution is not required. Source: https://mint.gg/free-3d-models/1-kanal-house
 - Direct asset source: https://cdn.mint.gg/owned-artifacts/e01d7a71c3c62bb2fc18bff17a46f7d195cec2bf17cc15c91a57b6727862d0e8
 
+## Road vehicles
+
+- **Twelve low-poly vehicle models** by vinish.dev: race car, sports coupe, family sedan, taxi, police patrol car, hatchback, rally hatchback, SUV, pickup, delivery van, box truck and city bus.
+- Format: GLB; approximately 2,479–3,093 triangles per model. Four separate wheel nodes are named Wheel_FL, Wheel_FR, Wheel_RL and Wheel_RR.
+- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
+- Required credit: "Vehicle models by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0."
+- Source and downloads: https://vinish.dev/free-3d-models/low-poly-cars
+- Original CREDITS.txt is retained with the downloaded models when supplied.
+
 ## Integration policy
 
 - External models are downloaded during the offline-development build pipeline and committed into the private repository so the finished Android game does not need internet access.
