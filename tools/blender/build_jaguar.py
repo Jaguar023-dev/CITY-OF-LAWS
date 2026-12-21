@@ -470,9 +470,16 @@ def add_clip(name, frame_values, pose_values):
                 pose_bone.keyframe_insert(data_path="rotation_euler", frame=frame, group=bone_name)
     bpy.context.scene.frame_start = frame_values[0]
     bpy.context.scene.frame_end = frame_values[-1]
-    armature.animation_data.action = action
-    bpy.ops.nla.action_pushdown()
-    armature.animation_data.nla_tracks[-1].name = name
+    # Build the NLA strip through the data API. The action_pushdown
+    # operator depends on an active editor context and fails in headless CI.
+    track = armature.animation_data.nla_tracks.new()
+    track.name = name
+    strip = track.strips.new(name, frame_values[0], action)
+    strip.action_frame_start = frame_values[0]
+    strip.action_frame_end = frame_values[-1]
+    strip.blend_type = 'REPLACE'
+    strip.extrapolation = 'NOTHING'
+    armature.animation_data.action = None
 
 add_clip("Idle_Breathing", [1,16,32], [
     {"chest":(0,0,0),"head":(0,0,0)},
