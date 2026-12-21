@@ -177,9 +177,9 @@ public static class MwangazaCitySceneBuilder
 
         string safeName = System.IO.Path.GetFileNameWithoutExtension(sourcePath).Replace(" ", "_");
         string controllerPath = controllerFolder + "/" + safeName + "_Locomotion.controller";
-        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath);
-        if (controller == null)
-            controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+        if (AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath) != null)
+            AssetDatabase.DeleteAsset(controllerPath);
+        var controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
 
         controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
         var stateMachine = controller.layers[0].stateMachine;
@@ -309,19 +309,19 @@ public static class MwangazaCitySceneBuilder
     {
         var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
         ground.name = "Mwangaza Ground";
-        ground.transform.position = new Vector3(0f, -0.12f, 10f);
-        ground.transform.localScale = new Vector3(12f, 1f, 12f);
+        ground.transform.position = new Vector3(0f, -0.12f, 15f);
+        ground.transform.localScale = new Vector3(16f, 1f, 16f);
         ground.GetComponent<Renderer>().sharedMaterial = MakeMaterial("Ground", new Color(0.27f, 0.32f, 0.25f));
 
-        CreateBlock("Main Road", new Vector3(0f, -0.035f, 8f), new Vector3(11f, 0.08f, 110f), new Color(0.13f, 0.14f, 0.15f));
+        CreateBlock("Main Road", new Vector3(0f, -0.035f, 8f), new Vector3(11f, 0.08f, 150f), new Color(0.13f, 0.14f, 0.15f));
         CreateBlock("Cross Street", new Vector3(0f, -0.03f, 18f), new Vector3(110f, 0.09f, 10f), new Color(0.13f, 0.14f, 0.15f));
-        CreateBlock("West Sidewalk", new Vector3(-7.2f, 0.02f, 8f), new Vector3(2.8f, 0.18f, 110f), new Color(0.48f, 0.48f, 0.44f));
-        CreateBlock("East Sidewalk", new Vector3(7.2f, 0.02f, 8f), new Vector3(2.8f, 0.18f, 110f), new Color(0.48f, 0.48f, 0.44f));
+        CreateBlock("West Sidewalk", new Vector3(-7.2f, 0.02f, 8f), new Vector3(2.8f, 0.18f, 150f), new Color(0.48f, 0.48f, 0.44f));
+        CreateBlock("East Sidewalk", new Vector3(7.2f, 0.02f, 8f), new Vector3(2.8f, 0.18f, 150f), new Color(0.48f, 0.48f, 0.44f));
         CreateBlock("North Sidewalk", new Vector3(0f, 0.02f, 25.2f), new Vector3(110f, 0.18f, 2.8f), new Color(0.48f, 0.48f, 0.44f));
         CreateBlock("South Sidewalk", new Vector3(0f, 0.02f, 0.8f), new Vector3(110f, 0.18f, 2.8f), new Color(0.48f, 0.48f, 0.44f));
 
         var markingMaterial = MakeMaterial("Road Markings", new Color(0.88f, 0.84f, 0.62f));
-        for (int z = -42; z <= 58; z += 8)
+        for (int z = -58; z <= 74; z += 8)
             CreateBlock("Centre Lane Marking", new Vector3(0f, 0.02f, z), new Vector3(0.16f, 0.025f, 3.2f), markingMaterial);
     }
 
