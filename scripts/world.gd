@@ -268,6 +268,14 @@ func _labelled_building(label: String, pos: Vector3, size: Vector3, color: Color
     shape.size = size
     collision.shape = shape
     body.add_child(collision)
+    _decorate_building(body, size)
+    var sign := Label3D.new()
+    sign.text = label
+    sign.position = Vector3(0.0, size.y * 0.5 + 0.8, -size.z * 0.5 - 0.12)
+    sign.font_size = 32
+    sign.pixel_size = 0.009
+    sign.modulate = Color(0.96, 0.90, 0.72)
+    body.add_child(sign)
 
 func _material(color: Color, roughness: float = 0.82) -> StandardMaterial3D:
     var mat := StandardMaterial3D.new()
