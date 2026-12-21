@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DEST="$ROOT/UnityProject/Assets/GameAssets"
-mkdir -p "$DEST/Characters" "$DEST/People" "$DEST/Vehicles" "$DEST/Buildings"
+mkdir -p "$DEST/Characters" "$DEST/People" "$DEST/Vehicles" "$DEST/Buildings" "$DEST/Vegetation"
 
 copy_models_and_textures() {
   local source="$1"
@@ -14,5 +14,6 @@ copy_models_and_textures "$ROOT/assets/characters" "$DEST/Characters"
 copy_models_and_textures "$ROOT/assets/external/people" "$DEST/People"
 copy_models_and_textures "$ROOT/assets/external/vehicles" "$DEST/Vehicles"
 copy_models_and_textures "$ROOT/assets/external/buildings" "$DEST/Buildings"
+copy_models_and_textures "$ROOT/assets/external/vegetation" "$DEST/Vegetation"
 
 printf 'Staged offline models and textures into %s\n' "$DEST"
