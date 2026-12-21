@@ -91,24 +91,38 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
     var width := dimensions.x
     var height := dimensions.y
     var depth := dimensions.z
-    # Cap repeated facade pieces to keep draw calls sensible on mid-range Android devices.
+    # A restrained facade kit: window reveals, lintels, sills and floor bands.
+    # Reuse a small number of meshes so the city remains practical on mobile.
     var floor_count := clampi(int(height / 3.2), 1, 5)
     var columns := clampi(int(width / 3.0), 1, 2)
-    var glass := _material(Color(0.12, 0.23, 0.29), 0.28)
-    glass.metallic = 0.18
-    var frame := _material(Color(0.70, 0.66, 0.56))
-    var dark := _material(Color(0.12, 0.14, 0.15))
+    var glass := _material(Color(0.075, 0.17, 0.22), 0.2)
+    glass.metallic = 0.28
+    glass.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+    var frame := _material(Color(0.72, 0.68, 0.59), 0.78)
+    var dark := _material(Color(0.10, 0.12, 0.13), 0.65)
+    var sill := _material(Color(0.32, 0.34, 0.34), 0.88)
 
-    # Two compact rows of street-facing windows per floor; avoid thousands of tiny nodes.
     for floor_index in range(floor_count):
         var y := -height * 0.5 + 1.65 + floor_index * 3.0
         if y > height * 0.5 - 0.55:
             continue
         for column in range(columns):
             var x := -width * 0.5 + (column + 0.5) * width / columns
-            _add_facade_panel(building, Vector3(x, y, -depth * 0.5 - 0.045), Vector3(0.92, 1.15, 0.055), glass)
+            var window_width := minf(1.45, width / float(columns) * 0.58)
+            var window_height := 1.35
+            var z := -depth * 0.5 - 0.055
+            _add_facade_panel(building, Vector3(x, y, z), Vector3(window_width, window_height, 0.045), glass)
+            # Four-piece frame and a centre mullion create a recognisable glazed window.
+            _add_facade_panel(building, Vector3(x - window_width * 0.5 - 0.045, y, z - 0.025), Vector3(0.09, window_height + 0.16, 0.09), frame)
+            _add_facade_panel(building, Vector3(x + window_width * 0.5 + 0.045, y, z - 0.025), Vector3(0.09, window_height + 0.16, 0.09), frame)
+            _add_facade_panel(building, Vector3(x, y - window_height * 0.5 - 0.045, z - 0.03), Vector3(window_width + 0.18, 0.09, 0.10), sill)
+            _add_facade_panel(building, Vector3(x, y + window_height * 0.5 + 0.045, z - 0.025), Vector3(window_width + 0.18, 0.09, 0.09), frame)
+            _add_facade_panel(building, Vector3(x, y, z - 0.055), Vector3(0.035, window_height, 0.025), frame)
 
-    # Shopfront, recessed-looking entrance and a simple canopy.
+        if floor_index > 0:
+            _add_facade_panel(building, Vector3(0.0, -height * 0.5 + floor_index * 3.0 + 0.08, -depth * 0.5 - 0.035), Vector3(width * 0.96, 0.12, 0.10), frame)
+
+    # Ground-floor glazing, a dark entrance and a projecting shop canopy.
     var storefront := MeshInstance3D.new()
     var storefront_mesh := BoxMesh.new()
     storefront_mesh.size = Vector3(minf(width * 0.72, 4.2), 1.8, 0.07)
@@ -124,6 +138,7 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
     entrance.position = Vector3(width * 0.28, -height * 0.5 + 0.95, -depth * 0.5 - 0.11)
     entrance.material_override = dark
     building.add_child(entrance)
+    _add_facade_panel(building, Vector3(width * 0.28, -height * 0.5 + 1.92, -depth * 0.5 - 0.15), Vector3(1.05, 0.10, 0.12), frame)
 
     if width > 6.0:
         var canopy := MeshInstance3D.new()
@@ -133,8 +148,9 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
         canopy.position = Vector3(0.0, -height * 0.5 + 2.0, -depth * 0.5 - 0.45)
         canopy.material_override = _material(Color(0.12, 0.29, 0.23))
         building.add_child(canopy)
+        _add_facade_panel(building, Vector3(0.0, -height * 0.5 + 1.48, -depth * 0.5 - 0.91), Vector3(minf(width * 0.82, 5.4), 0.07, 0.07), dark)
 
-    # A parapet and rooftop service unit add silhouette variation.
+    # Parapet and compact rooftop service equipment.
     _add_facade_panel(building, Vector3(0.0, height * 0.5 + 0.22, -depth * 0.5), Vector3(width, 0.42, 0.22), frame)
     if height > 9.0:
         var rooftop_unit := MeshInstance3D.new()
