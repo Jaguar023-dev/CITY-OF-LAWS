@@ -24,6 +24,8 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
     private float verticalSpeed;
     private readonly int speedParameter = Animator.StringToHash("Speed");
     private bool hasSpeedParameter;
+    private bool hasDirectionParameter;
+    private readonly int directionParameter = Animator.StringToHash("Direction");
 
     private void Awake()
     {
@@ -63,8 +65,16 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSharpness * Time.deltaTime);
         }
 
-        if (characterAnimator != null && hasSpeedParameter)
-            characterAnimator.SetFloat(speedParameter, direction.magnitude * (sprinting ? 1.5f : 1f), 0.12f, Time.deltaTime);
+        if (characterAnimator != null)
+        {
+            if (hasSpeedParameter)
+                characterAnimator.SetFloat(speedParameter, direction.magnitude > 0.05f ? (sprinting ? 1f : 0.65f) : 0f, 0.12f, Time.deltaTime);
+            if (hasDirectionParameter)
+            {
+                Vector3 localDirection = transform.InverseTransformDirection(direction);
+                characterAnimator.SetFloat(directionParameter, Mathf.Clamp(localDirection.x, -1f, 1f), 0.12f, Time.deltaTime);
+            }
+        }
     }
 
     private void TryBindAnimator()
@@ -78,10 +88,9 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
         foreach (var parameter in characterAnimator.parameters)
         {
             if (parameter.nameHash == speedParameter && parameter.type == AnimatorControllerParameterType.Float)
-            {
                 hasSpeedParameter = true;
-                break;
-            }
+            if (parameter.nameHash == directionParameter && parameter.type == AnimatorControllerParameterType.Float)
+                hasDirectionParameter = true;
         }
         characterAnimator.applyRootMotion = false;
     }
