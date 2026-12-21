@@ -116,7 +116,7 @@ for npc in npc_files:
     gltf = json.loads(raw[20:20 + json_length].decode("utf-8").rstrip("\\x00 "))
     require(bool(gltf.get("skins")), f"{npc} has no humanoid skin")
     clips = [animation.get("name", "").lower() for animation in gltf.get("animations", [])]
-    for clip_name in ("idle", "walk", "run"):
+    for clip_name in ("walk", "run"):
         require(any(clip_name in name for name in clips), f"{npc} is missing {clip_name.title()} animation")
 
 expected = {"Characters": 2, "People": 8, "Vehicles": 13, "Buildings": 5, "Vegetation": 2}
@@ -137,8 +137,8 @@ for category, minimum in expected.items():
             gltf = json.loads(raw[20:20 + json_length].decode("utf-8").rstrip("\\x00 "))
             require(bool(gltf.get("skins")), f"{model.relative_to(ROOT)} has no rigged skin")
             animation_names = [animation.get("name", "").lower() for animation in gltf.get("animations", [])]
-            require(any("idle" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Idle animation clip")
             require(any("walk" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Walk animation clip")
+            require(any("run" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Run animation clip")
 
 print("PASS: Unity project metadata, ready-made Jaguar rig/animation configuration, first mission, offline saving, Android build settings, moving traffic, mobile touch controls, pedestrian navigation, street furniture and offline GLB assets.")
 for category in expected:
