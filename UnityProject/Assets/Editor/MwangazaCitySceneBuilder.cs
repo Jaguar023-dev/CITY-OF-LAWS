@@ -66,6 +66,7 @@ public static class MwangazaCitySceneBuilder
         capsule.stepOffset = 0.32f;
         capsule.slopeLimit = 48f;
         jaguar.AddComponent<MwangazaThirdPersonController>();
+        CreateFirstMission(jaguar.transform);
 
         var cameraTarget = new GameObject("CameraTarget").transform;
         cameraTarget.SetParent(jaguar.transform, false);
@@ -100,6 +101,24 @@ public static class MwangazaCitySceneBuilder
     }
 
 
+
+    private static void CreateFirstMission(Transform player)
+    {
+        var mission = player.gameObject.AddComponent<MwangazaFirstMission>();
+        var waypoint = new GameObject("Guest House Mission Waypoint");
+        waypoint.transform.position = new Vector3(0f, 1f, 58f);
+        mission.SetWaypoint(waypoint.transform);
+
+        var arrival = new GameObject("Mwangaza Guest House Arrival Trigger");
+        arrival.transform.position = new Vector3(0f, 1f, 59f);
+        var trigger = arrival.AddComponent<BoxCollider>();
+        trigger.isTrigger = true;
+        trigger.size = new Vector3(8f, 3f, 5f);
+        var body = arrival.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        arrival.AddComponent<MwangazaGuestHouseTrigger>();
+    }
 
     private static void CreateMinimap(Transform player)
     {
