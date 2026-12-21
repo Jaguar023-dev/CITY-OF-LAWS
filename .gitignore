@@ -26,3 +26,7 @@
 *.mdb
 *.opendb
 *.VC.db
+
+# The staging script regenerates these from the canonical offline asset folders.
+UnityProject/Assets/GameAssets/*
+!UnityProject/Assets/GameAssets/README.md
