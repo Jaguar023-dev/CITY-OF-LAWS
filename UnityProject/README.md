@@ -21,6 +21,8 @@ UMA is the chosen character system: the official UMA repository describes UMA 3 
 
 The prototype street now places four instances of the imported CC0 detailed sedan on two lanes, moving in opposite directions with deterministic offline loop paths. This is a simple traffic pass, not yet a full traffic-light, junction, collision-avoidance or driving simulation.
 
+Jaguar's position, heading and first-objective completion are saved locally on the device every 12 seconds and when Android pauses or closes the app. Progress uses Unity PlayerPrefs only; there is no login, cloud save or network requirement. This is an initial single-slot save and has not yet been tested on an Android device.
+
 The first playable objective is now wired into the scene: Jaguar arrives in Mwangaza with the task of finding the guest house. A waypoint direction and distance are shown on the mobile HUD, and entering the guest-house arrival area completes the objective. This is a basic gameplay objective; the planned voiced cinematic introduction and voice acting are not implemented yet.
 
 The scene includes Jaguar. The UMA bootstrap requests the `Human Male 3.0` race, applies a dark skin tint, equips a casual shirt, trousers, shoes, short hair and a goatee, then applies athletic body DNA controls where available. It verifies that a bone-weighted skinned mesh was actually produced and never creates a primitive fallback. The editor setup assigns UMA's included `Locomotion.controller` (Idle/Run with directional blending) when the content pack is installed; the runtime controller drives its Speed and Direction parameters. This configuration still needs a Unity Editor/Android visual test.
