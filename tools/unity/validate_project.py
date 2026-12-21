@@ -101,6 +101,24 @@ require("bb_male_haircut_Recipe" in bootstrap and "Beard_Goatee_Recipe" in boots
 require("upperMuscle" in bootstrap and "lowerMuscle" in bootstrap and "shoulderWidth" in bootstrap, "Jaguar athletic body DNA configuration missing")
 require("OverlayColorData(6)" in bootstrap and "OverlayColorData(2)" in bootstrap, "Jaguar skin/hair shared-color channels are not configured")
 
+npc_files = [
+    "businessman-rigged.glb", "business-woman-rigged.glb",
+    "casual-man-rigged.glb", "casual-woman-rigged.glb",
+    "doctor-rigged.glb", "construction-worker-rigged.glb",
+    "police-officer-rigged.glb", "judge-rigged.glb"
+]
+for npc in npc_files:
+    npc_path = PROJECT / "Assets" / "GameAssets" / "People" / npc
+    require(npc_path.is_file(), f"ready-made NPC model missing from staged Unity assets: {npc}")
+    raw = npc_path.read_bytes()
+    json_length, chunk_type = struct.unpack_from("<I4s", raw, 12)
+    require(chunk_type == b"JSON" and 20 + json_length <= len(raw), f"{npc} has invalid glTF JSON")
+    gltf = json.loads(raw[20:20 + json_length].decode("utf-8").rstrip("\\x00 "))
+    require(bool(gltf.get("skins")), f"{npc} has no humanoid skin")
+    clips = [animation.get("name", "").lower() for animation in gltf.get("animations", [])]
+    for clip_name in ("idle", "walk", "run"):
+        require(any(clip_name in name for name in clips), f"{npc} is missing {clip_name.title()} animation")
+
 expected = {"Characters": 2, "People": 8, "Vehicles": 13, "Buildings": 5, "Vegetation": 2}
 for category, minimum in expected.items():
     folder = PROJECT / "Assets" / "GameAssets" / category
