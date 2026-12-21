@@ -357,26 +357,59 @@ func _labelled_building(label: String, pos: Vector3, size: Vector3, color: Color
     body.position = pos + Vector3(0.0, size.y / 2.0, 0.0)
     body.name = label
     add_child(body)
+
     var mesh := MeshInstance3D.new()
     var box := BoxMesh.new()
     box.size = size
     mesh.mesh = box
     mesh.material_override = _material(color)
     body.add_child(mesh)
+
     var collision := CollisionShape3D.new()
     var shape := BoxShape3D.new()
     shape.size = size
     collision.shape = shape
     body.add_child(collision)
     _decorate_building(body, size)
+
+    # Give civic landmarks a recognisable street-facing entrance instead of
+    # leaving the generic facade as an uninterrupted box.
+    var front_z := -size.z * 0.5
+    var ground_y := -size.y * 0.5
+    var trim_material := _material(Color(0.78, 0.72, 0.60))
+    var dark_material := _material(Color(0.055, 0.085, 0.105), 0.32)
+    var glass_material := _material(Color(0.12, 0.28, 0.36), 0.22)
+    glass_material.metallic = 0.18
+
+    var door_width := minf(2.0, size.x * 0.22)
+    var door_height := minf(2.5, size.y * 0.48)
+    _add_facade_panel(body, Vector3(0.0, ground_y + door_height * 0.5, front_z - 0.09), Vector3(door_width, door_height, 0.10), dark_material)
+    _add_facade_panel(body, Vector3(-door_width * 0.5 - 0.09, ground_y + door_height * 0.5, front_z - 0.14), Vector3(0.14, door_height + 0.22, 0.18), trim_material)
+    _add_facade_panel(body, Vector3(door_width * 0.5 + 0.09, ground_y + door_height * 0.5, front_z - 0.14), Vector3(0.14, door_height + 0.22, 0.18), trim_material)
+    _add_facade_panel(body, Vector3(0.0, ground_y + door_height + 0.12, front_z - 0.14), Vector3(door_width + 0.34, 0.16, 0.18), trim_material)
+    _add_facade_panel(body, Vector3(0.0, ground_y + 0.10, front_z - 0.40), Vector3(door_width + 0.9, 0.20, 0.9), trim_material)
+
+    # A mounted signboard keeps the lettering attached to the building facade.
+    var board_width := minf(size.x * 0.82, 10.0)
+    var board_y := minf(size.y * 0.5 - 0.45, maxf(door_height + ground_y + 1.0, 2.7))
+    _add_facade_panel(body, Vector3(0.0, board_y, front_z - 0.16), Vector3(board_width, 0.72, 0.20), dark_material)
     var sign := Label3D.new()
+    sign.name = "StreetFacingSign"
     sign.text = label
     sign.rotation.y = PI
-    sign.position = Vector3(0.0, size.y * 0.5 + 0.8, -size.z * 0.5 - 0.12)
-    sign.font_size = 32
-    sign.pixel_size = 0.009
+    sign.position = Vector3(0.0, board_y, front_z - 0.285)
+    sign.font_size = 28 if label.length() > 18 else 34
+    sign.pixel_size = 0.006
     sign.modulate = Color(0.96, 0.90, 0.72)
+    sign.outline_size = 6
+    sign.outline_modulate = Color(0.025, 0.035, 0.045)
     body.add_child(sign)
+
+    # Civic and commercial entrances receive a shallow canopy and paired supports.
+    if size.x >= 10.0:
+        _add_facade_panel(body, Vector3(0.0, ground_y + door_height + 0.52, front_z - 0.62), Vector3(minf(size.x * 0.62, 5.8), 0.16, 1.15), trim_material)
+        for side in [-1.0, 1.0]:
+            _add_facade_panel(body, Vector3(side * minf(size.x * 0.30, 2.7), ground_y + 1.25, front_z - 0.58), Vector3(0.16, 2.5, 0.18), trim_material)
 
 func _material(color: Color, roughness: float = 0.82) -> StandardMaterial3D:
     var mat := StandardMaterial3D.new()
