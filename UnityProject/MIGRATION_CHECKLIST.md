@@ -8,7 +8,7 @@
 - [ ] Unity Editor package resolution and compilation.
 - [ ] Import UMA 3 content and build the UMA Global Library.
 - [ ] Generate Jaguar and visually inspect skin, face, body proportions, clothing and rig.
-- [ ] Assign and test compatible locomotion and facial animation.
+- [x] Configure UMA's included Idle/Run directional locomotion controller and drive Speed/Direction parameters in code.\n- [ ] Verify the locomotion clips visually in Unity and add/test facial expressions.
 - [ ] Build and test on a physical Android device.
 
 A checked static/asset item is not a substitute for the uncompleted Unity Editor, visual or Android tests.
