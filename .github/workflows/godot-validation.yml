@@ -195,13 +195,13 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Commit generated Jaguar model
+      - name: Commit generated Jaguar model and imported offline assets
         if: github.event_name == 'push' && github.ref == 'refs/heads/Repo'
         run: |
           set -euxo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/jaguar.glb assets/characters/jaguar-mpfb.glb assets/external/people assets/external/buildings assets/external/vehicles
+          git add assets/characters/jaguar.glb assets/external/people assets/external/buildings assets/external/vehicles
           if git diff --cached --quiet; then
             echo "Jaguar model is already current."
           else
