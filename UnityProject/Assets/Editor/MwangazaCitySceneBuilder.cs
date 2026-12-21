@@ -74,13 +74,13 @@ public static class MwangazaCitySceneBuilder
         CreateTrafficFleet(required[11]);
         CreateEmergencyVehicles();
         CreateAirportAndAircraft(required[12], required[13]);
-        CreateVegetation(required[6], required[7]);
+        CreateVegetation(required[14], required[15]);
         CreateStreetFurniture();
 
-        GameObject jaguarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(required[8]);
+        GameObject jaguarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(required[16]);
         if (jaguarPrefab == null)
         {
-            EditorUtility.DisplayDialog("Jaguar character missing", "The ready-made rigged character could not be imported: " + required[8], "OK");
+            EditorUtility.DisplayDialog("Jaguar character missing", "The ready-made rigged character could not be imported: " + required[16], "OK");
             return;
         }
         var jaguar = PrefabUtility.InstantiatePrefab(jaguarPrefab) as GameObject;
@@ -88,7 +88,7 @@ public static class MwangazaCitySceneBuilder
         jaguar.name = "Jaguar";
         jaguar.transform.position = new Vector3(19f, 0f, -29f);
         FitToHeight(jaguar, 1.80f);
-        if (!ConfigureJaguarAnimation(jaguar, required[8]))
+        if (!ConfigureJaguarAnimation(jaguar, required[16]))
         {
             Object.DestroyImmediate(jaguar);
             EditorUtility.DisplayDialog("Jaguar animation missing", "The ready-made character must include an Animator, Idle, Walk and Run clips. Scene generation stopped.", "OK");
