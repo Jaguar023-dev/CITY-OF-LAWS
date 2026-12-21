@@ -21,6 +21,7 @@ public sealed class ThirdPersonFollowCamera : MonoBehaviour
 
     private float yaw;
     private int lookFingerId = -1;
+    private readonly RaycastHit[] cameraHits = new RaycastHit[16];
 
     private void Start()
     {
@@ -44,10 +45,11 @@ public sealed class ThirdPersonFollowCamera : MonoBehaviour
         if (rayLength > 0.001f)
         {
             float nearestDistance = rayLength;
-            RaycastHit[] hits = Physics.SphereCastAll(pivot, 0.22f, ray.normalized, rayLength,
+            int hitCount = Physics.SphereCastNonAlloc(pivot, 0.22f, ray.normalized, cameraHits, rayLength,
                 collisionMask, QueryTriggerInteraction.Ignore);
-            foreach (var hit in hits)
+            for (int i = 0; i < hitCount; i++)
             {
+                var hit = cameraHits[i];
                 // Ignore Jaguar's own CharacterController and generated UMA body.
                 if (hit.collider == null || hit.collider.transform.IsChildOf(target.root))
                     continue;
