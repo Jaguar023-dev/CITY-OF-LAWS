@@ -45,6 +45,10 @@ require("inSprintZone" in FOLLOW_CAMERA.read_text(encoding="utf-8"), "camera mus
 scene_builder_code = SCENE_BUILDER.read_text(encoding="utf-8")
 require("CreatePedestrians()" in scene_builder_code and "BuildPedestrianNavigation()" in scene_builder_code, "Mwangaza pedestrian population or navigation setup missing")
 require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
+require("Mwangaza City Police Station" in scene_builder_code and "Mwangaza Bus Terminal Shelter" in scene_builder_code, "Mwangaza civic building assets are not placed in the scene")
+require("CreateVegetation" in scene_builder_code and "PlaceTree" in scene_builder_code, "Mwangaza imported vegetation and LOD placement missing")
+require("ValidateRequiredContent(out string umaReport)" in scene_builder_code, "Mwangaza scene builder must stop until UMA content is ready")
+require("if (!JaguarUmaSetupMenu.ConfigureAnimation(umaAvatar))" in scene_builder_code, "Mwangaza must stop when UMA locomotion cannot be assigned")
 traffic_code = TRAFFIC.read_text(encoding="utf-8")
 require("MwangazaTrafficCruise" in scene_builder_code and "speeds =" in scene_builder_code, "Mwangaza offline traffic vehicles are not configured")
 require("Mathf.Repeat" in traffic_code and "Time.deltaTime" in traffic_code, "offline traffic loop movement missing")
@@ -88,7 +92,7 @@ require("bb_male_haircut_Recipe" in bootstrap and "Beard_Goatee_Recipe" in boots
 require("upperMuscle" in bootstrap and "lowerMuscle" in bootstrap and "shoulderWidth" in bootstrap, "Jaguar athletic body DNA configuration missing")
 require("OverlayColorData(6)" in bootstrap and "OverlayColorData(2)" in bootstrap, "Jaguar skin/hair shared-color channels are not configured")
 
-expected = {"Characters": 1, "People": 8, "Vehicles": 13, "Buildings": 3}
+expected = {"Characters": 1, "People": 8, "Vehicles": 13, "Buildings": 5, "Vegetation": 2}
 for category, minimum in expected.items():
     folder = PROJECT / "Assets" / "GameAssets" / category
     models = sorted(folder.glob("*.glb"))
