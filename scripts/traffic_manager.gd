@@ -52,7 +52,7 @@ func _spawn_traffic() -> void:
         if index >= 14:
             road_coordinate = (70.0 if index % 4 < 2 else -70.0) + lane * 0.65
         if horizontal:
-            vehicle.position = Vector3(rng.randf_range(-ROUTE_LIMIT,ROUTE_LIMIT),0.0,road_coordinate)
+            vehicle.position = Vector3(rng.randf_range(-ROUTE_LIMIT,ROUTE_LIMIT),0.06,road_coordinate)
         else:
-            vehicle.position = Vector3(road_coordinate,0.0,rng.randf_range(-ROUTE_LIMIT,ROUTE_LIMIT))
+            vehicle.position = Vector3(road_coordinate,0.06,rng.randf_range(-ROUTE_LIMIT,ROUTE_LIMIT))
         add_child(vehicle)
