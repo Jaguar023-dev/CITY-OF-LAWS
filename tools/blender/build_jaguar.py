@@ -250,18 +250,70 @@ for x in (-0.16,0.16):
     cube("Chest pocket", (x,-0.147,1.27), (0.085,0.018,0.095), shirt_dark, 0.008)
     cube("Pocket flap", (x,-0.16,1.32), (0.09,0.012,0.022), shirt, 0.006)
 
-# Arms, shoulder volume, elbows, forearms and hands.
-for side, x in (("L",-0.285),("R",0.285)):
-    uv(f"{side} shoulder", (x,0,1.38), (0.125,0.13,0.14), shirt)
-    between(f"{side} upper sleeve", (x,0,1.37), (x*1.13,-0.005,1.08), 0.092, shirt)
-    uv(f"{side} elbow", (x*1.13,-0.005,1.08), (0.083,0.085,0.09), shirt)
-    between(f"{side} forearm", (x*1.13,-0.005,1.08), (x*1.18,-0.035,0.83), 0.068, skin)
-    uv(f"{side} wrist", (x*1.18,-0.035,0.83), (0.055,0.06,0.06), skin)
-    uv(f"{side} palm", (x*1.19,-0.06,0.765), (0.065,0.035,0.075), skin)
+# Continuous, tapered upper-arm and forearm surfaces with blended elbow weights.
+# These are single meshes per segment rather than disconnected cylinder primitives.
+def create_weighted_arm_segment(side, label, start, end, radii, mat, proximal_bone, distal_bone):
+    start_v, end_v = Vector(start), Vector(end)
+    axis = (end_v - start_v).normalized()
+    reference = Vector((0, 1, 0))
+    if abs(axis.dot(reference)) > 0.92:
+        reference = Vector((1, 0, 0))
+    tangent = axis.cross(reference).normalized()
+    bitangent = axis.cross(tangent).normalized()
+    ring_steps, segments = 12, 24
+    verts, faces = [], []
+    for ring in range(ring_steps):
+        t = ring / float(ring_steps - 1)
+        radius = radii[0] * (1.0 - t) + radii[1] * t
+        center = start_v.lerp(end_v, t)
+        for i in range(segments):
+            angle = 2.0 * math.pi * i / segments
+            offset = tangent * (math.cos(angle) * radius) + bitangent * (math.sin(angle) * radius * 0.88)
+            verts.append(tuple(center + offset))
+    for ring in range(ring_steps - 1):
+        for i in range(segments):
+            a = ring * segments + i
+            c = ring * segments + (i + 1) % segments
+            faces.append((a, c, c + segments, a + segments))
+    faces.append(tuple(range(segments - 1, -1, -1)))
+    last = (ring_steps - 1) * segments
+    faces.append(tuple(last + i for i in range(segments)))
+    mesh = bpy.data.meshes.new(f"{side} {label} surface")
+    mesh.from_pydata(verts, [], faces)
+    mesh.materials.append(mat)
+    obj = bpy.data.objects.new(f"{side} {label} surface", mesh)
+    bpy.context.collection.objects.link(obj)
+    for poly in mesh.polygons:
+        poly.use_smooth = True
+    proximal = obj.vertex_groups.new(name=proximal_bone)
+    distal = obj.vertex_groups.new(name=distal_bone)
+    for ring in range(ring_steps):
+        t = ring / float(ring_steps - 1)
+        blend = max(0.0, min(1.0, (t - 0.68) / 0.32))
+        blend = blend * blend * (3.0 - 2.0 * blend)
+        ids = list(range(ring * segments, (ring + 1) * segments))
+        if blend < 1.0:
+            proximal.add(ids, 1.0 - blend, 'REPLACE')
+        if blend > 0.0:
+            distal.add(ids, blend, 'REPLACE')
+    obj.modifiers.new("Smooth anatomical surface", 'SUBSURF').levels = 1
+    return obj
+
+for side, x in (("L", -0.285), ("R", 0.285)):
+    shoulder = (x, 0.0, 1.38)
+    elbow = (x * 1.13, -0.005, 1.08)
+    wrist = (x * 1.18, -0.035, 0.83)
+    uv(f"{side} shoulder", shoulder, (0.125, 0.13, 0.14), shirt)
+    create_weighted_arm_segment(side, "upper sleeve", shoulder, elbow, (0.105, 0.082), shirt,
+                                f"upper_arm.{side}", f"forearm.{side}")
+    create_weighted_arm_segment(side, "forearm", elbow, wrist, (0.078, 0.052), skin,
+                                f"forearm.{side}", f"hand.{side}")
+    uv(f"{side} palm", (x * 1.19, -0.06, 0.765), (0.065, 0.035, 0.075), skin)
     for i in range(4):
-        fx = x*1.19 + (i-1.5)*0.029
-        between(f"{side} finger {i}", (fx,-0.065,0.75), (fx,-0.075,0.685), 0.012, skin, 12)
-    between(f"{side} thumb", (x*1.19-0.06,-0.06,0.78), (x*1.19-0.095,-0.08,0.72), 0.016, skin, 12)
+        fx = x * 1.19 + (i - 1.5) * 0.029
+        between(f"{side} finger {i}", (fx, -0.065, 0.75), (fx, -0.075, 0.685), 0.012, skin, 12)
+    between(f"{side} thumb", (x * 1.19 - 0.06, -0.06, 0.78),
+            (x * 1.19 - 0.095, -0.08, 0.72), 0.016, skin, 12)
 
 # Head with cheek/jaw planes and facial features; front faces negative Y.
 uv("Head cranium", (0,-0.005,1.69), (0.155,0.135,0.205), skin, 48, 32)
@@ -312,8 +364,8 @@ uv("Wristwatch face", (0.34,-0.061,0.84), (0.025,0.008,0.025), metal, 20, 12)
 
 
 # Build a humanoid armature and bind the authored mesh components to anatomical bones.
-# Individual components are rigid-weighted in this first rig pass; later refinement can
-# replace these weights with smooth deformation on unified body/clothing meshes.
+# Continuous limb meshes carry blended vertex weights; remaining accessory/face parts
+# are bone-attached components until the unified deforming body pass.
 bpy.ops.object.select_all(action='DESELECT')
 arm_data = bpy.data.armatures.new("Jaguar_Humanoid_Skeleton")
 armature = bpy.data.objects.new("Jaguar_Rig", arm_data)
@@ -394,9 +446,12 @@ for obj in list(bpy.context.scene.objects):
         bpy.context.view_layer.objects.active = obj
         bpy.ops.object.convert(target='MESH')
     bone_name = target_bone(obj.name)
-    group = obj.vertex_groups.new(name=bone_name)
-    if obj.data.vertices:
-        group.add([v.index for v in obj.data.vertices], 1.0, 'REPLACE')
+    # Preserve authored multi-bone weights on continuous limb meshes.
+    group = obj.vertex_groups.get(bone_name)
+    if group is None:
+        group = obj.vertex_groups.new(name=bone_name)
+        if obj.data.vertices:
+            group.add([v.index for v in obj.data.vertices], 1.0, 'REPLACE')
     modifier = obj.modifiers.new("Jaguar Armature Deform", 'ARMATURE')
     modifier.object = armature
     obj.parent = armature
