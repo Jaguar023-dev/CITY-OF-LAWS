@@ -157,10 +157,30 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     # The source pack faces +Z; the city actor's forward direction is -Z.
     imported_character.rotation.y = PI
     body_visual.add_child(imported_character)
+    _apply_clothing_variation(imported_character, clothing_color)
     _fit_npc_to_ground(imported_character)
     animation_player = imported_character.find_child("AnimationPlayer", true, false) as AnimationPlayer
     _play_character_animation("Idle")
     return true
+
+func _apply_clothing_variation(node: Node, tint: Color) -> void:
+    if node is MeshInstance3D:
+        var mesh_instance := node as MeshInstance3D
+        var mesh_name := mesh_instance.name.to_lower()
+        var clothing_mesh := false
+        for token in ["shirt", "pants", "trouser", "jacket", "coat", "dress", "uniform", "suit", "cloth", "skirt"]:
+            if mesh_name.contains(token):
+                clothing_mesh = true
+                break
+        if clothing_mesh and mesh_instance.mesh != null:
+            for surface_index in range(mesh_instance.mesh.get_surface_count()):
+                var source_material := mesh_instance.get_active_material(surface_index)
+                if source_material is StandardMaterial3D:
+                    var varied := (source_material as StandardMaterial3D).duplicate() as StandardMaterial3D
+                    varied.albedo_color = varied.albedo_color.lerp(tint, 0.42)
+                    mesh_instance.set_surface_override_material(surface_index, varied)
+    for child in node.get_children():
+        _apply_clothing_variation(child, tint)
 
 func _fit_npc_to_ground(model: Node3D) -> void:
     var bounds := AABB()
@@ -242,11 +262,36 @@ func _update_conversation(delta: float) -> bool:
     var speaking := fposmod(speech_phase, 3.2) < 1.65
     speech_bubble.visible = speaking
     if speaking:
-        var lines := ["Morning! How is work?", "The city is busy today.", "Have you heard the news?", "See you around."]
-        speech_bubble.text = lines[int(abs(hash(citizen_name)) + int(speech_phase * 0.5)) % lines.size()]
+        var lines := [
+            "Morning, boss. Are you new around here?",
+            "I just arrived. I am looking for a room.",
+            "Try Sunrise Guest House near the market.",
+            "Thank you. I will check it out.",
+            "I am heading to the hospital for my shift.",
+            "Traffic is heavy near the central roundabout.",
+            "The matatu stage is beside the bus terminal.",
+            "Do you know where I can find honest work?",
+            "Ask at the motor works. They need extra hands.",
+            "Fresh vegetables! Good prices this morning.",
+            "Please clear the entrance. An ambulance is coming.",
+            "Your appointment is at ten. Please be on time.",
+            "The power went off in our block last night.",
+            "The new apartment tower is almost ready.",
+            "That taxi is blocking the pedestrian crossing.",
+            "Welcome to Mwangaza. Watch the roads.",
+            "Have you seen the police patrol today?",
+            "I finish my shift at six this evening.",
+            "Can you help me carry these boxes?",
+            "Sure. Let us put them beside the shop.",
+            "Rent is due at the end of the week.",
+            "I am saving up for my own car.",
+            "School closes early today.",
+            "See you tomorrow. Take care."
+        ]
+        var voice_index := int(abs(hash(citizen_name)) + int(speech_phase * 0.5)) % lines.size()
+        speech_bubble.text = lines[voice_index]
         if voice_player != null and not voice_player.playing:
-            var voice_index := int(abs(hash(citizen_name)) + int(speech_phase * 0.5)) % 4
-            var voice_path := "res://assets/audio/npc_%s.wav" % ["morning", "work", "news", "goodbye"][voice_index]
+            var voice_path := "res://assets/audio/npc_line_%02d.wav" % voice_index
             if ResourceLoader.exists(voice_path):
                 voice_player.stream = load(voice_path)
                 voice_player.pitch_scale = randf_range(0.96, 1.04)
