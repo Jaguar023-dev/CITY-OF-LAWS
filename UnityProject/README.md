@@ -14,7 +14,7 @@ UMA is the chosen character system: the official UMA repository describes UMA 3 
 2. Open this `UnityProject` folder in Unity Hub.
 3. Allow Package Manager to resolve UMA Core, URP, Input System, AI Navigation and glTFast.
 4. In Unity, use **UMA > Welcome to UMA** to install the matching URP support and UMA 3 Content. Do not install UMA Core twice; it is already a UPM dependency.
-5. From the repository root, run `bash tools/unity/stage_assets.sh`. The script copies the already-licensed, locally stored GLB models and their textures into `UnityProject/Assets/GameAssets` for glTFast editor import.
+5. In the active Unity scene, use **CITY OF LAWS > Characters > Create Jaguar (UMA)**. The bootstrap requires the `Human Male 3.0` race, applies a dark skin tint, requests UMA generation, and checks that a bone-weighted skinned mesh was actually produced. It deliberately reports a hard failure instead of creating a primitive fallback. The Humanoid Animator and animation controller are checked separately and are not yet claimed complete.\n6. From the repository root, run `bash tools/unity/stage_assets.sh`. The script copies the already-licensed, locally stored GLB models and their textures into `UnityProject/Assets/GameAssets` for glTFast editor import.
 
 ## Non-negotiable project rules
 
