@@ -3,6 +3,7 @@ using System.IO;
 using UMA.CharacterSystem;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.AI;
@@ -135,6 +136,8 @@ public static class MwangazaCitySceneBuilder
             instance.name = "Mwangaza Pedestrian " + (i + 1);
             instance.transform.position = positions[i];
             FitToHeight(instance, 1.72f);
+            if (!ConfigurePedestrianAnimation(instance, people[i]))
+                Debug.LogError("Pedestrian animation setup failed for " + people[i] + ". The source GLB must include Idle and Walk clips.");
             var agent = instance.GetComponent<NavMeshAgent>();
             if (agent == null)
                 agent = instance.AddComponent<NavMeshAgent>();
@@ -143,6 +146,65 @@ public static class MwangazaCitySceneBuilder
             agent.baseOffset = 0f;
             instance.AddComponent<MwangazaNpcWander>();
         }
+    }
+
+
+    private static bool ConfigurePedestrianAnimation(GameObject instance, string sourcePath)
+    {
+        var animator = instance.GetComponentInChildren<Animator>(true);
+        if (animator == null)
+        {
+            Debug.LogError("Imported human model has no Animator component: " + sourcePath);
+            return false;
+        }
+
+        var clips = System.Array.FindAll(
+            System.Array.ConvertAll(AssetDatabase.LoadAllAssetsAtPath(sourcePath), asset => asset as AnimationClip),
+            clip => clip != null && !clip.name.StartsWith("__preview__", System.StringComparison.OrdinalIgnoreCase));
+        var idle = System.Array.Find(clips, clip => clip.name.IndexOf("idle", System.StringComparison.OrdinalIgnoreCase) >= 0);
+        var walk = System.Array.Find(clips, clip => clip.name.IndexOf("walk", System.StringComparison.OrdinalIgnoreCase) >= 0);
+        if (idle == null || walk == null)
+        {
+            Debug.LogError("Expected embedded Idle and Walk animation clips were not found in " + sourcePath);
+            return false;
+        }
+
+        const string controllerFolder = "Assets/Generated/NPCControllers";
+        if (!AssetDatabase.IsValidFolder("Assets/Generated"))
+            AssetDatabase.CreateFolder("Assets", "Generated");
+        if (!AssetDatabase.IsValidFolder(controllerFolder))
+            AssetDatabase.CreateFolder("Assets/Generated", "NPCControllers");
+
+        string safeName = System.IO.Path.GetFileNameWithoutExtension(sourcePath).Replace(" ", "_");
+        string controllerPath = controllerFolder + "/" + safeName + "_Locomotion.controller";
+        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath);
+        if (controller == null)
+            controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
+
+        controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+        var stateMachine = controller.layers[0].stateMachine;
+        stateMachine.states = new ChildAnimatorState[0];
+        var idleState = stateMachine.AddState("Idle");
+        idleState.motion = idle;
+        var walkState = stateMachine.AddState("Walk");
+        walkState.motion = walk;
+        stateMachine.defaultState = idleState;
+
+        var startWalking = idleState.AddTransition(walkState);
+        startWalking.hasExitTime = false;
+        startWalking.duration = 0.12f;
+        startWalking.AddCondition(AnimatorConditionMode.Greater, 0.15f, "Speed");
+
+        var stopWalking = walkState.AddTransition(idleState);
+        stopWalking.hasExitTime = false;
+        stopWalking.duration = 0.18f;
+        stopWalking.AddCondition(AnimatorConditionMode.Less, 0.08f, "Speed");
+
+        animator.runtimeAnimatorController = controller;
+        animator.applyRootMotion = false;
+        EditorUtility.SetDirty(animator);
+        EditorUtility.SetDirty(controller);
+        return true;
     }
 
     private static void BuildPedestrianNavigation()
