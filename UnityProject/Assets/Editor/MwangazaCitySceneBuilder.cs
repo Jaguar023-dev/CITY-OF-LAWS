@@ -21,12 +21,22 @@ public static class MwangazaCitySceneBuilder
     [MenuItem("CITY OF LAWS/World/Build Mwangaza Prototype Street")]
     public static void BuildScene()
     {
+        if (!JaguarUmaSetupMenu.ValidateRequiredContent(out string umaReport))
+        {
+            EditorUtility.DisplayDialog("UMA 3 content required", umaReport, "OK");
+            return;
+        }
+
         string[] required =
         {
             "Assets/GameAssets/Buildings/modern-office-building.glb",
             "Assets/GameAssets/Buildings/modern-commercial-building.glb",
             "Assets/GameAssets/Buildings/1-kanal-house.glb",
-            "Assets/GameAssets/Vehicles/realistic-modern-car.glb"
+            "Assets/GameAssets/Buildings/police-station-building.glb",
+            "Assets/GameAssets/Buildings/bus-station.glb",
+            "Assets/GameAssets/Vehicles/realistic-modern-car.glb",
+            "Assets/GameAssets/Vegetation/savanna-acacia-tree.glb",
+            "Assets/GameAssets/Vegetation/low-poly-savanna-acacia-tree.glb"
         };
 
         foreach (string path in required)
@@ -51,13 +61,21 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[0], "Mwangaza Office Tower", new Vector3(-23f, 0f, 42f), 20f);
         PlaceBuilding(required[1], "Mwangaza Commercial Centre", new Vector3(23f, 0f, 42f), 13f);
         PlaceBuilding(required[2], "Mwangaza Guest House", new Vector3(0f, 0f, 65f), 9f);
-        PlaceVehicle(required[3], new Vector3(0f, 0f, -11f));
+        PlaceBuilding(required[4], "Mwangaza City Police Station", new Vector3(-24f, 0f, -34f), 12f);
+        PlaceBuilding(required[5], "Mwangaza Bus Terminal Shelter", new Vector3(24f, 0f, -34f), 3.2f);
+        PlaceVehicle(required[6], new Vector3(0f, 0f, -11f));
+        CreateVegetation(required[7], required[8]);
         CreateStreetFurniture();
 
         var jaguar = new GameObject("Jaguar");
         jaguar.transform.position = new Vector3(0f, 0f, -3.5f);
         var umaAvatar = jaguar.AddComponent<DynamicCharacterAvatar>();
-        JaguarUmaSetupMenu.ConfigureAnimation(umaAvatar);
+        if (!JaguarUmaSetupMenu.ConfigureAnimation(umaAvatar))
+        {
+            Object.DestroyImmediate(jaguar);
+            EditorUtility.DisplayDialog("UMA locomotion missing", "The UMA locomotion controller could not be assigned. The scene was not built.", "OK");
+            return;
+        }
         jaguar.AddComponent<JaguarUmaBootstrap>();
         var capsule = jaguar.AddComponent<CharacterController>();
         capsule.height = 1.82f;
@@ -393,6 +411,39 @@ public static class MwangazaCitySceneBuilder
         var markingMaterial = MakeMaterial("Road Markings", new Color(0.88f, 0.84f, 0.62f));
         for (int z = -58; z <= 74; z += 8)
             CreateBlock("Centre Lane Marking", new Vector3(0f, 0.02f, z), new Vector3(0.16f, 0.025f, 3.2f), markingMaterial);
+    }
+
+    private static void CreateVegetation(string realisticTreePath, string distantTreePath)
+    {
+        // Six detailed savanna acacias are kept near the playable street.
+        float[] nearZ = { -48f, -18f, 16f, 50f };
+        foreach (float z in nearZ)
+        {
+            PlaceTree(realisticTreePath, "Savanna Acacia - West", new Vector3(-14.5f, 0f, z), 8f);
+            PlaceTree(realisticTreePath, "Savanna Acacia - East", new Vector3(14.5f, 0f, z + 8f), 8f);
+        }
+
+        // Very light 215-triangle acacias form the distant skyline and outer verge.
+        float[] farZ = { -56f, -28f, 2f, 32f, 62f };
+        foreach (float z in farZ)
+        {
+            PlaceTree(distantTreePath, "Distant Acacia - West", new Vector3(-43f, 0f, z), 7f);
+            PlaceTree(distantTreePath, "Distant Acacia - East", new Vector3(43f, 0f, z + 11f), 7f);
+        }
+    }
+
+    private static void PlaceTree(string path, string label, Vector3 position, float targetHeight)
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (prefab == null)
+            throw new System.InvalidOperationException("Required tree asset failed to import: " + path);
+        var instance = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
+        if (instance == null)
+            instance = Object.Instantiate(prefab);
+        instance.name = label;
+        instance.transform.position = position;
+        FitToHeight(instance, targetHeight);
+        instance.isStatic = true;
     }
 
     private static void PlaceBuilding(string path, string label, Vector3 position, float targetHeight)
