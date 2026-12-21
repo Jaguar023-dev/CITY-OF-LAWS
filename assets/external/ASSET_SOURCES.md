@@ -56,3 +56,12 @@ This project is proprietary. Third-party asset files remain under their own lice
 - **Savanna Acacia Tree**: detailed tree for near-field landscaping, 19,546 triangles, 3 embedded textures, CC0 1.0. Source: https://mint.gg/free-3d-models/savanna-acacia-tree
 - **Low-Poly Savanna Acacia Tree** by Kenney: 215 triangles, CC0 1.0; used only for distant vegetation LOD. Source: https://mint.gg/free-3d-models/low-poly-savanna-acacia-tree
 - All four GLBs are downloaded in CI and bundled locally. The finished game has no runtime asset downloads.
+
+## Ready-made playable protagonist model
+
+- **Man Base Mesh — rigged Walk/Run version** from Grab3D.
+- Format: GLB with PBR textures, humanoid rig and Walk/Run animation takes; intended as the ready-made playable protagonist base.
+- Licence: CC0 1.0 Universal, free for commercial use and modification.
+- Source and download: https://grab3d.com/models/characters/man-base-character/
+- Direct rigged GLB: https://grab3d.com/dl/man-base-character-rigged/man-base-character-rigged.glb
+- This model is a neutral adult male in a T-shirt and shorts, not a bespoke African character sculpt. It is a practical ready-made first playable protagonist; appearance must be visually reviewed in Unity before acceptance.
