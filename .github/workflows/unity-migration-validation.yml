@@ -71,6 +71,14 @@ jobs:
             file="assets/external/buildings/$name.glb"
             if [ ! -s "$file" ]; then curl --fail --location --retry 3 --retry-delay 2 "${city_models[$name]}" --output "$file"; fi
           done
+          declare -A emergency_vehicle_models=(
+            [white-ambulance]="https://cdn.mint.gg/owned-artifacts/cfcac5c511c1bbb21b9449bbd56a5256b29c31762946c5b8ced3b1f7339da50b"
+            [heavy-rescue-fire-truck]="https://cdn.mint.gg/owned-artifacts/d72130b2085380e6e6ed0088dbf2782bb9e84ba6f099013646c75fec5b7957da"
+          )
+          for name in "${!emergency_vehicle_models[@]}"; do
+            file="assets/external/vehicles/$name.glb"
+            if [ ! -s "$file" ]; then curl --fail --location --retry 3 --retry-delay 2 "${emergency_vehicle_models[$name]}" --output "$file"; fi
+          done
           declare -A aircraft_models=(
             [air-ambulance-helicopter]="https://cdn.mint.gg/owned-artifacts/9731ae1116c33ee1f2c65d37c69adc4165bdfec34ebf4ee94788e0fd384a8d99"
             [commercial-passenger-airliner]="https://cdn.mint.gg/owned-artifacts/2f90c9ea2438df6de3852745948e02bdd1d4df1a662cb8b12c14a043eb5fc2cc"
@@ -116,7 +124,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/man-base-character-rigged.glb assets/external/grab3d-people/*.glb assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/buildings/hospital-building.glb assets/external/buildings/brick-fire-station.glb assets/external/buildings/modern-school-building.glb assets/external/buildings/modern-apartment-building.glb assets/external/buildings/hotel-building.glb assets/external/buildings/airport-terminal-building.glb assets/external/aircraft/*.glb assets/external/vehicles/realistic-modern-car.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
+          git add assets/characters/man-base-character-rigged.glb assets/external/grab3d-people/*.glb assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/buildings/hospital-building.glb assets/external/buildings/brick-fire-station.glb assets/external/buildings/modern-school-building.glb assets/external/buildings/modern-apartment-building.glb assets/external/buildings/hotel-building.glb assets/external/buildings/airport-terminal-building.glb assets/external/aircraft/*.glb assets/external/vehicles/*.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
           if ! git diff --cached --quiet; then
             git commit -m "Expand Mwangaza civic architecture and aviation assets"
             git fetch origin unity-migration
