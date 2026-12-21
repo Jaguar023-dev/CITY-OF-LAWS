@@ -10,7 +10,7 @@ public sealed class ThirdPersonFollowCamera : MonoBehaviour
 {
     [SerializeField] public Transform target;
     [SerializeField, Min(1f)] private float distance = 5.2f;
-    [SerializeField, Min(0.1f)] private float height = 1.55f;
+    [SerializeField, Min(0.1f)] private float height = 0.15f;
     [SerializeField] private float pitch = 12f;
     [SerializeField] private float minPitch = -12f;
     [SerializeField] private float maxPitch = 55f;
