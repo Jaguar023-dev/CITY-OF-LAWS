@@ -35,3 +35,15 @@ This project is proprietary. Third-party asset files remain under their own lice
 - Keep each asset's licence and credit information with the project.
 - Inspect imported scale, materials, orientation, skeleton and animation clips before broad deployment.
 - Optimise mesh complexity, texture sizes, collision shapes and LODs for Android.
+
+## Additional textured city architecture (Mint)
+
+- **Modern Office Building** by Mint, GLB with embedded PBR textures, 19,482 triangles, CC0 1.0 Universal. Source: https://mint.gg/free-3d-models/modern-office-building
+- **Modern Commercial Building** by Mint, GLB with embedded PBR textures, 19,450 triangles, CC0 1.0 Universal. Source: https://mint.gg/free-3d-models/modern-commercial-building
+- Direct GLB files are downloaded in CI from Mint's public asset CDN and committed into this repository. Both assets are static and have no runtime network dependency.
+
+## Higher-detail road vehicle (Mint)
+
+- **Realistic Modern Car** by Mint, GLB with embedded PBR textures, 19,326 triangles, CC0 1.0 Universal. Source: https://mint.gg/free-3d-models/realistic-modern-car
+- Used as the detailed sedan/hatchback traffic model; the existing Vinish CC BY 4.0 fleet remains for taxis, police, buses, vans, trucks and other vehicle classes.
+- Direct GLB is downloaded in CI from Mint's public asset CDN and committed into this repository.
