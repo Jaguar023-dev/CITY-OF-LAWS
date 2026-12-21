@@ -118,6 +118,7 @@ public static class MwangazaCitySceneBuilder
         CreateTrafficFleet(required[11]);
         CreateEmergencyVehicles();
         CreateAirportAndAircraft(required[12], required[13]);
+        CreateHospitalHelipad();
         CreateVegetation(required[14], required[15]);
         CreateStreetFurniture();
 
@@ -765,6 +766,34 @@ public static class MwangazaCitySceneBuilder
         FitToHeight(plane, 8.5f);
         plane.transform.position = new Vector3(110f, 0.1f, 111f);
         plane.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+    }
+
+    private static void CreateHospitalHelipad()
+    {
+        // Clearly marked rooftop landing pad at the hospital; the bundled air
+        // ambulance is positioned over this pad by CreateAirportAndAircraft.
+        var pad = MakeMaterial("Hospital Helipad Concrete", new Color(0.34f, 0.36f, 0.37f));
+        var marking = MakeMaterial("Hospital Helipad Safety Markings", new Color(0.96f, 0.82f, 0.18f));
+        var white = MakeMaterial("Hospital Helipad H Marking", Color.white);
+        Vector3 centre = new Vector3(-78f, 23.92f, 68f);
+        CreateBlock("Mwangaza General Hospital Rooftop Helipad", centre, new Vector3(18f, 0.22f, 18f), pad);
+        float edgeY = 24.055f;
+        CreateBlock("Helipad North Safety Edge", centre + new Vector3(0f, 0.02f, 8.1f), new Vector3(16.4f, 0.035f, 0.18f), marking);
+        CreateBlock("Helipad South Safety Edge", centre + new Vector3(0f, 0.02f, -8.1f), new Vector3(16.4f, 0.035f, 0.18f), marking);
+        CreateBlock("Helipad East Safety Edge", centre + new Vector3(8.1f, 0.02f, 0f), new Vector3(0.18f, 0.035f, 16.4f), marking);
+        CreateBlock("Helipad West Safety Edge", centre + new Vector3(-8.1f, 0.02f, 0f), new Vector3(0.18f, 0.035f, 16.4f), marking);
+        var letter = new GameObject("Hospital Helipad H");
+        letter.transform.position = new Vector3(centre.x, edgeY, centre.z);
+        letter.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        var text = letter.AddComponent<TextMesh>();
+        text.text = "H";
+        text.anchor = TextAnchor.MiddleCenter;
+        text.alignment = TextAlignment.Center;
+        text.fontSize = 96;
+        text.characterSize = 0.12f;
+        text.color = Color.white;
+        var renderer = letter.GetComponent<MeshRenderer>();
+        renderer.sharedMaterial = white;
     }
 
     private static void CreateTrafficFleet(string detailedSedanPath)
