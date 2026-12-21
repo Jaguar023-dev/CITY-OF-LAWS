@@ -4,3 +4,25 @@
 *.tmp
 *.bak
 .DS_Store
+
+# Unity generated files
+[Uu]nityProject/[Ll]ibrary/
+[Uu]nityProject/[Tt]emp/
+[Uu]nityProject/[Oo]bj/
+[Uu]nityProject/[Bb]uild/
+[Uu]nityProject/[Bb]uilds/
+[Uu]nityProject/[Ll]ogs/
+[Uu]nityProject/[Uu]ser[Ss]ettings/
+[Uu]nityProject/MemoryCaptures/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
