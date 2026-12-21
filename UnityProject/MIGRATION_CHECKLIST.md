@@ -3,7 +3,8 @@
 - [x] Unity 6.3 project foundation and pinned UMA Core 3.1.7 dependency committed.
 - [x] Jaguar UMA bootstrap requests the `Human Male 3.0` race and refuses primitive fallback.
 - [x] Character verification checks for a weighted SkinnedMeshRenderer with bones.
-- [x] Initial Mwangaza asset-integration street builder and Android touch movement/camera scripts committed.\n- [x] Add eight imported human NPCs, offline NavMesh roaming, street lamps, traffic signals and pedestrian crossing.\n- [ ] Verify NPC GLB skins and animation clips in CI, then test their playback in Unity.
+- [x] Initial Mwangaza asset-integration street builder and Android touch movement/camera scripts committed.\n- [x] Add eight imported human NPCs, offline NavMesh roaming, street lamps, traffic signals and pedestrian crossing.\n- [x] Generate Idle/Walk Animator Controllers from each imported pedestrian GLB during scene construction.
+- [ ] Verify NPC GLB skins and animation clips in CI, then test their playback in Unity.
 - [x] Eight CC BY 4.0 human GLBs and the existing vehicle/building GLBs are staged locally.
 - [x] Additional CC0 office/commercial buildings and detailed car pass GLB file validation in CI.
 - [ ] Unity Editor package resolution and compilation.
