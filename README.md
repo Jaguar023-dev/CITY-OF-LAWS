@@ -34,7 +34,7 @@ On touchscreen devices, the prototype displays on-screen movement, sprint, jump 
 
 ## Android and validation status
 
-This is an early prototype, not a finished game or Android release. Android export templates, device testing, proper character art and animation, recorded voice acting, advanced NPC behaviour, vehicles, enterable buildings, expanded missions and performance profiling remain to be implemented.
+This is an early prototype, not a finished game or Android release. Android export templates, device testing, proper character art and animation, recorded voice acting, advanced NPC behaviour, vehicles, more enterable buildings, expanded missions and performance profiling remain to be implemented.
 
 The repository changes have not yet been run through the Godot editor or tested on a physical Android device. The current NPC and city geometry are development placeholders, not final realistic assets.
 
