@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
     city_time_accumulator += delta
     if city_time_accumulator >= 15.0:
         city_time_accumulator = 0.0
-        city_time_hours = fposmod(city_time_hours + 0.25, 24.0)
+        city_time_hours = fposmod(city_time_hours + (1.0 / 12.0), 24.0)
         for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
             citizen.set_city_hour(city_time_hours)
 
@@ -40,8 +40,8 @@ func _spawn_ambient_population() -> void:
         {"name":"Joseph","job":"Taxi operator","home":Vector3(30.0,0.0,-36.0),"work":Vector3(0.0,0.0,-36.0),"leisure":Vector3(0.0,0.0,-30.0),"skin":Color(0.25,0.14,0.09),"clothes":Color(0.64,0.52,0.22)},
         {"name":"Miriam","job":"Shop assistant","home":Vector3(-48.0,0.0,54.0),"work":Vector3(-25.0,0.0,54.0),"leisure":Vector3(-12.0,0.0,54.0),"skin":Color(0.43,0.27,0.18),"clothes":Color(0.38,0.19,0.35)},
         {"name":"David","job":"Construction worker","home":Vector3(48.0,0.0,-54.0),"work":Vector3(25.0,0.0,-54.0),"leisure":Vector3(12.0,0.0,-54.0),"skin":Color(0.31,0.18,0.12),"clothes":Color(0.70,0.39,0.12)},
-        {"name":"Esther","job":"Student","home":Vector3(-48.0,0.0,0.0),"work":Vector3(0.0,0.0,0.0),"leisure":Vector3(0.0,0.0,0.0),"skin":Color(0.37,0.23,0.15),"clothes":Color(0.22,0.32,0.48)},
-        {"name":"Michael","job":"Security guard","home":Vector3(48.0,0.0,0.0),"work":Vector3(0.0,0.0,0.0),"leisure":Vector3(12.0,0.0,18.0),"skin":Color(0.24,0.13,0.08),"clothes":Color(0.10,0.15,0.20)}
+        {"name":"Esther","job":"Student","home":Vector3(-48.0,0.0,-36.0),"work":Vector3(0.0,0.0,-36.0),"leisure":Vector3(0.0,0.0,-30.0),"skin":Color(0.37,0.23,0.15),"clothes":Color(0.22,0.32,0.48)},
+        {"name":"Michael","job":"Security guard","home":Vector3(48.0,0.0,36.0),"work":Vector3(0.0,0.0,36.0),"leisure":Vector3(12.0,0.0,30.0),"skin":Color(0.24,0.13,0.08),"clothes":Color(0.10,0.15,0.20)}
     ]
     for data in population:
         var citizen := Node3D.new()
