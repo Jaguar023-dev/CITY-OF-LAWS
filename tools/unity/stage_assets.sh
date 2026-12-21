@@ -5,8 +5,8 @@ DEST="$ROOT/UnityProject/Assets/GameAssets"
 mkdir -p "$DEST/Characters" "$DEST/People" "$DEST/Vehicles" "$DEST/Buildings" "$DEST/Vegetation"
 
 # CC0 high-detail rigged human base model (includes Idle/Walk/Run takes).
-if [[ ! -s "$ROOT/assets/external/people/man-base-character-rigged.glb" ]]; then
-  curl --fail --location --retry 3 --retry-delay 2 https://grab3d.com/dl/man-base-character-rigged/man-base-character-rigged.glb --output "$ROOT/assets/external/people/man-base-character-rigged.glb"
+if [[ ! -s "$ROOT/assets/characters/man-base-character-rigged.glb" ]]; then
+  curl --fail --location --retry 3 --retry-delay 2 https://grab3d.com/dl/man-base-character-rigged/man-base-character-rigged.glb --output "$ROOT/assets/characters/man-base-character-rigged.glb"
 fi
 
 copy_models_and_textures() {
