@@ -105,6 +105,7 @@ public static class MwangazaCitySceneBuilder
     private static void CreateFirstMission(Transform player)
     {
         var mission = player.gameObject.AddComponent<MwangazaFirstMission>();
+        player.gameObject.AddComponent<MwangazaSaveSystem>();
         var waypoint = new GameObject("Guest House Mission Waypoint");
         waypoint.transform.position = new Vector3(0f, 1f, 58f);
         mission.SetWaypoint(waypoint.transform);
