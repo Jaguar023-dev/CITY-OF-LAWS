@@ -85,7 +85,7 @@ func _box(parent: Node3D, part_name: String, pos: Vector3, size: Vector3, materi
     mesh.material_override = material
     parent.add_child(mesh)
 
-func _material(color: Color, roughness: float, metallic: float) -> StandardMaterial3D:
+func _material(color: Color, roughness: float, metallic: float = 0.0) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
     material.albedo_color = color
     material.roughness = roughness
