@@ -1,4 +1,4 @@
-extends AnimatableBody3D
+extends CharacterBody3D
 class_name TrafficVehicle
 
 @export var travel_axis: Vector3 = Vector3(1.0, 0.0, 0.0)
@@ -6,19 +6,32 @@ class_name TrafficVehicle
 @export var lane_offset: float = 2.0
 @export var paint: Color = Color(0.72, 0.16, 0.10)
 @export var vehicle_kind: String = "Sedan"
+@export var route_points: Array[Vector3] = []
+@export var route_index: int = 0
 
 var route_limit: float = 76.0
 var wheel_nodes: Array[Node3D] = []
 var using_external_model: bool = false
 var body_root: Node3D
 var engine_player: AudioStreamPlayer3D
+var current_speed: float = 0.0
+var blocked_timer: float = 0.0
+var suspension_rays: Array[RayCast3D] = []
+var suspension_clock: float = 0.0
 
 func _ready() -> void:
     travel_axis = travel_axis.normalized()
     collision_layer = 2
     collision_mask = 3
+    floor_snap_length = 0.22
+    floor_max_angle = deg_to_rad(35.0)
+    floor_stop_on_slope = false
+    safe_margin = 0.06
+    max_slides = 6
+    current_speed = cruise_speed
     _build_vehicle()
     _add_vehicle_collision()
+    _build_suspension_rays()
     engine_player = AudioStreamPlayer3D.new()
     engine_player.name = "EngineAudio"
     engine_player.volume_db = -24.0
@@ -49,25 +62,80 @@ func _ready() -> void:
             rotation.y = 0.0
 
 func _physics_process(delta: float) -> void:
-    var collision := move_and_collide(travel_axis * cruise_speed * delta)
-    if collision != null:
-        # Traffic must not pass through the player, buildings or other solid bodies.
-        # Turn around on impact so a vehicle does not remain permanently wedged.
-        travel_axis = -travel_axis
-        _update_heading()
-    var coordinate := global_position.x if absf(travel_axis.x) > 0.5 else global_position.z
-    if coordinate > route_limit:
-        if absf(travel_axis.x) > 0.5:
-            global_position.x = -route_limit
-        else:
-            global_position.z = -route_limit
-    elif coordinate < -route_limit:
-        if absf(travel_axis.x) > 0.5:
-            global_position.x = route_limit
-        else:
-            global_position.z = route_limit
+    if route_points.size() >= 2 and blocked_timer <= 0.0:
+        var target := route_points[posmod(route_index, route_points.size())]
+        var offset := target - global_position
+        offset.y = 0.0
+        if offset.length() < 2.4:
+            route_index = (route_index + 1) % route_points.size()
+            target = route_points[route_index]
+            offset = target - global_position
+            offset.y = 0.0
+        if offset.length_squared() > 0.01:
+            travel_axis = offset.normalized()
+            _update_heading()
+
+    if blocked_timer > 0.0:
+        blocked_timer = maxf(0.0, blocked_timer - delta)
+        current_speed = move_toward(current_speed, -2.0, delta * 10.0)
+    else:
+        current_speed = move_toward(current_speed, cruise_speed, delta * 2.0)
+
+    if not is_on_floor():
+        velocity.y -= 22.0 * delta
+    else:
+        velocity.y = minf(0.0, velocity.y)
+
+    velocity.x = travel_axis.x * current_speed
+    velocity.z = travel_axis.z * current_speed
+    move_and_slide()
+
+    # A real physics body now collides with the player, other cars and building colliders.
+    # Traffic brakes for another vehicle and backs away briefly from fixed obstacles.
+    for collision_index in range(get_slide_collision_count()):
+        var hit := get_slide_collision(collision_index)
+        var normal := hit.get_normal()
+        var collider := hit.get_collider()
+        if normal.y < 0.45:
+            if collider is TrafficVehicle:
+                current_speed = minf(current_speed, 1.2)
+            else:
+                travel_axis = -travel_axis
+                blocked_timer = 0.65
+                _update_heading()
+            break
+
+    _update_suspension(delta)
     for wheel in wheel_nodes:
-        wheel.rotate_x(delta * cruise_speed / 0.32)
+        wheel.rotate_x(delta * current_speed / 0.32)
+
+func _build_suspension_rays() -> void:
+    for x in [-0.78, 0.78]:
+        for z in [-1.32, 1.32]:
+            var ray := RayCast3D.new()
+            ray.position = Vector3(x, 0.58, z)
+            ray.target_position = Vector3(0.0, -0.72, 0.0)
+            ray.collision_mask = 1
+            ray.enabled = true
+            add_child(ray)
+            suspension_rays.append(ray)
+
+func _update_suspension(delta: float) -> void:
+    suspension_clock += delta * maxf(1.0, absf(current_speed))
+    var compression_total := 0.0
+    var contact_count := 0
+    for ray in suspension_rays:
+        ray.force_raycast_update()
+        if ray.is_colliding():
+            var distance := ray.global_position.distance_to(ray.get_collision_point())
+            compression_total += clampf((0.58 - distance) / 0.72, 0.0, 1.0)
+            contact_count += 1
+    var compression := compression_total / maxf(1.0, float(contact_count))
+    if body_root != null:
+        var road_bump := sin(suspension_clock * 0.65) * 0.008
+        body_root.position.y = lerpf(body_root.position.y, road_bump + compression * 0.018, delta * 8.0)
+        var turn_roll := clampf(travel_axis.x * travel_axis.z, -0.3, 0.3) * 0.035
+        body_root.rotation.z = lerpf(body_root.rotation.z, turn_roll, delta * 5.0)
 
 func _loop_engine() -> void:
     if engine_player != null and engine_player.stream != null:
@@ -206,20 +274,23 @@ func _build_external_vehicle() -> bool:
     if files.is_empty():
         return false
 
-    # Higher-detail CC0 sedan for the main road-traffic class. Existing
-    # role-specific fleet models remain available for taxis, police, buses and vans.
-    if vehicle_kind.to_lower() in ["sedan", "hatchback"] and ResourceLoader.exists(folder.path_join("realistic-modern-car.glb")):
-        var realistic_scene := load(folder.path_join("realistic-modern-car.glb")) as PackedScene
-        if realistic_scene != null:
-            var realistic_model := realistic_scene.instantiate() as Node3D
-            if realistic_model != null:
-                body_root = Node3D.new()
-                body_root.name = "RealisticCC0Vehicle"
-                add_child(body_root)
-                body_root.add_child(realistic_model)
-                _fit_vehicle_model(realistic_model)
-                using_external_model = true
-                return true
+    # Rotate through two realistic CC0 sedans so traffic is not one repeated mesh.
+    if vehicle_kind.to_lower() in ["sedan", "taxi", "hatchback", "suv"]:
+        var variant_files := ["realistic-modern-car.glb", "realistic-fastback-sedan.glb"]
+        var variant_file := variant_files[int(abs(hash(get_instance_id()))) % variant_files.size()]
+        if ResourceLoader.exists(folder.path_join(variant_file)):
+            var variant_scene := load(folder.path_join(variant_file)) as PackedScene
+            if variant_scene != null:
+                var variant_model := variant_scene.instantiate() as Node3D
+                if variant_model != null:
+                    body_root = Node3D.new()
+                    body_root.name = "RealisticCC0Vehicle"
+                    add_child(body_root)
+                    body_root.add_child(variant_model)
+                    _fit_vehicle_model(variant_model)
+                    _collect_wheels(variant_model)
+                    using_external_model = true
+                    return true
 
     var wanted := "sedan"
     match vehicle_kind.to_lower():
