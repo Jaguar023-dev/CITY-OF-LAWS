@@ -18,6 +18,7 @@ NPC_WANDER = PROJECT / "Assets" / "Scripts" / "MwangazaNpcWander.cs"
 MINIMAP = PROJECT / "Assets" / "Scripts" / "MwangazaMinimapFollow.cs"
 MISSION = PROJECT / "Assets" / "Scripts" / "MwangazaFirstMission.cs"
 MISSION_TRIGGER = PROJECT / "Assets" / "Scripts" / "MwangazaGuestHouseTrigger.cs"
+WAYPOINT_BEACON = PROJECT / "Assets" / "Scripts" / "MwangazaWaypointBeacon.cs"
 TRAFFIC = PROJECT / "Assets" / "Scripts" / "MwangazaTrafficCruise.cs"
 SAVE_SYSTEM = PROJECT / "Assets" / "Scripts" / "MwangazaSaveSystem.cs"
 RUNTIME_SETTINGS = PROJECT / "Assets" / "Scripts" / "MwangazaRuntimeSettings.cs"
@@ -33,7 +34,7 @@ require("v3.1.7" in dependencies.get("com.umasteeringgroup.uma", ""), "UMA Core 
 require(dependencies.get("com.unity.cloud.gltfast") == "6.21.0", "glTFast 6.21.0 dependency missing")
 require("6000.3.26f1" in VERSION.read_text(encoding="utf-8"), "Unity editor version mismatch")
 require(BOOTSTRAP.is_file() and EDITOR_MENU.is_file() and UMA_READINESS.is_file(), "Jaguar UMA bootstrap, editor menu or content readiness validator missing")
-require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file() and NPC_WANDER.is_file() and MINIMAP.is_file() and MISSION.is_file() and MISSION_TRIGGER.is_file() and TRAFFIC.is_file() and SAVE_SYSTEM.is_file() and RUNTIME_SETTINGS.is_file(), "Mwangaza scene builder, NPC, minimap, mission, traffic, save, runtime or mobile controller scripts missing")
+require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file() and NPC_WANDER.is_file() and MINIMAP.is_file() and MISSION.is_file() and MISSION_TRIGGER.is_file() and WAYPOINT_BEACON.is_file() and TRAFFIC.is_file() and SAVE_SYSTEM.is_file() and RUNTIME_SETTINGS.is_file(), "Mwangaza scene builder, NPC, minimap, mission, traffic, save, runtime or mobile controller scripts missing")
 ANIMATION_SETUP = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
 require("Locomotion.controller" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA locomotion controller assignment missing")
 require("ValidateRequiredContent" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA setup must block Jaguar creation until content is ready")
@@ -56,6 +57,9 @@ require("CreateMinimap" in scene_builder_code and "RenderTexture" in MINIMAP.rea
 mission_code = MISSION.read_text(encoding="utf-8")
 mission_trigger_code = MISSION_TRIGGER.read_text(encoding="utf-8")
 require("Find the Mwangaza Guest House" in mission_code and "CompleteGuestHouseObjective" in mission_code, "first offline guest-house objective missing")
+require("new Vector3(19f, 0f, -29f)" in scene_builder_code, "Jaguar must start beside the Mwangaza bus terminal")
+require("MwangazaWaypointBeacon" in scene_builder_code and "SetVisible(false)" in mission_code, "visible guest-house waypoint beacon and completion cleanup missing")
+require("You have just arrived in Mwangaza City" in mission_code, "first-mission story introduction missing")
 require("CreateFirstMission(jaguar.transform)" in scene_builder_code and "Mwangaza Guest House Arrival Trigger" in scene_builder_code, "first mission is not wired into the Mwangaza scene")
 require("CompleteGuestHouseObjective" in mission_trigger_code, "guest-house arrival trigger does not complete the objective")
 save_code = SAVE_SYSTEM.read_text(encoding="utf-8")
