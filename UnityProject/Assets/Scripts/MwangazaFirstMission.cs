@@ -1,38 +1,27 @@
 using UnityEngine;
 
-/// <summary>
-/// First offline story objective for the Mwangaza prototype: guide Jaguar to the
-/// guest house after arriving in the city. This is gameplay UI, not a substitute
-/// for the planned voiced introduction.
-/// </summary>
+/// <summary>First story objective: arrive in Mwangaza and find somewhere to stay.</summary>
 [DisallowMultipleComponent]
 public sealed class MwangazaFirstMission : MonoBehaviour
 {
     [SerializeField] private Transform waypoint;
-    [SerializeField] private float arrivalDistance = 5.5f;
-
+    [SerializeField, Min(1f)] private float arrivalDistance = 5.5f;
+    [SerializeField, Min(0f)] private float introductionDuration = 6f;
     private bool completed;
-    private GUIStyle panelStyle;
-    private GUIStyle headingStyle;
-    private GUIStyle bodyStyle;
-
-    public void SetWaypoint(Transform destination)
-    {
-        waypoint = destination;
-    }
-
+    private float introductionEndsAt;
+    private GUIStyle panelStyle, headingStyle, bodyStyle;
     public bool IsCompleted => completed;
-
-    public void RestoreCompleted(bool value)
-    {
-        completed = value;
-    }
+    public Transform Waypoint => waypoint;
+    public void SetWaypoint(Transform destination) => waypoint = destination;
+    public void RestoreCompleted(bool value) => completed = value;
+    private void Start() => introductionEndsAt = Time.unscaledTime + introductionDuration;
 
     public void CompleteGuestHouseObjective()
     {
-        if (completed)
-            return;
+        if (completed) return;
         completed = true;
+        var beacon = waypoint != null ? waypoint.GetComponent<MwangazaWaypointBeacon>() : null;
+        if (beacon != null) beacon.SetVisible(false);
         Debug.Log("CITY OF LAWS: Jaguar reached the Mwangaza Guest House. First objective complete.", this);
     }
 
@@ -40,44 +29,26 @@ public sealed class MwangazaFirstMission : MonoBehaviour
     {
         if (panelStyle == null)
         {
-            panelStyle = new GUIStyle(GUI.skin.box)
-            {
-                alignment = TextAnchor.UpperLeft,
-                padding = new RectOffset(14, 14, 10, 10),
-                fontSize = Mathf.Clamp(Screen.width / 48, 13, 19)
-            };
-            headingStyle = new GUIStyle(GUI.skin.label)
-            {
-                fontSize = Mathf.Clamp(Screen.width / 45, 14, 20),
-                fontStyle = FontStyle.Bold,
-                normal = { textColor = new Color(0.35f, 0.88f, 1f) }
-            };
-            bodyStyle = new GUIStyle(GUI.skin.label)
-            {
-                fontSize = Mathf.Clamp(Screen.width / 58, 12, 16),
-                wordWrap = true,
-                normal = { textColor = Color.white }
-            };
+            panelStyle = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, padding = new RectOffset(14, 14, 10, 10), fontSize = Mathf.Clamp(Screen.width / 48, 13, 19) };
+            headingStyle = new GUIStyle(GUI.skin.label) { fontSize = Mathf.Clamp(Screen.width / 45, 14, 20), fontStyle = FontStyle.Bold, normal = { textColor = new Color(0.35f, 0.88f, 1f) } };
+            bodyStyle = new GUIStyle(GUI.skin.label) { fontSize = Mathf.Clamp(Screen.width / 58, 12, 16), wordWrap = true, normal = { textColor = Color.white } };
         }
-
         Rect safe = Screen.safeArea;
-        safe.y = Screen.height - safe.yMax; // Convert bottom-left safe-area coordinates to OnGUI's top-left origin.
-        float width = Mathf.Min(330f, safe.width - 28f);
-        float x = safe.xMin + 14f;
-        float y = safe.yMin + 14f;
-        GUI.Box(new Rect(x, y, width, 104f), GUIContent.none, panelStyle);
+        safe.y = Screen.height - safe.yMax;
+        float width = Mathf.Max(180f, Mathf.Min(350f, safe.width - 28f));
+        float x = safe.xMin + 14f, y = safe.yMin + 14f;
+        bool introducing = Time.unscaledTime < introductionEndsAt && !completed;
+        float panelHeight = introducing ? 142f : 112f;
+        GUI.Box(new Rect(x, y, width, panelHeight), GUIContent.none, panelStyle);
         GUI.Label(new Rect(x + 12f, y + 8f, width - 24f, 26f),
-            completed ? "MWANGAZA CITY" : "FIRST DAY IN MWANGAZA", headingStyle);
-
-        string objective;
+            completed ? "MWANGAZA CITY" : introducing ? "CITY OF LAWS" : "FIRST DAY IN MWANGAZA", headingStyle);
+        string message;
         if (completed)
-        {
-            objective = "Objective complete: You reached the guest house. Explore Mwangaza City.";
-        }
+            message = "MISSION COMPLETE\nYou found the Mwangaza Guest House. Your life in the city begins here.";
+        else if (introducing)
+            message = "You have just arrived in Mwangaza City. You have little money, no home and no vehicle. Find the guest house and secure a place to stay.";
         else if (waypoint == null)
-        {
-            objective = "Find a place to stay.";
-        }
+            message = "Find a place to stay.";
         else
         {
             Vector3 offset = waypoint.position - transform.position;
@@ -85,12 +56,8 @@ public sealed class MwangazaFirstMission : MonoBehaviour
             float distance = offset.magnitude;
             float angle = Vector3.SignedAngle(transform.forward, offset.normalized, Vector3.up);
             string direction = Mathf.Abs(angle) < 25f ? "AHEAD" : angle > 0f ? "RIGHT" : "LEFT";
-            objective = $"Find the Mwangaza Guest House\n{direction}  |  {Mathf.CeilToInt(distance)} m";
+            message = $"OBJECTIVE: Find Mwangaza Guest House\n{direction}  |  {Mathf.CeilToInt(distance)} m";
         }
-
-        GUI.Label(new Rect(x + 12f, y + 38f, width - 24f, 58f), objective, bodyStyle);
-
-        string controls = "LEFT SIDE: MOVE     RIGHT SIDE: LOOK";
-        GUI.Label(new Rect(safe.xMin + 14f, safe.yMax - 34f, safe.width - 28f, 24f), controls, bodyStyle);
+        GUI.Label(new Rect(x + 12f, y + 38f, width - 24f, panelHeight - 46f), message, bodyStyle);
     }
 }
