@@ -73,8 +73,10 @@ public sealed class ThirdPersonFollowCamera : MonoBehaviour
             {
                 int id = touch.touchId.ReadValue();
                 Vector2 position = touch.position.ReadValue();
+                bool inSprintZone = position.x >= Screen.width * 0.72f && position.y <= 165f;
 
-                if (touch.press.wasPressedThisFrame && lookFingerId == -1 && position.x > Screen.width * 0.52f)
+                if (touch.press.wasPressedThisFrame && lookFingerId == -1 &&
+                    position.x > Screen.width * 0.52f && !inSprintZone)
                     lookFingerId = id;
 
                 if (id != lookFingerId)
