@@ -313,19 +313,86 @@ func _build_guest_house_interior() -> void:
     room.position = Vector3(240.0, 0.0, 0.0)
     add_child(room)
 
+    var wall_color := Color(0.78, 0.72, 0.60)
+    var wood := Color(0.25, 0.16, 0.10)
+    var dark_wood := Color(0.16, 0.10, 0.065)
+    var fabric := Color(0.83, 0.81, 0.73)
+    var trim := Color(0.90, 0.85, 0.72)
+
     _add_box_mesh(room, "RoomFloor", Vector3(0.0, -0.2, 0.0), Vector3(12.0, 0.4, 12.0), Color(0.48, 0.39, 0.29), true)
-    _add_box_mesh(room, "BackWall", Vector3(0.0, 2.0, 5.9), Vector3(12.0, 4.0, 0.2), Color(0.78, 0.72, 0.60), true)
-    _add_box_mesh(room, "LeftWall", Vector3(-5.9, 2.0, 0.0), Vector3(0.2, 4.0, 12.0), Color(0.78, 0.72, 0.60), true)
-    _add_box_mesh(room, "RightWall", Vector3(5.9, 2.0, 0.0), Vector3(0.2, 4.0, 12.0), Color(0.78, 0.72, 0.60), true)
+    # The back wall is built around a real window opening rather than covering it with a flat panel.
+    _add_box_mesh(room, "BackWallLeft", Vector3(-3.625, 2.0, 5.9), Vector3(4.75, 4.0, 0.2), wall_color, true)
+    _add_box_mesh(room, "BackWallRight", Vector3(3.625, 2.0, 5.9), Vector3(4.75, 4.0, 0.2), wall_color, true)
+    _add_box_mesh(room, "BackWallBelowWindow", Vector3(0.0, 0.825, 5.9), Vector3(2.5, 1.65, 0.2), wall_color, true)
+    _add_box_mesh(room, "BackWallAboveWindow", Vector3(0.0, 3.575, 5.9), Vector3(2.5, 0.85, 0.2), wall_color, true)
+    _add_box_mesh(room, "LeftWall", Vector3(-5.9, 2.0, 0.0), Vector3(0.2, 4.0, 12.0), wall_color, true)
+    _add_box_mesh(room, "RightWall", Vector3(5.9, 2.0, 0.0), Vector3(0.2, 4.0, 12.0), wall_color, true)
     _add_box_mesh(room, "Ceiling", Vector3(0.0, 4.1, 0.0), Vector3(12.0, 0.2, 12.0), Color(0.68, 0.62, 0.52), false)
 
-    _add_box_mesh(room, "BedFrame", Vector3(-2.7, 0.35, 1.8), Vector3(2.8, 0.45, 4.0), Color(0.25, 0.16, 0.10), false)
-    _add_box_mesh(room, "Mattress", Vector3(-2.7, 0.68, 1.8), Vector3(2.65, 0.25, 3.8), Color(0.83, 0.81, 0.73), false)
-    _add_box_mesh(room, "Pillow", Vector3(-2.7, 0.86, 3.1), Vector3(1.25, 0.18, 0.65), Color(0.92, 0.90, 0.84), false)
-    _add_box_mesh(room, "BedsideTable", Vector3(-4.4, 0.55, -1.1), Vector3(1.0, 1.1, 0.9), Color(0.30, 0.20, 0.12), false)
-    _add_box_mesh(room, "Wardrobe", Vector3(4.4, 1.3, 3.7), Vector3(1.8, 2.6, 1.1), Color(0.31, 0.22, 0.15), false)
-    _add_box_mesh(room, "SmallDesk", Vector3(3.8, 0.65, -2.0), Vector3(2.6, 1.3, 1.0), Color(0.35, 0.25, 0.17), false)
-    _add_box_mesh(room, "Window", Vector3(0.0, 2.4, 5.78), Vector3(2.5, 1.5, 0.05), Color(0.22, 0.42, 0.55), false)
+    # Skirting and ceiling trim make the room feel finished.
+    _add_box_mesh(room, "BackSkirting", Vector3(0.0, 0.12, 5.77), Vector3(11.7, 0.22, 0.08), wood, false)
+    _add_box_mesh(room, "LeftSkirting", Vector3(-5.77, 0.12, 0.0), Vector3(0.08, 0.22, 11.7), wood, false)
+    _add_box_mesh(room, "RightSkirting", Vector3(5.77, 0.12, 0.0), Vector3(0.08, 0.22, 11.7), wood, false)
+    _add_box_mesh(room, "BackCeilingTrim", Vector3(0.0, 3.94, 5.76), Vector3(11.7, 0.16, 0.12), trim, false)
+    _add_box_mesh(room, "LeftCeilingTrim", Vector3(-5.76, 3.94, 0.0), Vector3(0.12, 0.16, 11.7), trim, false)
+    _add_box_mesh(room, "RightCeilingTrim", Vector3(5.76, 3.94, 0.0), Vector3(0.12, 0.16, 11.7), trim, false)
+
+    # Window glass, frame, sill and curtains.
+    _add_box_mesh(room, "WindowGlass", Vector3(0.0, 2.4, 5.78), Vector3(2.38, 1.38, 0.045), Color(0.18, 0.38, 0.52), false)
+    _add_box_mesh(room, "WindowFrameLeft", Vector3(-1.28, 2.4, 5.72), Vector3(0.12, 1.62, 0.12), dark_wood, false)
+    _add_box_mesh(room, "WindowFrameRight", Vector3(1.28, 2.4, 5.72), Vector3(0.12, 1.62, 0.12), dark_wood, false)
+    _add_box_mesh(room, "WindowFrameTop", Vector3(0.0, 3.2, 5.72), Vector3(2.68, 0.12, 0.12), dark_wood, false)
+    _add_box_mesh(room, "WindowSill", Vector3(0.0, 1.6, 5.68), Vector3(2.85, 0.14, 0.34), wood, false)
+    _add_box_mesh(room, "LeftCurtain", Vector3(-1.48, 2.42, 5.48), Vector3(0.32, 1.75, 0.18), Color(0.45, 0.18, 0.13), false)
+    _add_box_mesh(room, "RightCurtain", Vector3(1.48, 2.42, 5.48), Vector3(0.32, 1.75, 0.18), Color(0.45, 0.18, 0.13), false)
+    _add_box_mesh(room, "CurtainRail", Vector3(0.0, 3.36, 5.48), Vector3(3.35, 0.07, 0.07), dark_wood, false)
+
+    # Bed, headboard, folded cover and layered pillows.
+    _add_box_mesh(room, "BedFrame", Vector3(-2.7, 0.35, 1.8), Vector3(2.8, 0.45, 4.0), wood, false)
+    _add_box_mesh(room, "BedHeadboard", Vector3(-2.7, 1.0, 3.78), Vector3(2.85, 1.35, 0.18), dark_wood, false)
+    for leg_x in [-3.85, -1.55]:
+        for leg_z in [0.0, 3.55]:
+            _add_box_mesh(room, "BedLeg", Vector3(leg_x, 0.18, leg_z), Vector3(0.18, 0.36, 0.18), dark_wood, false)
+    _add_box_mesh(room, "Mattress", Vector3(-2.7, 0.68, 1.8), Vector3(2.65, 0.25, 3.8), fabric, false)
+    _add_box_mesh(room, "BedCover", Vector3(-2.7, 0.84, 0.75), Vector3(2.58, 0.12, 2.0), Color(0.20, 0.31, 0.35), false)
+    _add_box_mesh(room, "BedCoverFold", Vector3(-2.7, 0.91, 1.65), Vector3(2.58, 0.08, 0.35), Color(0.28, 0.40, 0.43), false)
+    _add_box_mesh(room, "PillowLeft", Vector3(-3.32, 0.86, 3.12), Vector3(1.12, 0.18, 0.62), Color(0.94, 0.92, 0.85), false)
+    _add_box_mesh(room, "PillowRight", Vector3(-2.08, 0.86, 3.12), Vector3(1.12, 0.18, 0.62), Color(0.94, 0.92, 0.85), false)
+    _add_box_mesh(room, "BedsideTable", Vector3(-4.4, 0.55, -1.1), Vector3(1.0, 1.1, 0.9), wood, false)
+    _add_box_mesh(room, "BedsideDrawerTop", Vector3(-4.4, 0.78, -1.57), Vector3(0.84, 0.25, 0.06), dark_wood, false)
+    _add_box_mesh(room, "BedsideDrawerBottom", Vector3(-4.4, 0.43, -1.57), Vector3(0.84, 0.25, 0.06), dark_wood, false)
+    _add_box_mesh(room, "BedsideHandleTop", Vector3(-4.4, 0.78, -1.62), Vector3(0.18, 0.035, 0.035), trim, false)
+    _add_box_mesh(room, "BedsideHandleBottom", Vector3(-4.4, 0.43, -1.62), Vector3(0.18, 0.035, 0.035), trim, false)
+    _add_box_mesh(room, "BedsideLampBase", Vector3(-4.4, 1.16, -1.1), Vector3(0.28, 0.08, 0.28), dark_wood, false)
+    _add_box_mesh(room, "BedsideLampShade", Vector3(-4.4, 1.42, -1.1), Vector3(0.34, 0.42, 0.34), Color(0.82, 0.68, 0.43), false)
+
+    # Wardrobe with two doors, handles and a top cornice.
+    _add_box_mesh(room, "Wardrobe", Vector3(4.4, 1.3, 3.7), Vector3(1.8, 2.6, 1.1), dark_wood, false)
+    _add_box_mesh(room, "WardrobeLeftDoor", Vector3(3.96, 1.3, 3.12), Vector3(0.82, 2.42, 0.06), wood, false)
+    _add_box_mesh(room, "WardrobeRightDoor", Vector3(4.84, 1.3, 3.12), Vector3(0.82, 2.42, 0.06), wood, false)
+    _add_box_mesh(room, "WardrobeLeftHandle", Vector3(4.28, 1.3, 3.06), Vector3(0.045, 0.24, 0.04), trim, false)
+    _add_box_mesh(room, "WardrobeRightHandle", Vector3(4.52, 1.3, 3.06), Vector3(0.045, 0.24, 0.04), trim, false)
+    _add_box_mesh(room, "WardrobeCornice", Vector3(4.4, 2.66, 3.7), Vector3(1.95, 0.16, 1.2), wood, false)
+
+    # Writing desk and chair.
+    _add_box_mesh(room, "SmallDeskTop", Vector3(3.8, 1.25, -2.0), Vector3(2.6, 0.14, 1.0), wood, false)
+    for desk_x in [2.7, 4.9]:
+        for desk_z in [-2.38, -1.62]:
+            _add_box_mesh(room, "DeskLeg", Vector3(desk_x, 0.62, desk_z), Vector3(0.12, 1.22, 0.12), dark_wood, false)
+    _add_box_mesh(room, "DeskDrawer", Vector3(3.8, 1.03, -2.42), Vector3(1.0, 0.32, 0.12), dark_wood, false)
+    _add_box_mesh(room, "DeskDrawerHandle", Vector3(3.8, 1.03, -2.50), Vector3(0.18, 0.035, 0.025), trim, false)
+    _add_box_mesh(room, "ChairSeat", Vector3(3.8, 0.52, -0.85), Vector3(0.9, 0.14, 0.85), dark_wood, false)
+    _add_box_mesh(room, "ChairBack", Vector3(3.8, 1.0, -0.45), Vector3(0.9, 0.9, 0.14), wood, false)
+    for chair_x in [3.45, 4.15]:
+        for chair_z in [-1.15, -0.55]:
+            _add_box_mesh(room, "ChairLeg", Vector3(chair_x, 0.26, chair_z), Vector3(0.09, 0.52, 0.09), dark_wood, false)
+
+    # Rug and a small framed print soften the otherwise plain room.
+    _add_box_mesh(room, "FloorRug", Vector3(0.5, 0.025, 0.8), Vector3(3.3, 0.05, 4.0), Color(0.36, 0.18, 0.13), false)
+    _add_box_mesh(room, "RugCentre", Vector3(0.5, 0.055, 0.8), Vector3(2.8, 0.02, 3.5), Color(0.62, 0.43, 0.28), false)
+    _add_box_mesh(room, "WallPictureFrame", Vector3(5.76, 2.75, -0.2), Vector3(0.08, 1.0, 1.35), dark_wood, false)
+    _add_box_mesh(room, "WallPicture", Vector3(5.70, 2.75, -0.2), Vector3(0.04, 0.82, 1.17), Color(0.22, 0.37, 0.28), false)
+
     var room_light := OmniLight3D.new()
     room_light.name = "GuestHouseCeilingLight"
     room_light.position = Vector3(0.0, 3.65, 0.0)
