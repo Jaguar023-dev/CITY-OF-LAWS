@@ -52,6 +52,15 @@ for i in range(int(RATE * 0.65)):
     env = min(1.0, t * 18) * min(1.0, (0.65 - t) * 12)
     horn.append(0.18 * env * (math.sin(2*math.pi*440*t) + 0.7*math.sin(2*math.pi*554*t)) / 1.7)
 write_wav("vehicle_horn.wav", horn)
+
+engine = []
+for i in range(int(RATE * 2.0)):
+    t = i / RATE
+    envelope = 0.82 + 0.18 * math.sin(2 * math.pi * 0.5 * t)
+    engine.append(envelope * (0.045 * math.sin(2*math.pi*58*t) +
+                              0.022 * math.sin(2*math.pi*116*t) +
+                              random.uniform(-0.006,0.006)))
+write_wav("vehicle_engine.wav", engine)
 door = []
 for i in range(int(RATE * 0.28)):
     t = i / RATE
