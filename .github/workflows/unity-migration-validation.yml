@@ -80,6 +80,8 @@ jobs:
           declare -A interior_models=(
             [police-station-interior]="https://cdn.mint.gg/owned-artifacts/38ab43ac890cbdaad9cc9cfba943bafa4c449d534e6397deaeee1333e969c602"
             [courtroom-interior]="https://cdn.mint.gg/owned-artifacts/8693d7d6bfd17d08cc72a7e4f5caf86ee99496a123c34ac400480ae44790c6cd"
+            [hospital-room-interior]="https://cdn.mint.gg/owned-artifacts/82ad4e124e5a2f75c62ae1b6049e40de50d9e9cc2933868f9cd7218b577c33a5"
+            [doctor-consultation-room]="https://cdn.mint.gg/owned-artifacts/bf47119596e7eec82c8498e5d10567dc9c1919952f98392697acf384d66c8694"
           )
           for name in "${!interior_models[@]}"; do
             file="assets/external/interiors/$name.glb"
