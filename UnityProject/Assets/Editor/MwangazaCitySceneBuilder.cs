@@ -212,6 +212,7 @@ public static class MwangazaCitySceneBuilder
     {
         var mission = player.gameObject.AddComponent<MwangazaFirstMission>();
         player.gameObject.AddComponent<MwangazaSaveSystem>();
+        player.gameObject.AddComponent<MwangazaPauseMenu>();
         var waypoint = new GameObject("Guest House Mission Waypoint");
         waypoint.transform.position = new Vector3(0f, 1f, 58f);
         waypoint.AddComponent<MwangazaWaypointBeacon>();
