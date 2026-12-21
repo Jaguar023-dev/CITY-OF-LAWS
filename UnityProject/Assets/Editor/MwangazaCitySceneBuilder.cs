@@ -52,7 +52,8 @@ public static class MwangazaCitySceneBuilder
 
         var jaguar = new GameObject("Jaguar");
         jaguar.transform.position = new Vector3(0f, 0f, -3.5f);
-        jaguar.AddComponent<DynamicCharacterAvatar>();
+        var umaAvatar = jaguar.AddComponent<DynamicCharacterAvatar>();
+        JaguarUmaSetupMenu.ConfigureAnimation(umaAvatar);
         jaguar.AddComponent<JaguarUmaBootstrap>();
         var capsule = jaguar.AddComponent<CharacterController>();
         capsule.height = 1.82f;
