@@ -1,0 +1,40 @@
+name: Unity migration structure and asset validation
+
+on:
+  push:
+    branches:
+      - unity-migration
+  pull_request:
+    branches:
+      - unity-migration
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unity-migration-validation-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Unity project foundation and offline assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Check asset staging script syntax
+        run: bash -n tools/unity/stage_assets.sh
+
+      - name: Stage all licensed models locally
+        run: bash tools/unity/stage_assets.sh
+
+      - name: Validate project metadata and GLB files
+        run: python tools/unity/validate_project.py
