@@ -20,11 +20,13 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
     private Animator characterAnimator;
     private Vector2 moveInput;
     private int moveFingerId = -1;
+    private int sprintFingerId = -1;
     private Vector2 moveFingerOrigin;
     private float verticalSpeed;
     private readonly int speedParameter = Animator.StringToHash("Speed");
     private bool hasSpeedParameter;
     private bool hasDirectionParameter;
+    private GUIStyle touchControlStyle;
     private readonly int directionParameter = Animator.StringToHash("Direction");
 
     private void Awake()
@@ -48,7 +50,8 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
         right.Normalize();
 
         Vector3 direction = Vector3.ClampMagnitude(forward * moveInput.y + right * moveInput.x, 1f);
-        bool sprinting = moveFingerId == -1 && Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed;
+        bool keyboardSprint = Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed;
+        bool sprinting = sprintFingerId != -1 || keyboardSprint;
         float speed = sprinting ? sprintSpeed : walkSpeed;
 
         if (characterController.isGrounded && verticalSpeed < 0f)
@@ -105,6 +108,13 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
                 int id = touch.touchId.ReadValue();
                 Vector2 position = touch.position.ReadValue();
 
+                // Bottom-right RUN control; keep this finger separate from camera look.
+                bool inSprintZone = position.x >= Screen.width * 0.72f && position.y <= 165f;
+                if (touch.press.wasPressedThisFrame && sprintFingerId == -1 && inSprintZone)
+                    sprintFingerId = id;
+                if (id == sprintFingerId && (touch.press.wasReleasedThisFrame || !touch.press.isPressed))
+                    sprintFingerId = -1;
+
                 if (touch.press.wasPressedThisFrame && moveFingerId == -1 && position.x <= Screen.width * 0.48f)
                 {
                     moveFingerId = id;
@@ -142,6 +152,45 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
             keyboardInput = Gamepad.current.leftStick.ReadValue();
 
         moveInput = Vector2.ClampMagnitude(keyboardInput, 1f);
+    }
+
+    private void OnGUI()
+    {
+        if (!Application.isMobilePlatform)
+            return;
+
+        if (touchControlStyle == null)
+        {
+            touchControlStyle = new GUIStyle(GUI.skin.box)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                fontSize = Mathf.Clamp(Screen.width / 42, 15, 23),
+                fontStyle = FontStyle.Bold,
+                normal = { textColor = Color.white }
+            };
+        }
+
+        // Draw in OnGUI's top-left coordinate system.
+        float joystickSize = Mathf.Clamp(Screen.width * 0.25f, 100f, 142f);
+        float joystickX = 28f;
+        float joystickY = Screen.height - joystickSize - 34f;
+        Color previous = GUI.color;
+
+        GUI.color = new Color(0.08f, 0.12f, 0.16f, 0.42f);
+        GUI.Box(new Rect(joystickX, joystickY, joystickSize, joystickSize), "MOVE", touchControlStyle);
+        float knobSize = joystickSize * 0.34f;
+        Vector2 knobOffset = moveInput * (joystickSize * 0.28f);
+        GUI.color = new Color(0.22f, 0.72f, 0.88f, 0.72f);
+        GUI.Box(new Rect(joystickX + (joystickSize - knobSize) * 0.5f + knobOffset.x,
+            joystickY + (joystickSize - knobSize) * 0.5f - knobOffset.y, knobSize, knobSize), GUIContent.none, touchControlStyle);
+
+        float runSize = Mathf.Clamp(Screen.width * 0.19f, 84f, 112f);
+        Rect runRect = new Rect(Screen.width - runSize - 28f, Screen.height - runSize - 34f, runSize, runSize);
+        GUI.color = sprintFingerId != -1
+            ? new Color(0.12f, 0.72f, 0.34f, 0.88f)
+            : new Color(0.08f, 0.12f, 0.16f, 0.58f);
+        GUI.Box(runRect, "RUN", touchControlStyle);
+        GUI.color = previous;
     }
 
     public void SetCamera(Transform cameraRig)
