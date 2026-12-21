@@ -159,6 +159,21 @@ func _build_external_vehicle() -> bool:
     if files.is_empty():
         return false
 
+    # Higher-detail CC0 sedan for the main road-traffic class. Existing
+    # role-specific fleet models remain available for taxis, police, buses and vans.
+    if vehicle_kind.to_lower() in ["sedan", "hatchback"] and ResourceLoader.exists(folder.path_join("realistic-modern-car.glb")):
+        var realistic_scene := load(folder.path_join("realistic-modern-car.glb")) as PackedScene
+        if realistic_scene != null:
+            var realistic_model := realistic_scene.instantiate() as Node3D
+            if realistic_model != null:
+                body_root = Node3D.new()
+                body_root.name = "RealisticCC0Vehicle"
+                add_child(body_root)
+                realistic_model.scale = Vector3.ONE * 2.4
+                body_root.add_child(realistic_model)
+                using_external_model = true
+                return true
+
     var wanted := "sedan"
     match vehicle_kind.to_lower():
         "taxi":
