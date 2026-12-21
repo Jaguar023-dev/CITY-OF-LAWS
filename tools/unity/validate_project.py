@@ -49,6 +49,7 @@ require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal
 require("Mwangaza City Police Station" in scene_builder_code and "Mwangaza Bus Terminal Shelter" in scene_builder_code, "Mwangaza civic building assets are not placed in the scene")
 require("CreateVegetation" in scene_builder_code and "PlaceTree" in scene_builder_code, "Mwangaza imported vegetation and LOD placement missing")
 require("man-base-character-rigged.glb" in scene_builder_code, "ready-made rigged Jaguar asset is not required by the scene builder")
+require("Assets/GameAssets/Characters/man-base-character-rigged.glb" in scene_builder_code, "ready-made Jaguar must be staged in the Characters folder")
 require("ConfigureJaguarAnimation" in scene_builder_code and "idleState.motion = idle" in scene_builder_code and "runState.motion = run" in scene_builder_code, "ready-made Jaguar Idle/Walk/Run locomotion setup missing")
 require("DynamicCharacterAvatar" not in scene_builder_code and "JaguarUmaBootstrap" not in scene_builder_code, "ready-made Jaguar path must not depend on UMA runtime generation")
 traffic_code = TRAFFIC.read_text(encoding="utf-8")
@@ -97,7 +98,7 @@ require("bb_male_haircut_Recipe" in bootstrap and "Beard_Goatee_Recipe" in boots
 require("upperMuscle" in bootstrap and "lowerMuscle" in bootstrap and "shoulderWidth" in bootstrap, "Jaguar athletic body DNA configuration missing")
 require("OverlayColorData(6)" in bootstrap and "OverlayColorData(2)" in bootstrap, "Jaguar skin/hair shared-color channels are not configured")
 
-expected = {"Characters": 1, "People": 9, "Vehicles": 13, "Buildings": 5, "Vegetation": 2}
+expected = {"Characters": 2, "People": 8, "Vehicles": 13, "Buildings": 5, "Vegetation": 2}
 for category, minimum in expected.items():
     folder = PROJECT / "Assets" / "GameAssets" / category
     models = sorted(folder.glob("*.glb"))
