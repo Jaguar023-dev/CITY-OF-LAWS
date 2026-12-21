@@ -72,6 +72,7 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[9], "Mwangaza Grand Hotel", new Vector3(0f, 0f, 112f), 25f);
         PlaceBuilding(required[10], "Mwangaza Regional Airport Terminal", new Vector3(145f, 0f, 145f), 18f);
         CreateTrafficFleet(required[11]);
+        CreateEmergencyVehicles();
         CreateAirportAndAircraft(required[12], required[13]);
         CreateVegetation(required[6], required[7]);
         CreateStreetFurniture();
@@ -567,6 +568,29 @@ public static class MwangazaCitySceneBuilder
         AddBoundsCollider(instance);
     }
 
+
+    private static void CreateEmergencyVehicles()
+    {
+        var ambulancePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameAssets/Vehicles/white-ambulance.glb");
+        var fireTruckPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameAssets/Vehicles/heavy-rescue-fire-truck.glb");
+        if (ambulancePrefab == null || fireTruckPrefab == null)
+            throw new System.InvalidOperationException("The CC0 ambulance and fire engine models must be staged before building Mwangaza.");
+        var ambulance = PrefabUtility.InstantiatePrefab(ambulancePrefab) as GameObject;
+        if (ambulance == null) ambulance = Object.Instantiate(ambulancePrefab);
+        ambulance.name = "Mwangaza General Hospital - Ambulance Bay";
+        ambulance.transform.position = new Vector3(-68f, 0f, 54f);
+        FitToHeight(ambulance, 2.35f);
+        SetLayerRecursively(ambulance, 9);
+        AddBoundsCollider(ambulance);
+
+        var fireTruck = PrefabUtility.InstantiatePrefab(fireTruckPrefab) as GameObject;
+        if (fireTruck == null) fireTruck = Object.Instantiate(fireTruckPrefab);
+        fireTruck.name = "Mwangaza Fire and Rescue - Heavy Rescue Engine";
+        fireTruck.transform.position = new Vector3(68f, 0f, 54f);
+        FitToHeight(fireTruck, 3.25f);
+        SetLayerRecursively(fireTruck, 9);
+        AddBoundsCollider(fireTruck);
+    }
 
     private static void CreateAirportAndAircraft(string helicopterPath, string airlinerPath)
     {
