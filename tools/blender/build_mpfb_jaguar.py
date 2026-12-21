@@ -16,23 +16,25 @@ def arg_value(flag, default):
 
 output_path = os.path.abspath(arg_value("--output", "assets/characters/jaguar-mpfb.glb"))
 mpfb_src = os.path.abspath(arg_value("--mpfb-src", "third_party/mpfb2/src"))
+extension_root = os.path.abspath(arg_value("--extension-root", os.path.expanduser("~/.config/blender/4.2/extensions")))
 asset_pack = os.path.abspath(arg_value("--asset-pack", "build/makehuman_system_assets_cc0.zip"))
 os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
 if not os.path.isdir(os.path.join(mpfb_src, "mpfb")):
     raise RuntimeError("MPFB2 source package not found: " + mpfb_src)
 
-sys.path.insert(0, mpfb_src)
-import mpfb
+sys.path.insert(0, extension_root)
+mpfb = importlib.import_module("bl_ext.user_default.mpfb")
 mpfb.register()
+package = "bl_ext.user_default.mpfb"
 
-HumanService = importlib.import_module("mpfb.services.humanservice").HumanService
-AssetService = importlib.import_module("mpfb.services.assetservice").AssetService
-ExportService = importlib.import_module("mpfb.services.exportservice").ExportService
-ObjectService = importlib.import_module("mpfb.services.objectservice").ObjectService
-LocationService = importlib.import_module("mpfb.services.locationservice").LocationService
-HumanObjectProperties = importlib.import_module("mpfb.entities.objectproperties").HumanObjectProperties
-TargetService = importlib.import_module("mpfb.services.targetservice").TargetService
+HumanService = importlib.import_module(package + ".services.humanservice").HumanService
+AssetService = importlib.import_module(package + ".services.assetservice").AssetService
+ExportService = importlib.import_module(package + ".services.exportservice").ExportService
+ObjectService = importlib.import_module(package + ".services.objectservice").ObjectService
+LocationService = importlib.import_module(package + ".services.locationservice").LocationService
+HumanObjectProperties = importlib.import_module(package + ".entities.objectproperties").HumanObjectProperties
+TargetService = importlib.import_module(package + ".services.targetservice").TargetService
 
 # Install the official CC0 system pack into MPFB's user data directory.
 if not os.path.isfile(asset_pack):
