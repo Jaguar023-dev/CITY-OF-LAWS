@@ -73,7 +73,7 @@ func _ready() -> void:
     content.add_child(status_label)
 
     objective_label = Label.new()
-    objective_label.text = "FIRST MISSION: A PLACE TO SLEEP\\nExplore the bus terminal and find someone who can help."
+    objective_label.text = "FIRST MISSION: A PLACE TO SLEEP\nExplore the bus terminal and find someone who can help."
     objective_label.add_theme_font_size_override("font_size", 14)
     objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     content.add_child(objective_label)
@@ -177,8 +177,8 @@ func _close_dialogue() -> void:
     dialogue_panel.visible = false
 
 func _on_objective_changed(objective: String) -> void:
-    objective_label.text = "FIRST MISSION: A PLACE TO SLEEP\\n" + objective
+    objective_label.text = "FIRST MISSION: A PLACE TO SLEEP\n" + objective
 
 func _on_dialogue_requested(speaker: String, line: String) -> void:
-    dialogue_label.text = speaker + "\\n" + line
+    dialogue_label.text = speaker + "\n" + line
     dialogue_panel.visible = true
