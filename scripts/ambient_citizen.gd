@@ -87,7 +87,7 @@ func _build_visual() -> void:
     _sphere(body_visual, "Head", Vector3(0.0, 1.74, 0.0), 0.165 * head_scale, skin, Vector3(0.91, 1.12, 0.92))
     _sphere(body_visual, "Hair", Vector3(0.0, 1.85, 0.012), 0.168 * head_scale, hair, Vector3(0.98, 0.55, 0.98))
     for side in [-1.0, 1.0]:
-        var eye_x := side * 0.061 * head_scale
+        var eye_x: float = float(side) * 0.061 * head_scale
         _sphere(body_visual, "Ear", Vector3(side * 0.15 * head_scale, 1.745, 0.0), 0.034, skin, Vector3(0.65, 1.0, 0.72))
         _sphere(body_visual, "EyeWhite", Vector3(eye_x, 1.765, -0.145), 0.022, eye_white, Vector3(1.0, 0.72, 0.48))
         _sphere(body_visual, "Iris", Vector3(eye_x, 1.765, -0.161), 0.010, iris, Vector3(1.0, 1.0, 0.6))
