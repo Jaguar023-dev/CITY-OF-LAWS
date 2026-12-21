@@ -1,4 +1,4 @@
-extends Node3D
+extends AnimatableBody3D
 class_name TrafficVehicle
 
 @export var travel_axis: Vector3 = Vector3(1.0, 0.0, 0.0)
@@ -14,7 +14,10 @@ var body_root: Node3D
 
 func _ready() -> void:
     travel_axis = travel_axis.normalized()
+    collision_layer = 2
+    collision_mask = 1
     _build_vehicle()
+    _add_vehicle_collision()
     if using_external_model:
         if travel_axis.x > 0.5:
             rotation.y = PI * 0.5
@@ -34,8 +37,13 @@ func _ready() -> void:
         else:
             rotation.y = 0.0
 
-func _process(delta: float) -> void:
-    global_position += travel_axis * cruise_speed * delta
+func _physics_process(delta: float) -> void:
+    var collision := move_and_collide(travel_axis * cruise_speed * delta)
+    if collision != null:
+        # Traffic must not pass through the player, buildings or other solid bodies.
+        # Turn around on impact so a vehicle does not remain permanently wedged.
+        travel_axis = -travel_axis
+        _update_heading()
     var coordinate := global_position.x if absf(travel_axis.x) > 0.5 else global_position.z
     if coordinate > route_limit:
         if absf(travel_axis.x) > 0.5:
@@ -49,6 +57,30 @@ func _process(delta: float) -> void:
             global_position.z = route_limit
     for wheel in wheel_nodes:
         wheel.rotate_x(delta * cruise_speed / 0.32)
+
+func _add_vehicle_collision() -> void:
+    var collision := CollisionShape3D.new()
+    collision.name = "VehicleCollision"
+    var shape := BoxShape3D.new()
+    if vehicle_kind == "Bus":
+        shape.size = Vector3(2.5, 2.8, 7.0)
+    elif vehicle_kind == "Truck":
+        shape.size = Vector3(2.5, 2.7, 6.0)
+    else:
+        shape.size = Vector3(2.15, 1.9, 4.7)
+    collision.shape = shape
+    collision.position.y = shape.size.y * 0.5
+    add_child(collision)
+
+func _update_heading() -> void:
+    if travel_axis.x > 0.5:
+        rotation.y = PI * 0.5 if using_external_model else -PI * 0.5
+    elif travel_axis.x < -0.5:
+        rotation.y = -PI * 0.5 if using_external_model else PI * 0.5
+    elif travel_axis.z > 0.5:
+        rotation.y = 0.0 if using_external_model else PI
+    else:
+        rotation.y = PI if using_external_model else 0.0
 
 func _build_vehicle() -> void:
     if _build_external_vehicle():
