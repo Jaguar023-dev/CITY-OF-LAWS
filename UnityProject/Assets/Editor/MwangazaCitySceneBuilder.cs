@@ -55,7 +55,7 @@ public static class MwangazaCitySceneBuilder
         {
             if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null)
             {
-                EditorUtility.DisplayDialog("Mwangaza assets not ready",
+                ShowDialog("Mwangaza assets not ready",
                     "Could not import " + path + ". First run bash tools/unity/stage_assets.sh from the repository root and wait for glTFast to finish importing.", "OK");
                 return;
             }
@@ -65,7 +65,7 @@ public static class MwangazaCitySceneBuilder
             var npcPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (npcPrefab == null)
             {
-                EditorUtility.DisplayDialog("Mwangaza NPC assets not ready",
+                ShowDialog("Mwangaza NPC assets not ready",
                     "Could not import required human NPC model " + path + ". Scene generation stopped; no NPC will be silently omitted.", "OK");
                 return;
             }
@@ -77,7 +77,7 @@ public static class MwangazaCitySceneBuilder
                 clip => clip.name.IndexOf("walk", System.StringComparison.OrdinalIgnoreCase) >= 0);
             if (npcAnimator == null || !hasWalk)
             {
-                EditorUtility.DisplayDialog("Mwangaza NPC animation missing",
+                ShowDialog("Mwangaza NPC animation missing",
                     "Required NPC " + path + " must import with an Animator and embedded Walk clip. Scene generation stopped.", "OK");
                 return;
             }
@@ -125,7 +125,7 @@ public static class MwangazaCitySceneBuilder
         GameObject jaguarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(required[16]);
         if (jaguarPrefab == null)
         {
-            EditorUtility.DisplayDialog("Jaguar character missing", "The ready-made rigged character could not be imported: " + required[16], "OK");
+            ShowDialog("Jaguar character missing", "The ready-made rigged character could not be imported: " + required[16], "OK");
             return;
         }
         var jaguar = PrefabUtility.InstantiatePrefab(jaguarPrefab) as GameObject;
@@ -136,7 +136,7 @@ public static class MwangazaCitySceneBuilder
         if (!ConfigureJaguarAnimation(jaguar, required[16]))
         {
             Object.DestroyImmediate(jaguar);
-            EditorUtility.DisplayDialog("Jaguar animation missing", "The ready-made character must include an Animator, Idle, Walk and Run clips. Scene generation stopped.", "OK");
+            ShowDialog("Jaguar animation missing", "The ready-made character must include an Animator, Idle, Walk and Run clips. Scene generation stopped.", "OK");
             return;
         }
         var capsule = jaguar.AddComponent<CharacterController>();
@@ -178,11 +178,21 @@ public static class MwangazaCitySceneBuilder
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, ScenePath);
         AssetDatabase.SaveAssets();
-        EditorUtility.DisplayDialog("Mwangaza prototype street created",
+        ShowDialog("Mwangaza prototype street created",
             "The Mwangaza scene now includes ready-made hospital, fire station, school, apartments, hotel and airport terminal GLBs, plus parked air ambulance helicopter and passenger aircraft. Enter Play Mode to verify imported models, scale and visuals.", "OK");
     }
 
 
+
+    private static void ShowDialog(string title, string message, string button)
+    {
+        if (Application.isBatchMode)
+        {
+            Debug.LogError(title + ": " + message);
+            return;
+        }
+        EditorUtility.DisplayDialog(title, message, button);
+    }
 
     private static void ConfigureAndroidPlayerSettings()
     {
