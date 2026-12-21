@@ -29,6 +29,8 @@ clear_scene()
 
 def material(name, color, roughness=0.7, metallic=0.0, subsurface=0.0):
     mat = bpy.data.materials.new(name)
+    # Keep generated materials alive until meshes are assigned; Blender 5 can otherwise purge orphan IDs during scripted builds.
+    mat.use_fake_user = True
     mat.diffuse_color = (*color, 1.0)
     mat.use_nodes = True
     bsdf = mat.node_tree.nodes.get("Principled BSDF")
