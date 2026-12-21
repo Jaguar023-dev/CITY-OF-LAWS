@@ -21,6 +21,8 @@ UMA is the chosen character system: the official UMA repository describes UMA 3 
 
 The prototype street now places four instances of the imported CC0 detailed sedan on two lanes, moving in opposite directions with deterministic offline loop paths. This is a simple traffic pass, not yet a full traffic-light, junction, collision-avoidance or driving simulation.
 
+The scene builder configures the Android application identifier, landscape orientation, IL2CPP backend, ARMv7/ARM64 targets, minimum Android API 26, and disables Unity's forced Internet permission. A runtime component targets 60 FPS and keeps the display awake while playing. Actual APK generation still requires a Unity Editor build environment and Android toolchain; these settings alone do not produce an APK.
+
 Jaguar's position, heading and first-objective completion are saved locally on the device every 12 seconds and when Android pauses or closes the app. Progress uses Unity PlayerPrefs only; there is no login, cloud save or network requirement. This is an initial single-slot save and has not yet been tested on an Android device.
 
 The first playable objective is now wired into the scene: Jaguar arrives in Mwangaza with the task of finding the guest house. A waypoint direction and distance are shown on the mobile HUD, and entering the guest-house arrival area completes the objective. This is a basic gameplay objective; the planned voiced cinematic introduction and voice acting are not implemented yet.
