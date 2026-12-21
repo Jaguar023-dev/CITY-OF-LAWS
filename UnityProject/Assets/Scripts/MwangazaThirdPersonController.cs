@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Camera-relative movement for Jaguar. The left side of the screen acts as a
-/// virtual movement stick; keyboard axes remain available in the Editor.
+/// virtual movement stick; keyboard and gamepad remain available in the Editor.
+/// Uses the new Input System on Android and desktop.
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
 public sealed class MwangazaThirdPersonController : MonoBehaviour
@@ -20,7 +22,7 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
     private int moveFingerId = -1;
     private Vector2 moveFingerOrigin;
     private float verticalSpeed;
-    private int speedParameter = Animator.StringToHash("Speed");
+    private readonly int speedParameter = Animator.StringToHash("Speed");
     private bool hasSpeedParameter;
 
     private void Awake()
@@ -56,7 +58,7 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
         right.Normalize();
 
         Vector3 direction = Vector3.ClampMagnitude(forward * moveInput.y + right * moveInput.x, 1f);
-        bool sprinting = Input.touchCount == 0 && Input.GetKey(KeyCode.LeftShift);
+        bool sprinting = moveFingerId == -1 && Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed;
         float speed = sprinting ? sprintSpeed : walkSpeed;
 
         if (characterController.isGrounded && verticalSpeed < 0f)
@@ -79,36 +81,51 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
 
     private void ReadMovementInput()
     {
-        if (Input.touchCount == 0)
+        var touchscreen = Touchscreen.current;
+        if (touchscreen != null)
         {
-            moveFingerId = -1;
-            moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
-            moveInput = Vector2.ClampMagnitude(moveInput, 1f);
+            foreach (var touch in touchscreen.touches)
+            {
+                int id = touch.touchId.ReadValue();
+                Vector2 position = touch.position.ReadValue();
+
+                if (touch.press.wasPressedThisFrame && moveFingerId == -1 && position.x <= Screen.width * 0.48f)
+                {
+                    moveFingerId = id;
+                    moveFingerOrigin = position;
+                }
+
+                if (id != moveFingerId)
+                    continue;
+
+                if (touch.press.wasReleasedThisFrame || !touch.press.isPressed)
+                {
+                    moveFingerId = -1;
+                    moveInput = Vector2.zero;
+                    continue;
+                }
+
+                Vector2 displacement = (position - moveFingerOrigin) / Mathf.Max(1f, touchRadiusPixels);
+                moveInput = Vector2.ClampMagnitude(displacement, 1f);
+            }
+        }
+
+        if (moveFingerId != -1)
             return;
-        }
 
-        for (int i = 0; i < Input.touchCount; i++)
+        Vector2 keyboardInput = Vector2.zero;
+        if (Keyboard.current != null)
         {
-            Touch touch = Input.GetTouch(i);
-            if (touch.phase == TouchPhase.Began && moveFingerId == -1 && touch.position.x <= Screen.width * 0.48f)
-            {
-                moveFingerId = touch.fingerId;
-                moveFingerOrigin = touch.position;
-            }
-
-            if (touch.fingerId != moveFingerId)
-                continue;
-
-            if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
-            {
-                moveFingerId = -1;
-                moveInput = Vector2.zero;
-                continue;
-            }
-
-            Vector2 displacement = (touch.position - moveFingerOrigin) / Mathf.Max(1f, touchRadiusPixels);
-            moveInput = Vector2.ClampMagnitude(displacement, 1f);
+            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) keyboardInput.x -= 1f;
+            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) keyboardInput.x += 1f;
+            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) keyboardInput.y -= 1f;
+            if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) keyboardInput.y += 1f;
         }
+
+        if (Gamepad.current != null && Gamepad.current.leftStick.ReadValue().sqrMagnitude > keyboardInput.sqrMagnitude)
+            keyboardInput = Gamepad.current.leftStick.ReadValue();
+
+        moveInput = Vector2.ClampMagnitude(keyboardInput, 1f);
     }
 
     public void SetCamera(Transform cameraRig)
