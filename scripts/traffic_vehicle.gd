@@ -277,7 +277,7 @@ func _build_external_vehicle() -> bool:
     # Rotate through two realistic CC0 sedans so traffic is not one repeated mesh.
     if vehicle_kind.to_lower() in ["sedan", "taxi", "hatchback", "suv"]:
         var variant_files := ["realistic-modern-car.glb", "realistic-fastback-sedan.glb"]
-        var variant_file := variant_files[int(abs(hash(get_instance_id()))) % variant_files.size()]
+        var variant_file: String = variant_files[int(abs(hash(get_instance_id()))) % variant_files.size()]
         if ResourceLoader.exists(folder.path_join(variant_file)):
             var variant_scene := load(folder.path_join(variant_file)) as PackedScene
             if variant_scene != null:
