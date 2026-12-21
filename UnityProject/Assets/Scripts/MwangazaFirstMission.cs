@@ -21,6 +21,13 @@ public sealed class MwangazaFirstMission : MonoBehaviour
         waypoint = destination;
     }
 
+    public bool IsCompleted => completed;
+
+    public void RestoreCompleted(bool value)
+    {
+        completed = value;
+    }
+
     public void CompleteGuestHouseObjective()
     {
         if (completed)
