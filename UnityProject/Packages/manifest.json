@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "com.umasteeringgroup.uma": "https://github.com/umasteeringgroup/UMA.git?path=/UMAProject/Assets/UMA#master",
+    "com.unity.cloud.gltfast": "6.21.0",
+    "com.unity.render-pipelines.universal": "17.3.0",
+    "com.unity.inputsystem": "1.19.0",
+    "com.unity.ai.navigation": "2.0.15",
+    "com.unity.test-framework": "1.6.0"
+  }
+}
