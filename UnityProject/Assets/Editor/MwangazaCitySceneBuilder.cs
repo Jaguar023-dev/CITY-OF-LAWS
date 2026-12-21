@@ -45,9 +45,9 @@ public static class MwangazaCitySceneBuilder
         CreateDirectionalLight();
         CreateStreetSurface();
 
-        PlaceBuilding(required[0], "Mwangaza Office Tower", new Vector3(-23f, 0f, 18f), 20f);
-        PlaceBuilding(required[1], "Mwangaza Commercial Centre", new Vector3(23f, 0f, 18f), 13f);
-        PlaceBuilding(required[2], "Mwangaza Guest House", new Vector3(0f, 0f, 38f), 9f);
+        PlaceBuilding(required[0], "Mwangaza Office Tower", new Vector3(-23f, 0f, 42f), 20f);
+        PlaceBuilding(required[1], "Mwangaza Commercial Centre", new Vector3(23f, 0f, 42f), 13f);
+        PlaceBuilding(required[2], "Mwangaza Guest House", new Vector3(0f, 0f, 65f), 9f);
         PlaceVehicle(required[3], new Vector3(0f, 0f, -11f));
 
         var jaguar = new GameObject("Jaguar");
