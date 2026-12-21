@@ -91,14 +91,15 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
     var width := dimensions.x
     var height := dimensions.y
     var depth := dimensions.z
-    var floor_count := clampi(int(height / 3.2), 1, 7)
-    var columns := clampi(int(width / 2.0), 2, 4)
-    var glass := _material(Color(0.12, 0.23, 0.29))
+    # Cap repeated facade pieces to keep draw calls sensible on mid-range Android devices.
+    var floor_count := clampi(int(height / 3.2), 1, 5)
+    var columns := clampi(int(width / 3.0), 1, 2)
+    var glass := _material(Color(0.12, 0.23, 0.29), 0.28)
     glass.metallic = 0.18
-    glass.roughness = 0.28
     var frame := _material(Color(0.70, 0.66, 0.56))
     var dark := _material(Color(0.12, 0.14, 0.15))
-    # Recessed-looking windows on the street-facing and side elevations.
+
+    # Two compact rows of street-facing windows per floor; avoid thousands of tiny nodes.
     for floor_index in range(floor_count):
         var y := -height * 0.5 + 1.65 + floor_index * 3.0
         if y > height * 0.5 - 0.55:
@@ -106,29 +107,8 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
         for column in range(columns):
             var x := -width * 0.5 + (column + 0.5) * width / columns
             _add_facade_panel(building, Vector3(x, y, -depth * 0.5 - 0.045), Vector3(0.92, 1.15, 0.055), glass)
-            _add_facade_panel(building, Vector3(x, y, depth * 0.5 + 0.045), Vector3(0.92, 1.15, 0.055), glass)
-            for front_z in [-depth * 0.5 - 0.09, depth * 0.5 + 0.09]:
-                _add_facade_panel(building, Vector3(x, y + 0.59, front_z), Vector3(1.08, 0.07, 0.07), frame)
-                _add_facade_panel(building, Vector3(x, y - 0.59, front_z), Vector3(1.08, 0.07, 0.07), frame)
-                _add_facade_panel(building, Vector3(x - 0.505, y, front_z), Vector3(0.07, 1.18, 0.07), frame)
-                _add_facade_panel(building, Vector3(x + 0.505, y, front_z), Vector3(0.07, 1.18, 0.07), frame)
-        for side_index in range(2):
-            var side_x := -width * 0.5 - 0.045 if side_index == 0 else width * 0.5 + 0.045
-            for column in range(2):
-                var z := -depth * 0.5 + (column + 0.5) * depth / 2.0
-                var side_window := MeshInstance3D.new()
-                var side_mesh := BoxMesh.new()
-                side_mesh.size = Vector3(0.055, 1.05, 0.82)
-                side_window.mesh = side_mesh
-                side_window.position = Vector3(side_x, y, z)
-                side_window.material_override = glass
-                building.add_child(side_window)
-                var outer_x := side_x + (0.045 if side_x > 0.0 else -0.045)
-                for frame_z in [z - 0.45, z + 0.45]:
-                    _add_facade_panel(building, Vector3(outer_x, y, frame_z), Vector3(0.07, 1.17, 0.07), frame)
-                _add_facade_panel(building, Vector3(outer_x, y + 0.55, z), Vector3(0.07, 0.07, 0.94), frame)
-                _add_facade_panel(building, Vector3(outer_x, y - 0.55, z), Vector3(0.07, 0.07, 0.94), frame)
-    # Shopfront, door and canopy at street level.
+
+    # Shopfront, recessed-looking entrance and a simple canopy.
     var storefront := MeshInstance3D.new()
     var storefront_mesh := BoxMesh.new()
     storefront_mesh.size = Vector3(minf(width * 0.72, 4.2), 1.8, 0.07)
@@ -136,6 +116,7 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
     storefront.position = Vector3(0.0, -height * 0.5 + 1.05, -depth * 0.5 - 0.06)
     storefront.material_override = glass
     building.add_child(storefront)
+
     var entrance := MeshInstance3D.new()
     var entrance_mesh := BoxMesh.new()
     entrance_mesh.size = Vector3(0.82, 1.85, 0.09)
@@ -143,6 +124,7 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
     entrance.position = Vector3(width * 0.28, -height * 0.5 + 0.95, -depth * 0.5 - 0.11)
     entrance.material_override = dark
     building.add_child(entrance)
+
     if width > 6.0:
         var canopy := MeshInstance3D.new()
         var canopy_mesh := BoxMesh.new()
@@ -151,7 +133,8 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
         canopy.position = Vector3(0.0, -height * 0.5 + 2.0, -depth * 0.5 - 0.45)
         canopy.material_override = _material(Color(0.12, 0.29, 0.23))
         building.add_child(canopy)
-    # A simple parapet and rooftop service unit break up flat roof silhouettes.
+
+    # A parapet and rooftop service unit add silhouette variation.
     _add_facade_panel(building, Vector3(0.0, height * 0.5 + 0.22, -depth * 0.5), Vector3(width, 0.42, 0.22), frame)
     if height > 9.0:
         var rooftop_unit := MeshInstance3D.new()
