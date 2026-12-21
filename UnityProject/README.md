@@ -29,6 +29,19 @@ The first playable objective is now wired into the scene: Jaguar arrives in Mwan
 
 The scene includes Jaguar. The UMA bootstrap requests the `Human Male 3.0` race, applies a dark skin tint, equips a casual shirt, trousers, shoes, short hair and a goatee, then applies athletic body DNA controls where available. It verifies that a bone-weighted skinned mesh was actually produced and never creates a primitive fallback. The editor setup assigns UMA's included `Locomotion.controller` (Idle/Run with directional blending) when the content pack is installed; the runtime controller drives its Speed and Direction parameters. This configuration still needs a Unity Editor/Android visual test.
 
+## Cloud Android APK build
+
+A manual GitHub Actions workflow is prepared at `.github/workflows/android-apk.yml`. It builds an installable APK with GameCI and uploads it as the `CITY-OF-LAWS-Android-APK` artifact. It will safely skip the Unity build if the required secrets are absent.
+
+Before the first build, a Unity Personal license must be activated in Unity Hub on a computer. In the private repository, open **Settings → Secrets and variables → Actions** and add these repository secrets:
+- `UNITY_LICENSE`: the contents of the activated `.ulf` license file.
+- `UNITY_EMAIL`: the Unity account email.
+- `UNITY_PASSWORD`: the Unity account password.
+
+Never put these credentials in commits, issues, or chat. Then open **Actions → Build Android APK → Run workflow**. If successful, open the completed run and download the `CITY-OF-LAWS-Android-APK` artifact. GameCI's current instructions require the Personal license file and account credentials for CI activation: https://game.ci/docs/github/activation/ and https://game.ci/docs/github/builder/.
+
+Because the developer currently has no laptop, the one-time Unity Hub license activation is still a blocker. The workflow is prepared, but no APK has been built or tested yet.
+
 ## Non-negotiable project rules
 
 - Android, single-player and fully offline at runtime.
