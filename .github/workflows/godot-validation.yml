@@ -150,6 +150,31 @@ jobs:
           test -s build/CITY-OF-LAWS-debug.apk
           ls -lh build/CITY-OF-LAWS-debug.apk
 
+      - name: Run exported APK in Android emulator and capture model scene
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set -euxo pipefail
+            adb install -r build/CITY-OF-LAWS-debug.apk
+            adb shell am force-stop com.jaguar023.cityoflaws
+            adb shell monkey -p com.jaguar023.cityoflaws 1
+            sleep 35
+            adb shell screencap -p /sdcard/city-of-laws-android.png
+            adb pull /sdcard/city-of-laws-android.png build/CITY-OF-LAWS-android-emulator.png
+            test -s build/CITY-OF-LAWS-android-emulator.png
+
+      - name: Upload Android runtime screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: CITY-OF-LAWS-Android-runtime-screenshot
+          path: build/CITY-OF-LAWS-android-emulator.png
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
