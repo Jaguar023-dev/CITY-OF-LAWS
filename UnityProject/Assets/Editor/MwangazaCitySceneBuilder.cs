@@ -99,7 +99,7 @@ public static class MwangazaCitySceneBuilder
         EditorSceneManager.SaveScene(scene, ScenePath);
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("Mwangaza prototype street created",
-            "The scene uses three imported building models, a detailed CC0 vehicle, eight imported human pedestrian models, street lamps, traffic signals, a marked crossing and an UMA Jaguar actor. Install UMA 3 Content and build the Global Library before Play. Jaguar will report a clear failure if its rigged human mesh is not generated.", "OK");
+            "The scene uses imported buildings and vehicle models, eight rigged pedestrian models, street furniture and an UMA Jaguar actor. UMA 3 content, wardrobe recipes and the indexed Global Library were checked before scene generation. Enter Play Mode to verify runtime character generation.", "OK");
     }
 
 
