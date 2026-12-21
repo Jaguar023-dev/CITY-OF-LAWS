@@ -51,3 +51,10 @@ The GitHub Actions workflow imports and launches the Godot project, generates Ja
 - Proprietary source code. All rights reserved.
 
 Copyright © 2026 Jaguar023-dev. All Rights Reserved. No licence is granted to copy, modify, distribute, or commercially exploit this code without the copyright holder's written permission.
+
+
+## Mwangaza City asset integration
+
+The Mwangaza-first production pass now prepares to bundle eight free rigged human characters from Vinish.Dev (CC BY 4.0) and a residential GLB from Mint (CC0 1.0). Asset sources and licence terms are recorded in `assets/external/ASSET_SOURCES.md`. The validation workflow downloads these source assets during development builds and commits them into the project; the released Android game remains fully offline.
+
+Selected residential plots can use the imported textured house model. Ambient residents use imported rigged GLB characters and their Idle/Walk clips when the asset pack is available, with the existing procedural character retained only as a fallback. This is an integration milestone, not a claim that all Mwangaza architecture or characters are complete.
