@@ -5,6 +5,7 @@ config/name="CITY OF LAWS"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/description="A fully offline, scalable 3D open-world game prototype."
+run/max_fps=60
 
 [display]
 window/size/viewport_width=1280
