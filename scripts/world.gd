@@ -36,6 +36,10 @@ func _ready() -> void:
     _spawn_city_traffic()
     _create_population_simulation()
     _build_sunrise_guest_house()
+    var city_audio := Node.new()
+    city_audio.name = "CityAudioManager"
+    city_audio.set_script(load("res://scripts/audio_manager.gd"))
+    add_child(city_audio)
 
 
 func _process(delta: float) -> void:
