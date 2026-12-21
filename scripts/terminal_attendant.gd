@@ -63,7 +63,7 @@ func _build_appearance() -> void:
         _capsule_part_on(arm, "UpperArm", Vector3(0.0, -0.19, 0.0), 0.09, 0.36, uniform)
         _capsule_part_on(arm, "Forearm", Vector3(0.0, -0.47, -0.01), 0.075, 0.29, skin)
         _sphere_part_on(arm, "Hand", Vector3(0.0, -0.66, -0.015), 0.065, skin)
-        _capsule_part_on(arm, "Cuff", Vector3(0.0, -0.34, 0.0), 0.095, 0.07, uniform_dark)
+        _capsule_part_on(arm, "Cuff", Vector3(0.0, -0.34, 0.0), 0.095, 0.22, uniform_dark)
 
     # Trousers, belt, shoes and polished shoe soles.
     _capsule_part("LeftLeg", Vector3(-0.15, 0.38, 0.0), 0.13, 0.72, trousers)
