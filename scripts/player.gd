@@ -77,6 +77,16 @@ func _build_jaguar_character() -> void:
         push_error("Jaguar rig has no AnimationPlayer; refusing to fake a walk cycle.")
     else:
         authored_current_animation = _play_human_animation("idle")
+    var footstep_audio := AudioStreamPlayer3D.new()
+    footstep_audio.name = "FootstepAudio"
+    footstep_audio.volume_db = -8.0
+    footstep_audio.max_distance = 20.0
+    var footstep_path := "res://assets/audio/footstep_concrete.wav"
+    if ResourceLoader.exists(footstep_path):
+        footstep_audio.stream = load(footstep_path)
+    add_child(footstep_audio)
+    set_meta("footstep_audio", footstep_audio)
+    set_meta("footstep_clock", 0.0)
 
 func _fit_humanoid_to_ground(model: Node3D, target_height: float) -> void:
     var bounds := AABB()
@@ -211,7 +221,9 @@ func _physics_process(delta: float) -> void:
     if is_on_floor() and velocity.y < 0.0:
         velocity.y = 0.0
 
-    _animate_character(delta, Vector2(velocity.x, velocity.z).length() > 0.45 and is_on_floor())
+    var walking_now := Vector2(velocity.x, velocity.z).length() > 0.45 and is_on_floor()
+    _animate_character(delta, walking_now)
+    _update_footsteps(delta, walking_now)
 
     if Input.is_action_just_pressed("interact"):
         _try_interact()
@@ -252,6 +264,22 @@ func _animate_character(delta: float, moving: bool) -> void:
         left_arm.rotation.x = lerpf(left_arm.rotation.x, 0.0, delta * 8.0)
         right_arm.rotation.x = lerpf(right_arm.rotation.x, 0.0, delta * 8.0)
         character_root.position.y = lerpf(character_root.position.y, -0.9, delta * 8.0)
+
+func _update_footsteps(delta: float, walking_now: bool) -> void:
+    var player := get_meta("footstep_audio", null) as AudioStreamPlayer3D
+    if player == null or player.stream == null:
+        return
+    var clock := float(get_meta("footstep_clock", 0.0))
+    if walking_now:
+        clock += delta
+        var interval := 0.34 if Input.is_action_pressed("sprint") else 0.48
+        if clock >= interval and not player.playing:
+            player.pitch_scale = randf_range(0.94, 1.06)
+            player.play()
+            clock = 0.0
+    else:
+        clock = 0.0
+    set_meta("footstep_clock", clock)
 
 func _try_interact() -> void:
     var from := camera.global_position
