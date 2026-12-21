@@ -130,7 +130,7 @@ func _material(color: Color) -> StandardMaterial3D:
 func _build_sunrise_guest_house() -> void:
     var exterior := StaticBody3D.new()
     exterior.name = "SunriseGuestHouse"
-    exterior.position = Vector3(54.0, 0.0, 54.0)
+    exterior.position = Vector3(63.0, 0.0, 63.0)
     add_child(exterior)
     _add_box_mesh(exterior, "GuestHouseBuilding", Vector3(0.0, 3.0, 0.0), Vector3(14.0, 6.0, 12.0), Color(0.72, 0.61, 0.43), true)
     _add_box_mesh(exterior, "FrontAwning", Vector3(0.0, 4.1, -6.3), Vector3(5.0, 0.25, 1.4), Color(0.12, 0.30, 0.22), false)
@@ -143,7 +143,7 @@ func _build_sunrise_guest_house() -> void:
     sign_text.modulate = Color(0.95, 0.88, 0.65)
     exterior.add_child(sign_text)
 
-    var entrance := _make_door("GuestHouseEntrance", Vector3(54.0, 1.1, 47.9), Vector3(1.8, 2.2, 0.25))
+    var entrance := _make_door("GuestHouseEntrance", Vector3(63.0, 1.1, 56.9), Vector3(1.8, 2.2, 0.25))
     entrance.set("destination", Vector3(240.0, 1.0, -1.0))
     entrance.set("arrival_message", "Welcome to Sunrise Guest House. Your temporary room is ready. Use the exit door to return to Market Street.")
     add_child(entrance)
@@ -171,7 +171,7 @@ func _build_guest_house_interior() -> void:
     _add_box_mesh(room, "Window", Vector3(0.0, 2.4, 5.78), Vector3(2.5, 1.5, 0.05), Color(0.22, 0.42, 0.55), false)
 
     var exit_door := _make_door("GuestHouseExit", Vector3(240.0, 1.1, -5.65), Vector3(1.8, 2.2, 0.25))
-    exit_door.set("destination", Vector3(54.0, 1.0, 51.0))
+    exit_door.set("destination", Vector3(63.0, 1.0, 60.0))
     exit_door.set("arrival_message", "You step back outside onto Market Street.")
     add_child(exit_door)
 
@@ -194,7 +194,11 @@ func _make_door(door_name: String, door_position: Vector3, dimensions: Vector3) 
     return door
 
 func _add_box_mesh(parent: Node3D, part_name: String, part_position: Vector3, dimensions: Vector3, color: Color, with_collision: bool) -> void:
-    var part := StaticBody3D.new() if with_collision else Node3D.new()
+    var part: Node3D
+    if with_collision:
+        part = StaticBody3D.new()
+    else:
+        part = Node3D.new()
     part.name = part_name
     part.position = part_position
     parent.add_child(part)
