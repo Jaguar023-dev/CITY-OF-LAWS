@@ -1,0 +1,208 @@
+import bpy
+import math
+from mathutils import Vector
+
+# CITY OF LAWS - Jaguar character asset generator.
+# Run with: blender --background --python tools/blender/build_jaguar.py -- --output assets/characters/jaguar.glb
+
+def clear_scene():
+    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.object.delete(use_global=False)
+    for datablocks in (bpy.data.meshes, bpy.data.materials, bpy.data.curves):
+        for block in list(datablocks):
+            if block.users == 0:
+                datablocks.remove(block)
+
+def material(name, color, roughness=0.7, metallic=0.0, subsurface=0.0):
+    mat = bpy.data.materials.new(name)
+    mat.diffuse_color = (*color, 1.0)
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = metallic
+    if "Subsurface Weight" in bsdf.inputs:
+        bsdf.inputs["Subsurface Weight"].default_value = subsurface
+    return mat
+
+skin = material("Skin - deep warm umber", (0.19, 0.082, 0.043), 0.48, 0.0, 0.075)
+skin_light = material("Skin highlights", (0.235, 0.112, 0.065), 0.5, 0.0, 0.06)
+skin_shadow = material("Deep facial details", (0.075, 0.027, 0.018), 0.72)
+hair = material("Natural tightly curled black hair", (0.012, 0.009, 0.008), 0.86)
+shirt = material("Petrol green cotton shirt", (0.025, 0.105, 0.095), 0.88)
+shirt_dark = material("Shirt seams and trim", (0.012, 0.047, 0.043), 0.9)
+trousers = material("Charcoal cotton trousers", (0.055, 0.064, 0.066), 0.92)
+shoe = material("Dark leather sneakers", (0.018, 0.021, 0.023), 0.48)
+sole = material("Rubber shoe soles", (0.008, 0.009, 0.01), 0.82)
+canvas = material("Worn olive canvas backpack", (0.16, 0.105, 0.052), 0.95)
+white = material("Warm eye whites", (0.72, 0.66, 0.55), 0.34)
+iris = material("Dark brown irises", (0.065, 0.028, 0.012), 0.28)
+pupil = material("Pupils", (0.004, 0.003, 0.002), 0.18)
+metal = material("Brushed metal", (0.27, 0.29, 0.27), 0.32, 0.72)
+lip = material("Natural lips", (0.12, 0.045, 0.037), 0.62)
+
+# Add subtle procedural skin grain without a costly image texture.
+nodes = skin.node_tree.nodes
+links = skin.node_tree.links
+bsdf = nodes.get("Principled BSDF")
+noise = nodes.new("ShaderNodeTexNoise")
+noise.inputs["Scale"].default_value = 145.0
+noise.inputs["Detail"].default_value = 2.0
+bump = nodes.new("ShaderNodeBump")
+bump.inputs["Strength"].default_value = 0.12
+bump.inputs["Distance"].default_value = 0.012
+links.new(noise.outputs["Fac"], bump.inputs["Height"])
+links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+def smooth(obj, mat, name):
+    obj.name = name
+    if mat:
+        obj.data.materials.append(mat)
+    if obj.type == 'MESH':
+        for poly in obj.data.polygons:
+            poly.use_smooth = True
+    return obj
+
+def uv(name, loc, scale, mat, segments=32, rings=20):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, location=loc)
+    obj = bpy.context.object
+    obj.scale = scale
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    return smooth(obj, mat, name)
+
+def cube(name, loc, scale, mat, bevel=0.04):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+    obj = bpy.context.object
+    obj.name = name
+    obj.dimensions = scale
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    if bevel:
+        mod = obj.modifiers.new("Soft tailored edges", 'BEVEL')
+        mod.width = bevel
+        mod.segments = 3
+        obj.modifiers.new("Weighted corner normals", 'WEIGHTED_NORMAL')
+    return smooth(obj, mat, name)
+
+def between(name, a, b, radius, mat, vertices=20):
+    a, b = Vector(a), Vector(b)
+    direction = b - a
+    midpoint = (a + b) * 0.5
+    bpy.ops.mesh.primitive_cone_add(vertices=vertices, radius1=radius, radius2=radius*0.88,
+                                    depth=direction.length, location=midpoint)
+    obj = bpy.context.object
+    obj.rotation_mode = 'QUATERNION'
+    obj.rotation_quaternion = direction.to_track_quat('Z', 'Y')
+    return smooth(obj, mat, name)
+
+def curve_line(name, points, bevel, mat):
+    curve = bpy.data.curves.new(name, 'CURVE')
+    curve.dimensions = '3D'
+    curve.bevel_depth = bevel
+    curve.bevel_resolution = 3
+    spline = curve.splines.new('POLY')
+    spline.points.add(len(points)-1)
+    for p, co in zip(spline.points, points):
+        p.co = (*co, 1)
+    obj = bpy.data.objects.new(name, curve)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    return obj
+
+clear_scene()
+# Feet and shoes
+for side, x in (("L", -0.115), ("R", 0.115)):
+    cube(f"{side} shoe sole", (x, -0.035, 0.055), (0.19, 0.34, 0.055), sole, 0.025)
+    uv(f"{side} sneaker upper", (x, -0.055, 0.105), (0.095, 0.17, 0.075), shoe)
+    curve_line(f"{side} shoe lace", [(x-0.045,-0.17,0.16),(x,-0.18,0.17),(x+0.045,-0.17,0.16)], 0.006, white)
+
+# Legs: natural tapered trousers, knees and calves.
+for side, x in (("L", -0.115), ("R", 0.115)):
+    uv(f"{side} trouser thigh", (x, 0.0, 0.59), (0.105, 0.12, 0.31), trousers)
+    uv(f"{side} knee contour", (x, -0.004, 0.37), (0.09, 0.105, 0.13), trousers)
+    uv(f"{side} lower leg", (x, 0.005, 0.225), (0.075, 0.09, 0.19), trousers)
+    # Subtle outer seam
+    curve_line(f"{side} trouser seam", [(x+0.083,0.0,0.82),(x+0.083,-0.002,0.58),(x+0.072,0.0,0.25)], 0.003, shirt_dark)
+
+# Shirt and anatomically rounded upper body.
+uv("Pelvis under shirt", (0, 0.005, 0.91), (0.205, 0.13, 0.16), trousers)
+uv("Shirt torso", (0, 0.0, 1.19), (0.255, 0.145, 0.31), shirt, 40, 28)
+uv("Upper chest", (0, -0.015, 1.34), (0.265, 0.14, 0.16), shirt)
+uv("Neck", (0, 0.0, 1.51), (0.085, 0.082, 0.13), skin)
+# Shirt collar, placket, buttons and pockets
+uv("Collar left", (-0.065,-0.11,1.46), (0.07,0.025,0.045), shirt_dark)
+uv("Collar right", (0.065,-0.11,1.46), (0.07,0.025,0.045), shirt_dark)
+cube("Shirt placket", (0,-0.145,1.2), (0.026,0.012,0.31), shirt_dark, 0.006)
+for z in (1.34,1.25,1.16,1.07):
+    uv("Small shirt button", (0,-0.155,z), (0.009,0.006,0.009), metal, 16, 10)
+for x in (-0.16,0.16):
+    cube("Chest pocket", (x,-0.147,1.27), (0.085,0.018,0.095), shirt_dark, 0.008)
+    cube("Pocket flap", (x,-0.16,1.32), (0.09,0.012,0.022), shirt, 0.006)
+
+# Arms, shoulder volume, elbows, forearms and hands.
+for side, x in (("L",-0.285),("R",0.285)):
+    uv(f"{side} shoulder", (x,0,1.38), (0.125,0.13,0.14), shirt)
+    between(f"{side} upper sleeve", (x,0,1.37), (x*1.13,-0.005,1.08), 0.092, shirt)
+    uv(f"{side} elbow", (x*1.13,-0.005,1.08), (0.083,0.085,0.09), shirt)
+    between(f"{side} forearm", (x*1.13,-0.005,1.08), (x*1.18,-0.035,0.83), 0.068, skin)
+    uv(f"{side} wrist", (x*1.18,-0.035,0.83), (0.055,0.06,0.06), skin)
+    uv(f"{side} palm", (x*1.19,-0.06,0.765), (0.065,0.035,0.075), skin)
+    for i in range(4):
+        fx = x*1.19 + (i-1.5)*0.029
+        between(f"{side} finger {i}", (fx,-0.065,0.75), (fx,-0.075,0.685), 0.012, skin, 12)
+    between(f"{side} thumb", (x*1.19-0.06,-0.06,0.78), (x*1.19-0.095,-0.08,0.72), 0.016, skin, 12)
+
+# Head with cheek/jaw planes and facial features; front faces negative Y.
+uv("Head cranium", (0,-0.005,1.69), (0.155,0.135,0.205), skin, 48, 32)
+uv("Jaw", (0,-0.035,1.585), (0.12,0.112,0.105), skin)
+uv("Chin", (0,-0.112,1.56), (0.065,0.035,0.035), skin_light)
+for side, x in (("L",-0.145),("R",0.145)):
+    uv(f"{side} ear", (x,-0.002,1.68), (0.035,0.035,0.065), skin)
+    uv(f"{side} ear inner", (x,-0.032,1.68), (0.018,0.012,0.036), skin_shadow)
+    uv(f"{side} cheek", (x*0.56,-0.105,1.64), (0.065,0.04,0.065), skin_light)
+    # eye socket, sclera, iris, pupil and eyelid rims
+    uv(f"{side} eye socket", (x*0.48,-0.124,1.705), (0.052,0.025,0.031), skin_shadow)
+    uv(f"{side} eyeball", (x*0.48,-0.143,1.705), (0.039,0.018,0.021), white)
+    uv(f"{side} iris", (x*0.48,-0.16,1.704), (0.014,0.008,0.015), iris, 24, 16)
+    uv(f"{side} pupil", (x*0.48,-0.167,1.704), (0.006,0.004,0.008), pupil, 16, 12)
+    uv(f"{side} eye glint", (x*0.48-0.004,-0.171,1.711), (0.003,0.002,0.003), white, 12, 8)
+    curve_line(f"{side} upper eyelid", [(x*0.48-0.045,-0.15,1.707),(x*0.48,-0.158,1.728),(x*0.48+0.045,-0.15,1.707)], 0.006, skin)
+    curve_line(f"{side} eyebrow", [(x*0.48-0.047,-0.145,1.75),(x*0.48,-0.153,1.762),(x*0.48+0.047,-0.145,1.75)], 0.009, hair)
+
+# Nose bridge, tip, nostrils and lips.
+uv("Nose bridge", (0,-0.135,1.675), (0.026,0.035,0.075), skin_light)
+uv("Nose tip", (0,-0.17,1.635), (0.038,0.035,0.027), skin)
+for x in (-0.025,0.025):
+    uv("Nostril", (x,-0.185,1.625), (0.009,0.006,0.007), skin_shadow, 16, 10)
+uv("Upper lip", (0,-0.143,1.585), (0.045,0.012,0.012), lip)
+uv("Lower lip", (0,-0.142,1.57), (0.038,0.012,0.01), skin_light)
+
+# Short, close-cropped natural hair with a defined hairline and individual curl texture.
+uv("Hair cap", (0,0.005,1.83), (0.158,0.14,0.095), hair, 40, 24)
+for x in (-0.12,-0.08,-0.04,0,0.04,0.08,0.12):
+    for y in (-0.07,-0.025,0.02,0.065):
+        z = 1.83 + 0.095*math.sqrt(max(0.05,1-(x/0.16)**2-(y/0.14)**2))
+        uv("Short hair curl", (x,y,z), (0.018,0.016,0.014), hair, 12, 8)
+# Subtle moustache and close beard line
+for x in (-0.022,0.022):
+    uv("Moustache", (x,-0.151,1.598), (0.025,0.009,0.009), hair, 16, 10)
+curve_line("Short jaw beard", [(-0.095,-0.095,1.59),(-0.06,-0.125,1.555),(0,-0.13,1.548),(0.06,-0.125,1.555),(0.095,-0.095,1.59)], 0.008, hair)
+
+# Simple everyday backpack, shoulder straps and buckles.
+cube("Backpack body", (0,0.16,1.18), (0.29,0.13,0.37), canvas, 0.07)
+cube("Backpack front pocket", (0,0.235,1.12), (0.21,0.035,0.13), canvas, 0.035)
+for x in (-0.115,0.115):
+    curve_line("Backpack shoulder strap", [(x,-0.12,1.39),(x*0.85,-0.13,1.25),(x*0.8,-0.12,1.02)], 0.018, canvas)
+    cube("Backpack strap buckle", (x*0.8,-0.14,1.08), (0.035,0.012,0.045), metal, 0.006)
+
+# Tiny wearable detail
+cube("Wristwatch strap", (0.34,-0.04,0.84), (0.09,0.035,0.025), shirt_dark, 0.01)
+uv("Wristwatch face", (0.34,-0.061,0.84), (0.025,0.008,0.025), metal, 20, 12)
+
+# Keep the model rooted at the soles and facing Godot's forward direction (-Z after GLB conversion).
+bpy.ops.object.select_all(action='DESELECT')
+for obj in bpy.context.scene.objects:
+    if obj.type in {'MESH','CURVE'}:
+        obj.select_set(True)
+bpy.context.view_layer.objects.active = next(o for o in bpy.context.scene.objects if o.type == 'MESH')
+bpy.ops.export_scene.gltf(filepath=bpy.context.scene.get("output_path", "assets/characters/jaguar.glb"),
+                          export_format='GLB', use_selection=True, export_apply=True)
