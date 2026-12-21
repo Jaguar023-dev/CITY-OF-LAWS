@@ -44,6 +44,7 @@ require(SOURCE_REGISTER.is_file(), "asset licence register missing")
 bootstrap = BOOTSTRAP.read_text(encoding="utf-8")
 require("Human Male 3.0" in bootstrap, "Jaguar UMA race is not configured")
 require("GetComponentsInChildren<SkinnedMeshRenderer>" in bootstrap, "Jaguar skinned-mesh verification missing")
+require("GetRecipeWardrobeTextCollection" in bootstrap, "Jaguar UMA wardrobe recipe lookup is not using the UMA 3 API")
 require("No primitive fallback" in bootstrap, "explicit no-fallback failure reporting missing")
 require("male_tshirt_white_Recipe" in bootstrap and "male_sportpants_alt_black_Recipe" in bootstrap, "Jaguar outfit recipes missing")
 require("bb_male_haircut_Recipe" in bootstrap and "Beard_Goatee_Recipe" in bootstrap, "Jaguar hair/beard recipes missing")
@@ -67,7 +68,9 @@ for category, minimum in expected.items():
             require(chunk_type == b"JSON" and 20 + json_length <= len(raw), f"{model.relative_to(ROOT)} has an invalid glTF JSON chunk")
             gltf = json.loads(raw[20:20 + json_length].decode("utf-8").rstrip("\\x00 "))
             require(bool(gltf.get("skins")), f"{model.relative_to(ROOT)} has no rigged skin")
-            require(bool(gltf.get("animations")), f"{model.relative_to(ROOT)} has no embedded animation clips")
+            animation_names = [animation.get("name", "").lower() for animation in gltf.get("animations", [])]
+            require(any("idle" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Idle animation clip")
+            require(any("walk" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Walk animation clip")
 
 print("PASS: Unity project metadata, UMA/Jaguar configuration, pedestrian navigation, street furniture and offline GLB assets.")
 for category in expected:
