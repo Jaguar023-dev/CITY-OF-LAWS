@@ -74,7 +74,7 @@ func _spawn_ambient_population() -> void:
         {"name":"Michael","job":"Security guard","home":Vector3(45.0,0.0,27.0),"work":Vector3(27.0,0.0,22.5),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.24,0.13,0.08),"clothes":Color(0.10,0.15,0.20)}
     ]
     for data in population:
-        var citizen := Node3D.new()
+        var citizen := CharacterBody3D.new()
         citizen.set_script(citizen_script)
         citizen.set("citizen_name", data.name)
         citizen.set("occupation", data.job)
