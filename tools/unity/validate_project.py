@@ -51,6 +51,10 @@ require("Assets/GameAssets/People/business-man.glb" not in scene_builder_code, "
 require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
 require("Mwangaza City Police Station" in scene_builder_code and "Mwangaza Bus Terminal Shelter" in scene_builder_code, "Mwangaza civic building assets are not placed in the scene")
 require("CreateVegetation" in scene_builder_code and "PlaceTree" in scene_builder_code, "Mwangaza imported vegetation and LOD placement missing")
+pause_script = ROOT / "UnityProject/Assets/Scripts/MwangazaPauseMenu.cs"
+require(pause_script.exists(), "Android pause menu script missing")
+pause_code = pause_script.read_text(encoding="utf-8")
+require("SAVE & RESUME" in pause_code and "Time.timeScale" in pause_code and "MwangazaPauseMenu" in scene_builder_code, "pause and local save controls are not wired into the player")
 debug_build_script = ROOT / "UnityProject/Assets/Editor/MwangazaAndroidDebugBuild.cs"
 require(debug_build_script.exists(), "automated Android debug build entry point missing")
 debug_build_code = debug_build_script.read_text(encoding="utf-8")
