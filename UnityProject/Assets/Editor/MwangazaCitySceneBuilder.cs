@@ -79,12 +79,12 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[8], "Mwangaza Apartments", new Vector3(78f, 0f, -58f), 21f);
         PlaceBuilding(required[9], "Mwangaza Grand Hotel", new Vector3(0f, 0f, 112f), 25f);
         PlaceBuilding(required[10], "Mwangaza Regional Airport Terminal", new Vector3(145f, 0f, 145f), 18f);
-        PlaceBuilding(required[17], "Mwangaza High Court", new Vector3(0f, 0f, -155f), 18f);
-        PlaceBuilding(required[18], "Mwangaza National Bank", new Vector3(-82f, 0f, -112f), 12f);
-        PlaceBuilding(required[19], "Mwangaza Central Supermarket", new Vector3(82f, 0f, -112f), 10f);
-        PlaceBuilding(required[20], "Mwangaza Fuel Station", new Vector3(0f, 0f, -178f), 7f);
-        PlaceBuilding(required[21], "Mwangaza Public Library", new Vector3(-82f, 0f, -165f), 15f);
-        PlaceBuilding(required[22], "Mwangaza City Hall", new Vector3(82f, 0f, -165f), 18f);
+        PlaceBuilding(required[17], "Mwangaza High Court", new Vector3(0f, 0f, -145f), 18f);
+        PlaceBuilding(required[18], "Mwangaza National Bank", new Vector3(-82f, 0f, -145f), 12f);
+        PlaceBuilding(required[19], "Mwangaza Central Supermarket", new Vector3(82f, 0f, -145f), 10f);
+        PlaceBuilding(required[20], "Mwangaza Fuel Station", new Vector3(0f, 0f, -80f), 7f);
+        PlaceBuilding(required[21], "Mwangaza Public Library", new Vector3(-82f, 0f, -80f), 15f);
+        PlaceBuilding(required[22], "Mwangaza City Hall", new Vector3(82f, 0f, -80f), 18f);
         PlaceInteriorPreview(required[23], "Mwangaza Police Station Interior Preview", new Vector3(-42f, 0f, -48f), 4.8f);
         PlaceInteriorPreview(required[24], "Mwangaza Courtroom Interior Preview", new Vector3(38f, 0f, -153f), 5.0f);
         CreateServiceParkingAreas();
@@ -483,6 +483,7 @@ public static class MwangazaCitySceneBuilder
         CreateBlock("West Avenue Asphalt", new Vector3(-60f, -0.03f, 8f), new Vector3(10f, 0.08f, 300f), asphalt);
         CreateBlock("East Avenue Asphalt", new Vector3(60f, -0.03f, 8f), new Vector3(10f, 0.08f, 300f), asphalt);
         CreateBlock("South Connector Asphalt", new Vector3(0f, -0.03f, -112f), new Vector3(300f, 0.09f, 10f), asphalt);
+        CreateBlock("Eastern Airport Link Avenue", new Vector3(100f, -0.03f, -32f), new Vector3(9f, 0.09f, 300f), asphalt);
 
         CreateBlock("West Sidewalk", new Vector3(-7.8f, 0.02f, 8f), new Vector3(3.2f, 0.18f, 300f), concrete);
         CreateBlock("East Sidewalk", new Vector3(7.8f, 0.02f, 8f), new Vector3(3.2f, 0.18f, 300f), concrete);
@@ -669,6 +670,7 @@ public static class MwangazaCitySceneBuilder
         CreateBlock("Mwangaza Regional Airport Runway", new Vector3(110f, -0.025f, 80f), new Vector3(190f, 0.12f, 34f), runwayMaterial);
         CreateBlock("Airport Aircraft Apron", new Vector3(110f, 0.015f, 111f), new Vector3(82f, 0.12f, 34f), apronMaterial);
         CreateBlock("Airport Access Road", new Vector3(80f, -0.02f, 111f), new Vector3(120f, 0.09f, 9f), runwayMaterial);
+        CreateBlock("Airport Terminal Access Drive", new Vector3(145f, -0.02f, 128f), new Vector3(9f, 0.09f, 38f), runwayMaterial);
         var runwayMarking = MakeMaterial("Airport Runway Markings", Color.white);
         for (int x = 25; x < 205; x += 14)
             CreateBlock("Runway Centre Dash", new Vector3(x, 0.055f, 80f), new Vector3(7f, 0.025f, 0.42f), runwayMarking);
