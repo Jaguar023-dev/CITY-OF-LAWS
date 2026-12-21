@@ -48,14 +48,19 @@ func _spawn_traffic() -> void:
         vehicle.set("vehicle_kind", kind)
         # Vehicles follow a four-sided street circuit, turning at real intersections
         # instead of travelling endlessly through the same buildings.
-        var route: Array[Vector3] = [
+        var clockwise_route: Array[Vector3] = [
             Vector3(-52.0, 0.0, -52.0),
             Vector3(52.0, 0.0, -52.0),
             Vector3(52.0, 0.0, 52.0),
             Vector3(-52.0, 0.0, 52.0)
         ]
-        if index % 2 == 1:
-            route.reverse()
+        var counterclockwise_route: Array[Vector3] = [
+            Vector3(-56.0, 0.0, -56.0),
+            Vector3(-56.0, 0.0, 56.0),
+            Vector3(56.0, 0.0, 56.0),
+            Vector3(56.0, 0.0, -56.0)
+        ]
+        var route: Array[Vector3] = clockwise_route if index % 2 == 0 else counterclockwise_route
         var segment := index % route.size()
         var spacing_slot := int(index / route.size())
         var fraction := float(spacing_slot) / 6.0
