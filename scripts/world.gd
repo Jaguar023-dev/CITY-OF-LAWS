@@ -146,6 +146,7 @@ func _build_sunrise_guest_house() -> void:
     var entrance := _make_door("GuestHouseEntrance", Vector3(63.0, 1.1, 56.9), Vector3(1.8, 2.2, 0.25))
     entrance.set("destination", Vector3(240.0, 1.0, -1.0))
     entrance.set("arrival_message", "Welcome to Sunrise Guest House. Your temporary room is ready. Use the exit door to return to Market Street.")
+    entrance.set("mission_objective", "You have found temporary accommodation. Explore Mwangaza City and look for your first job.")
     add_child(entrance)
 
     _build_guest_house_interior()
@@ -173,6 +174,7 @@ func _build_guest_house_interior() -> void:
     var exit_door := _make_door("GuestHouseExit", Vector3(240.0, 1.1, -5.65), Vector3(1.8, 2.2, 0.25))
     exit_door.set("destination", Vector3(63.0, 1.0, 60.0))
     exit_door.set("arrival_message", "You step back outside onto Market Street.")
+    exit_door.set("mission_objective", "Explore Mwangaza City and look for your first job.")
     add_child(exit_door)
 
 func _make_door(door_name: String, door_position: Vector3, dimensions: Vector3) -> StaticBody3D:
