@@ -157,12 +157,12 @@ func _add_facade_panel(parent: Node3D, panel_position: Vector3, panel_size: Vect
 func _build_street_furniture() -> void:
     for index in range(-3, 4):
         for offset in [-1, 1]:
-            var lamp_x := index * BLOCK_SPACING + offset * 6.0
+            var lamp_x: float = index * BLOCK_SPACING + offset * 6.0
             var lamp_z := -62.0
             _build_street_lamp(Vector3(lamp_x, 0.0, lamp_z))
             _build_street_lamp(Vector3(lamp_x, 0.0, 62.0))
         for offset in [-1, 1]:
-            var tree_x := index * BLOCK_SPACING + offset * 6.5
+            var tree_x: float = index * BLOCK_SPACING + offset * 6.5
             _build_tree(Vector3(tree_x, 0.0, -66.0))
             _build_tree(Vector3(tree_x, 0.0, 66.0))
 
