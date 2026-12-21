@@ -31,6 +31,19 @@ func _ready() -> void:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _build_jaguar_character() -> void:
+    # Prefer the authored Blender character when it has been generated and imported.
+    var glb_path := "res://assets/characters/jaguar.glb"
+    if ResourceLoader.exists(glb_path):
+        var character_scene: PackedScene = load(glb_path)
+        if character_scene != null:
+            character_root = Node3D.new()
+            character_root.name = "JaguarCharacter"
+            character_root.position.y = -0.9
+            add_child(character_root)
+            var authored_model := character_scene.instantiate()
+            authored_model.name = "JaguarRealisticModel"
+            character_root.add_child(authored_model)
+            return
     var old_visual := get_node_or_null("Visual")
     if old_visual is MeshInstance3D:
         old_visual.visible = false
@@ -211,6 +224,9 @@ func _physics_process(delta: float) -> void:
         _try_interact()
 
 func _animate_character(delta: float, moving: bool) -> void:
+    # The Blender-authored GLB is currently a static high-detail model; its rigged animation is a later pass.
+    if left_leg == null or right_leg == null or left_arm == null or right_arm == null:
+        return
     if moving:
         var pace := 11.0 if Input.is_action_pressed("sprint") else 8.0
         walk_clock += delta * pace
