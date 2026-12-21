@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Lightweight follow camera. A right-side touch drag rotates the view on Android;
 /// right mouse drag provides the same control in the Editor.
+/// Uses the new Input System.
 /// </summary>
 public sealed class ThirdPersonFollowCamera : MonoBehaviour
 {
@@ -13,7 +15,7 @@ public sealed class ThirdPersonFollowCamera : MonoBehaviour
     [SerializeField] private float minPitch = -12f;
     [SerializeField] private float maxPitch = 55f;
     [SerializeField] private float touchSensitivity = 0.16f;
-    [SerializeField] private float mouseSensitivity = 3.2f;
+    [SerializeField] private float mouseSensitivity = 0.08f;
     [SerializeField] private float followSharpness = 14f;
     [SerializeField] private LayerMask collisionMask = ~0;
 
@@ -52,34 +54,37 @@ public sealed class ThirdPersonFollowCamera : MonoBehaviour
 
     private void ReadLookInput()
     {
-        if (Input.touchCount == 0)
+        var touchscreen = Touchscreen.current;
+        if (touchscreen != null)
         {
-            lookFingerId = -1;
-            if (Input.GetMouseButton(1))
+            foreach (var touch in touchscreen.touches)
             {
-                yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
-                pitch -= Input.GetAxis("Mouse Y") * mouseSensitivity;
+                int id = touch.touchId.ReadValue();
+                Vector2 position = touch.position.ReadValue();
+
+                if (touch.press.wasPressedThisFrame && lookFingerId == -1 && position.x > Screen.width * 0.52f)
+                    lookFingerId = id;
+
+                if (id != lookFingerId)
+                    continue;
+
+                if (touch.press.wasReleasedThisFrame || !touch.press.isPressed)
+                {
+                    lookFingerId = -1;
+                    continue;
+                }
+
+                Vector2 delta = touch.delta.ReadValue();
+                yaw += delta.x * touchSensitivity;
+                pitch -= delta.y * touchSensitivity;
             }
-            return;
         }
 
-        for (int i = 0; i < Input.touchCount; i++)
+        if (lookFingerId == -1 && Mouse.current != null && Mouse.current.rightButton.isPressed)
         {
-            Touch touch = Input.GetTouch(i);
-            if (touch.phase == TouchPhase.Began && lookFingerId == -1 && touch.position.x > Screen.width * 0.52f)
-                lookFingerId = touch.fingerId;
-
-            if (touch.fingerId != lookFingerId)
-                continue;
-
-            if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
-            {
-                lookFingerId = -1;
-                continue;
-            }
-
-            yaw += touch.deltaPosition.x * touchSensitivity;
-            pitch -= touch.deltaPosition.y * touchSensitivity;
+            Vector2 delta = Mouse.current.delta.ReadValue();
+            yaw += delta.x * mouseSensitivity;
+            pitch -= delta.y * mouseSensitivity;
         }
     }
 }
