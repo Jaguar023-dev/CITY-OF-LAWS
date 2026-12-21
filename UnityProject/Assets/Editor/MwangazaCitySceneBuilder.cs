@@ -46,7 +46,9 @@ public static class MwangazaCitySceneBuilder
             "Assets/GameAssets/Buildings/public-library-building.glb",
             "Assets/GameAssets/Buildings/city-hall-building.glb",
             "Assets/GameAssets/Interiors/police-station-interior.glb",
-            "Assets/GameAssets/Interiors/courtroom-interior.glb"
+            "Assets/GameAssets/Interiors/courtroom-interior.glb",
+            "Assets/GameAssets/Interiors/hospital-room-interior.glb",
+            "Assets/GameAssets/Interiors/doctor-consultation-room.glb"
         };
 
         foreach (string path in required)
@@ -87,6 +89,8 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[22], "Mwangaza City Hall", new Vector3(82f, 0f, -80f), 18f);
         PlaceInteriorPreview(required[23], "Mwangaza Police Station Interior Preview", new Vector3(-42f, 0f, -48f), 4.8f);
         PlaceInteriorPreview(required[24], "Mwangaza Courtroom Interior Preview", new Vector3(38f, 0f, -153f), 5.0f);
+        PlaceInteriorPreview(required[25], "Mwangaza Hospital Ward Interior Preview", new Vector3(-125f, 0f, 65f), 4.5f);
+        PlaceInteriorPreview(required[26], "Mwangaza Doctor Consultation Interior Preview", new Vector3(-125f, 0f, 86f), 4.5f);
         CreateInteriorPortals();
         CreateServiceParkingAreas();
         CreateTrafficFleet(required[11]);
@@ -598,6 +602,12 @@ public static class MwangazaCitySceneBuilder
         CreatePortalPair("High Court", new Vector3(0f, 0f, -134f),
             new Vector3(38f, 0f, -151f), new Vector3(38f, 0f, -160f),
             new Vector3(0f, 0f, -130f));
+        CreatePortalPair("Hospital Ward", new Vector3(-78f, 0f, 55f),
+            new Vector3(-125f, 0f, 64f), new Vector3(-125f, 0f, 72f),
+            new Vector3(-78f, 0f, 52f));
+        CreatePortalPair("Hospital Consultation", new Vector3(-68f, 0f, 55f),
+            new Vector3(-125f, 0f, 85f), new Vector3(-125f, 0f, 93f),
+            new Vector3(-68f, 0f, 52f));
     }
 
     private static void CreatePortalPair(string label, Vector3 entryPosition,
