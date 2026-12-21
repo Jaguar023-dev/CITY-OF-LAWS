@@ -70,7 +70,7 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[7], "Mwangaza National School", new Vector3(-78f, 0f, -58f), 15f);
         PlaceBuilding(required[8], "Mwangaza Apartments", new Vector3(78f, 0f, -58f), 21f);
         PlaceBuilding(required[9], "Mwangaza Grand Hotel", new Vector3(0f, 0f, 112f), 25f);
-        PlaceBuilding(required[10], "Mwangaza Regional Airport Terminal", new Vector3(145f, 0f, 112f), 18f);
+        PlaceBuilding(required[10], "Mwangaza Regional Airport Terminal", new Vector3(145f, 0f, 145f), 18f);
         PlaceVehicle(required[11], new Vector3(0f, 0f, -11f));
         CreateAirportAndAircraft(required[12], required[13]);
         CreateVegetation(required[6], required[7]);
