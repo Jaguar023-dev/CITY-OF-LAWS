@@ -56,9 +56,19 @@ jobs:
           # Realistic CC0 four-storey building with embedded PBR textures.
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/45dece1a5ddba598c2d931ff6c5715c9efe5457bd4642381aed5af4e02e15aed --output assets/external/buildings/realistic-city-building.glb
           test -s assets/external/buildings/realistic-city-building.glb
+          # Additional realistic CC0 city architecture: hospital, towers, apartments and retail.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/7145cfefcea5448e0b982084d66776ac8f4704b14d091b013fff5e789a679ba0 --output assets/external/buildings/hospital-building.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/3813934feb63127fbfd85f8a1fa064a7411cea0307b5ded2b934db55f7f2dc6f --output assets/external/buildings/modern-office-skyscraper.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/7fb990653cda8d88b941cb30e03141b28e8fd1c90cceb10ab01399bfac90972a --output assets/external/buildings/apartment-tower-block.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/d9712181ce0393b9fbb1b053ff1454062381751a0e5db03a9e0fae8242ad7fad --output assets/external/buildings/small-apartment-building.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/98be8e5dbb7f27c0bd4a03982d93c1a660a00a6c6c6f500614614b17ffa1fa31 --output assets/external/buildings/corner-grocery-store.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/0fe1779dd8df90abec4b2b977eedac1b5ead7e1f534f1a907913e7fe9bd14bf9 --output assets/external/buildings/supermarket-building.glb
+          for asset in hospital-building modern-office-skyscraper apartment-tower-block small-apartment-building corner-grocery-store supermarket-building; do test -s "assets/external/buildings/$asset.glb"; done
           # CC0 detailed road sedan; keep Vinish fleet models for specialist vehicle types.
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922 --output assets/external/vehicles/realistic-modern-car.glb
           test -s assets/external/vehicles/realistic-modern-car.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/b65107200927a811595bf86225253f0f275e5a9785fd2e160149ffbe92ee2206 --output assets/external/vehicles/realistic-fastback-sedan.glb
+          test -s assets/external/vehicles/realistic-fastback-sedan.glb
           curl --fail --location --retry 3 --retry-delay 2 https://models.vinish.dev/low-poly-cars/low-poly-cars.zip --output "$RUNNER_TEMP/vinish-vehicles.zip"
           mkdir -p "$RUNNER_TEMP/vinish-vehicles"
           unzip -q "$RUNNER_TEMP/vinish-vehicles.zip" -d "$RUNNER_TEMP/vinish-vehicles"
