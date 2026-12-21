@@ -24,9 +24,11 @@ if not os.path.isdir(os.path.join(mpfb_src, "mpfb")):
     raise RuntimeError("MPFB2 source package not found: " + mpfb_src)
 
 sys.path.insert(0, extension_root)
-mpfb = importlib.import_module("bl_ext.user_default.mpfb")
-mpfb.register()
 package = "bl_ext.user_default.mpfb"
+# Let Blender create and register the add-on preferences before MPFB initialises.
+if package not in bpy.context.preferences.addons:
+    bpy.ops.preferences.addon_enable(module=package)
+mpfb = importlib.import_module(package)
 
 HumanService = importlib.import_module(package + ".services.humanservice").HumanService
 AssetService = importlib.import_module(package + ".services.assetservice").AssetService
