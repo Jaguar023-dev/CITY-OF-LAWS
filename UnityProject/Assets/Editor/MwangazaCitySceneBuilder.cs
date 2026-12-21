@@ -610,9 +610,9 @@ public static class MwangazaCitySceneBuilder
         {
             new Vector3(-78f, -0.015f, 42f),
             new Vector3(78f, -0.015f, 42f),
-            new Vector3(-82f, -0.015f, -88f),
-            new Vector3(82f, -0.015f, -88f),
-            new Vector3(0f, -0.015f, -166f)
+            new Vector3(-82f, -0.015f, -130f),
+            new Vector3(82f, -0.015f, -130f),
+            new Vector3(0f, -0.015f, -65f)
         };
         foreach (Vector3 centre in centres)
         {
