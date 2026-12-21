@@ -183,7 +183,6 @@ public static class MwangazaCitySceneBuilder
 
         controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
         var stateMachine = controller.layers[0].stateMachine;
-        stateMachine.states = new ChildAnimatorState[0];
         var idleState = stateMachine.AddState("Idle");
         idleState.motion = idle;
         var walkState = stateMachine.AddState("Walk");
