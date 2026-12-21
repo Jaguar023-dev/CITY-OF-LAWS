@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: godot-validation-${{ github.ref }}
@@ -18,12 +18,25 @@ concurrency:
 
 jobs:
   validate:
-    name: Import and launch CITY OF LAWS
+    name: Build Jaguar asset and validate CITY OF LAWS
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out project
         uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+
+      - name: Generate Jaguar GLB character
+        run: |
+          set -euxo pipefail
+          mkdir -p assets/characters
+          blender --background --python tools/blender/build_jaguar.py -- --output assets/characters/jaguar.glb
+          test -s assets/characters/jaguar.glb
+          ls -lh assets/characters/jaguar.glb
 
       - name: Install Godot 4.3
         shell: bash
@@ -37,7 +50,6 @@ jobs:
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64" >> "$GITHUB_ENV"
 
       - name: Import resources and parse project
-        shell: bash
         run: |
           set -euxo pipefail
           "$GODOT_BIN" --headless --editor --path . --quit 2>&1 | tee /tmp/godot-import.log
@@ -46,10 +58,23 @@ jobs:
           fi
 
       - name: Launch main scene
-        shell: bash
         run: |
           set -euxo pipefail
           "$GODOT_BIN" --headless --path . --quit-after 120 2>&1 | tee /tmp/godot-launch.log
           if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/godot-launch.log; then
             exit 1
+          fi
+
+      - name: Commit generated Jaguar model
+        if: github.event_name == 'push' && github.ref == 'refs/heads/Repo'
+        run: |
+          set -euxo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/jaguar.glb
+          if git diff --cached --quiet; then
+            echo "Jaguar model is already current."
+          else
+            git commit -m "Add generated Jaguar 3D character model"
+            git push
           fi
