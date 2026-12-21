@@ -64,8 +64,8 @@ jobs:
           declare -A models=(
             [businessman-rigged]="https://grab3d.com/dl/businessman-rigged/businessman-rigged.glb"
             [business-woman-rigged]="https://grab3d.com/dl/business-woman-rigged/business-woman-rigged.glb"
-            [casual-man-rigged]="https://grab3d.com/dl/casual-man-rigged/casual-man-rigged.glb"
-            [casual-woman-rigged]="https://grab3d.com/dl/casual-woman-rigged/casual-woman-rigged.glb"
+            [casual-man-rigged]="https://grab3d.com/dl/man-rigged/man-rigged.glb"
+            [casual-woman-rigged]="https://grab3d.com/dl/woman-rigged/woman-rigged.glb"
             [doctor-rigged]="https://grab3d.com/dl/doctor-rigged/doctor-rigged.glb"
             [construction-worker-rigged]="https://grab3d.com/dl/construction-worker-rigged/construction-worker-rigged.glb"
             [police-officer-rigged]="https://grab3d.com/dl/police-officer-rigged/police-officer-rigged.glb"
@@ -74,6 +74,7 @@ jobs:
           for name in "${!models[@]}"; do
             file="assets/external/grab3d-people/$name.glb"
             if [ ! -s "$file" ]; then
+              echo "Downloading $name from ${models[$name]}"
               curl --fail --location --retry 3 --retry-delay 2 "${models[$name]}" --output "$file"
             fi
           done
