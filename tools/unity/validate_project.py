@@ -58,7 +58,7 @@ require("Mathf.Repeat" in traffic_code and "Time.deltaTime" in traffic_code, "of
 require("CreateMinimap" in scene_builder_code and "RenderTexture" in MINIMAP.read_text(encoding="utf-8"), "Mwangaza offline minimap is missing")
 mission_code = MISSION.read_text(encoding="utf-8")
 mission_trigger_code = MISSION_TRIGGER.read_text(encoding="utf-8")
-require("Find the Mwangaza Guest House" in mission_code and "CompleteGuestHouseObjective" in mission_code, "first offline guest-house objective missing")
+require("OBJECTIVE: Find Mwangaza Guest House" in mission_code and "CompleteGuestHouseObjective" in mission_code, "first offline guest-house objective missing")
 require("new Vector3(19f, 0f, -29f)" in scene_builder_code, "Jaguar must start beside the Mwangaza bus terminal")
 require("MwangazaWaypointBeacon" in scene_builder_code and "SetVisible(false)" in mission_code, "visible guest-house waypoint beacon and completion cleanup missing")
 require("You have just arrived in Mwangaza City" in mission_code, "first-mission story introduction missing")
