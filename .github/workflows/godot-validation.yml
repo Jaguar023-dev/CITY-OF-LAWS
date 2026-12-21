@@ -73,6 +73,9 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://codeload.github.com/makehumancommunity/mpfb2/zip/refs/heads/master --output "$RUNNER_TEMP/mpfb2.zip"
           unzip -q "$RUNNER_TEMP/mpfb2.zip" -d third_party
           test -d third_party/mpfb2-master/src/mpfb
+          # Install MPFB2 in Blender's user extension repository, not as a loose add-on.
+          mkdir -p "$HOME/.config/blender/4.2/extensions/user_default"
+          cp -a third_party/mpfb2-master/src/mpfb "$HOME/.config/blender/4.2/extensions/user_default/mpfb"
           curl --fail --location --retry 3 --retry-delay 2 https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip --output build/makehuman_system_assets_cc0.zip
           test -s build/makehuman_system_assets_cc0.zip
           blender --background --python tools/blender/build_mpfb_jaguar.py -- --output assets/characters/jaguar-mpfb.glb --mpfb-src third_party/mpfb2-master/src --asset-pack build/makehuman_system_assets_cc0.zip
