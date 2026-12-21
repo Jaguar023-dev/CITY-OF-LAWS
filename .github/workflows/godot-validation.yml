@@ -33,7 +33,7 @@ jobs:
       - name: Download free third-party city assets
         run: |
           set -euxo pipefail
-          mkdir -p assets/external/people assets/external/buildings
+          mkdir -p assets/external/people assets/external/buildings assets/external/vehicles
           curl --fail --location --retry 3 --retry-delay 2 https://models.vinish.dev/people/people.zip --output "$RUNNER_TEMP/vinish-people.zip"
           mkdir -p "$RUNNER_TEMP/vinish-people"
           unzip -q "$RUNNER_TEMP/vinish-people.zip" -d "$RUNNER_TEMP/vinish-people"
@@ -43,8 +43,15 @@ jobs:
           test "$character_count" -ge 8
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/e01d7a71c3c62bb2fc18bff17a46f7d195cec2bf17cc15c91a57b6727862d0e8 --output assets/external/buildings/1-kanal-house.glb
           test -s assets/external/buildings/1-kanal-house.glb
-          echo "Imported $character_count rigged character models and one CC0 residential building."
-          ls -lh assets/external/people/*.glb assets/external/buildings/*.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://models.vinish.dev/low-poly-cars/low-poly-cars.zip --output "$RUNNER_TEMP/vinish-vehicles.zip"
+          mkdir -p "$RUNNER_TEMP/vinish-vehicles"
+          unzip -q "$RUNNER_TEMP/vinish-vehicles.zip" -d "$RUNNER_TEMP/vinish-vehicles"
+          find "$RUNNER_TEMP/vinish-vehicles" -type f -iname '*.glb' -exec cp -f {} assets/external/vehicles/ \;
+          find "$RUNNER_TEMP/vinish-vehicles" -type f -iname 'CREDITS.txt' -exec cp -f {} assets/external/vehicles/CREDITS.txt \;
+          vehicle_count=$(find assets/external/vehicles -maxdepth 1 -type f -iname '*.glb' | wc -l)
+          test "$vehicle_count" -ge 12
+          echo "Imported $character_count rigged characters, one CC0 residential building and $vehicle_count CC BY 4.0 vehicles."
+          ls -lh assets/external/people/*.glb assets/external/buildings/*.glb assets/external/vehicles/*.glb
 
       - name: Generate Jaguar GLB character
         run: |
@@ -149,7 +156,7 @@ jobs:
           set -euxo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/jaguar.glb assets/external/people assets/external/buildings
+          git add assets/characters/jaguar.glb assets/external/people assets/external/buildings assets/external/vehicles
           if git diff --cached --quiet; then
             echo "Jaguar model is already current."
           else
