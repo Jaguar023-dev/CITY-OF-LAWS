@@ -247,23 +247,16 @@ func _build_city_blocks() -> void:
                 if curated_scene != null:
                     _place_external_building(curated_scene, curated_name, plot_position, curated_height)
                     continue
-                # CC0 four-storey urban building with embedded PBR textures.
-                if external_realistic_building_scene != null and rng.randf() < 0.62:
-                    var realistic_building := external_realistic_building_scene.instantiate() as Node3D
-                    if realistic_building != null:
-                        realistic_building.name = "CC0RealisticUrbanBuilding"
-                        realistic_building.position = plot_position
-                        realistic_building.scale = Vector3.ONE * 7.0
-                        add_child(realistic_building)
-                        var realistic_collision := StaticBody3D.new()
-                        realistic_collision.position = plot_position + Vector3(0.0, 6.58, 0.0)
-                        var realistic_shape := CollisionShape3D.new()
-                        var realistic_box := BoxShape3D.new()
-                        realistic_box.size = Vector3(9.2, 13.2, 8.2)
-                        realistic_shape.shape = realistic_box
-                        realistic_collision.add_child(realistic_shape)
-                        add_child(realistic_collision)
-                        continue
+                # Populate most remaining plots with varied textured CC0 architecture.
+                var architecture_choices: Array[PackedScene] = []
+                for candidate in [external_office_scene, external_commercial_scene, external_realistic_building_scene, external_apartment_tower_scene, external_small_apartment_scene, external_grocery_scene, external_supermarket_scene]:
+                    if candidate != null:
+                        architecture_choices.append(candidate)
+                if not architecture_choices.is_empty() and rng.randf() < 0.90:
+                    var selected_architecture := architecture_choices[rng.randi_range(0, architecture_choices.size() - 1)]
+                    var selected_height := rng.randf_range(8.0, 13.0)
+                    _place_external_building(selected_architecture, "Mwangaza Mixed-Use Building", plot_position, selected_height)
+                    continue
                 # Use a licensed, textured residential GLB for selected street-facing houses.
                 # Keep the existing authored facade kit as a safe fallback for all other plots.
                 if external_house_scene != null and n == 0 and rng.randf() < 0.35:
@@ -345,7 +338,7 @@ func _place_external_building(scene: PackedScene, label: String, plot_position: 
         push_warning("Architecture model has no measurable mesh bounds: " + label)
         model_root.queue_free()
         return
-    var factor := target_height / bounds.size.y
+    var factor := minf(target_height / bounds.size.y, 9.5 / maxf(bounds.size.x, bounds.size.z))
     model_root.scale = Vector3.ONE * factor
     model_root.position = plot_position + Vector3(0.0, -bounds.position.y * factor, 0.0)
     add_child(model_root)
