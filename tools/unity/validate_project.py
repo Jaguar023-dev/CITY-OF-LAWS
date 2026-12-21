@@ -55,6 +55,7 @@ require("man-base-character-rigged.glb" in scene_builder_code, "ready-made rigge
 require("Assets/GameAssets/Characters/man-base-character-rigged.glb" in scene_builder_code, "ready-made Jaguar must be staged in the Characters folder")
 require("ConfigureJaguarAnimation" in scene_builder_code and "idleState.motion = idle != null ? idle : walk" in scene_builder_code and "runState.motion = run" in scene_builder_code, "ready-made Jaguar Idle/Walk/Run locomotion setup missing")
 require("GetPedestrianAssetPaths()" in scene_builder_code and "Mwangaza NPC assets not ready" in scene_builder_code, "all eight ready-made NPCs must pass scene preflight; no silent omissions")
+require("Mwangaza NPC animation missing" in scene_builder_code and "GetComponentInChildren<Animator>(true)" in scene_builder_code, "every NPC must have an imported Animator and Walk clip before scene generation")
 require("idleState.motion = idle != null ? idle : walk" in scene_builder_code and "if (idle == null) idleState.speed = 0f" in scene_builder_code, "NPCs and Jaguar need a safe static idle pose when source GLBs omit Idle clips")
 require("DynamicCharacterAvatar" not in scene_builder_code and "JaguarUmaBootstrap" not in scene_builder_code, "ready-made Jaguar path must not depend on UMA runtime generation")
 traffic_code = TRAFFIC.read_text(encoding="utf-8")
