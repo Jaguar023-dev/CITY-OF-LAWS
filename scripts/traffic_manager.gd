@@ -28,10 +28,23 @@ func _spawn_traffic() -> void:
         vehicle.set("cruise_speed", rng.randf_range(6.5, 13.5))
         vehicle.set("paint", palette[index % palette.size()])
         var kind := "Sedan"
-        if index % 7 == 0:
-            kind = "Taxi"
-        elif index % 9 == 0:
-            kind = "Van"
+        match index % 12:
+            0, 7:
+                kind = "Taxi"
+            1:
+                kind = "Police"
+            2, 8:
+                kind = "Hatchback"
+            3:
+                kind = "SUV"
+            4:
+                kind = "Pickup"
+            5, 10:
+                kind = "Van"
+            6:
+                kind = "Truck"
+            9, 11:
+                kind = "Bus"
         vehicle.set("vehicle_kind", kind)
         var lane := 2.0 if direction > 0.0 else -2.0
         var route_index := int(index / 4) - 2
