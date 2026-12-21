@@ -8,10 +8,11 @@ A proprietary, fully offline, single-player 3D open-world Android game set in th
 
 - Godot 4 project using the Compatibility renderer for broad desktop and mobile device support.
 - Jaguar third-person controller with a detailed procedural character, facial features, clothing, backpack, articulated limbs and a basic walk cycle, alongside walking, sprinting, jumping, camera look and interaction.
-- Procedurally assembled greybox streets and city blocks for the first Mwangaza City test area.
+- Procedural Mwangaza City streets with lane markings, pavements, detailed windowed facades, shopfronts, rooftop details, trees and street lamps.
 - Named landmarks: Mwangaza Central, City Police Station and Bus Terminal.
 - Bus-terminal information kiosk with a first-time interaction.
-- First mission framework: **A Place to Sleep**, with an objective tracker and dismissible dialogue panel.
+- First mission framework: **A Place to Sleep**, with an objective tracker, interactive dialogue and local save progression.
+- First enterable location: Sunrise Guest House, with a detailed furnished room, framed window opening, curtains, bed, wardrobe, desk, chair, lighting and entrance/exit transitions.
 - First named NPC, Daniel, with a detailed procedural uniform, face, clothing details, idle movement and a three-stage conversation.
 - On-screen touch buttons for movement, sprint, jump and interaction on touchscreen devices.
 - Local save data stored on the device through Godot's `user://` path.
