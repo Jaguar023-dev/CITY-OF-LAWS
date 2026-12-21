@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>Simple offline pause overlay for the first Android debug build.</summary>
 [DisallowMultipleComponent]
@@ -10,7 +11,7 @@ public sealed class MwangazaPauseMenu : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             SetPaused(!paused);
     }
 
