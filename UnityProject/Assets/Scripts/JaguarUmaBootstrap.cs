@@ -50,13 +50,24 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
                 return;
             }
 
-            var skin = new OverlayColorData(1)
+            // UMA 3 Human Male 3.0 skin uses six shared-color channels.
+            var skin = new OverlayColorData(6) { name = skinSharedColor };
+            for (int channel = 0; channel < skin.channelCount; channel++)
             {
-                name = skinSharedColor,
-                color = skinTint,
-                add = Color.black
-            };
+                skin.channelMask[channel] = skinTint;
+                skin.channelAdditiveMask[channel] = Color.black;
+            }
             avatar.SetRawColor(skinSharedColor, skin, false);
+
+            // The base race uses two Hair shared-color channels for scalp/facial hair.
+            var hair = new OverlayColorData(2) { name = "Hair" };
+            Color hairTint = new Color(0.035f, 0.018f, 0.012f, 1f);
+            for (int channel = 0; channel < hair.channelCount; channel++)
+            {
+                hair.channelMask[channel] = hairTint;
+                hair.channelAdditiveMask[channel] = Color.black;
+            }
+            avatar.SetRawColor("Hair", hair, false);
 
             EquipRecipe(avatar, "male_tshirt_white_Recipe");
             EquipRecipe(avatar, "male_sportpants_alt_black_Recipe");
