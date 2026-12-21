@@ -187,11 +187,11 @@ def create_weighted_leg(side, center_x):
     ring_count = 24
     segments = 24
     profile = [
-        (0.91, 0.085, 0.105), (0.84, 0.098, 0.116),
-        (0.72, 0.105, 0.119), (0.60, 0.096, 0.108),
-        (0.52, 0.088, 0.101), (0.47, 0.086, 0.098),
-        (0.40, 0.082, 0.094), (0.30, 0.076, 0.088),
-        (0.20, 0.069, 0.080), (0.14, 0.066, 0.076)
+        (0.91, 0.105, 0.122), (0.84, 0.118, 0.132),
+        (0.72, 0.128, 0.138), (0.60, 0.116, 0.124),
+        (0.52, 0.105, 0.115), (0.47, 0.102, 0.112),
+        (0.40, 0.096, 0.104), (0.30, 0.088, 0.096),
+        (0.20, 0.078, 0.087), (0.14, 0.075, 0.083)
     ]
     verts, faces = [], []
     for z, rx, ry in profile:
@@ -236,9 +236,9 @@ for side, x in (("L", -0.115), ("R", 0.115)):
     curve_line(f"{side} trouser seam", [(x+0.083,0.0,0.82),(x+0.083,-0.002,0.58),(x+0.072,0.0,0.25)], 0.003, shirt_dark)
 
 # Shirt and anatomically rounded upper body.
-uv("Pelvis under shirt", (0, 0.005, 0.91), (0.205, 0.13, 0.16), trousers)
-uv("Shirt torso", (0, 0.0, 1.19), (0.255, 0.145, 0.31), shirt, 40, 28)
-uv("Upper chest", (0, -0.015, 1.34), (0.265, 0.14, 0.16), shirt)
+uv("Pelvis under shirt", (0, 0.005, 0.91), (0.235, 0.15, 0.17), trousers)
+uv("Shirt torso", (0, 0.0, 1.19), (0.30, 0.16, 0.32), shirt, 40, 28)
+uv("Upper chest", (0, -0.015, 1.34), (0.32, 0.155, 0.17), shirt)
 uv("Neck", (0, 0.0, 1.51), (0.085, 0.082, 0.13), skin)
 # Shirt collar, placket, buttons and pockets
 uv("Collar left", (-0.065,-0.11,1.46), (0.07,0.025,0.045), shirt_dark)
@@ -299,14 +299,14 @@ def create_weighted_arm_segment(side, label, start, end, radii, mat, proximal_bo
     obj.modifiers.new("Smooth anatomical surface", 'SUBSURF').levels = 1
     return obj
 
-for side, x in (("L", -0.285), ("R", 0.285)):
+for side, x in (("L", -0.32), ("R", 0.32)):
     shoulder = (x, 0.0, 1.38)
     elbow = (x * 1.13, -0.005, 1.08)
     wrist = (x * 1.18, -0.035, 0.83)
-    uv(f"{side} shoulder", shoulder, (0.125, 0.13, 0.14), shirt)
-    create_weighted_arm_segment(side, "upper sleeve", shoulder, elbow, (0.105, 0.082), shirt,
+    uv(f"{side} shoulder", shoulder, (0.15, 0.145, 0.155), shirt)
+    create_weighted_arm_segment(side, "upper sleeve", shoulder, elbow, (0.13, 0.10), shirt,
                                 f"upper_arm.{side}", f"forearm.{side}")
-    create_weighted_arm_segment(side, "forearm", elbow, wrist, (0.078, 0.052), skin,
+    create_weighted_arm_segment(side, "forearm", elbow, wrist, (0.092, 0.065), skin,
                                 f"forearm.{side}", f"hand.{side}")
     uv(f"{side} palm", (x * 1.19, -0.06, 0.765), (0.065, 0.035, 0.075), skin)
     for i in range(4):
