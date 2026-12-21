@@ -19,9 +19,25 @@ var right_arm: Node3D
 var left_leg: Node3D
 var right_leg: Node3D
 var walk_clock: float = 0.0
+var coyote_time_left: float = 0.0
+var jump_buffer_left: float = 0.0
+
+@export var ground_acceleration: float = 24.0
+@export var air_acceleration: float = 8.0
+@export var ground_deceleration: float = 30.0
+@export var max_fall_speed: float = 38.0
+@export var coyote_time: float = 0.12
+@export var jump_buffer_time: float = 0.12
 
 func _ready() -> void:
     add_to_group("player")
+    # CharacterBody3D movement is resolved by the physics engine, not frame-position changes.
+    floor_snap_length = 0.28
+    floor_max_angle = deg_to_rad(48.0)
+    floor_stop_on_slope = true
+    floor_constant_speed = true
+    safe_margin = 0.04
+    max_slides = 6
     _build_jaguar_character()
     var saved := SaveManager.load_game()
     if not saved.is_empty():
@@ -248,24 +264,46 @@ func _look(delta: Vector2, sensitivity: float) -> void:
     camera_pivot.rotation.x = look_pitch
 
 func _physics_process(delta: float) -> void:
-    if not is_on_floor():
-        velocity.y -= gravity * delta
-    elif Input.is_action_just_pressed("jump"):
+    # Small jump buffer and coyote window make touch controls forgiving without
+    # allowing an airborne second jump.
+    if Input.is_action_just_pressed("jump"):
+        jump_buffer_left = jump_buffer_time
+    else:
+        jump_buffer_left = maxf(0.0, jump_buffer_left - delta)
+
+    if is_on_floor():
+        coyote_time_left = coyote_time
+    else:
+        coyote_time_left = maxf(0.0, coyote_time_left - delta)
+        velocity.y = maxf(velocity.y - gravity * delta, -max_fall_speed)
+
+    if jump_buffer_left > 0.0 and coyote_time_left > 0.0:
         velocity.y = jump_velocity
+        jump_buffer_left = 0.0
+        coyote_time_left = 0.0
 
     var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
     var direction := (transform.basis * Vector3(input_2d.x, 0.0, input_2d.y)).normalized()
     var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
+    var target_x := direction.x * speed
+    var target_z := direction.z * speed
+    var acceleration := ground_acceleration if is_on_floor() else air_acceleration
 
     if direction.length_squared() > 0.001:
-        velocity.x = direction.x * speed
-        velocity.z = direction.z * speed
+        velocity.x = move_toward(velocity.x, target_x, acceleration * delta)
+        velocity.z = move_toward(velocity.z, target_z, acceleration * delta)
     else:
-        velocity.x = move_toward(velocity.x, 0.0, walk_speed * 7.0 * delta)
-        velocity.z = move_toward(velocity.z, 0.0, walk_speed * 7.0 * delta)
+        var braking := ground_deceleration if is_on_floor() else air_acceleration * 0.5
+        velocity.x = move_toward(velocity.x, 0.0, braking * delta)
+        velocity.z = move_toward(velocity.z, 0.0, braking * delta)
 
     move_and_slide()
-    _animate_character(delta, input_2d.length() > 0.08 and is_on_floor())
+
+    # Remove tiny residual vertical velocity after landing to avoid floor jitter.
+    if is_on_floor() and velocity.y < 0.0:
+        velocity.y = 0.0
+
+    _animate_character(delta, Vector2(velocity.x, velocity.z).length() > 0.45 and is_on_floor())
 
     if Input.is_action_just_pressed("interact"):
         _try_interact()
