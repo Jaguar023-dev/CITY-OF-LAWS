@@ -5,6 +5,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.AI;
+using Unity.AI.Navigation;
 
 /// <summary>
 /// Builds a small asset-backed Mwangaza street for first Unity integration tests.
@@ -49,6 +51,7 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[1], "Mwangaza Commercial Centre", new Vector3(23f, 0f, 42f), 13f);
         PlaceBuilding(required[2], "Mwangaza Guest House", new Vector3(0f, 0f, 65f), 9f);
         PlaceVehicle(required[3], new Vector3(0f, 0f, -11f));
+        CreateStreetFurniture();
 
         var jaguar = new GameObject("Jaguar");
         jaguar.transform.position = new Vector3(0f, 0f, -3.5f);
@@ -78,6 +81,9 @@ public static class MwangazaCitySceneBuilder
         follow.target = cameraTarget;
         jaguar.GetComponent<MwangazaThirdPersonController>().SetCamera(cameraObject.transform);
 
+        CreatePedestrians();
+        BuildPedestrianNavigation();
+
         EditorBuildSettings.scenes = new[]
         {
             new EditorBuildSettingsScene(ScenePath, true)
@@ -88,7 +94,143 @@ public static class MwangazaCitySceneBuilder
         EditorSceneManager.SaveScene(scene, ScenePath);
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("Mwangaza prototype street created",
-            "The scene uses three imported building models, one detailed CC0 vehicle, and an UMA Jaguar actor. Install UMA 3 Content and build the Global Library before Play. Jaguar will report a clear failure if its rigged human mesh is not generated.", "OK");
+            "The scene uses three imported building models, a detailed CC0 vehicle, eight imported human pedestrian models, street lamps, traffic signals, a marked crossing and an UMA Jaguar actor. Install UMA 3 Content and build the Global Library before Play. Jaguar will report a clear failure if its rigged human mesh is not generated.", "OK");
+    }
+
+
+    private static void CreatePedestrians()
+    {
+        string[] people =
+        {
+            "Assets/GameAssets/People/business-man.glb",
+            "Assets/GameAssets/People/business-woman.glb",
+            "Assets/GameAssets/People/casual-man.glb",
+            "Assets/GameAssets/People/casual-woman.glb",
+            "Assets/GameAssets/People/construction-worker.glb",
+            "Assets/GameAssets/People/doctor.glb",
+            "Assets/GameAssets/People/runner-woman.glb",
+            "Assets/GameAssets/People/soldier.glb"
+        };
+        Vector3[] positions =
+        {
+            new Vector3(-8.7f, 0f, -16f), new Vector3(8.7f, 0f, -12f),
+            new Vector3(-8.7f, 0f, -3f), new Vector3(8.7f, 0f, 3f),
+            new Vector3(-8.7f, 0f, 12f), new Vector3(8.7f, 0f, 18f),
+            new Vector3(-8.7f, 0f, 30f), new Vector3(8.7f, 0f, 34f)
+        };
+
+        for (int i = 0; i < people.Length; i++)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(people[i]);
+            if (prefab == null)
+            {
+                Debug.LogError("Mwangaza pedestrian asset missing: " + people[i] +
+                    ". Run the offline asset staging script and wait for glTFast import.");
+                continue;
+            }
+
+            var instance = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
+            if (instance == null)
+                instance = Object.Instantiate(prefab);
+            instance.name = "Mwangaza Pedestrian " + (i + 1);
+            instance.transform.position = positions[i];
+            FitToHeight(instance, 1.72f);
+            var agent = instance.GetComponent<NavMeshAgent>();
+            if (agent == null)
+                agent = instance.AddComponent<NavMeshAgent>();
+            agent.radius = 0.28f;
+            agent.height = 1.72f;
+            agent.baseOffset = 0f;
+            instance.AddComponent<MwangazaNpcWander>();
+        }
+    }
+
+    private static void BuildPedestrianNavigation()
+    {
+        var navigation = new GameObject("Mwangaza Pedestrian Navigation");
+        var surface = navigation.AddComponent<NavMeshSurface>();
+        surface.collectObjects = CollectObjects.All;
+        surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+        surface.layerMask = 1 << 0; // Ground, roads and sidewalks only.
+        surface.BuildNavMesh();
+    }
+
+    private static void CreateStreetFurniture()
+    {
+        var lampMaterial = MakeMaterial("Street Lamp Metal", new Color(0.12f, 0.14f, 0.16f));
+        var lampHeadMaterial = MakeMaterial("Street Lamp Housing", new Color(0.78f, 0.72f, 0.48f));
+        for (int z = -24; z <= 48; z += 12)
+        {
+            CreateLamp(new Vector3(-9.2f, 0f, z), lampMaterial, lampHeadMaterial);
+            CreateLamp(new Vector3(9.2f, 0f, z + 6f), lampMaterial, lampHeadMaterial);
+        }
+
+        var lineMaterial = MakeMaterial("Crosswalk White", new Color(0.9f, 0.9f, 0.86f));
+        for (int i = -4; i <= 4; i++)
+            CreateBlock("Pedestrian Crossing Stripe", new Vector3(i * 1.0f, 0.035f, 13.5f),
+                new Vector3(0.62f, 0.025f, 3.8f), lineMaterial);
+
+        var poleMaterial = MakeMaterial("Traffic Signal Pole", new Color(0.10f, 0.12f, 0.13f));
+        var redMaterial = MakeMaterial("Traffic Signal Red", new Color(0.72f, 0.06f, 0.035f));
+        var amberMaterial = MakeMaterial("Traffic Signal Amber", new Color(0.9f, 0.48f, 0.04f));
+        var greenMaterial = MakeMaterial("Traffic Signal Green", new Color(0.08f, 0.55f, 0.18f));
+        CreateTrafficSignal(new Vector3(-6.0f, 0f, 13.5f), poleMaterial, redMaterial, amberMaterial, greenMaterial);
+        CreateTrafficSignal(new Vector3(6.0f, 0f, 22.5f), poleMaterial, redMaterial, amberMaterial, greenMaterial);
+    }
+
+    private static void CreateLamp(Vector3 position, Material metal, Material housing)
+    {
+        var pole = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        pole.name = "Street Lamp Pole";
+        pole.transform.position = position + Vector3.up * 3.0f;
+        pole.transform.localScale = new Vector3(0.09f, 3.0f, 0.09f);
+        pole.GetComponent<Renderer>().sharedMaterial = metal;
+
+        var arm = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        arm.name = "Street Lamp Arm";
+        arm.transform.position = position + new Vector3(0.48f, 5.85f, 0f);
+        arm.transform.localScale = new Vector3(0.95f, 0.07f, 0.07f);
+        arm.GetComponent<Renderer>().sharedMaterial = metal;
+
+        var head = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        head.name = "Street Lamp Head";
+        head.transform.position = position + new Vector3(0.92f, 5.78f, 0f);
+        head.transform.localScale = new Vector3(0.45f, 0.13f, 0.25f);
+        head.GetComponent<Renderer>().sharedMaterial = housing;
+    }
+
+    private static void CreateTrafficSignal(Vector3 position, Material pole, Material red, Material amber, Material green)
+    {
+        var post = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        post.name = "Traffic Signal Post";
+        post.transform.position = position + Vector3.up * 2.2f;
+        post.transform.localScale = new Vector3(0.08f, 2.2f, 0.08f);
+        post.GetComponent<Renderer>().sharedMaterial = pole;
+
+        var housing = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        housing.name = "Traffic Signal Housing";
+        housing.transform.position = position + new Vector3(0f, 4.25f, 0f);
+        housing.transform.localScale = new Vector3(0.42f, 1.15f, 0.28f);
+        housing.GetComponent<Renderer>().sharedMaterial = pole;
+        CreateSignalLens(position + new Vector3(0f, 4.62f, -0.16f), red);
+        CreateSignalLens(position + new Vector3(0f, 4.25f, -0.16f), amber);
+        CreateSignalLens(position + new Vector3(0f, 3.88f, -0.16f), green);
+    }
+
+    private static void CreateSignalLens(Vector3 position, Material material)
+    {
+        var lens = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        lens.name = "Traffic Signal Lens";
+        lens.transform.position = position;
+        lens.transform.localScale = Vector3.one * 0.23f;
+        lens.GetComponent<Renderer>().sharedMaterial = material;
+    }
+
+    private static void SetLayerRecursively(GameObject root, int layer)
+    {
+        root.layer = layer;
+        foreach (Transform child in root.transform)
+            SetLayerRecursively(child.gameObject, layer);
     }
 
     private static void CreateDirectionalLight()
@@ -128,6 +270,7 @@ public static class MwangazaCitySceneBuilder
         if (instance == null)
             instance = Object.Instantiate(prefab);
         instance.name = label;
+        SetLayerRecursively(instance, 8); // Exclude building colliders from pedestrian navigation.
         instance.transform.position = position;
         FitToHeight(instance, targetHeight);
         AddBoundsCollider(instance);
@@ -140,6 +283,7 @@ public static class MwangazaCitySceneBuilder
         if (instance == null)
             instance = Object.Instantiate(prefab);
         instance.name = "Mwangaza Traffic - Detailed Sedan";
+        SetLayerRecursively(instance, 9);
         instance.transform.position = position;
         FitToHeight(instance, 1.65f);
         AddBoundsCollider(instance);
