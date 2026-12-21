@@ -7,9 +7,13 @@ const ROAD_WIDTH: float = 8.0
 var rng := RandomNumberGenerator.new()
 var city_time_hours: float = 8.0
 var city_time_accumulator: float = 0.0
+var external_house_scene: PackedScene
 
 func _ready() -> void:
     rng.seed = 20261221
+    var house_resource = load("res://assets/external/buildings/1-kanal-house.glb")
+    if house_resource is PackedScene:
+        external_house_scene = house_resource
     _build_ground()
     _build_roads()
     _build_city_blocks()
@@ -134,8 +138,29 @@ func _build_city_blocks() -> void:
                 var h := rng.randf_range(5.0, 25.0)
                 var w := rng.randf_range(5.0, 8.0)
                 var d := rng.randf_range(5.0, 8.0)
+                var plot_position := Vector3(x * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-2.0, 2.0), 0.0, z * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-2.0, 2.0))
+                # Use a licensed, textured residential GLB for selected street-facing houses.
+                # Keep the existing authored facade kit as a safe fallback for all other plots.
+                if external_house_scene != null and n == 0 and rng.randf() < 0.35:
+                    var imported_house := external_house_scene.instantiate() as Node3D
+                    if imported_house != null:
+                        imported_house.name = "MwangazaResidentialHouse"
+                        imported_house.position = plot_position
+                        imported_house.scale = Vector3.ONE * 4.2
+                        add_child(imported_house)
+                        var house_collision := StaticBody3D.new()
+                        house_collision.name = "ResidentialHouseCollision"
+                        house_collision.position = plot_position
+                        var house_shape := CollisionShape3D.new()
+                        var house_box := BoxShape3D.new()
+                        house_box.size = Vector3(8.0, 5.2, 8.0)
+                        house_shape.shape = house_box
+                        house_shape.position.y = 2.6
+                        house_collision.add_child(house_shape)
+                        add_child(house_collision)
+                        continue
                 var building := StaticBody3D.new()
-                building.position = Vector3(x * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-2.0, 2.0), h / 2.0, z * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-2.0, 2.0))
+                building.position = Vector3(plot_position.x, h / 2.0, plot_position.z)
                 add_child(building)
                 var mesh := MeshInstance3D.new()
                 var box := BoxMesh.new()

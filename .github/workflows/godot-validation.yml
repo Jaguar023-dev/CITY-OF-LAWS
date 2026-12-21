@@ -30,6 +30,22 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender python3-numpy
 
+      - name: Download free third-party city assets
+        run: |
+          set -euxo pipefail
+          mkdir -p assets/external/people assets/external/buildings
+          curl --fail --location --retry 3 --retry-delay 2 https://models.vinish.dev/people/people.zip --output "$RUNNER_TEMP/vinish-people.zip"
+          mkdir -p "$RUNNER_TEMP/vinish-people"
+          unzip -q "$RUNNER_TEMP/vinish-people.zip" -d "$RUNNER_TEMP/vinish-people"
+          find "$RUNNER_TEMP/vinish-people" -type f -iname '*.glb' -exec cp {} assets/external/people/ \;
+          find "$RUNNER_TEMP/vinish-people" -type f -iname 'CREDITS.txt' -exec cp {} assets/external/people/CREDITS.txt \;
+          character_count=$(find assets/external/people -maxdepth 1 -type f -iname '*.glb' | wc -l)
+          test "$character_count" -ge 8
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/e01d7a71c3c62bb2fc18bff17a46f7d195cec2bf17cc15c91a57b6727862d0e8 --output assets/external/buildings/1-kanal-house.glb
+          test -s assets/external/buildings/1-kanal-house.glb
+          echo "Imported $character_count rigged character models and one CC0 residential building."
+          ls -lh assets/external/people/*.glb assets/external/buildings/*.glb
+
       - name: Generate Jaguar GLB character
         run: |
           set -euxo pipefail
@@ -133,7 +149,7 @@ jobs:
           set -euxo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/jaguar.glb
+          git add assets/characters/jaguar.glb assets/external/people assets/external/buildings
           if git diff --cached --quiet; then
             echo "Jaguar model is already current."
           else

@@ -20,6 +20,7 @@ var conversation_timer: float = 0.0
 var conversation_search_clock: float = 0.0
 var speech_bubble: Label3D
 var speech_phase: float = 0.0
+var animation_player: AnimationPlayer
 
 func _ready() -> void:
     add_to_group("ambient_citizens")
@@ -60,15 +61,19 @@ func _process(delta: float) -> void:
         if body_visual != null:
             body_visual.position.y = absf(sin(idle_phase * 7.0)) * 0.035
             body_visual.rotation.z = sin(idle_phase * 7.0) * 0.025
+        _play_character_animation("Walk")
     else:
         if body_visual != null:
             body_visual.position.y = sin(idle_phase * 1.7) * 0.012
             body_visual.rotation.z = 0.0
+        _play_character_animation("Idle")
 
 func _build_visual() -> void:
     # Deterministic per-person variation: residents keep their appearance between visits.
     var appearance_rng := RandomNumberGenerator.new()
     appearance_rng.seed = abs(hash(citizen_name)) + 17391
+    if _build_imported_visual(appearance_rng):
+        return
     body_visual = Node3D.new()
     body_visual.name = "CitizenAppearance"
     add_child(body_visual)
@@ -117,6 +122,45 @@ func _build_visual() -> void:
         _sphere(body_visual, "HeadWrap", Vector3(0.0, 1.88, 0.005), 0.17 * head_scale, accent, Vector3(1.02, 0.40, 1.0))
     elif hair_style == 3:
         _box(body_visual, "CapBrim", Vector3(0.0, 1.87, -0.07), Vector3(0.27, 0.025, 0.19), hair)
+func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
+    var asset_directory := "res://assets/external/people"
+    var files := DirAccess.get_files_at(asset_directory)
+    var character_files: Array[String] = []
+    for file_name in files:
+        if file_name.to_lower().ends_with(".glb"):
+            character_files.append(file_name)
+    if character_files.is_empty():
+        return false
+    character_files.sort()
+    var selected_file := character_files[appearance_rng.randi_range(0, character_files.size() - 1)]
+    var packed_character := load(asset_directory + "/" + selected_file) as PackedScene
+    if packed_character == null:
+        push_warning("Could not load external citizen model: " + selected_file)
+        return false
+    var imported_character := packed_character.instantiate() as Node3D
+    if imported_character == null:
+        push_warning("External citizen model has no Node3D root: " + selected_file)
+        return false
+    body_visual = Node3D.new()
+    body_visual.name = "CitizenAppearance"
+    add_child(body_visual)
+    imported_character.name = "ImportedHuman"
+    # The source pack faces +Z; the city actor's forward direction is -Z.
+    imported_character.rotation.y = PI
+    body_visual.add_child(imported_character)
+    animation_player = imported_character.find_child("AnimationPlayer", true, false) as AnimationPlayer
+    _play_character_animation("Idle")
+    return true
+
+func _play_character_animation(requested_name: String) -> void:
+    if animation_player == null:
+        return
+    for animation_name in animation_player.get_animation_list():
+        if animation_name.to_lower() == requested_name.to_lower():
+            if animation_player.current_animation != animation_name:
+                animation_player.play(animation_name)
+            return
+
 func _build_speech_bubble() -> void:
     speech_bubble = Label3D.new()
     speech_bubble.name = "ConversationBubble"
