@@ -11,6 +11,7 @@ var route_limit: float = 76.0
 var wheel_nodes: Array[Node3D] = []
 var using_external_model: bool = false
 var body_root: Node3D
+var engine_player: AudioStreamPlayer3D
 
 func _ready() -> void:
     travel_axis = travel_axis.normalized()
@@ -18,6 +19,16 @@ func _ready() -> void:
     collision_mask = 3
     _build_vehicle()
     _add_vehicle_collision()
+    engine_player = AudioStreamPlayer3D.new()
+    engine_player.name = "EngineAudio"
+    engine_player.volume_db = -24.0
+    engine_player.max_distance = 34.0
+    var engine_path := "res://assets/audio/vehicle_engine.wav"
+    if ResourceLoader.exists(engine_path):
+        engine_player.stream = load(engine_path)
+        engine_player.finished.connect(_loop_engine)
+        engine_player.play()
+    add_child(engine_player)
     if using_external_model:
         if travel_axis.x > 0.5:
             rotation.y = PI * 0.5
@@ -57,6 +68,10 @@ func _physics_process(delta: float) -> void:
             global_position.z = route_limit
     for wheel in wheel_nodes:
         wheel.rotate_x(delta * cruise_speed / 0.32)
+
+func _loop_engine() -> void:
+    if engine_player != null and engine_player.stream != null:
+        engine_player.play()
 
 func _add_vehicle_collision() -> void:
     var collision := CollisionShape3D.new()
