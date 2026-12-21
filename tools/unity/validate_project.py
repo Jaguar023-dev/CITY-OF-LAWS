@@ -29,7 +29,7 @@ require("Human Male 3.0" in bootstrap, "Jaguar UMA race is not configured")
 require("GetComponentsInChildren<SkinnedMeshRenderer>" in bootstrap, "Jaguar skinned-mesh verification missing")
 require("No primitive fallback" in bootstrap, "explicit no-fallback failure reporting missing")
 
-expected = {"Characters": 1, "People": 8, "Vehicles": 12, "Buildings": 3}
+expected = {"Characters": 1, "People": 8, "Vehicles": 13, "Buildings": 3}
 for category, minimum in expected.items():
     folder = PROJECT / "Assets" / "GameAssets" / category
     models = sorted(folder.glob("*.glb"))
