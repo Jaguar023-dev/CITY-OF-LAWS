@@ -93,3 +93,15 @@ The first Mwangaza crowd uses eight separately dressed, rigged human characters 
 - **White Ambulance**: realistic emergency van with red side stripe and emergency light bar, 19,396 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/white-ambulance
 - **Heavy Rescue Fire Truck**: realistic heavy rescue fire engine with crew cab, equipment lockers and roof light bars, 19,290 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/heavy-rescue-fire-truck
 - Both are staged into the offline vehicle library and placed at the hospital ambulance bay and fire station respectively.
+
+
+## Mwangaza city expansion and interiors (Mint CC0 1.0)
+- **Courthouse Building**: realistic stone civic court building, 18,826 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/courthouse-building
+- **Neoclassical Bank Building**: realistic bank facade, 18,748 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/neoclassical-bank-building
+- **Supermarket with Parking Lot**: realistic retail building and parking scene, 19,992 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/supermarket-with-parking-lot
+- **Petrol Pump Station**: realistic fuel station with pumps and canopy, 19,614 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/petrol-pump-station
+- **Public Library Building**: realistic civic library, 18,874 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/public-library-building
+- **City Hall Building**: realistic civic headquarters, 18,760 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/city-hall-building
+- **Police Station Interior**: cutaway police reception and holding-cell layout, 18,786 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/police-station-interior
+- **Courtroom Interior**: cutaway courtroom diorama, 19,496 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/courtroom-interior
+- All models are static GLBs with embedded textures and CC0 1.0 rights. Interiors are currently placed as cutaway layout previews; not yet connected to enterable building shells.
