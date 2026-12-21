@@ -13,6 +13,7 @@ EDITOR_MENU = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
 SCENE_BUILDER = PROJECT / "Assets" / "Editor" / "MwangazaCitySceneBuilder.cs"
 PLAYER_CONTROLLER = PROJECT / "Assets" / "Scripts" / "MwangazaThirdPersonController.cs"
 FOLLOW_CAMERA = PROJECT / "Assets" / "Scripts" / "ThirdPersonFollowCamera.cs"
+NPC_WANDER = PROJECT / "Assets" / "Scripts" / "MwangazaNpcWander.cs"
 SOURCE_REGISTER = ROOT / "assets" / "external" / "ASSET_SOURCES.md"
 
 def require(condition: bool, message: str) -> None:
@@ -25,11 +26,15 @@ require("v3.1.7" in dependencies.get("com.umasteeringgroup.uma", ""), "UMA Core 
 require(dependencies.get("com.unity.cloud.gltfast") == "6.21.0", "glTFast 6.21.0 dependency missing")
 require("6000.3.26f1" in VERSION.read_text(encoding="utf-8"), "Unity editor version mismatch")
 require(BOOTSTRAP.is_file() and EDITOR_MENU.is_file(), "Jaguar UMA bootstrap or editor menu missing")
-require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file(), "Mwangaza scene builder or mobile controller scripts missing")
+require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file() and NPC_WANDER.is_file(), "Mwangaza scene builder, NPC or mobile controller scripts missing")
 ANIMATION_SETUP = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
 require("Locomotion.controller" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA locomotion controller assignment missing")
 require("defaultAnimationController" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA default animation controller not configured")
 require("Direction" in PLAYER_CONTROLLER.read_text(encoding="utf-8"), "UMA directional locomotion parameter missing")
+scene_builder_code = SCENE_BUILDER.read_text(encoding="utf-8")
+require("CreatePedestrians()" in scene_builder_code and "BuildPedestrianNavigation()" in scene_builder_code, "Mwangaza pedestrian population or navigation setup missing")
+require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
+require("NavMeshAgent" in NPC_WANDER.read_text(encoding="utf-8"), "offline NPC navigation behaviour missing")
 camera_code = FOLLOW_CAMERA.read_text(encoding="utf-8")
 require("SphereCastNonAlloc" in camera_code and "height = 0.15f" in camera_code, "mobile follow-camera collision/pivot setup missing")
 require(SOURCE_REGISTER.is_file(), "asset licence register missing")
@@ -55,8 +60,14 @@ for category, minimum in expected.items():
         require(magic == b"glTF", f"{model.relative_to(ROOT)} has invalid GLB magic")
         require(version == 2, f"{model.relative_to(ROOT)} is not glTF 2.0")
         require(declared_length == len(raw), f"{model.relative_to(ROOT)} GLB length header mismatch")
+        if category == "People":
+            json_length, chunk_type = struct.unpack_from("<I4s", raw, 12)
+            require(chunk_type == b"JSON" and 20 + json_length <= len(raw), f"{model.relative_to(ROOT)} has an invalid glTF JSON chunk")
+            gltf = json.loads(raw[20:20 + json_length].decode("utf-8").rstrip("\\x00 "))
+            require(bool(gltf.get("skins")), f"{model.relative_to(ROOT)} has no rigged skin")
+            require(bool(gltf.get("animations")), f"{model.relative_to(ROOT)} has no embedded animation clips")
 
-print("PASS: Unity project metadata, pinned UMA dependency, Jaguar no-fallback validator and offline GLB assets.")
+print("PASS: Unity project metadata, UMA/Jaguar configuration, pedestrian navigation, street furniture and offline GLB assets.")
 for category in expected:
     count = len(list((PROJECT / "Assets" / "GameAssets" / category).glob("*.glb")))
     print(f"  {category}: {count} valid GLB model(s)")
