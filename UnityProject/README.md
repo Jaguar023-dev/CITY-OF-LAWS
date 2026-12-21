@@ -6,7 +6,7 @@ This is a parallel Unity 6.3 project. The existing Godot project remains intact 
 
 The MPFB2 build path was abandoned after repeated pipeline failures. The final attempt successfully downloaded Blender, MPFB2 and the 267 MB CC0 MakeHuman system asset archive, but the character generator stopped because the script requested `eyes/brown.mhclo`, which is absent from that archive. The generator did not produce a Jaguar model.
 
-UMA is the chosen character system: the official UMA repository describes UMA 3 as an open-source runtime humanoid creation/customisation system, with current support for Unity 6.3+. UMA Core is MIT-licensed; character content is installed separately through its in-editor Welcome workflow. See https://github.com/umasteeringgroup/UMA.
+UMA is the chosen character system: the official UMA repository describes UMA 3 as an open-source runtime humanoid creation/customisation system, with current support for Unity 6.3+. UMA Core is MIT-licensed; editable character content is installed separately through its in-editor Welcome workflow. See https://github.com/umasteeringgroup/UMA.
 
 ## Editor setup
 
@@ -14,7 +14,10 @@ UMA is the chosen character system: the official UMA repository describes UMA 3 
 2. Open this `UnityProject` folder in Unity Hub.
 3. Allow Package Manager to resolve UMA Core, URP, Input System, AI Navigation and glTFast.
 4. In Unity, use **UMA > Welcome to UMA** to install the matching URP support and UMA 3 Content. Do not install UMA Core twice; it is already a UPM dependency.
-5. Use **CITY OF LAWS > World > Build Mwangaza Prototype Street** to create `Assets/Scenes/MwangazaCity.unity` from the imported office, commercial building, guest-house and detailed car GLBs. This is an asset-integration test street, not the finished city.\n6. The left half of the screen is the touch movement area; drag on the right half to orbit the follow camera. Keyboard movement and right-mouse camera orbit work in the Editor.\n7. In the active Unity scene, use **CITY OF LAWS > Characters > Create Jaguar (UMA)** if you want to test Jaguar separately. The bootstrap requires the `Human Male 3.0` race, applies a dark skin tint, requests UMA generation, and checks that a bone-weighted skinned mesh was actually produced. It deliberately reports a hard failure instead of creating a primitive fallback. The Humanoid Animator and animation controller are checked separately and are not yet claimed complete.\n8. From the repository root, run `bash tools/unity/stage_assets.sh`. The script copies the already-licensed, locally stored GLB models and their textures into `UnityProject/Assets/GameAssets` for glTFast editor import.
+5. From the repository root, run `bash tools/unity/stage_assets.sh`. The script copies the already-licensed GLB models and textures from the canonical offline asset folders into `UnityProject/Assets/GameAssets` for glTFast editor import. Wait for Unity to finish importing them.
+6. Use **CITY OF LAWS > World > Build Mwangaza Prototype Street** to create `Assets/Scenes/MwangazaCity.unity` from the imported office, commercial building, guest-house and detailed car GLBs. This is an asset-integration test street, not the finished city.
+7. The left half of the screen is the touch movement area; drag on the right half to orbit the follow camera. Keyboard/gamepad movement and right-mouse camera orbit work in the Editor. These controls use Unity's Input System package.
+8. The scene includes Jaguar. The UMA bootstrap requests the `Human Male 3.0` race, applies a dark skin tint, equips a casual shirt, trousers, shoes, short hair and a goatee, then applies athletic body DNA controls where available. It verifies that a bone-weighted skinned mesh was actually produced and never creates a primitive fallback. The Humanoid Animator and animation controller are checked separately and are not yet claimed complete.
 
 ## Non-negotiable project rules
 
@@ -27,4 +30,4 @@ UMA is the chosen character system: the official UMA repository describes UMA 3 
 
 ## Current migration status
 
-This is the project foundation only. UMA Core 3.1.7 is pinned as a package dependency; the editable UMA 3 content, Jaguar recipe, animations, Unity scene and Android build have **not** yet been verified. The upstream 3.1.7 release was published 6 December 2026. Its Core package and content are separate; use the UMA Welcome workflow to install matching URP support and UMA 3 Content. No successful Unity build is claimed.
+The Unity project structure and offline asset files pass the dedicated GitHub Actions validation. The private branch now contains 1 Jaguar GLB, 8 rigged human GLBs, 13 vehicle GLBs and 3 building GLBs; the validator checks their glTF 2.0 binary headers. The editor scene builder, touch movement and follow-camera scripts are committed. However, Unity Editor package resolution, C# compilation, UMA content installation, generated Jaguar appearance, animation, visual scene inspection and Android device testing have **not** yet been verified. No successful Unity build is claimed.
