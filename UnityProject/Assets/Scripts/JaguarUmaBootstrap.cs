@@ -5,9 +5,9 @@ using UMA;
 using UMA.CharacterSystem;
 
 /// <summary>
-/// Builds Jaguar from UMA's Human Male 3.0 race. Clothing, facial hair and body
-/// proportions are applied through UMA recipes/DNA. Missing content is a hard
-/// failure; the game never substitutes primitive geometry.
+/// Builds Jaguar from UMA's Human Male 3.0 race. The race, required wardrobe,
+/// indexed UMA library, skinned mesh and Humanoid animation controller are all
+/// mandatory. Missing content is a hard failure; no primitive substitute exists.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(DynamicCharacterAvatar))]
@@ -33,12 +33,22 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
         new KeyValuePair<string, float>("Fitness", 0.72f)
     };
 
+    private static readonly string[] RequiredWardrobe =
+    {
+        "male_tshirt_white_Recipe",
+        "male_sportpants_alt_black_Recipe",
+        "male_shoe_low_white.001_Recipe",
+        "bb_male_haircut_Recipe",
+        "Beard_Goatee_Recipe"
+    };
+
     private void Start()
     {
         var avatar = GetComponent<DynamicCharacterAvatar>();
-        if (UMAAssetIndexer.Instance == null)
+        var indexer = UMAAssetIndexer.Instance;
+        if (indexer == null)
         {
-            Fail("UMA Global Library is not initialised. Install UMA 3 Content and build the Global Library.");
+            Fail("UMA Global Library is unavailable. Install UMA 3 Content, open UMA > Welcome to UMA, and rebuild the UMA Library.");
             return;
         }
 
@@ -46,11 +56,27 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
         {
             if (!avatar.ChangeRace(raceName))
             {
-                Fail($"UMA could not select race '{raceName}'. Check that Human Male 3.0 content is installed and indexed.");
+                Fail($"UMA could not select race '{raceName}'. Confirm Human Male 3.0 is installed and indexed in the Global Library.");
                 return;
             }
 
-            // UMA 3 Human Male 3.0 skin uses six shared-color channels.
+            var missing = new List<string>();
+            foreach (string recipeName in RequiredWardrobe)
+            {
+                var recipe = indexer.GetRecipeWardrobeTextCollection(recipeName) as UMAWardrobeRecipe;
+                if (recipe == null)
+                    missing.Add(recipeName);
+                else
+                    avatar.SetWearableItem(recipe);
+            }
+
+            if (missing.Count > 0)
+            {
+                Fail("Required Jaguar UMA wardrobe recipes are missing from the Global Library: " +
+                    string.Join(", ", missing) + ". Rebuild the UMA Library after installing UMA 3 Content.");
+                return;
+            }
+
             var skin = new OverlayColorData(6) { name = skinSharedColor };
             for (int channel = 0; channel < skin.channelCount; channel++)
             {
@@ -59,7 +85,6 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
             }
             avatar.SetRawColor(skinSharedColor, skin, false);
 
-            // The base race uses two Hair shared-color channels for scalp/facial hair.
             var hair = new OverlayColorData(2) { name = "Hair" };
             Color hairTint = new Color(0.035f, 0.018f, 0.012f, 1f);
             for (int channel = 0; channel < hair.channelCount; channel++)
@@ -69,12 +94,6 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
             }
             avatar.SetRawColor("Hair", hair, false);
 
-            EquipRecipe(avatar, "male_tshirt_white_Recipe");
-            EquipRecipe(avatar, "male_sportpants_alt_black_Recipe");
-            EquipRecipe(avatar, "male_shoe_low_white.001_Recipe");
-            EquipRecipe(avatar, "bb_male_haircut_Recipe");
-            EquipRecipe(avatar, "Beard_Goatee_Recipe");
-
             avatar.BuildCharacter();
             StartCoroutine(VerifyGeneratedHuman(avatar));
         }
@@ -82,17 +101,6 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
         {
             Fail($"UMA generation could not start: {exception}");
         }
-    }
-
-    private static void EquipRecipe(DynamicCharacterAvatar avatar, string recipeName)
-    {
-        var recipe = UMAAssetIndexer.Instance.GetRecipeWardrobeTextCollection(recipeName) as UMAWardrobeRecipe;
-        if (recipe == null)
-        {
-            Debug.LogWarning($"Jaguar wardrobe recipe '{recipeName}' is unavailable. Check UMA 3 Content installation and the Global Library.");
-            return;
-        }
-        avatar.SetWearableItem(recipe);
     }
 
     private IEnumerator VerifyGeneratedHuman(DynamicCharacterAvatar avatar)
@@ -119,23 +127,26 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
 
         if (!validSkinnedMesh)
         {
-            Fail("UMA did not produce a rigged human mesh before the timeout. Check race content, Global Library and generator setup. No primitive fallback was created.");
+            Fail("UMA did not produce a bone-weighted human mesh before timeout. Check the Human Male 3.0 race, content installation and Global Library. No primitive fallback was created.");
             yield break;
         }
 
         ApplyAthleticBodyShape(avatar);
 
         var animator = avatar.GetComponentInChildren<Animator>(true);
-        if (animator == null || animator.avatar == null)
+        if (animator == null || animator.avatar == null || !animator.avatar.isHuman)
         {
-            Debug.LogWarning("Jaguar has a skinned UMA mesh, but its Humanoid Animator/avatar is not configured yet. Animation integration is still pending.", this);
-        }
-        else if (animator.runtimeAnimatorController == null)
-        {
-            Debug.LogWarning("Jaguar's Humanoid rig exists, but no animation controller is assigned yet.", this);
+            Fail("Jaguar's UMA mesh exists, but UMA did not generate a valid Humanoid Animator Avatar. Jaguar is not accepted as playable.");
+            yield break;
         }
 
-        Debug.Log($"Jaguar UMA mesh verified: {renderers.Length} skinned renderer(s), with bone weights and a rig. Athletic body DNA has been applied where supported.", this);
+        if (animator.runtimeAnimatorController == null)
+        {
+            Fail("Jaguar's Humanoid rig has no locomotion controller. Install UMA 3 Content and assign the UMA3/Animation/Locomotion.controller asset.");
+            yield break;
+        }
+
+        Debug.Log($"Jaguar UMA verified: {renderers.Length} skinned renderer(s), weighted skeleton and Humanoid Animator with locomotion controller.", this);
     }
 
     private static void ApplyAthleticBodyShape(DynamicCharacterAvatar avatar)
@@ -150,15 +161,14 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
             applied++;
         }
 
-        if (applied > 0)
+        if (applied == 0)
         {
-            avatar.BuildCharacter();
-            Debug.Log($"Jaguar athletic proportions configured using {applied} supported UMA DNA controls. UMA rebuild requested.", avatar);
+            Debug.LogError("Jaguar UMA race exposed none of the configured athletic DNA controls. Check that the Human Male 3.0 race and DNA content are installed.", avatar);
+            return;
         }
-        else
-        {
-            Debug.LogWarning("Jaguar's UMA race exposed none of the expected body DNA controls. The base human mesh remains; inspect the installed Human Male 3.0 race data.", avatar);
-        }
+
+        avatar.BuildCharacter();
+        Debug.Log($"Jaguar athletic body proportions configured with {applied} supported UMA DNA controls.", avatar);
     }
 
     private void Fail(string reason)
