@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DEST="$ROOT/UnityProject/Assets/GameAssets"
 mkdir -p "$DEST/Characters" "$DEST/People" "$DEST/Vehicles" "$DEST/Buildings"
 
 copy_models_and_textures() {
   local source="$1"
   local destination="$2"
-  find "$source" -maxdepth 1 -type f \\( -iname '*.glb' -o -iname '*.gltf' -o -iname '*.bin' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname 'CREDITS.txt' \\) -exec cp -f {} "$destination/" \;
+  find "$source" -maxdepth 1 -type f \( -iname '*.glb' -o -iname '*.gltf' -o -iname '*.bin' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname 'CREDITS.txt' \) -exec cp -f {} "$destination/" \;
 }
 
 copy_models_and_textures "$ROOT/assets/characters" "$DEST/Characters"
@@ -15,4 +15,4 @@ copy_models_and_textures "$ROOT/assets/external/people" "$DEST/People"
 copy_models_and_textures "$ROOT/assets/external/vehicles" "$DEST/Vehicles"
 copy_models_and_textures "$ROOT/assets/external/buildings" "$DEST/Buildings"
 
-printf 'Staged offline models and textures into %s\\n' "$DEST"
+printf 'Staged offline models and textures into %s\n' "$DEST"
