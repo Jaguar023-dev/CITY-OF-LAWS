@@ -350,8 +350,8 @@ add_clip("Blink_Expression", [1,3,5], [
 # Keep the model rooted at the soles and facing Godot's forward direction (-Z after GLB conversion).
 bpy.ops.object.select_all(action='DESELECT')
 for obj in bpy.context.scene.objects:
-    if obj.type in {'MESH','CURVE'}:
+    if obj.type in {'MESH','CURVE','ARMATURE'}:
         obj.select_set(True)
-bpy.context.view_layer.objects.active = next(o for o in bpy.context.scene.objects if o.type == 'MESH')
+bpy.context.view_layer.objects.active = armature
 bpy.ops.export_scene.gltf(filepath=output_path,
                           export_format='GLB', use_selection=True, export_apply=True, export_animations=True, export_nla_strips=True)
