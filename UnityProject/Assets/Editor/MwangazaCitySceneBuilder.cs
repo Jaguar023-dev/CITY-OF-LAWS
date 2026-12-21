@@ -38,7 +38,15 @@ public static class MwangazaCitySceneBuilder
             "Assets/GameAssets/Aircraft/commercial-passenger-airliner.glb",
             "Assets/GameAssets/Vegetation/savanna-acacia-tree.glb",
             "Assets/GameAssets/Vegetation/low-poly-savanna-acacia-tree.glb",
-            "Assets/GameAssets/Characters/man-base-character-rigged.glb"
+            "Assets/GameAssets/Characters/man-base-character-rigged.glb",
+            "Assets/GameAssets/Buildings/courthouse-building.glb",
+            "Assets/GameAssets/Buildings/neoclassical-bank-building.glb",
+            "Assets/GameAssets/Buildings/supermarket-with-parking-lot.glb",
+            "Assets/GameAssets/Buildings/petrol-pump-station.glb",
+            "Assets/GameAssets/Buildings/public-library-building.glb",
+            "Assets/GameAssets/Buildings/city-hall-building.glb",
+            "Assets/GameAssets/Interiors/police-station-interior.glb",
+            "Assets/GameAssets/Interiors/courtroom-interior.glb"
         };
 
         foreach (string path in required)
@@ -71,6 +79,15 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[8], "Mwangaza Apartments", new Vector3(78f, 0f, -58f), 21f);
         PlaceBuilding(required[9], "Mwangaza Grand Hotel", new Vector3(0f, 0f, 112f), 25f);
         PlaceBuilding(required[10], "Mwangaza Regional Airport Terminal", new Vector3(145f, 0f, 145f), 18f);
+        PlaceBuilding(required[17], "Mwangaza High Court", new Vector3(0f, 0f, -155f), 18f);
+        PlaceBuilding(required[18], "Mwangaza National Bank", new Vector3(-82f, 0f, -112f), 12f);
+        PlaceBuilding(required[19], "Mwangaza Central Supermarket", new Vector3(82f, 0f, -112f), 10f);
+        PlaceBuilding(required[20], "Mwangaza Fuel Station", new Vector3(0f, 0f, -178f), 7f);
+        PlaceBuilding(required[21], "Mwangaza Public Library", new Vector3(-82f, 0f, -165f), 15f);
+        PlaceBuilding(required[22], "Mwangaza City Hall", new Vector3(82f, 0f, -165f), 18f);
+        PlaceInteriorPreview(required[23], "Mwangaza Police Station Interior Preview", new Vector3(-42f, 0f, -48f), 4.8f);
+        PlaceInteriorPreview(required[24], "Mwangaza Courtroom Interior Preview", new Vector3(38f, 0f, -153f), 5.0f);
+        CreateServiceParkingAreas();
         CreateTrafficFleet(required[11]);
         CreateEmergencyVehicles();
         CreateAirportAndAircraft(required[12], required[13]);
@@ -524,21 +541,37 @@ public static class MwangazaCitySceneBuilder
 
     private static void CreateVegetation(string realisticTreePath, string distantTreePath)
     {
-        // Six detailed savanna acacias are kept near the playable street.
-        float[] nearZ = { -48f, -18f, 16f, 50f };
-        foreach (float z in nearZ)
+        // Detailed trees frame parks and the urban edge; light trees create a broad
+        // savanna woodland backdrop without burdening the mobile renderer.
+        Vector3[] detailed =
         {
-            PlaceTree(realisticTreePath, "Savanna Acacia - West", new Vector3(-14.5f, 0f, z), 8f);
-            PlaceTree(realisticTreePath, "Savanna Acacia - East", new Vector3(14.5f, 0f, z + 8f), 8f);
-        }
+            new Vector3(-112f,0f,-145f), new Vector3(-132f,0f,-116f),
+            new Vector3(-145f,0f,-72f), new Vector3(-118f,0f,-28f),
+            new Vector3(-140f,0f,22f), new Vector3(-116f,0f,76f),
+            new Vector3(-145f,0f,126f), new Vector3(-110f,0f,158f),
+            new Vector3(112f,0f,-145f), new Vector3(135f,0f,-105f),
+            new Vector3(150f,0f,-55f), new Vector3(118f,0f,-8f),
+            new Vector3(145f,0f,35f), new Vector3(122f,0f,150f)
+        };
+        foreach (Vector3 position in detailed)
+            PlaceTree(realisticTreePath, "Mwangaza Woodland Acacia", position, 8f);
 
-        // Very light 215-triangle acacias form the distant skyline and outer verge.
-        float[] farZ = { -56f, -28f, 2f, 32f, 62f };
-        foreach (float z in farZ)
+        // Distant tree belts in irregular clusters; gaps preserve views and access roads.
+        Vector3[] clusters =
         {
-            PlaceTree(distantTreePath, "Distant Acacia - West", new Vector3(-43f, 0f, z), 7f);
-            PlaceTree(distantTreePath, "Distant Acacia - East", new Vector3(43f, 0f, z + 11f), 7f);
-        }
+            new Vector3(-178f,0f,-160f), new Vector3(-160f,0f,-142f), new Vector3(-184f,0f,-112f),
+            new Vector3(-174f,0f,-78f), new Vector3(-158f,0f,-52f), new Vector3(-182f,0f,-18f),
+            new Vector3(-164f,0f,18f), new Vector3(-186f,0f,54f), new Vector3(-166f,0f,88f),
+            new Vector3(-184f,0f,122f), new Vector3(-160f,0f,150f), new Vector3(-185f,0f,176f),
+            new Vector3(178f,0f,-160f), new Vector3(160f,0f,-138f), new Vector3(185f,0f,-108f),
+            new Vector3(172f,0f,-76f), new Vector3(158f,0f,-48f), new Vector3(183f,0f,-15f),
+            new Vector3(165f,0f,20f), new Vector3(187f,0f,55f), new Vector3(166f,0f,90f),
+            new Vector3(184f,0f,122f), new Vector3(160f,0f,151f), new Vector3(184f,0f,177f),
+            new Vector3(-130f,0f,178f), new Vector3(-88f,0f,184f), new Vector3(-40f,0f,178f),
+            new Vector3(10f,0f,184f), new Vector3(55f,0f,178f), new Vector3(95f,0f,184f)
+        };
+        foreach (Vector3 position in clusters)
+            PlaceTree(distantTreePath, "Mwangaza Savanna Tree Belt", position, 7f);
     }
 
     private static void PlaceTree(string path, string label, Vector3 position, float targetHeight)
@@ -553,6 +586,41 @@ public static class MwangazaCitySceneBuilder
         instance.transform.position = position;
         FitToHeight(instance, targetHeight);
         instance.isStatic = true;
+    }
+
+    private static void PlaceInteriorPreview(string path, string label, Vector3 position, float targetHeight)
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (prefab == null)
+            throw new System.InvalidOperationException("Required interior asset failed to import: " + path);
+        var instance = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
+        if (instance == null) instance = Object.Instantiate(prefab);
+        instance.name = label + " - Cutaway Layout";
+        instance.transform.position = position;
+        FitToHeight(instance, targetHeight);
+        instance.isStatic = true;
+    }
+
+    private static void CreateServiceParkingAreas()
+    {
+        var asphalt = MakeAsphaltMaterial("Service Parking Asphalt", new Color(0.13f, 0.14f, 0.15f));
+        var white = MakeMaterial("Parking Bay Paint", Color.white);
+        Vector3[] centres =
+        {
+            new Vector3(-78f, -0.015f, 42f),
+            new Vector3(78f, -0.015f, 42f),
+            new Vector3(-82f, -0.015f, -88f),
+            new Vector3(82f, -0.015f, -88f),
+            new Vector3(0f, -0.015f, -166f)
+        };
+        foreach (Vector3 centre in centres)
+        {
+            CreateBlock("Paved Service Parking Lot", centre, new Vector3(24f, 0.08f, 12f), asphalt);
+            for (int i = -4; i <= 4; i++)
+                CreateBlock("Painted Parking Bay Divider",
+                    centre + new Vector3(i * 2.2f, 0.045f, 0f),
+                    new Vector3(0.10f, 0.025f, 5.2f), white);
+        }
     }
 
     private static void PlaceBuilding(string path, string label, Vector3 position, float targetHeight)
