@@ -21,6 +21,7 @@ var conversation_search_clock: float = 0.0
 var speech_bubble: Label3D
 var speech_phase: float = 0.0
 var animation_player: AnimationPlayer
+var voice_player: AudioStreamPlayer3D
 
 func _ready() -> void:
     add_to_group("ambient_citizens")
@@ -40,6 +41,12 @@ func _ready() -> void:
         set_process(false)
         return
     _build_speech_bubble()
+    voice_player = AudioStreamPlayer3D.new()
+    voice_player.name = "CitizenVoice"
+    voice_player.position.y = 1.0
+    voice_player.volume_db = -6.0
+    voice_player.max_distance = 24.0
+    body_visual.add_child(voice_player)
 
 func set_city_hour(hour: float) -> void:
     city_hour = hour
@@ -237,6 +244,13 @@ func _update_conversation(delta: float) -> bool:
     if speaking:
         var lines := ["Morning! How is work?", "The city is busy today.", "Have you heard the news?", "See you around."]
         speech_bubble.text = lines[int(abs(hash(citizen_name)) + int(speech_phase * 0.5)) % lines.size()]
+        if voice_player != null and not voice_player.playing:
+            var voice_index := int(abs(hash(citizen_name)) + int(speech_phase * 0.5)) % 4
+            var voice_path := "res://assets/audio/npc_%s.wav" % ["morning", "work", "news", "goodbye"][voice_index]
+            if ResourceLoader.exists(voice_path):
+                voice_player.stream = load(voice_path)
+                voice_player.pitch_scale = randf_range(0.96, 1.04)
+                voice_player.play()
     if conversation_timer <= 0.0:
         conversation_partner.conversation_partner = null
         conversation_partner.speech_bubble.visible = false
