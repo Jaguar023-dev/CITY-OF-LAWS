@@ -181,12 +181,58 @@ for side, x in (("L", -0.115), ("R", 0.115)):
     uv(f"{side} sneaker upper", (x, -0.055, 0.105), (0.095, 0.17, 0.075), shoe)
     curve_line(f"{side} shoe lace", [(x-0.045,-0.17,0.16),(x,-0.18,0.17),(x+0.045,-0.17,0.16)], 0.006, white)
 
-# Legs: natural tapered trousers, knees and calves.
+# Continuous, tapered trouser shells with smooth knee weighting.
+# Unlike stacked primitives, each leg is one rounded surface that can bend at the knee.
+def create_weighted_leg(side, center_x):
+    ring_count = 24
+    segments = 24
+    profile = [
+        (0.91, 0.085, 0.105), (0.84, 0.098, 0.116),
+        (0.72, 0.105, 0.119), (0.60, 0.096, 0.108),
+        (0.52, 0.088, 0.101), (0.47, 0.086, 0.098),
+        (0.40, 0.082, 0.094), (0.30, 0.076, 0.088),
+        (0.20, 0.069, 0.080), (0.14, 0.066, 0.076)
+    ]
+    verts, faces = [], []
+    for z, rx, ry in profile:
+        for i in range(segments):
+            angle = 2.0 * math.pi * i / segments
+            verts.append((center_x + math.cos(angle)*rx,
+                          math.sin(angle)*ry,
+                          z))
+    for ring in range(len(profile)-1):
+        for i in range(segments):
+            a = ring*segments+i
+            b = ring*segments+(i+1)%segments
+            faces.append((a,b,b+segments,a+segments))
+    faces.append(tuple(range(segments-1,-1,-1)))
+    last = (len(profile)-1)*segments
+    faces.append(tuple(last+i for i in range(segments)))
+    mesh = bpy.data.meshes.new(f"{side} continuous trouser mesh")
+    mesh.from_pydata(verts, [], faces)
+    mesh.materials.append(trousers)
+    obj = bpy.data.objects.new(f"{side} continuous trouser leg", mesh)
+    bpy.context.collection.objects.link(obj)
+    for poly in mesh.polygons:
+        poly.use_smooth = True
+    thigh = obj.vertex_groups.new(name=f"thigh.{side}")
+    shin = obj.vertex_groups.new(name=f"shin.{side}")
+    for ring, (z, _rx, _ry) in enumerate(profile):
+        # Blend over a broad knee region to avoid a hard hinge crease.
+        t = max(0.0, min(1.0, (0.56-z)/0.16))
+        shin_weight = t*t*(3.0-2.0*t)
+        ids = list(range(ring*segments, (ring+1)*segments))
+        if shin_weight < 1.0:
+            thigh.add(ids, 1.0-shin_weight, 'REPLACE')
+        if shin_weight > 0.0:
+            shin.add(ids, shin_weight, 'REPLACE')
+    bevel = obj.modifiers.new("Soft trouser silhouette", 'SUBSURF')
+    bevel.levels = 1
+    bevel.render_levels = 1
+    return obj
+
 for side, x in (("L", -0.115), ("R", 0.115)):
-    uv(f"{side} trouser thigh", (x, 0.0, 0.59), (0.105, 0.12, 0.31), trousers)
-    uv(f"{side} knee contour", (x, -0.004, 0.37), (0.09, 0.105, 0.13), trousers)
-    uv(f"{side} lower leg", (x, 0.005, 0.225), (0.075, 0.09, 0.19), trousers)
-    # Subtle outer seam
+    create_weighted_leg(side, x)
     curve_line(f"{side} trouser seam", [(x+0.083,0.0,0.82),(x+0.083,-0.002,0.58),(x+0.072,0.0,0.25)], 0.003, shirt_dark)
 
 # Shirt and anatomically rounded upper body.
