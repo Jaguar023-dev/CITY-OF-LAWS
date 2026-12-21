@@ -15,6 +15,8 @@ PLAYER_CONTROLLER = PROJECT / "Assets" / "Scripts" / "MwangazaThirdPersonControl
 FOLLOW_CAMERA = PROJECT / "Assets" / "Scripts" / "ThirdPersonFollowCamera.cs"
 NPC_WANDER = PROJECT / "Assets" / "Scripts" / "MwangazaNpcWander.cs"
 MINIMAP = PROJECT / "Assets" / "Scripts" / "MwangazaMinimapFollow.cs"
+MISSION = PROJECT / "Assets" / "Scripts" / "MwangazaFirstMission.cs"
+MISSION_TRIGGER = PROJECT / "Assets" / "Scripts" / "MwangazaGuestHouseTrigger.cs"
 SOURCE_REGISTER = ROOT / "assets" / "external" / "ASSET_SOURCES.md"
 
 def require(condition: bool, message: str) -> None:
@@ -27,7 +29,7 @@ require("v3.1.7" in dependencies.get("com.umasteeringgroup.uma", ""), "UMA Core 
 require(dependencies.get("com.unity.cloud.gltfast") == "6.21.0", "glTFast 6.21.0 dependency missing")
 require("6000.3.26f1" in VERSION.read_text(encoding="utf-8"), "Unity editor version mismatch")
 require(BOOTSTRAP.is_file() and EDITOR_MENU.is_file(), "Jaguar UMA bootstrap or editor menu missing")
-require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file() and NPC_WANDER.is_file() and MINIMAP.is_file(), "Mwangaza scene builder, NPC, minimap or mobile controller scripts missing")
+require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file() and NPC_WANDER.is_file() and MINIMAP.is_file() and MISSION.is_file() and MISSION_TRIGGER.is_file(), "Mwangaza scene builder, NPC, minimap, first mission or mobile controller scripts missing")
 ANIMATION_SETUP = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
 require("Locomotion.controller" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA locomotion controller assignment missing")
 require("defaultAnimationController" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA default animation controller not configured")
@@ -36,6 +38,11 @@ scene_builder_code = SCENE_BUILDER.read_text(encoding="utf-8")
 require("CreatePedestrians()" in scene_builder_code and "BuildPedestrianNavigation()" in scene_builder_code, "Mwangaza pedestrian population or navigation setup missing")
 require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
 require("CreateMinimap" in scene_builder_code and "RenderTexture" in MINIMAP.read_text(encoding="utf-8"), "Mwangaza offline minimap is missing")
+mission_code = MISSION.read_text(encoding="utf-8")
+mission_trigger_code = MISSION_TRIGGER.read_text(encoding="utf-8")
+require("Find the Mwangaza Guest House" in mission_code and "CompleteGuestHouseObjective" in mission_code, "first offline guest-house objective missing")
+require("CreateFirstMission(jaguar.transform)" in scene_builder_code and "Mwangaza Guest House Arrival Trigger" in scene_builder_code, "first mission is not wired into the Mwangaza scene")
+require("CompleteGuestHouseObjective" in mission_trigger_code, "guest-house arrival trigger does not complete the objective")
 require("MWANGAZA CITY" in MINIMAP.read_text(encoding="utf-8"), "Mwangaza minimap label missing")
 require("NavMeshAgent" in NPC_WANDER.read_text(encoding="utf-8"), "offline NPC navigation behaviour missing")
 require('surface.layerMask = 1 << 10' in scene_builder_code, "pedestrian NavMesh must be restricted to sidewalk layer")
@@ -78,7 +85,7 @@ for category, minimum in expected.items():
             require(any("idle" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Idle animation clip")
             require(any("walk" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Walk animation clip")
 
-print("PASS: Unity project metadata, UMA/Jaguar configuration, pedestrian navigation, street furniture and offline GLB assets.")
+print("PASS: Unity project metadata, UMA/Jaguar configuration, first mission, pedestrian navigation, street furniture and offline GLB assets.")
 for category in expected:
     count = len(list((PROJECT / "Assets" / "GameAssets" / category).glob("*.glb")))
     print(f"  {category}: {count} valid GLB model(s)")
