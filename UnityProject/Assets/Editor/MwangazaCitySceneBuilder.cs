@@ -247,6 +247,21 @@ public static class MwangazaCitySceneBuilder
         surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
         surface.layerMask = 1 << 10; // Sidewalks only; pedestrians cannot path onto the carriageway.
         surface.BuildNavMesh();
+
+        // Agents are created before the surface. Explicitly snap every pedestrian
+        // onto the baked sidewalk NavMesh so they do not remain stranded off-mesh.
+        foreach (var agent in Object.FindObjectsByType<NavMeshAgent>(FindObjectsSortMode.None))
+        {
+            if (NavMesh.SamplePosition(agent.transform.position, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+            {
+                agent.Warp(hit.position);
+                agent.enabled = true;
+            }
+            else
+            {
+                Debug.LogError("Pedestrian could not be placed on the sidewalk NavMesh: " + agent.name);
+            }
+        }
     }
 
     private static void CreateStreetFurniture()
