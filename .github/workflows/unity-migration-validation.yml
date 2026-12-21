@@ -33,7 +33,7 @@ jobs:
       - name: Download additional CC0 city models
         run: |
           set -euo pipefail
-          mkdir -p assets/external/buildings assets/external/vehicles assets/external/vegetation
+          mkdir -p assets/external/buildings assets/external/vehicles assets/external/vegetation assets/external/aircraft
           if [ ! -s assets/external/buildings/modern-office-building.glb ]; then
             curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3 --output assets/external/buildings/modern-office-building.glb
           fi
@@ -56,6 +56,29 @@ jobs:
           if [ ! -s assets/external/vegetation/low-poly-savanna-acacia-tree.glb ]; then
             curl --fail --location --retry 3 --retry-delay 2 https://mint.gg/examples/library-imports/low-poly-savanna-acacia-tree.glb --output assets/external/vegetation/low-poly-savanna-acacia-tree.glb
           fi
+
+
+          # Additional CC0 civic architecture and aviation assets (all embedded-texture GLBs).
+          declare -A city_models=(
+            [hospital-building]="https://cdn.mint.gg/owned-artifacts/7145cfefcea5448e0b982084d66776ac8f4704b14d091b013fff5e789a679ba0"
+            [brick-fire-station]="https://cdn.mint.gg/owned-artifacts/72e6a428559b73109418bfdaac81ce0d1c578f06618f9f56a46f9074ac00410f"
+            [modern-school-building]="https://cdn.mint.gg/owned-artifacts/4e0a384df94c63ab28cd6e3188426d125eb013ec6656a7ebf2b2572cdd4a6d01"
+            [modern-apartment-building]="https://cdn.mint.gg/owned-artifacts/6023ae2d514a445951aad8bdb6e796e9c606302a8f38ab305e0a274d6867666a"
+            [hotel-building]="https://cdn.mint.gg/owned-artifacts/3c23c3e7b524492964a6dc6908b386bbd5702182c69782342ed1e5bb7361c9e0"
+            [airport-terminal-building]="https://cdn.mint.gg/owned-artifacts/3ff748b22f7e8c63afecdd97421bcf81c8d9490cd3100fcbd8b06037a730db85"
+          )
+          for name in "${!city_models[@]}"; do
+            file="assets/external/buildings/$name.glb"
+            if [ ! -s "$file" ]; then curl --fail --location --retry 3 --retry-delay 2 "${city_models[$name]}" --output "$file"; fi
+          done
+          declare -A aircraft_models=(
+            [air-ambulance-helicopter]="https://cdn.mint.gg/owned-artifacts/9731ae1116c33ee1f2c65d37c69adc4165bdfec34ebf4ee94788e0fd384a8d99"
+            [commercial-passenger-airliner]="https://cdn.mint.gg/owned-artifacts/2f90c9ea2438df6de3852745948e02bdd1d4df1a662cb8b12c14a043eb5fc2cc"
+          )
+          for name in "${!aircraft_models[@]}"; do
+            file="assets/external/aircraft/$name.glb"
+            if [ ! -s "$file" ]; then curl --fail --location --retry 3 --retry-delay 2 "${aircraft_models[$name]}" --output "$file"; fi
+          done
 
       - name: Download ready-made CC0 rigged NPC models
         run: |
@@ -93,9 +116,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/man-base-character-rigged.glb assets/external/grab3d-people/*.glb assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/vehicles/realistic-modern-car.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
+          git add assets/characters/man-base-character-rigged.glb assets/external/grab3d-people/*.glb assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/buildings/hospital-building.glb assets/external/buildings/brick-fire-station.glb assets/external/buildings/modern-school-building.glb assets/external/buildings/modern-apartment-building.glb assets/external/buildings/hotel-building.glb assets/external/buildings/airport-terminal-building.glb assets/external/aircraft/*.glb assets/external/vehicles/realistic-modern-car.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
           if ! git diff --cached --quiet; then
-            git commit -m "Add CC0 civic buildings, traffic and savanna trees"
+            git commit -m "Expand Mwangaza civic architecture and aviation assets"
             git fetch origin unity-migration
             git rebase origin/unity-migration
             git push origin HEAD:unity-migration
