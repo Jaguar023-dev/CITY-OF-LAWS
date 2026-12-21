@@ -65,6 +65,7 @@ public static class MwangazaCitySceneBuilder
         capsule.center = new Vector3(0f, 0.91f, 0f);
         capsule.stepOffset = 0.32f;
         capsule.slopeLimit = 48f;
+        jaguar.AddComponent<MwangazaRuntimeSettings>();
         jaguar.AddComponent<MwangazaThirdPersonController>();
         CreateFirstMission(jaguar.transform);
 
@@ -87,6 +88,7 @@ public static class MwangazaCitySceneBuilder
         CreatePedestrians();
         BuildPedestrianNavigation();
 
+        ConfigureAndroidPlayerSettings();
         EditorBuildSettings.scenes = new[]
         {
             new EditorBuildSettingsScene(ScenePath, true)
@@ -101,6 +103,20 @@ public static class MwangazaCitySceneBuilder
     }
 
 
+
+    private static void ConfigureAndroidPlayerSettings()
+    {
+        PlayerSettings.companyName = "CITY OF LAWS";
+        PlayerSettings.productName = "CITY OF LAWS";
+        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.cityoflaws.mwangaza");
+        PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
+        PlayerSettings.stripEngineCode = true;
+        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
+        PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
+        PlayerSettings.Android.forceInternetPermission = false;
+    }
 
     private static void CreateFirstMission(Transform player)
     {
