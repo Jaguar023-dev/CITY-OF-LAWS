@@ -135,6 +135,13 @@ func _build_sunrise_guest_house() -> void:
     _add_box_mesh(exterior, "GuestHouseBuilding", Vector3(0.0, 3.0, 0.0), Vector3(14.0, 6.0, 12.0), Color(0.72, 0.61, 0.43), true)
     _add_box_mesh(exterior, "FrontAwning", Vector3(0.0, 4.1, -6.3), Vector3(5.0, 0.25, 1.4), Color(0.12, 0.30, 0.22), false)
     _add_box_mesh(exterior, "SignBoard", Vector3(0.0, 5.0, -6.15), Vector3(5.4, 0.8, 0.18), Color(0.08, 0.20, 0.15), false)
+    var sign_text := Label3D.new()
+    sign_text.text = "SUNRISE GUEST HOUSE"
+    sign_text.position = Vector3(0.0, 5.0, -6.27)
+    sign_text.font_size = 48
+    sign_text.pixel_size = 0.008
+    sign_text.modulate = Color(0.95, 0.88, 0.65)
+    exterior.add_child(sign_text)
 
     var entrance := _make_door("GuestHouseEntrance", Vector3(54.0, 1.1, 47.9), Vector3(1.8, 2.2, 0.25))
     entrance.set("destination", Vector3(240.0, 1.0, -1.0))
