@@ -10,6 +10,9 @@ MANIFEST = PROJECT / "Packages" / "manifest.json"
 VERSION = PROJECT / "ProjectSettings" / "ProjectVersion.txt"
 BOOTSTRAP = PROJECT / "Assets" / "Scripts" / "JaguarUmaBootstrap.cs"
 EDITOR_MENU = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
+SCENE_BUILDER = PROJECT / "Assets" / "Editor" / "MwangazaCitySceneBuilder.cs"
+PLAYER_CONTROLLER = PROJECT / "Assets" / "Scripts" / "MwangazaThirdPersonController.cs"
+FOLLOW_CAMERA = PROJECT / "Assets" / "Scripts" / "ThirdPersonFollowCamera.cs"
 SOURCE_REGISTER = ROOT / "assets" / "external" / "ASSET_SOURCES.md"
 
 def require(condition: bool, message: str) -> None:
@@ -22,6 +25,7 @@ require("v3.1.7" in dependencies.get("com.umasteeringgroup.uma", ""), "UMA Core 
 require(dependencies.get("com.unity.cloud.gltfast") == "6.21.0", "glTFast 6.21.0 dependency missing")
 require("6000.3.26f1" in VERSION.read_text(encoding="utf-8"), "Unity editor version mismatch")
 require(BOOTSTRAP.is_file() and EDITOR_MENU.is_file(), "Jaguar UMA bootstrap or editor menu missing")
+require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file(), "Mwangaza scene builder or mobile controller scripts missing")
 require(SOURCE_REGISTER.is_file(), "asset licence register missing")
 
 bootstrap = BOOTSTRAP.read_text(encoding="utf-8")
