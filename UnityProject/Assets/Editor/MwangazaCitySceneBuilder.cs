@@ -376,17 +376,27 @@ public static class MwangazaCitySceneBuilder
         AddBoundsCollider(instance);
     }
 
-    private static void PlaceVehicle(string path, Vector3 position)
+    private static void PlaceVehicle(string path, Vector3 ignoredPosition)
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-        var instance = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
-        if (instance == null)
-            instance = Object.Instantiate(prefab);
-        instance.name = "Mwangaza Traffic - Detailed Sedan";
-        SetLayerRecursively(instance, 9);
-        instance.transform.position = position;
-        FitToHeight(instance, 1.65f);
-        AddBoundsCollider(instance);
+        float[] startZ = { -48f, -12f, 26f, 64f };
+        float[] lanes = { -2.45f, 2.45f, -2.45f, 2.45f };
+        float[] directions = { 1f, -1f, 1f, -1f };
+        float[] speeds = { 6.2f, 5.8f, 6.8f, 6.0f };
+
+        for (int i = 0; i < startZ.Length; i++)
+        {
+            var instance = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
+            if (instance == null)
+                instance = Object.Instantiate(prefab);
+            instance.name = "Mwangaza Traffic - Sedan " + (i + 1);
+            SetLayerRecursively(instance, 9);
+            instance.transform.position = new Vector3(lanes[i], 0f, startZ[i]);
+            FitToHeight(instance, 1.55f);
+            AddBoundsCollider(instance);
+            var cruise = instance.AddComponent<MwangazaTrafficCruise>();
+            cruise.Configure(directions[i], speeds[i], -65f, 82f);
+        }
     }
 
     private static void FitToHeight(GameObject root, float targetHeight)
