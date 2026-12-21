@@ -22,7 +22,7 @@ var suspension_clock: float = 0.0
 func _ready() -> void:
     travel_axis = travel_axis.normalized()
     collision_layer = 2
-    collision_mask = 3
+    collision_mask = 7
     floor_snap_length = 0.22
     floor_max_angle = deg_to_rad(35.0)
     floor_stop_on_slope = false
