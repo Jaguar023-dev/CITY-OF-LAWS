@@ -60,6 +60,15 @@ public static class MwangazaCitySceneBuilder
                 return;
             }
         }
+        foreach (string path in GetPedestrianAssetPaths())
+        {
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null)
+            {
+                EditorUtility.DisplayDialog("Mwangaza NPC assets not ready",
+                    "Could not import required human NPC model " + path + ". Scene generation stopped; no NPC will be silently omitted.", "OK");
+                return;
+            }
+        }
 
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         RenderSettings.ambientLight = new Color(0.48f, 0.51f, 0.56f);
@@ -207,9 +216,9 @@ public static class MwangazaCitySceneBuilder
         minimap.mapCamera = mapCamera;
     }
 
-    private static void CreatePedestrians()
+    private static string[] GetPedestrianAssetPaths()
     {
-        string[] people =
+        return new[]
         {
             "Assets/GameAssets/People/businessman-rigged.glb",
             "Assets/GameAssets/People/business-woman-rigged.glb",
@@ -220,6 +229,11 @@ public static class MwangazaCitySceneBuilder
             "Assets/GameAssets/People/police-officer-rigged.glb",
             "Assets/GameAssets/People/judge-rigged.glb"
         };
+    }
+
+    private static void CreatePedestrians()
+    {
+        string[] people = GetPedestrianAssetPaths();
         Vector3[] positions =
         {
             new Vector3(-7.6f, 0f, -16f), new Vector3(7.6f, 0f, -12f),
@@ -268,6 +282,7 @@ public static class MwangazaCitySceneBuilder
         var clips = System.Array.FindAll(
             System.Array.ConvertAll(AssetDatabase.LoadAllAssetsAtPath(sourcePath), asset => asset as AnimationClip),
             clip => clip != null && !clip.name.StartsWith("__preview__", System.StringComparison.OrdinalIgnoreCase));
+        var idle = System.Array.Find(clips, clip => clip.name.IndexOf("idle", System.StringComparison.OrdinalIgnoreCase) >= 0);
         var walk = System.Array.Find(clips, clip => clip.name.IndexOf("walk", System.StringComparison.OrdinalIgnoreCase) >= 0);
         var run = System.Array.Find(clips, clip => clip.name.IndexOf("run", System.StringComparison.OrdinalIgnoreCase) >= 0);
         if (walk == null || run == null)
@@ -283,7 +298,9 @@ public static class MwangazaCitySceneBuilder
         var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
         controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
         var machine = controller.layers[0].stateMachine;
-        var idleState = machine.AddState("Idle"); idleState.motion = null;
+        var idleState = machine.AddState("Idle");
+        idleState.motion = idle != null ? idle : walk;
+        if (idle == null) idleState.speed = 0f; // Hold the first walk-pose frame when the source has no Idle take.
         var walkState = machine.AddState("Walk"); walkState.motion = walk;
         var runState = machine.AddState("Run"); runState.motion = run;
         machine.defaultState = idleState;
@@ -314,9 +331,9 @@ public static class MwangazaCitySceneBuilder
             clip => clip != null && !clip.name.StartsWith("__preview__", System.StringComparison.OrdinalIgnoreCase));
         var idle = System.Array.Find(clips, clip => clip.name.IndexOf("idle", System.StringComparison.OrdinalIgnoreCase) >= 0);
         var walk = System.Array.Find(clips, clip => clip.name.IndexOf("walk", System.StringComparison.OrdinalIgnoreCase) >= 0);
-        if (idle == null || walk == null)
+        if (walk == null)
         {
-            Debug.LogError("Expected embedded Idle and Walk animation clips were not found in " + sourcePath);
+            Debug.LogError("Expected an embedded Walk animation clip was not found in " + sourcePath);
             return false;
         }
 
@@ -335,7 +352,8 @@ public static class MwangazaCitySceneBuilder
         controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
         var stateMachine = controller.layers[0].stateMachine;
         var idleState = stateMachine.AddState("Idle");
-        idleState.motion = idle;
+        idleState.motion = idle != null ? idle : walk;
+        if (idle == null) idleState.speed = 0f; // Static first frame is preferable to a missing controller or T-pose fallback.
         var walkState = stateMachine.AddState("Walk");
         walkState.motion = walk;
         stateMachine.defaultState = idleState;
