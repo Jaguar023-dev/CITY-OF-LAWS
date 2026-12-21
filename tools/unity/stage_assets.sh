@@ -4,7 +4,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DEST="$ROOT/UnityProject/Assets/GameAssets"
 mkdir -p "$DEST/Characters" "$DEST/People" "$DEST/Vehicles" "$DEST/Buildings" "$DEST/Vegetation"
 
-# CC0 high-detail rigged human base model (includes Idle/Walk/Run takes).
+# CC0 high-detail rigged human base model (includes Walk and Run takes).
 if [[ ! -s "$ROOT/assets/characters/man-base-character-rigged.glb" ]]; then
   curl --fail --location --retry 3 --retry-delay 2 https://grab3d.com/dl/man-base-character-rigged/man-base-character-rigged.glb --output "$ROOT/assets/characters/man-base-character-rigged.glb"
 fi
