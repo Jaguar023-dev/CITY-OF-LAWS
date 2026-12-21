@@ -12,6 +12,7 @@ func _ready() -> void:
     _build_roads()
     _build_city_blocks()
     _build_landmarks()
+    _build_street_furniture()
     _spawn_terminal_attendant()
     _build_sunrise_guest_house()
 
@@ -34,22 +35,35 @@ func _build_ground() -> void:
 
 func _build_roads() -> void:
     for i in range(-3, 4):
-        _road(Vector3(i * BLOCK_SPACING, 0.02, 0.0), Vector3(ROAD_WIDTH, 0.08, 160.0))
-        _road(Vector3(0.0, 0.03, i * BLOCK_SPACING), Vector3(160.0, 0.08, ROAD_WIDTH))
+        var road_x := i * BLOCK_SPACING
+        var road_z := i * BLOCK_SPACING
+        _road(Vector3(road_x, 0.02, 0.0), Vector3(ROAD_WIDTH, 0.08, 160.0))
+        _road(Vector3(0.0, 0.03, road_z), Vector3(160.0, 0.08, ROAD_WIDTH))
+        _road(Vector3(road_x - ROAD_WIDTH * 0.5 - 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36))
+        _road(Vector3(road_x + ROAD_WIDTH * 0.5 + 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36))
+        _road(Vector3(0.0, 0.05, road_z - ROAD_WIDTH * 0.5 - 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36))
+        _road(Vector3(0.0, 0.05, road_z + ROAD_WIDTH * 0.5 + 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36))
+    # Broken centre lines make the road network legible from street level.
+    for lane in range(-3, 4):
+        for segment in range(-7, 8):
+            var mark_z := segment * 10.0
+            _road(Vector3(lane * BLOCK_SPACING, 0.075, mark_z), Vector3(0.16, 0.025, 4.2), Color(0.82, 0.78, 0.60))
+            var mark_x := segment * 10.0
+            _road(Vector3(mark_x, 0.075, lane * BLOCK_SPACING), Vector3(4.2, 0.025, 0.16), Color(0.82, 0.78, 0.60))
 
-func _road(pos: Vector3, size: Vector3) -> void:
+func _road(pos: Vector3, size: Vector3, color: Color = Color(0.075, 0.085, 0.095)) -> void:
     var road := MeshInstance3D.new()
     var box := BoxMesh.new()
     box.size = size
     road.mesh = box
     road.position = pos
-    road.material_override = _material(Color(0.075, 0.085, 0.095))
+    road.material_override = _material(color)
     add_child(road)
 
 func _build_city_blocks() -> void:
     for x in range(-3, 4):
         for z in range(-3, 4):
-            if abs(x) <= 1 and abs(z) <= 1:
+            if (abs(x) <= 1 and abs(z) <= 1) or (x == 3 and z == 3):
                 continue
             for n in range(rng.randi_range(1, 3)):
                 var h := rng.randf_range(5.0, 25.0)
@@ -69,6 +83,138 @@ func _build_city_blocks() -> void:
                 shape.size = box.size
                 collision.shape = shape
                 building.add_child(collision)
+                _decorate_building(building, Vector3(w, h, d))
+
+func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
+    var width := dimensions.x
+    var height := dimensions.y
+    var depth := dimensions.z
+    var floor_count := clampi(int(height / 3.2), 1, 7)
+    var columns := clampi(int(width / 2.0), 2, 4)
+    var glass := _material(Color(0.12, 0.23, 0.29))
+    glass.metallic = 0.18
+    glass.roughness = 0.28
+    var frame := _material(Color(0.70, 0.66, 0.56))
+    var dark := _material(Color(0.12, 0.14, 0.15))
+    # Recessed-looking windows on the street-facing and side elevations.
+    for floor_index in range(floor_count):
+        var y := -height * 0.5 + 1.65 + floor_index * 3.0
+        if y > height * 0.5 - 0.55:
+            continue
+        for column in range(columns):
+            var x := -width * 0.5 + (column + 0.5) * width / columns
+            _add_facade_panel(building, Vector3(x, y, -depth * 0.5 - 0.045), Vector3(0.92, 1.15, 0.055), glass)
+            _add_facade_panel(building, Vector3(x, y, depth * 0.5 + 0.045), Vector3(0.92, 1.15, 0.055), glass)
+        for side_index in range(2):
+            var side_x := -width * 0.5 - 0.045 if side_index == 0 else width * 0.5 + 0.045
+            for column in range(2):
+                var z := -depth * 0.5 + (column + 0.5) * depth / 2.0
+                var side_window := MeshInstance3D.new()
+                var side_mesh := BoxMesh.new()
+                side_mesh.size = Vector3(0.055, 1.05, 0.82)
+                side_window.mesh = side_mesh
+                side_window.position = Vector3(side_x, y, z)
+                side_window.material_override = glass
+                building.add_child(side_window)
+                _add_facade_panel(building, Vector3(side_x * 1.015, y, z), Vector3(0.025, 1.17, 0.94), frame)
+    # Shopfront, door and canopy at street level.
+    var storefront := MeshInstance3D.new()
+    var storefront_mesh := BoxMesh.new()
+    storefront_mesh.size = Vector3(minf(width * 0.72, 4.2), 1.8, 0.07)
+    storefront.mesh = storefront_mesh
+    storefront.position = Vector3(0.0, -height * 0.5 + 1.05, -depth * 0.5 - 0.06)
+    storefront.material_override = glass
+    building.add_child(storefront)
+    var entrance := MeshInstance3D.new()
+    var entrance_mesh := BoxMesh.new()
+    entrance_mesh.size = Vector3(0.82, 1.85, 0.09)
+    entrance.mesh = entrance_mesh
+    entrance.position = Vector3(width * 0.28, -height * 0.5 + 0.95, -depth * 0.5 - 0.11)
+    entrance.material_override = dark
+    building.add_child(entrance)
+    if width > 6.0:
+        var canopy := MeshInstance3D.new()
+        var canopy_mesh := BoxMesh.new()
+        canopy_mesh.size = Vector3(minf(width * 0.82, 5.4), 0.16, 1.0)
+        canopy.mesh = canopy_mesh
+        canopy.position = Vector3(0.0, -height * 0.5 + 2.0, -depth * 0.5 - 0.45)
+        canopy.material_override = _material(Color(0.12, 0.29, 0.23))
+        building.add_child(canopy)
+    # A simple parapet and rooftop service unit break up flat roof silhouettes.
+    _add_facade_panel(building, Vector3(0.0, height * 0.5 + 0.22, -depth * 0.5), Vector3(width, 0.42, 0.22), frame)
+    if height > 9.0:
+        var rooftop_unit := MeshInstance3D.new()
+        var unit_mesh := BoxMesh.new()
+        unit_mesh.size = Vector3(1.3, 0.85, 1.0)
+        rooftop_unit.mesh = unit_mesh
+        rooftop_unit.position = Vector3(width * 0.22, height * 0.5 + 0.55, depth * 0.18)
+        rooftop_unit.material_override = dark
+        building.add_child(rooftop_unit)
+
+func _add_facade_panel(parent: Node3D, panel_position: Vector3, panel_size: Vector3, material: Material) -> void:
+    var panel := MeshInstance3D.new()
+    var panel_mesh := BoxMesh.new()
+    panel_mesh.size = panel_size
+    panel.mesh = panel_mesh
+    panel.position = panel_position
+    panel.material_override = material
+    parent.add_child(panel)
+
+func _build_street_furniture() -> void:
+    for index in range(-3, 4):
+        for offset in [-1, 1]:
+            var lamp_x := index * BLOCK_SPACING + offset * 6.0
+            var lamp_z := -72.0
+            _build_street_lamp(Vector3(lamp_x, 0.0, lamp_z))
+            _build_street_lamp(Vector3(lamp_x, 0.0, 72.0))
+        for offset in [-1, 1]:
+            var tree_x := index * BLOCK_SPACING + offset * 6.5
+            _build_tree(Vector3(tree_x, 0.0, -52.0))
+            _build_tree(Vector3(tree_x, 0.0, 52.0))
+
+func _build_street_lamp(position: Vector3) -> void:
+    var pole := MeshInstance3D.new()
+    var pole_mesh := CylinderMesh.new()
+    pole_mesh.top_radius = 0.055
+    pole_mesh.bottom_radius = 0.085
+    pole_mesh.height = 5.2
+    pole.mesh = pole_mesh
+    pole.position = position + Vector3(0.0, 2.6, 0.0)
+    pole.material_override = _material(Color(0.16, 0.18, 0.18), 0.48)
+    add_child(pole)
+    var arm := MeshInstance3D.new()
+    var arm_mesh := BoxMesh.new()
+    arm_mesh.size = Vector3(0.85, 0.07, 0.07)
+    arm.mesh = arm_mesh
+    arm.position = position + Vector3(0.35, 5.05, 0.0)
+    arm.material_override = pole.material_override
+    add_child(arm)
+    var lamp := MeshInstance3D.new()
+    var lamp_mesh := BoxMesh.new()
+    lamp_mesh.size = Vector3(0.42, 0.16, 0.28)
+    lamp.mesh = lamp_mesh
+    lamp.position = position + Vector3(0.72, 4.98, 0.0)
+    lamp.material_override = _material(Color(0.95, 0.78, 0.43))
+    add_child(lamp)
+
+func _build_tree(position: Vector3) -> void:
+    var trunk := MeshInstance3D.new()
+    var trunk_mesh := CylinderMesh.new()
+    trunk_mesh.top_radius = 0.16
+    trunk_mesh.bottom_radius = 0.24
+    trunk_mesh.height = 2.2
+    trunk.mesh = trunk_mesh
+    trunk.position = position + Vector3(0.0, 1.1, 0.0)
+    trunk.material_override = _material(Color(0.25, 0.16, 0.10))
+    add_child(trunk)
+    var crown := MeshInstance3D.new()
+    var crown_mesh := SphereMesh.new()
+    crown_mesh.radius = 1.25
+    crown_mesh.height = 2.2
+    crown.mesh = crown_mesh
+    crown.position = position + Vector3(0.0, 2.65, 0.0)
+    crown.material_override = _material(Color(0.13, 0.29, 0.16))
+    add_child(crown)
 
 func _build_landmarks() -> void:
     _labelled_building("MWANGAZA CENTRAL", Vector3(0.0, 0.0, -18.0), Vector3(13.0, 30.0, 13.0), Color(0.48, 0.52, 0.57))
