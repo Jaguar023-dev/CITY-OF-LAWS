@@ -125,14 +125,41 @@ func _build_visual() -> void:
 func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     var asset_directory := "res://assets/external/people"
     var files := DirAccess.get_files_at(asset_directory)
-    var character_files: Array[String] = []
+    var available: Array[String] = []
     for file_name in files:
         if file_name.to_lower().ends_with(".glb"):
-            character_files.append(file_name)
-    if character_files.is_empty():
+            available.append(file_name)
+    if available.is_empty():
         return false
-    character_files.sort()
-    var selected_file := character_files[appearance_rng.randi_range(0, character_files.size() - 1)]
+
+    # Match the visible character to the resident's actual role instead of
+    # assigning a random uniform to everyone. Use deterministic variation for
+    # roles with more than one suitable everyday model.
+    var role := occupation.to_lower()
+    var preferred: Array[String] = []
+    if role.contains("nurse") or role.contains("doctor") or role.contains("medical"):
+        preferred = ["doctor.glb"]
+    elif role.contains("construction") or role.contains("mechanic"):
+        preferred = ["construction-worker.glb", "casual-man.glb"]
+    elif role.contains("security") or role.contains("police") or role.contains("guard"):
+        preferred = ["soldier.glb", "business-man.glb"]
+    elif role.contains("office") or role.contains("clerk") or role.contains("manager"):
+        preferred = ["business-man.glb", "business-woman.glb"]
+    elif role.contains("student") or role.contains("runner"):
+        preferred = ["runner-woman.glb", "casual-man.glb", "casual-woman.glb"]
+    elif role.contains("vendor") or role.contains("shop") or role.contains("taxi") or role.contains("delivery"):
+        preferred = ["casual-man.glb", "casual-woman.glb"]
+    else:
+        preferred = ["casual-man.glb", "casual-woman.glb", "business-man.glb", "business-woman.glb"]
+
+    var suitable: Array[String] = []
+    for candidate in preferred:
+        if available.has(candidate):
+            suitable.append(candidate)
+    if suitable.is_empty():
+        available.sort()
+        suitable = available
+    var selected_file := suitable[appearance_rng.randi_range(0, suitable.size() - 1)]
     var packed_character := load(asset_directory + "/" + selected_file) as PackedScene
     if packed_character == null:
         push_warning("Could not load external citizen model: " + selected_file)
