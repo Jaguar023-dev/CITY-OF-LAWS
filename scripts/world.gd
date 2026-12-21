@@ -11,6 +11,12 @@ var external_house_scene: PackedScene
 var external_office_scene: PackedScene
 var external_commercial_scene: PackedScene
 var external_realistic_building_scene: PackedScene
+var external_hospital_scene: PackedScene
+var external_skyscraper_scene: PackedScene
+var external_apartment_tower_scene: PackedScene
+var external_small_apartment_scene: PackedScene
+var external_grocery_scene: PackedScene
+var external_supermarket_scene: PackedScene
 
 func _ready() -> void:
     rng.seed = 20261221
@@ -26,6 +32,24 @@ func _ready() -> void:
     var realistic_resource = load("res://assets/external/buildings/realistic-city-building.glb")
     if realistic_resource is PackedScene:
         external_realistic_building_scene = realistic_resource
+    var hospital_resource = load("res://assets/external/buildings/hospital-building.glb")
+    if hospital_resource is PackedScene:
+        external_hospital_scene = hospital_resource
+    var skyscraper_resource = load("res://assets/external/buildings/modern-office-skyscraper.glb")
+    if skyscraper_resource is PackedScene:
+        external_skyscraper_scene = skyscraper_resource
+    var apartment_tower_resource = load("res://assets/external/buildings/apartment-tower-block.glb")
+    if apartment_tower_resource is PackedScene:
+        external_apartment_tower_scene = apartment_tower_resource
+    var small_apartment_resource = load("res://assets/external/buildings/small-apartment-building.glb")
+    if small_apartment_resource is PackedScene:
+        external_small_apartment_scene = small_apartment_resource
+    var grocery_resource = load("res://assets/external/buildings/corner-grocery-store.glb")
+    if grocery_resource is PackedScene:
+        external_grocery_scene = grocery_resource
+    var supermarket_resource = load("res://assets/external/buildings/supermarket-building.glb")
+    if supermarket_resource is PackedScene:
+        external_supermarket_scene = supermarket_resource
     _build_ground()
     _build_roads()
     _build_city_blocks()
@@ -166,7 +190,37 @@ func _build_city_blocks() -> void:
                 var h := rng.randf_range(5.0, 25.0)
                 var w := rng.randf_range(5.0, 8.0)
                 var d := rng.randf_range(5.0, 8.0)
-                var plot_position := Vector3(x * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-1.2, 1.2), 0.0, z * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-1.2, 1.2))
+                var plot_position := Vector3(x * BLOCK_SPACING + BLOCK_SPACING * 0.5, 0.0, z * BLOCK_SPACING + BLOCK_SPACING * 0.5)
+                var curated_scene: PackedScene = null
+                var curated_name := ""
+                var curated_height := 10.0
+                if x == -3 and z == -3:
+                    curated_scene = external_skyscraper_scene
+                    curated_name = "Mwangaza Glass Office Tower"
+                    curated_height = 15.0
+                elif x == 1 and z == -3:
+                    curated_scene = external_apartment_tower_scene
+                    curated_name = "Mwangaza Apartment Tower"
+                    curated_height = 15.0
+                elif x == 2 and z == -2:
+                    curated_scene = external_small_apartment_scene
+                    curated_name = "Mwangaza Residential Apartments"
+                    curated_height = 11.0
+                elif x == -3 and z == 0:
+                    curated_scene = external_hospital_scene
+                    curated_name = "Mwangaza General Hospital"
+                    curated_height = 10.0
+                elif x == -3 and z == 2:
+                    curated_scene = external_grocery_scene
+                    curated_name = "Corner Grocery Market"
+                    curated_height = 9.5
+                elif x == 1 and z == 2:
+                    curated_scene = external_supermarket_scene
+                    curated_name = "Mwangaza Supermarket"
+                    curated_height = 7.0
+                if curated_scene != null:
+                    _place_external_building(curated_scene, curated_name, plot_position, curated_height)
+                    continue
                 # CC0 four-storey urban building with embedded PBR textures.
                 if external_realistic_building_scene != null and rng.randf() < 0.62:
                     var realistic_building := external_realistic_building_scene.instantiate() as Node3D
@@ -242,6 +296,51 @@ func _build_city_blocks() -> void:
                 collision.shape = shape
                 building.add_child(collision)
                 _decorate_building(building, Vector3(w, h, d))
+
+func _place_external_building(scene: PackedScene, label: String, plot_position: Vector3, target_height: float) -> void:
+    var model_root := scene.instantiate() as Node3D
+    if model_root == null:
+        push_warning("Could not instantiate architecture model: " + label)
+        return
+    model_root.name = label.replace(" ", "") + "GLB"
+    var bounds := AABB()
+    var found := false
+    for mesh in model_root.find_children("*", "MeshInstance3D", true, false):
+        var instance := mesh as MeshInstance3D
+        var mesh_bounds := instance.get_aabb()
+        for corner_index in range(8):
+            var point := model_root.to_local(instance.to_global(mesh_bounds.get_endpoint(corner_index)))
+            if not found:
+                bounds = AABB(point, Vector3.ZERO)
+                found = true
+            else:
+                bounds = bounds.expand(point)
+    if not found or bounds.size.y < 0.01:
+        push_warning("Architecture model has no measurable mesh bounds: " + label)
+        model_root.queue_free()
+        return
+    var factor := target_height / bounds.size.y
+    model_root.scale = Vector3.ONE * factor
+    model_root.position = plot_position + Vector3(0.0, -bounds.position.y * factor, 0.0)
+    add_child(model_root)
+
+    # One conservative static collider follows the imported model's measured footprint.
+    var collider := StaticBody3D.new()
+    collider.name = label.replace(" ", "") + "Collision"
+    collider.position = plot_position + Vector3(
+        (bounds.position.x + bounds.size.x * 0.5) * factor,
+        bounds.size.y * factor * 0.5,
+        (bounds.position.z + bounds.size.z * 0.5) * factor
+    )
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = Vector3(maxf(2.5, bounds.size.x * factor * 0.86), bounds.size.y * factor, maxf(2.5, bounds.size.z * factor * 0.86))
+    collision.shape = shape
+    collider.add_child(collision)
+    add_child(collider)
+
+    var footprint := Vector3(bounds.size.x * factor, bounds.size.y * factor, bounds.size.z * factor)
+    _add_accessible_interior(label, plot_position, footprint)
 
 func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
     var width := dimensions.x
