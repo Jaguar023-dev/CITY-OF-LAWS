@@ -75,3 +75,15 @@ The first Mwangaza crowd uses eight separately dressed, rigged human characters 
 - Sources: https://grab3d.com/models/characters/businessman/ ; https://grab3d.com/models/characters/business-woman/ ; https://grab3d.com/models/characters/man/ ; https://grab3d.com/models/characters/woman/ ; https://grab3d.com/models/characters/doctor/ ; https://grab3d.com/models/characters/construction-worker/ ; https://grab3d.com/models/characters/police-officer/ ; https://grab3d.com/models/characters/judge/
 - Direct rigged GLBs are downloaded during CI and committed to the private repository; no runtime internet access.
 - High-detail meshes are deliberately selected for closer human appearance. Their mobile GPU cost must be measured and LOD/mesh optimisation may be needed before final release.
+
+
+## Expanded Mwangaza civic district and regional aviation (Mint CC0)
+- **Hospital Building**: realistic multi-storey hospital with rooftop helipad, 19,690 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/hospital-building
+- **Brick Fire Station**: emergency-services building, 19,362 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/brick-fire-station
+- **Modern School Building**: two-storey education building, 18,934 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/modern-school-building
+- **Modern Apartment Building**: six-storey residential block with balconies, 19,016 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/modern-apartment-building
+- **Hotel Building**: eight-storey hotel, 19,330 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/hotel-building
+- **Airport Terminal Building**: glass-fronted terminal with jet bridges, 18,626 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/airport-terminal-building
+- **Air Ambulance Helicopter**: static realistic CC0 helicopter model, 19,324 triangles and 3 embedded textures. Source: https://mint.gg/free-3d-models/air-ambulance-helicopter
+- **Commercial Passenger Airliner**: static realistic CC0 passenger aircraft, 19,904 triangles and 3 embedded textures. Source: https://mint.gg/free-3d-models/commercial-passenger-airliner
+- Direct GLB files are staged and committed by CI for offline use. Aircraft are static scene assets; flight controls, rotor animation, airport operations and air traffic are not yet implemented.
