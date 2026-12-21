@@ -86,7 +86,7 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
 
     private static void EquipRecipe(DynamicCharacterAvatar avatar, string recipeName)
     {
-        var recipe = UMAAssetIndexer.Instance.GetRecipe(recipeName, false) as UMAWardrobeRecipe;
+        var recipe = UMAAssetIndexer.Instance.GetRecipeWardrobeTextCollection(recipeName) as UMAWardrobeRecipe;
         if (recipe == null)
         {
             Debug.LogWarning($"Jaguar wardrobe recipe '{recipeName}' is unavailable. Check UMA 3 Content installation and the Global Library.");
