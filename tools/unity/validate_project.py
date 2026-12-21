@@ -32,6 +32,10 @@ bootstrap = BOOTSTRAP.read_text(encoding="utf-8")
 require("Human Male 3.0" in bootstrap, "Jaguar UMA race is not configured")
 require("GetComponentsInChildren<SkinnedMeshRenderer>" in bootstrap, "Jaguar skinned-mesh verification missing")
 require("No primitive fallback" in bootstrap, "explicit no-fallback failure reporting missing")
+require("male_tshirt_white_Recipe" in bootstrap and "male_sportpants_alt_black_Recipe" in bootstrap, "Jaguar outfit recipes missing")
+require("bb_male_haircut_Recipe" in bootstrap and "Beard_Goatee_Recipe" in bootstrap, "Jaguar hair/beard recipes missing")
+require("upperMuscle" in bootstrap and "lowerMuscle" in bootstrap and "shoulderWidth" in bootstrap, "Jaguar athletic body DNA configuration missing")
+require("OverlayColorData(6)" in bootstrap and "OverlayColorData(2)" in bootstrap, "Jaguar skin/hair shared-color channels are not configured")
 
 expected = {"Characters": 1, "People": 8, "Vehicles": 13, "Buildings": 3}
 for category, minimum in expected.items():
