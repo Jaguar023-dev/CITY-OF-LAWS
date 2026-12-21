@@ -90,6 +90,15 @@ func _build_roads() -> void:
         _road(Vector3(road_x + ROAD_WIDTH * 0.5 + 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36))
         _road(Vector3(0.0, 0.05, road_z - ROAD_WIDTH * 0.5 - 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36))
         _road(Vector3(0.0, 0.05, road_z + ROAD_WIDTH * 0.5 + 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36))
+    # Peripheral divided expressways connect the urban grid to the wider country.
+    for side in [-1.0, 1.0]:
+        _road(Vector3(0.0, 0.035, side * 70.0), Vector3(160.0, 0.14, 10.0))
+        _road(Vector3(side * 70.0, 0.035, 0.0), Vector3(10.0, 0.14, 160.0))
+        _road(Vector3(0.0, 0.12, side * 70.0), Vector3(160.0, 0.035, 0.18), Color(0.88, 0.78, 0.45))
+        _road(Vector3(side * 70.0, 0.12, 0.0), Vector3(0.18, 0.035, 160.0), Color(0.88, 0.78, 0.45))
+        for barrier_side in [-1.0, 1.0]:
+            _road(Vector3(0.0, 0.42, side * 70.0 + barrier_side * 5.0), Vector3(160.0, 0.72, 0.24), Color(0.42, 0.44, 0.43))
+            _road(Vector3(side * 70.0 + barrier_side * 5.0, 0.42, 0.0), Vector3(0.24, 0.72, 160.0), Color(0.42, 0.44, 0.43))
     # Broken centre lines make the road network legible from street level.
     for lane in range(-3, 4):
         for segment in range(-7, 8):
