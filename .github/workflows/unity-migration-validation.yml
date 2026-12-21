@@ -71,7 +71,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/vehicles/realistic-modern-car.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
+          git add assets/characters/man-base-character-rigged.glb assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/vehicles/realistic-modern-car.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
           if ! git diff --cached --quiet; then
             git commit -m "Add CC0 civic buildings, traffic and savanna trees"
             git fetch origin unity-migration
