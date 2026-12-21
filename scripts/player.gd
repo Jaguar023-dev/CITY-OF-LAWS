@@ -33,6 +33,12 @@ func _ready() -> void:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _build_jaguar_character() -> void:
+    # Hide the placeholder capsule from main.tscn before attaching the imported
+    # human model. This prevents the primitive from remaining visible around
+    # Jaguar and making the character look like a stick figure.
+    var old_visual := get_node_or_null("Visual")
+    if old_visual is MeshInstance3D:
+        old_visual.visible = false
     # Use the licensed rigged human pack as Jaguar's base mesh. The existing
     # custom GLB remains a last-resort development fallback if the pack is absent.
     var human_path := "res://assets/external/people/casual-man.glb"
