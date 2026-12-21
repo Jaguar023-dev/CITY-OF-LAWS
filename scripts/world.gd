@@ -107,6 +107,11 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
             var x := -width * 0.5 + (column + 0.5) * width / columns
             _add_facade_panel(building, Vector3(x, y, -depth * 0.5 - 0.045), Vector3(0.92, 1.15, 0.055), glass)
             _add_facade_panel(building, Vector3(x, y, depth * 0.5 + 0.045), Vector3(0.92, 1.15, 0.055), glass)
+            for front_z in [-depth * 0.5 - 0.09, depth * 0.5 + 0.09]:
+                _add_facade_panel(building, Vector3(x, y + 0.59, front_z), Vector3(1.08, 0.07, 0.07), frame)
+                _add_facade_panel(building, Vector3(x, y - 0.59, front_z), Vector3(1.08, 0.07, 0.07), frame)
+                _add_facade_panel(building, Vector3(x - 0.505, y, front_z), Vector3(0.07, 1.18, 0.07), frame)
+                _add_facade_panel(building, Vector3(x + 0.505, y, front_z), Vector3(0.07, 1.18, 0.07), frame)
         for side_index in range(2):
             var side_x := -width * 0.5 - 0.045 if side_index == 0 else width * 0.5 + 0.045
             for column in range(2):
@@ -118,7 +123,11 @@ func _decorate_building(building: StaticBody3D, dimensions: Vector3) -> void:
                 side_window.position = Vector3(side_x, y, z)
                 side_window.material_override = glass
                 building.add_child(side_window)
-                _add_facade_panel(building, Vector3(side_x * 1.015, y, z), Vector3(0.025, 1.17, 0.94), frame)
+                var outer_x := side_x + (0.045 if side_x > 0.0 else -0.045)
+                for frame_z in [z - 0.45, z + 0.45]:
+                    _add_facade_panel(building, Vector3(outer_x, y, frame_z), Vector3(0.07, 1.17, 0.07), frame)
+                _add_facade_panel(building, Vector3(outer_x, y + 0.55, z), Vector3(0.07, 0.07, 0.94), frame)
+                _add_facade_panel(building, Vector3(outer_x, y - 0.55, z), Vector3(0.07, 0.07, 0.94), frame)
     # Shopfront, door and canopy at street level.
     var storefront := MeshInstance3D.new()
     var storefront_mesh := BoxMesh.new()
