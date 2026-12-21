@@ -1,6 +1,5 @@
 #if UNITY_EDITOR
 using System.IO;
-using UMA.CharacterSystem;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.Animations;
@@ -21,12 +20,6 @@ public static class MwangazaCitySceneBuilder
     [MenuItem("CITY OF LAWS/World/Build Mwangaza Prototype Street")]
     public static void BuildScene()
     {
-        if (!JaguarUmaSetupMenu.ValidateRequiredContent(out string umaReport))
-        {
-            EditorUtility.DisplayDialog("UMA 3 content required", umaReport, "OK");
-            return;
-        }
-
         string[] required =
         {
             "Assets/GameAssets/Buildings/modern-office-building.glb",
@@ -36,7 +29,8 @@ public static class MwangazaCitySceneBuilder
             "Assets/GameAssets/Buildings/bus-station.glb",
             "Assets/GameAssets/Vehicles/realistic-modern-car.glb",
             "Assets/GameAssets/Vegetation/savanna-acacia-tree.glb",
-            "Assets/GameAssets/Vegetation/low-poly-savanna-acacia-tree.glb"
+            "Assets/GameAssets/Vegetation/low-poly-savanna-acacia-tree.glb",
+            "Assets/GameAssets/Characters/man-base-character-rigged.glb"
         };
 
         foreach (string path in required)
@@ -67,20 +61,27 @@ public static class MwangazaCitySceneBuilder
         CreateVegetation(required[6], required[7]);
         CreateStreetFurniture();
 
-        var jaguar = new GameObject("Jaguar");
-        jaguar.transform.position = new Vector3(19f, 0f, -29f);
-        var umaAvatar = jaguar.AddComponent<DynamicCharacterAvatar>();
-        if (!JaguarUmaSetupMenu.ConfigureAnimation(umaAvatar))
+        GameObject jaguarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(required[8]);
+        if (jaguarPrefab == null)
         {
-            Object.DestroyImmediate(jaguar);
-            EditorUtility.DisplayDialog("UMA locomotion missing", "The UMA locomotion controller could not be assigned. The scene was not built.", "OK");
+            EditorUtility.DisplayDialog("Jaguar character missing", "The ready-made rigged character could not be imported: " + required[8], "OK");
             return;
         }
-        jaguar.AddComponent<JaguarUmaBootstrap>();
+        var jaguar = PrefabUtility.InstantiatePrefab(jaguarPrefab) as GameObject;
+        if (jaguar == null) jaguar = Object.Instantiate(jaguarPrefab);
+        jaguar.name = "Jaguar";
+        jaguar.transform.position = new Vector3(19f, 0f, -29f);
+        FitToHeight(jaguar, 1.80f);
+        if (!ConfigureJaguarAnimation(jaguar, required[8]))
+        {
+            Object.DestroyImmediate(jaguar);
+            EditorUtility.DisplayDialog("Jaguar animation missing", "The ready-made character must include an Animator, Idle, Walk and Run clips. Scene generation stopped.", "OK");
+            return;
+        }
         var capsule = jaguar.AddComponent<CharacterController>();
-        capsule.height = 1.82f;
+        capsule.height = 1.80f;
         capsule.radius = 0.34f;
-        capsule.center = new Vector3(0f, 0.91f, 0f);
+        capsule.center = new Vector3(0f, 0.90f, 0f);
         capsule.stepOffset = 0.32f;
         capsule.slopeLimit = 48f;
         jaguar.AddComponent<MwangazaRuntimeSettings>();
@@ -117,7 +118,7 @@ public static class MwangazaCitySceneBuilder
         EditorSceneManager.SaveScene(scene, ScenePath);
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("Mwangaza prototype street created",
-            "The scene uses imported buildings and vehicle models, eight rigged pedestrian models, street furniture and an UMA Jaguar actor. UMA 3 content, wardrobe recipes and the indexed Global Library were checked before scene generation. Enter Play Mode to verify runtime character generation.", "OK");
+            "The scene uses an imported ready-made rigged Jaguar with Idle/Walk/Run animation, eight rigged pedestrian models, imported civic buildings, vehicle models and vegetation. Enter Play Mode to verify imported animation playback and scene visuals.", "OK");
     }
 
 
@@ -217,6 +218,50 @@ public static class MwangazaCitySceneBuilder
         }
     }
 
+
+    private static bool ConfigureJaguarAnimation(GameObject instance, string sourcePath)
+    {
+        var animator = instance.GetComponentInChildren<Animator>(true);
+        if (animator == null || animator.avatar == null || !animator.avatar.isHuman)
+        {
+            Debug.LogError("Ready-made Jaguar model must have a valid Humanoid Avatar: " + sourcePath);
+            return false;
+        }
+        var clips = System.Array.FindAll(
+            System.Array.ConvertAll(AssetDatabase.LoadAllAssetsAtPath(sourcePath), asset => asset as AnimationClip),
+            clip => clip != null && !clip.name.StartsWith("__preview__", System.StringComparison.OrdinalIgnoreCase));
+        var idle = System.Array.Find(clips, clip => clip.name.IndexOf("idle", System.StringComparison.OrdinalIgnoreCase) >= 0);
+        var walk = System.Array.Find(clips, clip => clip.name.IndexOf("walk", System.StringComparison.OrdinalIgnoreCase) >= 0);
+        var run = System.Array.Find(clips, clip => clip.name.IndexOf("run", System.StringComparison.OrdinalIgnoreCase) >= 0);
+        if (idle == null || walk == null || run == null)
+        {
+            Debug.LogError("Ready-made Jaguar model needs embedded Idle, Walk and Run clips: " + sourcePath);
+            return false;
+        }
+        const string folder = "Assets/Generated/Player";
+        if (!AssetDatabase.IsValidFolder("Assets/Generated")) AssetDatabase.CreateFolder("Assets", "Generated");
+        if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets/Generated", "Player");
+        const string path = folder + "/Jaguar_Locomotion.controller";
+        if (AssetDatabase.LoadAssetAtPath<AnimatorController>(path) != null) AssetDatabase.DeleteAsset(path);
+        var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
+        controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+        var machine = controller.layers[0].stateMachine;
+        var idleState = machine.AddState("Idle"); idleState.motion = idle;
+        var walkState = machine.AddState("Walk"); walkState.motion = walk;
+        var runState = machine.AddState("Run"); runState.motion = run;
+        machine.defaultState = idleState;
+        var idleWalk = idleState.AddTransition(walkState); idleWalk.hasExitTime = false; idleWalk.duration = 0.12f;
+        idleWalk.AddCondition(AnimatorConditionMode.Greater, 0.15f, "Speed");
+        var walkIdle = walkState.AddTransition(idleState); walkIdle.hasExitTime = false; walkIdle.duration = 0.12f;
+        walkIdle.AddCondition(AnimatorConditionMode.Less, 0.15f, "Speed");
+        var walkRun = walkState.AddTransition(runState); walkRun.hasExitTime = false; walkRun.duration = 0.16f;
+        walkRun.AddCondition(AnimatorConditionMode.Greater, 0.82f, "Speed");
+        var runWalk = runState.AddTransition(walkState); runWalk.hasExitTime = false; runWalk.duration = 0.16f;
+        runWalk.AddCondition(AnimatorConditionMode.Less, 0.82f, "Speed");
+        animator.runtimeAnimatorController = controller;
+        animator.applyRootMotion = false;
+        return true;
+    }
 
     private static bool ConfigurePedestrianAnimation(GameObject instance, string sourcePath)
     {
