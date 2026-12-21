@@ -61,16 +61,18 @@ func _road(pos: Vector3, size: Vector3, color: Color = Color(0.075, 0.085, 0.095
     add_child(road)
 
 func _build_city_blocks() -> void:
-    for x in range(-3, 4):
-        for z in range(-3, 4):
-            if (abs(x) <= 1 and abs(z) <= 1) or (x == 3 and z == 3):
+    for x in range(-3, 3):
+        for z in range(-3, 3):
+            # Keep dedicated plots clear for the central tower, civic buildings,
+            # bus terminal and Sunrise Guest House.
+            if (x == 0 and z == -1) or (x == 1 and z == 1) or (x == -2 and z == 1) or (x == 2 and z == 2):
                 continue
             for n in range(rng.randi_range(1, 3)):
                 var h := rng.randf_range(5.0, 25.0)
                 var w := rng.randf_range(5.0, 8.0)
                 var d := rng.randf_range(5.0, 8.0)
                 var building := StaticBody3D.new()
-                building.position = Vector3(x * BLOCK_SPACING + rng.randf_range(-4.0, 4.0), h / 2.0, z * BLOCK_SPACING + rng.randf_range(-4.0, 4.0))
+                building.position = Vector3(x * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-2.0, 2.0), h / 2.0, z * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-2.0, 2.0))
                 add_child(building)
                 var mesh := MeshInstance3D.new()
                 var box := BoxMesh.new()
@@ -217,15 +219,15 @@ func _build_tree(position: Vector3) -> void:
     add_child(crown)
 
 func _build_landmarks() -> void:
-    _labelled_building("MWANGAZA CENTRAL", Vector3(0.0, 0.0, -18.0), Vector3(13.0, 30.0, 13.0), Color(0.48, 0.52, 0.57))
-    _labelled_building("CITY POLICE STATION", Vector3(36.0, 0.0, 18.0), Vector3(12.0, 9.0, 10.0), Color(0.16, 0.25, 0.34))
-    _labelled_building("BUS TERMINAL", Vector3(-36.0, 0.0, 18.0), Vector3(16.0, 7.0, 12.0), Color(0.52, 0.38, 0.2))
+    _labelled_building("MWANGAZA CENTRAL", Vector3(9.0, 0.0, -9.0), Vector3(13.0, 30.0, 13.0), Color(0.48, 0.52, 0.57))
+    _labelled_building("CITY POLICE STATION", Vector3(27.0, 0.0, 27.0), Vector3(12.0, 9.0, 10.0), Color(0.16, 0.25, 0.34))
+    _labelled_building("BUS TERMINAL", Vector3(-27.0, 0.0, 27.0), Vector3(16.0, 7.0, 12.0), Color(0.52, 0.38, 0.2))
     _create_welcome_interaction()
 
 func _create_welcome_interaction() -> void:
     var kiosk := StaticBody3D.new()
     kiosk.name = "BusTerminalInformationKiosk"
-    kiosk.position = Vector3(-27.0, 1.2, 11.0)
+    kiosk.position = Vector3(-27.0, 1.2, 20.0)
     add_child(kiosk)
     var mesh := MeshInstance3D.new()
     var box := BoxMesh.new()
@@ -247,7 +249,7 @@ func _spawn_terminal_attendant() -> void:
     var attendant_script: Script = load("res://scripts/terminal_attendant.gd")
     var attendant := StaticBody3D.new()
     attendant.set_script(attendant_script)
-    attendant.position = Vector3(-30.0, 0.0, 15.0)
+    attendant.position = Vector3(-30.0, 0.0, 20.0)
     add_child(attendant)
 
 func _labelled_building(label: String, pos: Vector3, size: Vector3, color: Color) -> void:
@@ -276,7 +278,7 @@ func _material(color: Color, roughness: float = 0.82) -> StandardMaterial3D:
 func _build_sunrise_guest_house() -> void:
     var exterior := StaticBody3D.new()
     exterior.name = "SunriseGuestHouse"
-    exterior.position = Vector3(63.0, 0.0, 63.0)
+    exterior.position = Vector3(45.0, 0.0, 45.0)
     add_child(exterior)
     _add_box_mesh(exterior, "GuestHouseBuilding", Vector3(0.0, 3.0, 0.0), Vector3(14.0, 6.0, 12.0), Color(0.72, 0.61, 0.43), true)
     _add_box_mesh(exterior, "FrontAwning", Vector3(0.0, 4.1, -6.3), Vector3(5.0, 0.25, 1.4), Color(0.12, 0.30, 0.22), false)
@@ -289,7 +291,7 @@ func _build_sunrise_guest_house() -> void:
     sign_text.modulate = Color(0.95, 0.88, 0.65)
     exterior.add_child(sign_text)
 
-    var entrance := _make_door("GuestHouseEntrance", Vector3(63.0, 1.1, 56.9), Vector3(1.8, 2.2, 0.25))
+    var entrance := _make_door("GuestHouseEntrance", Vector3(45.0, 1.1, 38.9), Vector3(1.8, 2.2, 0.25))
     entrance.set("destination", Vector3(240.0, 1.0, -1.0))
     entrance.set("arrival_message", "Welcome to Sunrise Guest House. Your temporary room is ready. Use the exit door to return to Market Street.")
     entrance.set("mission_objective", "You have found temporary accommodation. Explore Mwangaza City and look for your first job.")
@@ -325,7 +327,7 @@ func _build_guest_house_interior() -> void:
     room.add_child(room_light)
 
     var exit_door := _make_door("GuestHouseExit", Vector3(240.0, 1.1, -5.65), Vector3(1.8, 2.2, 0.25))
-    exit_door.set("destination", Vector3(63.0, 1.0, 60.0))
+    exit_door.set("destination", Vector3(45.0, 1.0, 42.0))
     exit_door.set("arrival_message", "You step back outside onto Market Street.")
     exit_door.set("mission_objective", "Explore Mwangaza City and look for your first job.")
     add_child(exit_door)
