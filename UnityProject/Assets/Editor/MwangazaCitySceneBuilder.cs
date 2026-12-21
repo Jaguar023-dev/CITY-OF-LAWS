@@ -87,6 +87,7 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[22], "Mwangaza City Hall", new Vector3(82f, 0f, -80f), 18f);
         PlaceInteriorPreview(required[23], "Mwangaza Police Station Interior Preview", new Vector3(-42f, 0f, -48f), 4.8f);
         PlaceInteriorPreview(required[24], "Mwangaza Courtroom Interior Preview", new Vector3(38f, 0f, -153f), 5.0f);
+        CreateInteriorPortals();
         CreateServiceParkingAreas();
         CreateTrafficFleet(required[11]);
         CreateEmergencyVehicles();
@@ -587,6 +588,40 @@ public static class MwangazaCitySceneBuilder
         instance.transform.position = position;
         FitToHeight(instance, targetHeight);
         instance.isStatic = true;
+    }
+
+    private static void CreateInteriorPortals()
+    {
+        CreatePortalPair("Police Station", new Vector3(-24f, 0f, -43f),
+            new Vector3(-42f, 0f, -47f), new Vector3(-42f, 0f, -54f),
+            new Vector3(-24f, 0f, -40f));
+        CreatePortalPair("High Court", new Vector3(0f, 0f, -134f),
+            new Vector3(38f, 0f, -151f), new Vector3(38f, 0f, -160f),
+            new Vector3(0f, 0f, -130f));
+    }
+
+    private static void CreatePortalPair(string label, Vector3 entryPosition,
+        Vector3 interiorArrival, Vector3 interiorExit, Vector3 streetReturn)
+    {
+        var arrival = new GameObject(label + " Interior Arrival");
+        arrival.transform.position = interiorArrival;
+        var exit = new GameObject(label + " Interior Exit");
+        exit.transform.position = streetReturn;
+        CreatePortalTrigger(label + " Street Entrance", entryPosition, arrival.transform);
+        CreatePortalTrigger(label + " Interior Exit Trigger", interiorExit, exit.transform);
+    }
+
+    private static void CreatePortalTrigger(string label, Vector3 position, Transform destination)
+    {
+        var portal = new GameObject(label);
+        portal.transform.position = position;
+        var collider = portal.AddComponent<BoxCollider>();
+        collider.isTrigger = true;
+        collider.size = new Vector3(2.2f, 2.8f, 1.4f);
+        var body = portal.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        portal.AddComponent<MwangazaInteriorPortal>().Configure(destination);
     }
 
     private static void PlaceInteriorPreview(string path, string label, Vector3 position, float targetHeight)
