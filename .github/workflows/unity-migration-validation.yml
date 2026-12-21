@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: unity-migration-validation
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate:
@@ -61,5 +61,7 @@ jobs:
           git add assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/vehicles/realistic-modern-car.glb
           if ! git diff --cached --quiet; then
             git commit -m "Add CC0 city buildings and detailed traffic vehicle"
-            git push
+            git fetch origin unity-migration
+            git rebase origin/unity-migration
+            git push origin HEAD:unity-migration
           fi
