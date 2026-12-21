@@ -77,6 +77,17 @@ jobs:
           test -s assets/characters/jaguar.glb
           ls -lh assets/characters/jaguar.glb
 
+      - name: Generate original offline city audio and NPC voices
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+          python3 tools/audio/generate_audio.py
+          test -s assets/audio/mwangaza_ambience.wav
+          test -s assets/audio/footstep_concrete.wav
+          test -s assets/audio/vehicle_engine.wav
+          test -s assets/audio/npc_morning.wav
+
       - name: Install Godot 4.3
         shell: bash
         run: |
