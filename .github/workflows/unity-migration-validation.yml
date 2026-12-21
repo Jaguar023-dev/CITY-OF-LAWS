@@ -33,7 +33,7 @@ jobs:
       - name: Download additional CC0 city models
         run: |
           set -euo pipefail
-          mkdir -p assets/external/buildings assets/external/vehicles assets/external/vegetation assets/external/aircraft
+          mkdir -p assets/external/buildings assets/external/vehicles assets/external/vegetation assets/external/aircraft assets/external/interiors
           if [ ! -s assets/external/buildings/modern-office-building.glb ]; then
             curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3 --output assets/external/buildings/modern-office-building.glb
           fi
@@ -66,10 +66,24 @@ jobs:
             [modern-apartment-building]="https://cdn.mint.gg/owned-artifacts/6023ae2d514a445951aad8bdb6e796e9c606302a8f38ab305e0a274d6867666a"
             [hotel-building]="https://cdn.mint.gg/owned-artifacts/3c23c3e7b524492964a6dc6908b386bbd5702182c69782342ed1e5bb7361c9e0"
             [airport-terminal-building]="https://cdn.mint.gg/owned-artifacts/3ff748b22f7e8c63afecdd97421bcf81c8d9490cd3100fcbd8b06037a730db85"
+            [courthouse-building]="https://cdn.mint.gg/owned-artifacts/0a412fe0072bfb5718c3091f441539815b3c6f1d7e68621e12aca93d24817aa3"
+            [neoclassical-bank-building]="https://cdn.mint.gg/owned-artifacts/00a62da34f2850768b5352865ad1ca9960dc8b260e0c352ed9cc3218ef0b61a8"
+            [supermarket-with-parking-lot]="https://cdn.mint.gg/owned-artifacts/904e2effc0d46fc89229759c046672be0f3d22fbca07f78289d0dcfcb244237f"
+            [petrol-pump-station]="https://cdn.mint.gg/owned-artifacts/a6af005d265837297256a512d9e595738ab0fabd65a5c4404419f93a679ba635"
+            [public-library-building]="https://cdn.mint.gg/owned-artifacts/3a83a1b7ee0c33a00522b2f21bd4cb68c90a29ed39bbe2e084b2db49d6706dce"
+            [city-hall-building]="https://cdn.mint.gg/owned-artifacts/ea181258a875e15d06a0f78d634c76ad1a37a23938096c94fa1a76762c7a7dee"
           )
           for name in "${!city_models[@]}"; do
             file="assets/external/buildings/$name.glb"
             if [ ! -s "$file" ]; then curl --fail --location --retry 3 --retry-delay 2 "${city_models[$name]}" --output "$file"; fi
+          done
+          declare -A interior_models=(
+            [police-station-interior]="https://cdn.mint.gg/owned-artifacts/38ab43ac890cbdaad9cc9cfba943bafa4c449d534e6397deaeee1333e969c602"
+            [courtroom-interior]="https://cdn.mint.gg/owned-artifacts/8693d7d6bfd17d08cc72a7e4f5caf86ee99496a123c34ac400480ae44790c6cd"
+          )
+          for name in "${!interior_models[@]}"; do
+            file="assets/external/interiors/$name.glb"
+            if [ ! -s "$file" ]; then curl --fail --location --retry 3 --retry-delay 2 "${interior_models[$name]}" --output "$file"; fi
           done
           declare -A emergency_vehicle_models=(
             [white-ambulance]="https://cdn.mint.gg/owned-artifacts/cfcac5c511c1bbb21b9449bbd56a5256b29c31762946c5b8ced3b1f7339da50b"
@@ -124,7 +138,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/man-base-character-rigged.glb assets/external/grab3d-people/*.glb assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/buildings/hospital-building.glb assets/external/buildings/brick-fire-station.glb assets/external/buildings/modern-school-building.glb assets/external/buildings/modern-apartment-building.glb assets/external/buildings/hotel-building.glb assets/external/buildings/airport-terminal-building.glb assets/external/aircraft/*.glb assets/external/vehicles/*.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
+          git add assets/characters/man-base-character-rigged.glb assets/external/grab3d-people/*.glb assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/buildings/hospital-building.glb assets/external/buildings/brick-fire-station.glb assets/external/buildings/modern-school-building.glb assets/external/buildings/modern-apartment-building.glb assets/external/buildings/hotel-building.glb assets/external/buildings/airport-terminal-building.glb assets/external/buildings/courthouse-building.glb assets/external/buildings/neoclassical-bank-building.glb assets/external/buildings/supermarket-with-parking-lot.glb assets/external/buildings/petrol-pump-station.glb assets/external/buildings/public-library-building.glb assets/external/buildings/city-hall-building.glb assets/external/interiors/*.glb assets/external/aircraft/*.glb assets/external/vehicles/*.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
           if ! git diff --cached --quiet; then
             git commit -m "Expand Mwangaza civic architecture and aviation assets"
             git fetch origin unity-migration
