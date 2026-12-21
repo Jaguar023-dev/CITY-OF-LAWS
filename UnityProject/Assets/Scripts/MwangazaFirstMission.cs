@@ -54,6 +54,7 @@ public sealed class MwangazaFirstMission : MonoBehaviour
         }
 
         Rect safe = Screen.safeArea;
+        safe.y = Screen.height - safe.yMax; // Convert bottom-left safe-area coordinates to OnGUI's top-left origin.
         float width = Mathf.Min(330f, safe.width - 28f);
         float x = safe.xMin + 14f;
         float y = safe.yMin + 14f;
