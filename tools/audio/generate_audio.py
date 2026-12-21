@@ -71,13 +71,41 @@ write_wav("door_latch.wav", door)
 # Short voiced NPC dialogue. espeak-ng is installed only in the CI asset builder;
 # the resulting WAVs ship in the APK, so no speech service or network is needed.
 dialogue = [
-    ("npc_morning.wav", "Good morning. Welcome to Mwangaza City."),
-    ("npc_work.wav", "The city is busy today. Have a good day."),
-    ("npc_news.wav", "Have you heard the news? Things are changing around here."),
-    ("npc_goodbye.wav", "Take care. See you around.")
+    "Morning, boss. Are you new around here?",
+    "I just arrived. I am looking for a room.",
+    "Try Sunrise Guest House near the market.",
+    "Thank you. I will check it out.",
+    "I am heading to the hospital for my shift.",
+    "Traffic is heavy near the central roundabout.",
+    "The matatu stage is beside the bus terminal.",
+    "Do you know where I can find honest work?",
+    "Ask at the motor works. They need extra hands.",
+    "Fresh vegetables! Good prices this morning.",
+    "Please clear the entrance. An ambulance is coming.",
+    "Your appointment is at ten. Please be on time.",
+    "The power went off in our block last night.",
+    "The new apartment tower is almost ready.",
+    "That taxi is blocking the pedestrian crossing.",
+    "Welcome to Mwangaza. Watch the roads.",
+    "Have you seen the police patrol today?",
+    "I finish my shift at six this evening.",
+    "Can you help me carry these boxes?",
+    "Sure. Let us put them beside the shop.",
+    "Rent is due at the end of the week.",
+    "I am saving up for my own car.",
+    "School closes early today.",
+    "See you tomorrow. Take care."
 ]
-for index, (filename, text) in enumerate(dialogue):
+for index, text in enumerate(dialogue):
     voice = "en-us+m3" if index % 2 == 0 else "en-us+f3"
-    subprocess.run(["espeak-ng", "-v", voice, "-s", "148", "-p", str(42 + index * 4),
-                    "-a", "145", "-w", str(OUT / filename), text], check=True)
-print("Generated offline ambience, footsteps, vehicle horn, door sound and four spoken NPC lines.")
+    speed = 142 + (index % 4) * 3
+    pitch = 40 + (index % 6) * 4
+    subprocess.run(["espeak-ng", "-v", voice, "-s", str(speed), "-p", str(pitch),
+                    "-a", "145", "-w", str(OUT / f"npc_line_{index:02d}.wav"), text], check=True)
+
+# Keep the original four filenames for older scenes and compatibility.
+for legacy_name, source_index in [("npc_morning.wav", 0), ("npc_work.wav", 5),
+                                 ("npc_news.wav", 12), ("npc_goodbye.wav", 23)]:
+    subprocess.run(["espeak-ng", "-v", "en-us+m3", "-s", "148", "-p", "48",
+                    "-a", "145", "-w", str(OUT / legacy_name), dialogue[source_index]], check=True)
+print("Generated offline ambience, footsteps, vehicle horn, door sound and 24 contextual NPC voice lines.")
