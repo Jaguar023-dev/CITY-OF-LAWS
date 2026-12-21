@@ -1,4 +1,4 @@
-extends Node3D
+extends CharacterBody3D
 class_name AmbientCitizen
 
 @export var citizen_name: String = "Citizen"
@@ -24,6 +24,15 @@ var animation_player: AnimationPlayer
 
 func _ready() -> void:
     add_to_group("ambient_citizens")
+    collision_layer = 4
+    collision_mask = 1
+    var body_collision := CollisionShape3D.new()
+    var capsule := CapsuleShape3D.new()
+    capsule.radius = 0.28
+    capsule.height = 1.72
+    body_collision.shape = capsule
+    body_collision.position.y = 0.86
+    add_child(body_collision)
     name = "Citizen_" + citizen_name.replace(" ", "")
     destination = work_position
     _build_visual()
@@ -41,7 +50,7 @@ func set_city_hour(hour: float) -> void:
     else:
         destination = home_position
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
     var player := get_tree().get_first_node_in_group("player") as Node3D
     if player == null:
         return
@@ -59,13 +68,20 @@ func _process(delta: float) -> void:
     offset.y = 0.0
     if offset.length() > 0.55:
         var direction := offset.normalized()
-        global_position += direction * walking_speed * delta
+        velocity.x = direction.x * walking_speed
+        velocity.z = direction.z * walking_speed
+        velocity.y -= 18.0 * delta
+        move_and_slide()
         look_at(global_position + direction, Vector3.UP)
         if body_visual != null:
             body_visual.position.y = absf(sin(idle_phase * 7.0)) * 0.035
             body_visual.rotation.z = sin(idle_phase * 7.0) * 0.025
         _play_character_animation("Walk")
     else:
+        velocity.x = move_toward(velocity.x, 0.0, 8.0 * delta)
+        velocity.z = move_toward(velocity.z, 0.0, 8.0 * delta)
+        velocity.y -= 18.0 * delta
+        move_and_slide()
         if body_visual != null:
             body_visual.position.y = sin(idle_phase * 1.7) * 0.012
             body_visual.rotation.z = 0.0
@@ -134,15 +150,34 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     # The source pack faces +Z; the city actor's forward direction is -Z.
     imported_character.rotation.y = PI
     body_visual.add_child(imported_character)
+    _fit_npc_to_ground(imported_character)
     animation_player = imported_character.find_child("AnimationPlayer", true, false) as AnimationPlayer
     _play_character_animation("Idle")
     return true
+
+func _fit_npc_to_ground(model: Node3D) -> void:
+    var bounds := AABB()
+    var found := false
+    for mesh in model.find_children("*", "MeshInstance3D", true, false):
+        var instance := mesh as MeshInstance3D
+        var local_bounds := instance.get_aabb()
+        for corner_index in range(8):
+            var point := body_visual.to_local(instance.to_global(local_bounds.get_endpoint(corner_index)))
+            if not found:
+                bounds = AABB(point, Vector3.ZERO)
+                found = true
+            else:
+                bounds = bounds.expand(point)
+    if found and bounds.size.y > 0.01:
+        var factor := 1.76 / bounds.size.y
+        model.scale *= factor
+        model.position.y -= bounds.position.y * factor
 
 func _play_character_animation(requested_name: String) -> void:
     if animation_player == null:
         return
     for animation_name in animation_player.get_animation_list():
-        if animation_name.to_lower() == requested_name.to_lower():
+        if animation_name.to_lower().contains(requested_name.to_lower()):
             if animation_player.current_animation != animation_name:
                 animation_player.play(animation_name)
             return
