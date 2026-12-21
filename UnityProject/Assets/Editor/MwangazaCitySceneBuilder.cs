@@ -68,7 +68,7 @@ public static class MwangazaCitySceneBuilder
         CreateStreetFurniture();
 
         var jaguar = new GameObject("Jaguar");
-        jaguar.transform.position = new Vector3(0f, 0f, -3.5f);
+        jaguar.transform.position = new Vector3(19f, 0f, -29f);
         var umaAvatar = jaguar.AddComponent<DynamicCharacterAvatar>();
         if (!JaguarUmaSetupMenu.ConfigureAnimation(umaAvatar))
         {
@@ -142,6 +142,7 @@ public static class MwangazaCitySceneBuilder
         player.gameObject.AddComponent<MwangazaSaveSystem>();
         var waypoint = new GameObject("Guest House Mission Waypoint");
         waypoint.transform.position = new Vector3(0f, 1f, 58f);
+        waypoint.AddComponent<MwangazaWaypointBeacon>();
         mission.SetWaypoint(waypoint.transform);
 
         var arrival = new GameObject("Mwangaza Guest House Arrival Trigger");
