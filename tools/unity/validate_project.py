@@ -119,7 +119,7 @@ for npc in npc_files:
     for clip_name in ("walk", "run"):
         require(any(clip_name in name for name in clips), f"{npc} is missing {clip_name.title()} animation")
 
-expected = {"Characters": 2, "People": 8, "Vehicles": 15, "Buildings": 17, "Vegetation": 2, "Aircraft": 2, "Interiors": 2}
+expected = {"Characters": 2, "People": 8, "Vehicles": 15, "Buildings": 17, "Vegetation": 2, "Aircraft": 2, "Interiors": 4}
 for category, minimum in expected.items():
     folder = PROJECT / "Assets" / "GameAssets" / category
     models = sorted(folder.glob("*.glb"))
@@ -140,7 +140,13 @@ for category, minimum in expected.items():
             require(any("walk" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Walk animation clip")
             require(any("run" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Run animation clip")
 
-print("PASS: Unity project metadata, ready-made Jaguar rig/animation configuration, first mission, offline saving, Android build settings, moving traffic, mobile touch controls, pedestrian navigation, street furniture and offline GLB assets.")
+scene_builder_code = (PROJECT / "Assets" / "Editor" / "MwangazaCitySceneBuilder.cs").read_text(encoding="utf-8")
+require("CreateVegetation(required[14], required[15])" in scene_builder_code, "Mwangaza vegetation asset indices are incorrect")
+require("LoadAssetAtPath<GameObject>(required[16])" in scene_builder_code, "Jaguar asset index is incorrect")
+require("CreateInteriorPortals()" in scene_builder_code and "MwangazaInteriorPortal" in scene_builder_code, "Police/court interior portals are not connected")
+portal_script = PROJECT / "Assets" / "Scripts" / "MwangazaInteriorPortal.cs"
+require(portal_script.is_file() and "OnTriggerEnter" in portal_script.read_text(encoding="utf-8"), "offline interior portal behaviour is missing")
+print("PASS: Unity project metadata, correct scene asset references, interior portals, ready-made Jaguar rig/animation configuration, first mission, offline saving, Android settings, traffic, mobile controls, pedestrian navigation, street furniture and offline GLB assets.")
 for category in expected:
     count = len(list((PROJECT / "Assets" / "GameAssets" / category).glob("*.glb")))
     print(f"  {category}: {count} valid GLB model(s)")
