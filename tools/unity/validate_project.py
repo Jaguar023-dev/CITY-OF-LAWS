@@ -51,6 +51,7 @@ require("Assets/GameAssets/People/business-man.glb" not in scene_builder_code, "
 require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
 require("Mwangaza City Police Station" in scene_builder_code and "Mwangaza Bus Terminal Shelter" in scene_builder_code, "Mwangaza civic building assets are not placed in the scene")
 require("CreateVegetation" in scene_builder_code and "PlaceTree" in scene_builder_code, "Mwangaza imported vegetation and LOD placement missing")
+require("CreateHospitalHelipad()" in scene_builder_code and "Mwangaza General Hospital Rooftop Helipad" in scene_builder_code and 'text.text = "H"' in scene_builder_code, "marked hospital rooftop helipad missing")
 require("man-base-character-rigged.glb" in scene_builder_code, "ready-made rigged Jaguar asset is not required by the scene builder")
 require("Assets/GameAssets/Characters/man-base-character-rigged.glb" in scene_builder_code, "ready-made Jaguar must be staged in the Characters folder")
 require("ConfigureJaguarAnimation" in scene_builder_code and "idleState.motion = idle != null ? idle : walk" in scene_builder_code and "runState.motion = run" in scene_builder_code, "ready-made Jaguar Idle/Walk/Run locomotion setup missing")
