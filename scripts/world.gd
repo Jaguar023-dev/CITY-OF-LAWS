@@ -479,6 +479,78 @@ func _labelled_building(label: String, pos: Vector3, size: Vector3, color: Color
         for side in [-1.0, 1.0]:
             _add_facade_panel(body, Vector3(side * minf(size.x * 0.30, 2.7), ground_y + 1.25, front_z - 0.58), Vector3(0.16, 2.5, 0.18), trim_material)
 
+    _add_accessible_interior(label, pos, size)
+
+func _add_accessible_interior(label: String, outside_origin: Vector3, building_size: Vector3) -> void:
+    var room_origin := Vector3(outside_origin.x + 230.0, -24.0, outside_origin.z)
+    var room := StaticBody3D.new()
+    room.name = label.replace(" ", "") + "Interior"
+    room.position = room_origin
+    add_child(room)
+    var wall_material := _material(Color(0.72, 0.70, 0.64), 0.86)
+    var floor_material := _material(Color(0.31, 0.29, 0.25), 0.92)
+    var trim_material := _material(Color(0.17, 0.22, 0.23), 0.7)
+    _interior_box(room, "InteriorFloor", Vector3(0.0, -0.12, 0.0), Vector3(9.0, 0.24, 9.0), floor_material, true)
+    _interior_box(room, "InteriorCeiling", Vector3(0.0, 3.8, 0.0), Vector3(9.0, 0.2, 9.0), wall_material, true)
+    _interior_box(room, "InteriorBackWall", Vector3(0.0, 1.8, -4.4), Vector3(9.0, 3.8, 0.2), wall_material, true)
+    _interior_box(room, "InteriorLeftWall", Vector3(-4.4, 1.8, 0.0), Vector3(0.2, 3.8, 9.0), wall_material, true)
+    _interior_box(room, "InteriorRightWall", Vector3(4.4, 1.8, 0.0), Vector3(0.2, 3.8, 9.0), wall_material, true)
+    _interior_box(room, "InteriorFrontLeft", Vector3(-2.65, 1.8, 4.4), Vector3(3.5, 3.8, 0.2), wall_material, true)
+    _interior_box(room, "InteriorFrontRight", Vector3(2.65, 1.8, 4.4), Vector3(3.5, 3.8, 0.2), wall_material, true)
+    _interior_box(room, "ReceptionDesk", Vector3(0.0, 0.58, -1.0), Vector3(2.6, 1.0, 0.85), trim_material, true)
+    _interior_box(room, "WallSign", Vector3(0.0, 2.8, -4.27), Vector3(3.2, 0.65, 0.08), trim_material, false)
+    var room_label := Label3D.new()
+    room_label.text = label
+    room_label.position = Vector3(0.0, 2.8, -4.20)
+    room_label.font_size = 34
+    room_label.pixel_size = 0.006
+    room_label.modulate = Color(0.96, 0.91, 0.78)
+    room.add_child(room_label)
+
+    var outside_pos := Vector3(outside_origin.x, 0.96, outside_origin.z - building_size.z * 0.5 - 2.0)
+    var inside_pos := room_origin + Vector3(0.0, 0.96, 2.4)
+    _make_building_door(outside_origin + Vector3(0.0, 1.1, -building_size.z * 0.5 - 0.32), label, outside_pos, inside_pos, false)
+    _make_building_door(room_origin + Vector3(0.0, 1.1, 4.15), label, outside_pos, inside_pos, true)
+
+func _make_building_door(position: Vector3, label: String, outside_pos: Vector3, inside_pos: Vector3, is_inside: bool) -> void:
+    var door := StaticBody3D.new()
+    door.name = label.replace(" ", "") + ("ExitDoor" if is_inside else "EntranceDoor")
+    door.position = position
+    door.set_script(load("res://scripts/building_entrance.gd"))
+    door.set("building_name", label)
+    door.set("outside_position", outside_pos)
+    door.set("inside_position", inside_pos)
+    door.set("inside_door", is_inside)
+    var mesh := MeshInstance3D.new()
+    var door_mesh := BoxMesh.new()
+    door_mesh.size = Vector3(1.25, 2.2, 0.18)
+    mesh.mesh = door_mesh
+    mesh.material_override = _material(Color(0.12, 0.18, 0.20), 0.52)
+    door.add_child(mesh)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = door_mesh.size
+    collision.shape = shape
+    door.add_child(collision)
+    add_child(door)
+
+func _interior_box(parent: Node3D, label: String, position: Vector3, size: Vector3, material: Material, solid: bool) -> void:
+    var mesh := MeshInstance3D.new()
+    mesh.name = label
+    var box := BoxMesh.new()
+    box.size = size
+    mesh.mesh = box
+    mesh.position = position
+    mesh.material_override = material
+    parent.add_child(mesh)
+    if solid:
+        var collision := CollisionShape3D.new()
+        var shape := BoxShape3D.new()
+        shape.size = size
+        collision.shape = shape
+        collision.position = position
+        parent.add_child(collision)
+
 func _material(color: Color, roughness: float = 0.82) -> StandardMaterial3D:
     var mat := StandardMaterial3D.new()
     mat.albedo_color = color
