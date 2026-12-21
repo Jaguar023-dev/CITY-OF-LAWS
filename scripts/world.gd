@@ -46,16 +46,16 @@ func _spawn_city_traffic() -> void:
 func _spawn_ambient_population() -> void:
     var citizen_script: Script = load("res://scripts/ambient_citizen.gd")
     var population := [
-        {"name":"Amina","job":"Market vendor","home":Vector3(-45.0,0.0,-9.0),"work":Vector3(-27.0,0.0,9.0),"leisure":Vector3(-9.0,0.0,9.0),"skin":Color(0.34,0.20,0.13),"clothes":Color(0.55,0.20,0.12)},
-        {"name":"Peter","job":"Delivery rider","home":Vector3(45.0,0.0,-9.0),"work":Vector3(27.0,0.0,9.0),"leisure":Vector3(9.0,0.0,9.0),"skin":Color(0.22,0.12,0.08),"clothes":Color(0.12,0.25,0.48)},
-        {"name":"Grace","job":"Office clerk","home":Vector3(-45.0,0.0,-27.0),"work":Vector3(9.0,0.0,-27.0),"leisure":Vector3(9.0,0.0,-9.0),"skin":Color(0.40,0.25,0.17),"clothes":Color(0.28,0.31,0.38)},
-        {"name":"Samuel","job":"Mechanic","home":Vector3(45.0,0.0,27.0),"work":Vector3(27.0,0.0,9.0),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.29,0.16,0.10),"clothes":Color(0.25,0.34,0.20)},
-        {"name":"Lydia","job":"Nurse","home":Vector3(-27.0,0.0,45.0),"work":Vector3(-9.0,0.0,45.0),"leisure":Vector3(-9.0,0.0,27.0),"skin":Color(0.36,0.21,0.14),"clothes":Color(0.72,0.75,0.78)},
-        {"name":"Joseph","job":"Taxi operator","home":Vector3(27.0,0.0,-45.0),"work":Vector3(9.0,0.0,-45.0),"leisure":Vector3(9.0,0.0,-27.0),"skin":Color(0.25,0.14,0.09),"clothes":Color(0.64,0.52,0.22)},
-        {"name":"Miriam","job":"Shop assistant","home":Vector3(-45.0,0.0,45.0),"work":Vector3(-27.0,0.0,45.0),"leisure":Vector3(-9.0,0.0,45.0),"skin":Color(0.43,0.27,0.18),"clothes":Color(0.38,0.19,0.35)},
+        {"name":"Amina","job":"Market vendor","home":Vector3(-45.0,0.0,-9.0),"work":Vector3(-27.0,0.0,2.8),"leisure":Vector3(-9.0,0.0,9.0),"skin":Color(0.34,0.20,0.13),"clothes":Color(0.55,0.20,0.12)},
+        {"name":"Peter","job":"Delivery rider","home":Vector3(45.0,0.0,-9.0),"work":Vector3(45.0,0.0,2.5),"leisure":Vector3(9.0,0.0,9.0),"skin":Color(0.22,0.12,0.08),"clothes":Color(0.12,0.25,0.48)},
+        {"name":"Grace","job":"Office clerk","home":Vector3(-45.0,0.0,-27.0),"work":Vector3(9.0,0.0,-20.0),"leisure":Vector3(9.0,0.0,-9.0),"skin":Color(0.40,0.25,0.17),"clothes":Color(0.28,0.31,0.38)},
+        {"name":"Samuel","job":"Mechanic","home":Vector3(45.0,0.0,27.0),"work":Vector3(45.0,0.0,2.5),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.29,0.16,0.10),"clothes":Color(0.25,0.34,0.20)},
+        {"name":"Lydia","job":"Nurse","home":Vector3(-27.0,0.0,45.0),"work":Vector3(-9.0,0.0,38.5),"leisure":Vector3(-9.0,0.0,27.0),"skin":Color(0.36,0.21,0.14),"clothes":Color(0.72,0.75,0.78)},
+        {"name":"Joseph","job":"Taxi operator","home":Vector3(27.0,0.0,-45.0),"work":Vector3(-27.0,0.0,19.0),"leisure":Vector3(9.0,0.0,-27.0),"skin":Color(0.25,0.14,0.09),"clothes":Color(0.64,0.52,0.22)},
+        {"name":"Miriam","job":"Shop assistant","home":Vector3(-45.0,0.0,45.0),"work":Vector3(-27.0,0.0,2.8),"leisure":Vector3(-9.0,0.0,45.0),"skin":Color(0.43,0.27,0.18),"clothes":Color(0.38,0.19,0.35)},
         {"name":"David","job":"Construction worker","home":Vector3(45.0,0.0,-45.0),"work":Vector3(27.0,0.0,-45.0),"leisure":Vector3(9.0,0.0,-45.0),"skin":Color(0.31,0.18,0.12),"clothes":Color(0.70,0.39,0.12)},
-        {"name":"Esther","job":"Student","home":Vector3(-45.0,0.0,-27.0),"work":Vector3(-9.0,0.0,-27.0),"leisure":Vector3(-9.0,0.0,-9.0),"skin":Color(0.37,0.23,0.15),"clothes":Color(0.22,0.32,0.48)},
-        {"name":"Michael","job":"Security guard","home":Vector3(45.0,0.0,27.0),"work":Vector3(27.0,0.0,27.0),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.24,0.13,0.08),"clothes":Color(0.10,0.15,0.20)}
+        {"name":"Esther","job":"Student","home":Vector3(-45.0,0.0,-27.0),"work":Vector3(9.0,0.0,-20.0),"leisure":Vector3(-9.0,0.0,-9.0),"skin":Color(0.37,0.23,0.15),"clothes":Color(0.22,0.32,0.48)},
+        {"name":"Michael","job":"Security guard","home":Vector3(45.0,0.0,27.0),"work":Vector3(27.0,0.0,20.5),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.24,0.13,0.08),"clothes":Color(0.10,0.15,0.20)}
     ]
     for data in population:
         var citizen := Node3D.new()
@@ -128,7 +128,7 @@ func _build_city_blocks() -> void:
         for z in range(-3, 3):
             # Keep dedicated plots clear for the central tower, civic buildings,
             # bus terminal and Sunrise Guest House.
-            if (x == 0 and z == -1) or (x == 1 and z == 1) or (x == -2 and z == 1) or (x == 2 and z == 2):
+            if (x == 0 and z == -1) or (x == 1 and z == 1) or (x == -2 and z == 1) or (x == 2 and z == 2) or (x == -2 and z == 0) or (x == -1 and z == 2) or (x == 0 and z == -2) or (x == 2 and z == 0):
                 continue
             for n in range(rng.randi_range(1, 3)):
                 var h := rng.randf_range(5.0, 25.0)
@@ -292,7 +292,7 @@ func _build_tree(position: Vector3) -> void:
 func _build_landmarks() -> void:
     _labelled_building("MWANGAZA CENTRAL", Vector3(9.0, 0.0, -9.0), Vector3(13.0, 30.0, 13.0), Color(0.48, 0.52, 0.57))
     _labelled_building("CITY POLICE STATION", Vector3(27.0, 0.0, 27.0), Vector3(12.0, 9.0, 10.0), Color(0.16, 0.25, 0.34))
-    _labelled_building("BUS TERMINAL", Vector3(-27.0, 0.0, 27.0), Vector3(16.0, 7.0, 12.0), Color(0.52, 0.38, 0.2))
+    _labelled_building("BUS TERMINAL", Vector3(-27.0, 0.0, 27.0), Vector3(16.0, 7.0, 12.0), Color(0.52, 0.38, 0.2))\n    _labelled_building("MWANGAZA MARKET", Vector3(-27.0, 0.0, 9.0), Vector3(13.0, 7.0, 12.0), Color(0.48, 0.34, 0.20))\n    _labelled_building("MWANGAZA CLINIC", Vector3(-9.0, 0.0, 45.0), Vector3(12.0, 9.0, 12.0), Color(0.72, 0.73, 0.68))\n    _labelled_building("MWANGAZA PRIMARY SCHOOL", Vector3(9.0, 0.0, -27.0), Vector3(15.0, 8.0, 12.0), Color(0.62, 0.49, 0.30))\n    _labelled_building("CITY MOTOR WORKS", Vector3(45.0, 0.0, 9.0), Vector3(12.0, 6.0, 10.0), Color(0.34, 0.38, 0.40))
     _create_welcome_interaction()
 
 func _create_welcome_interaction() -> void:
