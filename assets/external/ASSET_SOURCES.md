@@ -87,3 +87,9 @@ The first Mwangaza crowd uses eight separately dressed, rigged human characters 
 - **Air Ambulance Helicopter**: static realistic CC0 helicopter model, 19,324 triangles and 3 embedded textures. Source: https://mint.gg/free-3d-models/air-ambulance-helicopter
 - **Commercial Passenger Airliner**: static realistic CC0 passenger aircraft, 19,904 triangles and 3 embedded textures. Source: https://mint.gg/free-3d-models/commercial-passenger-airliner
 - Direct GLB files are staged and committed by CI for offline use. Aircraft are static scene assets; flight controls, rotor animation, airport operations and air traffic are not yet implemented.
+
+
+## Mwangaza emergency response vehicles (Mint CC0)
+- **White Ambulance**: realistic emergency van with red side stripe and emergency light bar, 19,396 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/white-ambulance
+- **Heavy Rescue Fire Truck**: realistic heavy rescue fire engine with crew cab, equipment lockers and roof light bars, 19,290 triangles and 3 embedded textures. CC0 1.0. Source: https://mint.gg/free-3d-models/heavy-rescue-fire-truck
+- Both are staged into the offline vehicle library and placed at the hospital ambulance bay and fire station respectively.
