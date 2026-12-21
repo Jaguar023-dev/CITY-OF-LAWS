@@ -13,6 +13,7 @@ func _ready() -> void:
     _build_city_blocks()
     _build_landmarks()
     _spawn_terminal_attendant()
+    _build_sunrise_guest_house()
 
 func _build_ground() -> void:
     var ground := StaticBody3D.new()
@@ -125,3 +126,82 @@ func _material(color: Color) -> StandardMaterial3D:
     mat.albedo_color = color
     mat.roughness = 0.82
     return mat
+
+func _build_sunrise_guest_house() -> void:
+    var exterior := StaticBody3D.new()
+    exterior.name = "SunriseGuestHouse"
+    exterior.position = Vector3(54.0, 0.0, 54.0)
+    add_child(exterior)
+    _add_box_mesh(exterior, "GuestHouseBuilding", Vector3(0.0, 3.0, 0.0), Vector3(14.0, 6.0, 12.0), Color(0.72, 0.61, 0.43), true)
+    _add_box_mesh(exterior, "FrontAwning", Vector3(0.0, 4.1, -6.3), Vector3(5.0, 0.25, 1.4), Color(0.12, 0.30, 0.22), false)
+    _add_box_mesh(exterior, "SignBoard", Vector3(0.0, 5.0, -6.15), Vector3(5.4, 0.8, 0.18), Color(0.08, 0.20, 0.15), false)
+
+    var entrance := _make_door("GuestHouseEntrance", Vector3(54.0, 1.1, 47.9), Vector3(1.8, 2.2, 0.25))
+    entrance.set("destination", Vector3(240.0, 1.0, -1.0))
+    entrance.set("arrival_message", "Welcome to Sunrise Guest House. Your temporary room is ready. Use the exit door to return to Market Street.")
+    add_child(entrance)
+
+    _build_guest_house_interior()
+
+func _build_guest_house_interior() -> void:
+    var room := Node3D.new()
+    room.name = "SunriseGuestHouseInterior"
+    room.position = Vector3(240.0, 0.0, 0.0)
+    add_child(room)
+
+    _add_box_mesh(room, "RoomFloor", Vector3(0.0, -0.2, 0.0), Vector3(12.0, 0.4, 12.0), Color(0.48, 0.39, 0.29), true)
+    _add_box_mesh(room, "BackWall", Vector3(0.0, 2.0, 5.9), Vector3(12.0, 4.0, 0.2), Color(0.78, 0.72, 0.60), true)
+    _add_box_mesh(room, "LeftWall", Vector3(-5.9, 2.0, 0.0), Vector3(0.2, 4.0, 12.0), Color(0.78, 0.72, 0.60), true)
+    _add_box_mesh(room, "RightWall", Vector3(5.9, 2.0, 0.0), Vector3(0.2, 4.0, 12.0), Color(0.78, 0.72, 0.60), true)
+    _add_box_mesh(room, "Ceiling", Vector3(0.0, 4.1, 0.0), Vector3(12.0, 0.2, 12.0), Color(0.68, 0.62, 0.52), false)
+
+    _add_box_mesh(room, "BedFrame", Vector3(-2.7, 0.35, 1.8), Vector3(2.8, 0.45, 4.0), Color(0.25, 0.16, 0.10), false)
+    _add_box_mesh(room, "Mattress", Vector3(-2.7, 0.68, 1.8), Vector3(2.65, 0.25, 3.8), Color(0.83, 0.81, 0.73), false)
+    _add_box_mesh(room, "Pillow", Vector3(-2.7, 0.86, 3.1), Vector3(1.25, 0.18, 0.65), Color(0.92, 0.90, 0.84), false)
+    _add_box_mesh(room, "BedsideTable", Vector3(-4.4, 0.55, -1.1), Vector3(1.0, 1.1, 0.9), Color(0.30, 0.20, 0.12), false)
+    _add_box_mesh(room, "Wardrobe", Vector3(4.4, 1.3, 3.7), Vector3(1.8, 2.6, 1.1), Color(0.31, 0.22, 0.15), false)
+    _add_box_mesh(room, "SmallDesk", Vector3(3.8, 0.65, -2.0), Vector3(2.6, 1.3, 1.0), Color(0.35, 0.25, 0.17), false)
+    _add_box_mesh(room, "Window", Vector3(0.0, 2.4, 5.78), Vector3(2.5, 1.5, 0.05), Color(0.22, 0.42, 0.55), false)
+
+    var exit_door := _make_door("GuestHouseExit", Vector3(240.0, 1.1, -5.65), Vector3(1.8, 2.2, 0.25))
+    exit_door.set("destination", Vector3(54.0, 1.0, 51.0))
+    exit_door.set("arrival_message", "You step back outside onto Market Street.")
+    add_child(exit_door)
+
+func _make_door(door_name: String, door_position: Vector3, dimensions: Vector3) -> StaticBody3D:
+    var door := StaticBody3D.new()
+    door.name = door_name
+    door.position = door_position
+    door.set_script(load("res://scripts/guest_house_door.gd"))
+    var mesh := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh.mesh = box
+    mesh.material_override = _material(Color(0.24, 0.15, 0.09))
+    door.add_child(mesh)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    door.add_child(collision)
+    return door
+
+func _add_box_mesh(parent: Node3D, part_name: String, part_position: Vector3, dimensions: Vector3, color: Color, with_collision: bool) -> void:
+    var part := StaticBody3D.new() if with_collision else Node3D.new()
+    part.name = part_name
+    part.position = part_position
+    parent.add_child(part)
+
+    var mesh_instance := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh_instance.mesh = box
+    mesh_instance.material_override = _material(color)
+    part.add_child(mesh_instance)
+
+    if with_collision:
+        var collision := CollisionShape3D.new()
+        var shape := BoxShape3D.new()
+        shape.size = dimensions
+        collision.shape = shape
+        part.add_child(collision)
