@@ -38,6 +38,8 @@ func _ready() -> void:
     floor_constant_speed = true
     safe_margin = 0.04
     max_slides = 6
+    # Traffic bodies use collision layer 2; keep the player able to collide with them.
+    collision_mask = collision_mask | 2
     _build_jaguar_character()
     var saved := SaveManager.load_game()
     if not saved.is_empty():
