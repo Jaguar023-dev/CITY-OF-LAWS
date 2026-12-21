@@ -33,7 +33,7 @@ jobs:
       - name: Download additional CC0 city models
         run: |
           set -euo pipefail
-          mkdir -p assets/external/buildings assets/external/vehicles
+          mkdir -p assets/external/buildings assets/external/vehicles assets/external/vegetation
           if [ ! -s assets/external/buildings/modern-office-building.glb ]; then
             curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3 --output assets/external/buildings/modern-office-building.glb
           fi
@@ -42,6 +42,19 @@ jobs:
           fi
           if [ ! -s assets/external/vehicles/realistic-modern-car.glb ]; then
             curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922 --output assets/external/vehicles/realistic-modern-car.glb
+          fi
+
+          if [ ! -s assets/external/buildings/police-station-building.glb ]; then
+            curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/3735a255e18f9a2669aca3b3db7bb6106250d1cbd14f56e8cbba2e0f1312b41f --output assets/external/buildings/police-station-building.glb
+          fi
+          if [ ! -s assets/external/buildings/bus-station.glb ]; then
+            curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/b163212d4108ba09094049bd12cd78169c0315556f31919602b27fa6b60b91ed --output assets/external/buildings/bus-station.glb
+          fi
+          if [ ! -s assets/external/vegetation/savanna-acacia-tree.glb ]; then
+            curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/f9b082a572ffa7d55c2d518368399ddf94b98333af10cb5d70a3b615470254a5 --output assets/external/vegetation/savanna-acacia-tree.glb
+          fi
+          if [ ! -s assets/external/vegetation/low-poly-savanna-acacia-tree.glb ]; then
+            curl --fail --location --retry 3 --retry-delay 2 https://mint.gg/examples/library-imports/low-poly-savanna-acacia-tree.glb --output assets/external/vegetation/low-poly-savanna-acacia-tree.glb
           fi
 
       - name: Check asset staging script syntax
@@ -58,9 +71,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/vehicles/realistic-modern-car.glb
+          git add assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/buildings/police-station-building.glb assets/external/buildings/bus-station.glb assets/external/vehicles/realistic-modern-car.glb assets/external/vegetation/savanna-acacia-tree.glb assets/external/vegetation/low-poly-savanna-acacia-tree.glb
           if ! git diff --cached --quiet; then
-            git commit -m "Add CC0 city buildings and detailed traffic vehicle"
+            git commit -m "Add CC0 civic buildings, traffic and savanna trees"
             git fetch origin unity-migration
             git rebase origin/unity-migration
             git push origin HEAD:unity-migration
