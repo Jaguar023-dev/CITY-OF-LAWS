@@ -1,9 +1,21 @@
 import bpy
 import math
+import os
+import sys
 from mathutils import Vector
 
 # CITY OF LAWS - Jaguar character asset generator.
 # Run with: blender --background --python tools/blender/build_jaguar.py -- --output assets/characters/jaguar.glb
+
+output_path = "assets/characters/jaguar.glb"
+if "--" in sys.argv:
+    arguments = sys.argv[sys.argv.index("--") + 1:]
+    if "--output" in arguments:
+        output_index = arguments.index("--output")
+        if output_index + 1 < len(arguments):
+            output_path = arguments[output_index + 1]
+output_directory = os.path.dirname(os.path.abspath(output_path))
+os.makedirs(output_directory, exist_ok=True)
 
 def clear_scene():
     bpy.ops.object.select_all(action='SELECT')
@@ -12,6 +24,8 @@ def clear_scene():
         for block in list(datablocks):
             if block.users == 0:
                 datablocks.remove(block)
+
+clear_scene()
 
 def material(name, color, roughness=0.7, metallic=0.0, subsurface=0.0):
     mat = bpy.data.materials.new(name)
@@ -108,7 +122,6 @@ def curve_line(name, points, bevel, mat):
     obj.data.materials.append(mat)
     return obj
 
-clear_scene()
 # Feet and shoes
 for side, x in (("L", -0.115), ("R", 0.115)):
     cube(f"{side} shoe sole", (x, -0.035, 0.055), (0.19, 0.34, 0.055), sole, 0.025)
@@ -204,5 +217,5 @@ for obj in bpy.context.scene.objects:
     if obj.type in {'MESH','CURVE'}:
         obj.select_set(True)
 bpy.context.view_layer.objects.active = next(o for o in bpy.context.scene.objects if o.type == 'MESH')
-bpy.ops.export_scene.gltf(filepath=bpy.context.scene.get("output_path", "assets/characters/jaguar.glb"),
+bpy.ops.export_scene.gltf(filepath=output_path,
                           export_format='GLB', use_selection=True, export_apply=True)
