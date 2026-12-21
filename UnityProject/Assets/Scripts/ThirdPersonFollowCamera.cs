@@ -41,10 +41,20 @@ public sealed class ThirdPersonFollowCamera : MonoBehaviour
 
         Vector3 ray = desiredPosition - pivot;
         float rayLength = ray.magnitude;
-        if (rayLength > 0.001f && Physics.SphereCast(pivot, 0.22f, ray.normalized, out RaycastHit hit,
-                rayLength, collisionMask, QueryTriggerInteraction.Ignore))
+        if (rayLength > 0.001f)
         {
-            desiredPosition = pivot + ray.normalized * Mathf.Max(0.45f, hit.distance - 0.12f);
+            float nearestDistance = rayLength;
+            RaycastHit[] hits = Physics.SphereCastAll(pivot, 0.22f, ray.normalized, rayLength,
+                collisionMask, QueryTriggerInteraction.Ignore);
+            foreach (var hit in hits)
+            {
+                // Ignore Jaguar's own CharacterController and generated UMA body.
+                if (hit.collider == null || hit.collider.transform.IsChildOf(target.root))
+                    continue;
+                nearestDistance = Mathf.Min(nearestDistance, hit.distance);
+            }
+            if (nearestDistance < rayLength)
+                desiredPosition = pivot + ray.normalized * Mathf.Max(0.45f, nearestDistance - 0.12f);
         }
 
         float blend = 1f - Mathf.Exp(-followSharpness * Time.deltaTime);
