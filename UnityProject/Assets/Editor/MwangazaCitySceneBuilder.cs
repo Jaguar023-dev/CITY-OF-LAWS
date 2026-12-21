@@ -128,10 +128,10 @@ public static class MwangazaCitySceneBuilder
         };
         Vector3[] positions =
         {
-            new Vector3(-8.7f, 0f, -16f), new Vector3(8.7f, 0f, -12f),
-            new Vector3(-8.7f, 0f, -3f), new Vector3(8.7f, 0f, 3f),
-            new Vector3(-8.7f, 0f, 12f), new Vector3(8.7f, 0f, 18f),
-            new Vector3(-8.7f, 0f, 30f), new Vector3(8.7f, 0f, 34f)
+            new Vector3(-7.6f, 0f, -16f), new Vector3(7.6f, 0f, -12f),
+            new Vector3(-7.6f, 0f, -3f), new Vector3(7.6f, 0f, 3f),
+            new Vector3(-7.6f, 0f, 12f), new Vector3(7.6f, 0f, 18f),
+            new Vector3(-7.6f, 0f, 30f), new Vector3(7.6f, 0f, 34f)
         };
 
         for (int i = 0; i < people.Length; i++)
@@ -226,7 +226,7 @@ public static class MwangazaCitySceneBuilder
         var surface = navigation.AddComponent<NavMeshSurface>();
         surface.collectObjects = CollectObjects.All;
         surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
-        surface.layerMask = 1 << 0; // Ground, roads and sidewalks only.
+        surface.layerMask = 1 << 10; // Sidewalks only; pedestrians cannot path onto the carriageway.
         surface.BuildNavMesh();
     }
 
@@ -332,6 +332,12 @@ public static class MwangazaCitySceneBuilder
         CreateBlock("East Sidewalk", new Vector3(7.2f, 0.02f, 8f), new Vector3(2.8f, 0.18f, 150f), new Color(0.48f, 0.48f, 0.44f));
         CreateBlock("North Sidewalk", new Vector3(0f, 0.02f, 25.2f), new Vector3(110f, 0.18f, 2.8f), new Color(0.48f, 0.48f, 0.44f));
         CreateBlock("South Sidewalk", new Vector3(0f, 0.02f, 0.8f), new Vector3(110f, 0.18f, 2.8f), new Color(0.48f, 0.48f, 0.44f));
+
+        // Keep pedestrian navigation on the sidewalk surfaces, not the carriageway.
+        SetLayerRecursively(GameObject.Find("West Sidewalk"), 10);
+        SetLayerRecursively(GameObject.Find("East Sidewalk"), 10);
+        SetLayerRecursively(GameObject.Find("North Sidewalk"), 10);
+        SetLayerRecursively(GameObject.Find("South Sidewalk"), 10);
 
         var markingMaterial = MakeMaterial("Road Markings", new Color(0.88f, 0.84f, 0.62f));
         for (int z = -58; z <= 74; z += 8)
