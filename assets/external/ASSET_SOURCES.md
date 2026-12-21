@@ -105,3 +105,9 @@ The first Mwangaza crowd uses eight separately dressed, rigged human characters 
 - **Police Station Interior**: cutaway police reception and holding-cell layout, 18,786 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/police-station-interior
 - **Courtroom Interior**: cutaway courtroom diorama, 19,496 triangles, 3 embedded textures. Source: https://mint.gg/free-3d-models/courtroom-interior
 - All models are static GLBs with embedded textures and CC0 1.0 rights. Interiors are currently placed as cutaway layout previews; not yet connected to enterable building shells.
+
+
+## Mwangaza hospital interiors (Mint CC0 1.0)
+- **Hospital Room Interior**: patient bed, monitoring equipment and bedside chair, 18,842 triangles with 3 embedded textures. Source: https://mint.gg/free-3d-models/hospital-room-interior
+- **Doctor Consultation Room**: cutaway consultation room with desk, seating, sink and mirror, 19,224 triangles with 3 embedded textures. Source: https://mint.gg/free-3d-models/doctor-consultation-room
+- Both are static, embedded-texture CC0 GLBs, staged offline and connected to hospital entrance portals as separate room layouts.
