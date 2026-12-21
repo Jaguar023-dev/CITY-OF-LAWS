@@ -10,6 +10,7 @@ var city_time_accumulator: float = 0.0
 var external_house_scene: PackedScene
 var external_office_scene: PackedScene
 var external_commercial_scene: PackedScene
+var external_realistic_building_scene: PackedScene
 
 func _ready() -> void:
     rng.seed = 20261221
@@ -22,6 +23,9 @@ func _ready() -> void:
     var commercial_resource = load("res://assets/external/buildings/modern-commercial-building.glb")
     if commercial_resource is PackedScene:
         external_commercial_scene = commercial_resource
+    var realistic_resource = load("res://assets/external/buildings/realistic-city-building.glb")
+    if realistic_resource is PackedScene:
+        external_realistic_building_scene = realistic_resource
     _build_ground()
     _build_roads()
     _build_city_blocks()
@@ -131,9 +135,21 @@ func _road(pos: Vector3, size: Vector3, color: Color = Color(0.075, 0.085, 0.095
     var box := BoxMesh.new()
     box.size = size
     road.mesh = box
-    road.position = pos
     road.material_override = _material(color)
-    add_child(road)
+    if size.x >= 6.0 and size.z >= 6.0 and size.y >= 0.07:
+        var road_body := StaticBody3D.new()
+        road_body.name = "RoadSurfaceCollision"
+        road_body.position = pos
+        road_body.add_child(road)
+        var road_collision := CollisionShape3D.new()
+        var road_shape := BoxShape3D.new()
+        road_shape.size = size
+        road_collision.shape = road_shape
+        road_body.add_child(road_collision)
+        add_child(road_body)
+    else:
+        road.position = pos
+        add_child(road)
 
 func _build_city_blocks() -> void:
     for x in range(-3, 3):
@@ -142,11 +158,28 @@ func _build_city_blocks() -> void:
             # bus terminal and Sunrise Guest House.
             if (x == 0 and z == -1) or (x == 1 and z == 1) or (x == -2 and z == 1) or (x == 2 and z == 2) or (x == -2 and z == 0) or (x == -1 and z == 2) or (x == 0 and z == -2) or (x == 2 and z == 0):
                 continue
-            for n in range(rng.randi_range(1, 3)):
+            for n in range(1):
                 var h := rng.randf_range(5.0, 25.0)
                 var w := rng.randf_range(5.0, 8.0)
                 var d := rng.randf_range(5.0, 8.0)
-                var plot_position := Vector3(x * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-2.0, 2.0), 0.0, z * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-2.0, 2.0))
+                var plot_position := Vector3(x * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-1.2, 1.2), 0.0, z * BLOCK_SPACING + BLOCK_SPACING * 0.5 + rng.randf_range(-1.2, 1.2))
+                # CC0 four-storey urban building with embedded PBR textures.
+                if external_realistic_building_scene != null and rng.randf() < 0.62:
+                    var realistic_building := external_realistic_building_scene.instantiate() as Node3D
+                    if realistic_building != null:
+                        realistic_building.name = "CC0RealisticUrbanBuilding"
+                        realistic_building.position = plot_position
+                        realistic_building.scale = Vector3.ONE * 7.0
+                        add_child(realistic_building)
+                        var realistic_collision := StaticBody3D.new()
+                        realistic_collision.position = plot_position + Vector3(0.0, 6.58, 0.0)
+                        var realistic_shape := CollisionShape3D.new()
+                        var realistic_box := BoxShape3D.new()
+                        realistic_box.size = Vector3(9.2, 13.2, 8.2)
+                        realistic_shape.shape = realistic_box
+                        realistic_collision.add_child(realistic_shape)
+                        add_child(realistic_collision)
+                        continue
                 # Use a licensed, textured residential GLB for selected street-facing houses.
                 # Keep the existing authored facade kit as a safe fallback for all other plots.
                 if external_house_scene != null and n == 0 and rng.randf() < 0.35:
