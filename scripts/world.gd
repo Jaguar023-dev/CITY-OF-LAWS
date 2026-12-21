@@ -18,6 +18,7 @@ func _ready() -> void:
     _spawn_terminal_attendant()
     _spawn_ambient_population()
     _spawn_city_traffic()
+    _create_population_simulation()
     _build_sunrise_guest_house()
 
 
@@ -29,6 +30,12 @@ func _process(delta: float) -> void:
         city_time_hours = fposmod(city_time_hours + (1.0 / 12.0), 24.0)
         for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
             citizen.set_city_hour(city_time_hours)
+
+func _create_population_simulation() -> void:
+    var population_system := Node.new()
+    population_system.name = "PopulationSimulation"
+    population_system.set_script(load("res://scripts/population_simulation.gd"))
+    add_child(population_system)
 
 func _spawn_city_traffic() -> void:
     var traffic := Node3D.new()
