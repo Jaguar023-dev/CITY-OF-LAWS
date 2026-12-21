@@ -119,7 +119,7 @@ for npc in npc_files:
     for clip_name in ("walk", "run"):
         require(any(clip_name in name for name in clips), f"{npc} is missing {clip_name.title()} animation")
 
-expected = {"Characters": 2, "People": 8, "Vehicles": 13, "Buildings": 5, "Vegetation": 2}
+expected = {"Characters": 2, "People": 8, "Vehicles": 13, "Buildings": 11, "Vegetation": 2, "Aircraft": 2}
 for category, minimum in expected.items():
     folder = PROJECT / "Assets" / "GameAssets" / category
     models = sorted(folder.glob("*.glb"))
