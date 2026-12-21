@@ -308,6 +308,24 @@ func _build_sunrise_guest_house() -> void:
     sign_text.modulate = Color(0.95, 0.88, 0.65)
     exterior.add_child(sign_text)
 
+    # Front elevation details: glazed windows, timber frames, entrance surround and porch.
+    for window_x in [-4.2, 4.2]:
+        _add_box_mesh(exterior, "GuestHouseWindowGlass", Vector3(window_x, 2.8, -6.08), Vector3(2.25, 1.75, 0.06), Color(0.18, 0.36, 0.48), false)
+        _add_box_mesh(exterior, "GuestHouseWindowFrameLeft", Vector3(window_x - 1.18, 2.8, -6.18), Vector3(0.12, 1.95, 0.12), Color(0.24, 0.15, 0.09), false)
+        _add_box_mesh(exterior, "GuestHouseWindowFrameRight", Vector3(window_x + 1.18, 2.8, -6.18), Vector3(0.12, 1.95, 0.12), Color(0.24, 0.15, 0.09), false)
+        _add_box_mesh(exterior, "GuestHouseWindowHeader", Vector3(window_x, 3.78, -6.18), Vector3(2.48, 0.12, 0.12), Color(0.24, 0.15, 0.09), false)
+        _add_box_mesh(exterior, "GuestHouseWindowSill", Vector3(window_x, 1.82, -6.22), Vector3(2.55, 0.16, 0.28), Color(0.24, 0.15, 0.09), false)
+        _add_box_mesh(exterior, "GuestHouseWindowMullion", Vector3(window_x, 2.8, -6.22), Vector3(0.08, 1.75, 0.10), Color(0.24, 0.15, 0.09), false)
+    _add_box_mesh(exterior, "EntranceLeftJamb", Vector3(-1.02, 1.15, -6.12), Vector3(0.16, 2.45, 0.22), Color(0.24, 0.15, 0.09), false)
+    _add_box_mesh(exterior, "EntranceRightJamb", Vector3(1.02, 1.15, -6.12), Vector3(0.16, 2.45, 0.22), Color(0.24, 0.15, 0.09), false)
+    _add_box_mesh(exterior, "EntranceLintel", Vector3(0.0, 2.38, -6.12), Vector3(2.2, 0.18, 0.22), Color(0.24, 0.15, 0.09), false)
+    _add_box_mesh(exterior, "EntranceStep", Vector3(0.0, 0.12, -6.75), Vector3(3.2, 0.24, 1.2), Color(0.48, 0.45, 0.39), false)
+    for porch_x in [-3.0, 3.0]:
+        _add_box_mesh(exterior, "PorchColumn", Vector3(porch_x, 2.0, -6.7), Vector3(0.22, 4.0, 0.22), Color(0.86, 0.79, 0.65), false)
+    for planter_x in [-5.6, 5.6]:
+        _add_box_mesh(exterior, "Planter", Vector3(planter_x, 0.28, -6.9), Vector3(0.85, 0.56, 0.85), Color(0.31, 0.20, 0.13), false)
+        _add_box_mesh(exterior, "PlanterFoliage", Vector3(planter_x, 0.85, -6.9), Vector3(0.65, 0.85, 0.65), Color(0.13, 0.31, 0.17), false)
+
     var entrance := _make_door("GuestHouseEntrance", Vector3(45.0, 1.1, 38.9), Vector3(1.8, 2.2, 0.25))
     entrance.set("destination", Vector3(240.0, 1.0, -1.0))
     entrance.set("arrival_message", "Welcome to Sunrise Guest House. Your temporary room is ready. Use the exit door to return to Market Street.")
