@@ -27,7 +27,15 @@ public static class MwangazaCitySceneBuilder
             "Assets/GameAssets/Buildings/1-kanal-house.glb",
             "Assets/GameAssets/Buildings/police-station-building.glb",
             "Assets/GameAssets/Buildings/bus-station.glb",
+            "Assets/GameAssets/Buildings/hospital-building.glb",
+            "Assets/GameAssets/Buildings/brick-fire-station.glb",
+            "Assets/GameAssets/Buildings/modern-school-building.glb",
+            "Assets/GameAssets/Buildings/modern-apartment-building.glb",
+            "Assets/GameAssets/Buildings/hotel-building.glb",
+            "Assets/GameAssets/Buildings/airport-terminal-building.glb",
             "Assets/GameAssets/Vehicles/realistic-modern-car.glb",
+            "Assets/GameAssets/Aircraft/air-ambulance-helicopter.glb",
+            "Assets/GameAssets/Aircraft/commercial-passenger-airliner.glb",
             "Assets/GameAssets/Vegetation/savanna-acacia-tree.glb",
             "Assets/GameAssets/Vegetation/low-poly-savanna-acacia-tree.glb",
             "Assets/GameAssets/Characters/man-base-character-rigged.glb"
@@ -57,7 +65,14 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[2], "Mwangaza Guest House", new Vector3(0f, 0f, 65f), 9f);
         PlaceBuilding(required[3], "Mwangaza City Police Station", new Vector3(-24f, 0f, -34f), 12f);
         PlaceBuilding(required[4], "Mwangaza Bus Terminal Shelter", new Vector3(24f, 0f, -34f), 3.2f);
-        PlaceVehicle(required[5], new Vector3(0f, 0f, -11f));
+        PlaceBuilding(required[5], "Mwangaza General Hospital", new Vector3(-78f, 0f, 68f), 24f);
+        PlaceBuilding(required[6], "Mwangaza Fire and Rescue Station", new Vector3(78f, 0f, 68f), 13f);
+        PlaceBuilding(required[7], "Mwangaza National School", new Vector3(-78f, 0f, -58f), 15f);
+        PlaceBuilding(required[8], "Mwangaza Apartments", new Vector3(78f, 0f, -58f), 21f);
+        PlaceBuilding(required[9], "Mwangaza Grand Hotel", new Vector3(0f, 0f, 112f), 25f);
+        PlaceBuilding(required[10], "Mwangaza Regional Airport Terminal", new Vector3(145f, 0f, 112f), 18f);
+        PlaceVehicle(required[11], new Vector3(0f, 0f, -11f));
+        CreateAirportAndAircraft(required[12], required[13]);
         CreateVegetation(required[6], required[7]);
         CreateStreetFurniture();
 
@@ -118,7 +133,7 @@ public static class MwangazaCitySceneBuilder
         EditorSceneManager.SaveScene(scene, ScenePath);
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("Mwangaza prototype street created",
-            "The scene uses an imported ready-made rigged Jaguar with Walk/Run animation, eight high-detail CC0 rigged pedestrian models, imported civic buildings, vehicle models and vegetation. Enter Play Mode to verify imported animation playback and scene visuals.", "OK");
+            "The Mwangaza scene now includes ready-made hospital, fire station, school, apartments, hotel and airport terminal GLBs, plus parked air ambulance helicopter and passenger aircraft. Enter Play Mode to verify imported models, scale and visuals.", "OK");
     }
 
 
@@ -437,14 +452,14 @@ public static class MwangazaCitySceneBuilder
         var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
         ground.name = "Mwangaza Ground";
         ground.transform.position = new Vector3(0f, -0.12f, 15f);
-        ground.transform.localScale = new Vector3(16f, 1f, 16f);
+        ground.transform.localScale = new Vector3(40f, 1f, 40f);
         ground.GetComponent<Renderer>().sharedMaterial = MakeMaterial("Ground", new Color(0.27f, 0.32f, 0.25f));
 
-        CreateBlock("Main Road", new Vector3(0f, -0.035f, 8f), new Vector3(11f, 0.08f, 150f), new Color(0.13f, 0.14f, 0.15f));
-        CreateBlock("Cross Street", new Vector3(0f, -0.03f, 18f), new Vector3(110f, 0.09f, 10f), new Color(0.13f, 0.14f, 0.15f));
-        CreateBlock("West Sidewalk", new Vector3(-7.2f, 0.02f, 8f), new Vector3(2.8f, 0.18f, 150f), new Color(0.48f, 0.48f, 0.44f));
+        CreateBlock("Main Road", new Vector3(0f, -0.035f, 8f), new Vector3(12f, 0.08f, 300f), new Color(0.13f, 0.14f, 0.15f));
+        CreateBlock("Cross Street", new Vector3(0f, -0.03f, 18f), new Vector3(300f, 0.09f, 12f), new Color(0.13f, 0.14f, 0.15f));
+        CreateBlock("West Sidewalk", new Vector3(-7.2f, 0.02f, 8f), new Vector3(3.2f, 0.18f, 300f), new Color(0.48f, 0.48f, 0.44f));
         CreateBlock("East Sidewalk", new Vector3(7.2f, 0.02f, 8f), new Vector3(2.8f, 0.18f, 150f), new Color(0.48f, 0.48f, 0.44f));
-        CreateBlock("North Sidewalk", new Vector3(0f, 0.02f, 25.2f), new Vector3(110f, 0.18f, 2.8f), new Color(0.48f, 0.48f, 0.44f));
+        CreateBlock("North Sidewalk", new Vector3(0f, 0.02f, 25.2f), new Vector3(300f, 0.18f, 3.2f), new Color(0.48f, 0.48f, 0.44f));
         CreateBlock("South Sidewalk", new Vector3(0f, 0.02f, 0.8f), new Vector3(110f, 0.18f, 2.8f), new Color(0.48f, 0.48f, 0.44f));
 
         // Keep pedestrian navigation on the sidewalk surfaces, not the carriageway.
@@ -454,7 +469,7 @@ public static class MwangazaCitySceneBuilder
         SetLayerRecursively(GameObject.Find("South Sidewalk"), 10);
 
         var markingMaterial = MakeMaterial("Road Markings", new Color(0.88f, 0.84f, 0.62f));
-        for (int z = -58; z <= 74; z += 8)
+        for (int z = -142; z <= 158; z += 8)
             CreateBlock("Centre Lane Marking", new Vector3(0f, 0.02f, z), new Vector3(0.16f, 0.025f, 3.2f), markingMaterial);
     }
 
@@ -502,6 +517,34 @@ public static class MwangazaCitySceneBuilder
         instance.transform.position = position;
         FitToHeight(instance, targetHeight);
         AddBoundsCollider(instance);
+    }
+
+
+    private static void CreateAirportAndAircraft(string helicopterPath, string airlinerPath)
+    {
+        // An outer-city runway and apron connect the regional terminal to Mwangaza.
+        var runwayMaterial = MakeMaterial("Airport Runway Asphalt", new Color(0.105f, 0.115f, 0.125f));
+        var apronMaterial = MakeMaterial("Airport Concrete Apron", new Color(0.43f, 0.44f, 0.42f));
+        CreateBlock("Mwangaza Regional Airport Runway", new Vector3(145f, -0.025f, 178f), new Vector3(34f, 0.12f, 190f), runwayMaterial);
+        CreateBlock("Airport Aircraft Apron", new Vector3(145f, 0.015f, 82f), new Vector3(82f, 0.12f, 42f), apronMaterial);
+        var runwayMarking = MakeMaterial("Airport Runway Markings", Color.white);
+        for (int z = 92; z < 260; z += 14)
+            CreateBlock("Runway Centre Dash", new Vector3(145f, 0.055f, z), new Vector3(0.45f, 0.025f, 7f), runwayMarking);
+
+        var heliPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(helicopterPath);
+        var heli = PrefabUtility.InstantiatePrefab(heliPrefab) as GameObject;
+        if (heli == null) heli = Object.Instantiate(heliPrefab);
+        heli.name = "Mwangaza Air Ambulance Helicopter - Hospital Helipad";
+        FitToHeight(heli, 4.2f);
+        heli.transform.position = new Vector3(-78f, 24.1f, 68f);
+
+        var planePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(airlinerPath);
+        var plane = PrefabUtility.InstantiatePrefab(planePrefab) as GameObject;
+        if (plane == null) plane = Object.Instantiate(planePrefab);
+        plane.name = "Mwangaza Regional Airport - Parked Passenger Airliner";
+        FitToHeight(plane, 8.5f);
+        plane.transform.position = new Vector3(145f, 0.1f, 82f);
+        plane.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
     }
 
     private static void PlaceVehicle(string path, Vector3 ignoredPosition)
