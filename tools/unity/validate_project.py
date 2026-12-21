@@ -144,6 +144,8 @@ scene_builder_code = (PROJECT / "Assets" / "Editor" / "MwangazaCitySceneBuilder.
 require("CreateVegetation(required[14], required[15])" in scene_builder_code, "Mwangaza vegetation asset indices are incorrect")
 require("LoadAssetAtPath<GameObject>(required[16])" in scene_builder_code, "Jaguar asset index is incorrect")
 require("CreateInteriorPortals()" in scene_builder_code and "MwangazaInteriorPortal" in scene_builder_code, "Police/court interior portals are not connected")
+for portal_name in ("Police Station", "High Court", "Hospital Ward", "Hospital Consultation"):
+    require(('CreatePortalPair("' + portal_name + '"' ) in scene_builder_code, f"{portal_name} interior portal pair is missing")
 portal_script = PROJECT / "Assets" / "Scripts" / "MwangazaInteriorPortal.cs"
 require(portal_script.is_file() and "OnTriggerEnter" in portal_script.read_text(encoding="utf-8"), "offline interior portal behaviour is missing")
 print("PASS: Unity project metadata, correct scene asset references, interior portals, ready-made Jaguar rig/animation configuration, first mission, offline saving, Android settings, traffic, mobile controls, pedestrian navigation, street furniture and offline GLB assets.")
