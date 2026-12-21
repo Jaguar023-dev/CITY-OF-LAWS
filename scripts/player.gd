@@ -40,7 +40,9 @@ func _build_jaguar_character() -> void:
     character_root.position.y = -0.9
     add_child(character_root)
 
-    var skin := _material(Color(0.40, 0.245, 0.16), 0.88)
+    var skin := _material(Color(0.235, 0.125, 0.078), 0.9)
+    var skin_shadow := _material(Color(0.16, 0.078, 0.048), 0.92)
+    var lip := _material(Color(0.105, 0.045, 0.038), 0.9)
     var shirt := _material(Color(0.055, 0.19, 0.20), 0.92)
     var shirt_trim := _material(Color(0.025, 0.095, 0.105), 0.9)
     var trousers := _material(Color(0.105, 0.12, 0.13), 0.92)
@@ -67,7 +69,9 @@ func _build_jaguar_character() -> void:
     _box_part(character_root, "RightPocket", Vector3(0.255, 0.66, -0.115), Vector3(0.09, 0.15, 0.025), shirt_trim)
 
     # Torso, tailored shirt, collar and small clothing details.
-    _capsule_part(character_root, "Torso", Vector3(0.0, 1.20, 0.0), 0.275, 0.70, shirt)
+    _capsule_part(character_root, "Torso", Vector3(0.0, 1.20, 0.0), 0.285, 0.72, shirt)
+    _sphere_part(character_root, "ChestShape", Vector3(0.0, 1.39, -0.035), 0.245, shirt, Vector3(1.18, 0.62, 0.78))
+    _sphere_part(character_root, "AbdomenShape", Vector3(0.0, 1.02, -0.015), 0.205, shirt, Vector3(1.02, 0.72, 0.78))
     _box_part(character_root, "ShirtHem", Vector3(0.0, 0.88, 0.0), Vector3(0.47, 0.10, 0.27), shirt_trim)
     _box_part(character_root, "ShirtPlacket", Vector3(0.0, 1.22, -0.268), Vector3(0.045, 0.43, 0.018), shirt_trim)
     _box_part(character_root, "LeftCollar", Vector3(-0.075, 1.52, -0.205), Vector3(0.13, 0.09, 0.07), shirt_trim)
@@ -79,25 +83,39 @@ func _build_jaguar_character() -> void:
     left_arm = _limb_pivot("LeftArm", Vector3(-0.34, 1.43, 0.0), character_root)
     right_arm = _limb_pivot("RightArm", Vector3(0.34, 1.43, 0.0), character_root)
     for arm in [left_arm, right_arm]:
-        _sphere_part(arm, "Shoulder", Vector3(0.0, -0.015, 0.0), 0.125, shirt)
-        _capsule_part(arm, "UpperArm", Vector3(0.0, -0.20, 0.0), 0.095, 0.38, shirt)
-        _capsule_part(arm, "Forearm", Vector3(0.0, -0.48, -0.008), 0.078, 0.30, skin)
-        _sphere_part(arm, "Hand", Vector3(0.0, -0.68, -0.015), 0.072, skin)
+        _sphere_part(arm, "Shoulder", Vector3(0.0, -0.015, 0.0), 0.13, shirt, Vector3(1.0, 1.0, 0.95))
+        _capsule_part(arm, "UpperArm", Vector3(0.0, -0.20, 0.0), 0.10, 0.39, shirt)
+        _capsule_part(arm, "Forearm", Vector3(0.0, -0.48, -0.008), 0.082, 0.31, skin)
+        _sphere_part(arm, "Hand", Vector3(0.0, -0.68, -0.015), 0.073, skin, Vector3(0.82, 0.92, 0.62))
+        for finger_index in range(4):
+            var finger_x := (float(finger_index) - 1.5) * 0.032
+            _capsule_part(arm, "Finger", Vector3(finger_x, -0.735, -0.035), 0.014, 0.075, skin)
+        _sphere_part(arm, "Thumb", Vector3(-0.065, -0.69, -0.025), 0.025, skin, Vector3(0.8, 1.2, 0.8))
         _capsule_part(arm, "SleeveCuff", Vector3(0.0, -0.36, 0.0), 0.098, 0.22, shirt_trim)
     _box_part(left_arm, "WristWatch", Vector3(0.0, -0.56, -0.07), Vector3(0.07, 0.045, 0.025), metal)
 
     # Neck and face, with visible eyes, brows, nose and hair silhouette.
     _capsule_part(character_root, "Neck", Vector3(0.0, 1.62, 0.0), 0.085, 0.19, skin)
     _sphere_part(character_root, "Head", Vector3(0.0, 1.79, -0.005), 0.185, skin, Vector3(0.88, 1.15, 0.92))
+    _sphere_part(character_root, "Jaw", Vector3(0.0, 1.715, -0.075), 0.125, skin, Vector3(0.92, 0.62, 0.78))
     _sphere_part(character_root, "HairCap", Vector3(0.0, 1.91, 0.015), 0.188, hair, Vector3(0.95, 0.58, 1.0))
+    _sphere_part(character_root, "LeftTempleFade", Vector3(-0.155, 1.84, 0.015), 0.055, hair, Vector3(0.55, 1.0, 0.8))
+    _sphere_part(character_root, "RightTempleFade", Vector3(0.155, 1.84, 0.015), 0.055, hair, Vector3(0.55, 1.0, 0.8))
     _box_part(character_root, "Hairline", Vector3(0.0, 1.88, -0.17), Vector3(0.27, 0.055, 0.035), hair)
     for eye_x in [-0.067, 0.067]:
         _sphere_part(character_root, "Ear", Vector3(eye_x * 2.5, 1.80, -0.005), 0.052, skin, Vector3(0.65, 1.0, 0.65))
+        _sphere_part(character_root, "InnerEar", Vector3(eye_x * 2.5, 1.80, -0.043), 0.025, skin_shadow, Vector3(0.55, 0.85, 0.45))
         _sphere_part(character_root, "EyeWhite", Vector3(eye_x, 1.823, -0.188), 0.024, eye_white, Vector3(1.0, 0.8, 0.5))
         _sphere_part(character_root, "Iris", Vector3(eye_x, 1.823, -0.204), 0.012, iris)
         _box_part(character_root, "Eyebrow", Vector3(eye_x, 1.865, -0.185), Vector3(0.065, 0.014, 0.018), hair)
-    _sphere_part(character_root, "Nose", Vector3(0.0, 1.77, -0.205), 0.035, skin, Vector3(0.75, 0.85, 0.8))
-    _box_part(character_root, "Mouth", Vector3(0.0, 1.725, -0.18), Vector3(0.07, 0.012, 0.012), hair)
+    _capsule_part(character_root, "NoseBridge", Vector3(0.0, 1.785, -0.18), 0.022, 0.095, skin)
+    _sphere_part(character_root, "NoseTip", Vector3(0.0, 1.755, -0.213), 0.032, skin, Vector3(0.9, 0.72, 0.8))
+    for nostril_x in [-0.018, 0.018]:
+        _sphere_part(character_root, "Nostril", Vector3(nostril_x, 1.742, -0.226), 0.008, skin_shadow, Vector3(1.0, 0.7, 0.5))
+    _box_part(character_root, "UpperLip", Vector3(0.0, 1.718, -0.193), Vector3(0.075, 0.014, 0.018), lip)
+    _box_part(character_root, "LowerLip", Vector3(0.0, 1.699, -0.19), Vector3(0.062, 0.012, 0.016), skin_shadow)
+    _sphere_part(character_root, "LeftCheek", Vector3(-0.095, 1.765, -0.14), 0.052, skin, Vector3(1.0, 0.72, 0.55))
+    _sphere_part(character_root, "RightCheek", Vector3(0.095, 1.765, -0.14), 0.052, skin, Vector3(1.0, 0.72, 0.55))
 
     # The backpack is part of Jaguar's arrival story.
     _box_part(character_root, "Backpack", Vector3(0.0, 1.22, 0.22), Vector3(0.34, 0.43, 0.17), canvas)
