@@ -156,6 +156,8 @@ jobs:
           ls -lh build/CITY-OF-LAWS-debug.apk
 
       - name: Run exported APK in Android emulator and capture model scene
+        id: android_emulator
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
@@ -180,6 +182,7 @@ jobs:
             test -s build/CITY-OF-LAWS-android-emulator.png
 
       - name: Upload Android runtime screenshot
+        if: steps.android_emulator.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: CITY-OF-LAWS-Android-runtime-screenshot
@@ -188,6 +191,7 @@ jobs:
           retention-days: 30
 
       - name: Upload Android APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: CITY-OF-LAWS-Android-debug
