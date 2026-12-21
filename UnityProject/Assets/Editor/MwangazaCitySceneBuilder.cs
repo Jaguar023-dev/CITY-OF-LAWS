@@ -777,23 +777,10 @@ public static class MwangazaCitySceneBuilder
         var white = MakeMaterial("Hospital Helipad H Marking", Color.white);
         Vector3 centre = new Vector3(-78f, 23.92f, 68f);
         CreateBlock("Mwangaza General Hospital Rooftop Helipad", centre, new Vector3(18f, 0.22f, 18f), pad);
-        float edgeY = 24.055f;
-        CreateBlock("Helipad North Safety Edge", centre + new Vector3(0f, 0.13f, 8.1f), new Vector3(16.4f, 0.035f, 0.18f), marking);
-        CreateBlock("Helipad South Safety Edge", centre + new Vector3(0f, 0.13f, -8.1f), new Vector3(16.4f, 0.035f, 0.18f), marking);
-        CreateBlock("Helipad East Safety Edge", centre + new Vector3(8.1f, 0.13f, 0f), new Vector3(0.18f, 0.035f, 16.4f), marking);
-        CreateBlock("Helipad West Safety Edge", centre + new Vector3(-8.1f, 0.13f, 0f), new Vector3(0.18f, 0.035f, 16.4f), marking);
-        var letter = new GameObject("Hospital Helipad H");
-        letter.transform.position = new Vector3(centre.x, edgeY, centre.z);
-        letter.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-        var text = letter.AddComponent<TextMesh>();
-        text.text = "H";
-        text.anchor = TextAnchor.MiddleCenter;
-        text.alignment = TextAlignment.Center;
-        text.fontSize = 96;
-        text.characterSize = 0.12f;
-        text.color = Color.white;
-        var renderer = letter.GetComponent<MeshRenderer>();
-        renderer.sharedMaterial = white;
+        float markingY = 24.055f;
+        CreateBlock("Hospital Helipad H - Left Stroke", new Vector3(centre.x - 1.35f, markingY, centre.z), new Vector3(0.62f, 0.035f, 5.2f), white);
+        CreateBlock("Hospital Helipad H - Right Stroke", new Vector3(centre.x + 1.35f, markingY, centre.z), new Vector3(0.62f, 0.035f, 5.2f), white);
+        CreateBlock("Hospital Helipad H - Crossbar", new Vector3(centre.x, markingY, centre.z), new Vector3(3.32f, 0.035f, 0.72f), white);
     }
 
     private static void CreateTrafficFleet(string detailedSedanPath)
