@@ -60,6 +60,7 @@ jobs:
         with:
           projectPath: UnityProject
           unityVersion: 6000.3.26f1
+          buildMethod: MwangazaAndroidDebugBuild.BuildDebugApk
           targetPlatform: Android
           buildName: CITY-OF-LAWS
           androidExportType: androidPackage
