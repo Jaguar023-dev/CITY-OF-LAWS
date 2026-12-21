@@ -25,10 +25,15 @@ jobs:
       - name: Check out project
         uses: actions/checkout@v5
 
-      - name: Install Blender
+      - name: Install Blender 4.2 LTS
         run: |
+          set -euxo pipefail
           sudo apt-get update
-          sudo apt-get install -y blender python3-numpy
+          sudo apt-get install -y xz-utils
+          curl --fail --location --retry 3 --retry-delay 2 https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz --output "$RUNNER_TEMP/blender.tar.xz"
+          tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-4.2.5-linux-x64" >> "$GITHUB_PATH"
+          blender --version
 
       - name: Download free third-party city assets
         run: |
@@ -61,6 +66,19 @@ jobs:
           echo "Imported $character_count rigged characters, one CC0 residential building and $vehicle_count CC BY 4.0 vehicles."
           ls -lh assets/external/people/*.glb assets/external/buildings/*.glb assets/external/vehicles/*.glb
 
+      - name: Install MPFB2 and CC0 human assets
+        run: |
+          set -euxo pipefail
+          mkdir -p third_party build
+          curl --fail --location --retry 3 --retry-delay 2 https://codeload.github.com/makehumancommunity/mpfb2/zip/refs/heads/master --output "$RUNNER_TEMP/mpfb2.zip"
+          unzip -q "$RUNNER_TEMP/mpfb2.zip" -d third_party
+          test -d third_party/mpfb2-master/src/mpfb
+          curl --fail --location --retry 3 --retry-delay 2 https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip --output build/makehuman_system_assets_cc0.zip
+          test -s build/makehuman_system_assets_cc0.zip
+          blender --background --python tools/blender/build_mpfb_jaguar.py -- --output assets/characters/jaguar-mpfb.glb --mpfb-src third_party/mpfb2-master/src --asset-pack build/makehuman_system_assets_cc0.zip
+          test -s assets/characters/jaguar-mpfb.glb
+          ls -lh assets/characters/jaguar-mpfb.glb
+
       - name: Generate Jaguar GLB character
         run: |
           set -euxo pipefail
@@ -85,6 +103,14 @@ jobs:
           set -euxo pipefail
           "$GODOT_BIN" --headless --editor --path . --quit 2>&1 | tee /tmp/godot-import.log
           if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/godot-import.log; then
+            exit 1
+          fi
+
+      - name: Validate MPFB Jaguar skeleton and mesh in Godot
+        run: |
+          set -euxo pipefail
+          "$GODOT_BIN" --headless --path . --script tools/godot/validate_mpfb_character.gd 2>&1 | tee /tmp/mpfb-godot-validation.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|MPFB Jaguar must contain" /tmp/mpfb-godot-validation.log; then
             exit 1
           fi
 
@@ -196,7 +222,7 @@ jobs:
           set -euxo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/jaguar.glb assets/external/people assets/external/buildings assets/external/vehicles
+          git add assets/characters/jaguar.glb assets/characters/jaguar-mpfb.glb assets/external/people assets/external/buildings assets/external/vehicles
           if git diff --cached --quiet; then
             echo "Jaguar model is already current."
           else
