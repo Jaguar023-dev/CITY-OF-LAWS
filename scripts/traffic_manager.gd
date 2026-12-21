@@ -19,7 +19,7 @@ func _spawn_traffic() -> void:
         Color(0.72,0.72,0.69), Color(0.36,0.16,0.12)
     ]
     for index in range(TRAFFIC_COUNT):
-        var vehicle := Node3D.new()
+        var vehicle := AnimatableBody3D.new()
         vehicle.set_script(vehicle_script)
         var horizontal := index % 2 == 0
         var direction := 1.0 if (index / 2) % 2 == 0 else -1.0
