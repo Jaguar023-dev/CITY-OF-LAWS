@@ -118,7 +118,7 @@ public static class MwangazaCitySceneBuilder
         EditorSceneManager.SaveScene(scene, ScenePath);
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("Mwangaza prototype street created",
-            "The scene uses an imported ready-made rigged Jaguar with Idle/Walk/Run animation, eight rigged pedestrian models, imported civic buildings, vehicle models and vegetation. Enter Play Mode to verify imported animation playback and scene visuals.", "OK");
+            "The scene uses an imported ready-made rigged Jaguar with Walk/Run animation, eight high-detail CC0 rigged pedestrian models, imported civic buildings, vehicle models and vegetation. Enter Play Mode to verify imported animation playback and scene visuals.", "OK");
     }
 
 
@@ -173,14 +173,14 @@ public static class MwangazaCitySceneBuilder
     {
         string[] people =
         {
-            "Assets/GameAssets/People/business-man.glb",
-            "Assets/GameAssets/People/business-woman.glb",
-            "Assets/GameAssets/People/casual-man.glb",
-            "Assets/GameAssets/People/casual-woman.glb",
-            "Assets/GameAssets/People/construction-worker.glb",
-            "Assets/GameAssets/People/doctor.glb",
-            "Assets/GameAssets/People/runner-woman.glb",
-            "Assets/GameAssets/People/soldier.glb"
+            "Assets/GameAssets/People/businessman-rigged.glb",
+            "Assets/GameAssets/People/business-woman-rigged.glb",
+            "Assets/GameAssets/People/casual-man-rigged.glb",
+            "Assets/GameAssets/People/casual-woman-rigged.glb",
+            "Assets/GameAssets/People/doctor-rigged.glb",
+            "Assets/GameAssets/People/construction-worker-rigged.glb",
+            "Assets/GameAssets/People/police-officer-rigged.glb",
+            "Assets/GameAssets/People/judge-rigged.glb"
         };
         Vector3[] positions =
         {
