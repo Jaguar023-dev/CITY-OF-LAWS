@@ -45,6 +45,9 @@ require("sprintFingerId" in player_code and "RUN" in player_code and "MOVE" in p
 require("inSprintZone" in FOLLOW_CAMERA.read_text(encoding="utf-8"), "camera must ignore the sprint touch control")
 scene_builder_code = SCENE_BUILDER.read_text(encoding="utf-8")
 require("CreatePedestrians()" in scene_builder_code and "BuildPedestrianNavigation()" in scene_builder_code, "Mwangaza pedestrian population or navigation setup missing")
+for npc in ["businessman-rigged.glb", "business-woman-rigged.glb", "casual-man-rigged.glb", "casual-woman-rigged.glb", "doctor-rigged.glb", "construction-worker-rigged.glb", "police-officer-rigged.glb", "judge-rigged.glb"]:
+    require(npc in scene_builder_code, f"ready-made NPC model not assigned: {npc}")
+require("Assets/GameAssets/People/business-man.glb" not in scene_builder_code, "legacy low-poly NPC models must not remain in the scene builder")
 require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
 require("Mwangaza City Police Station" in scene_builder_code and "Mwangaza Bus Terminal Shelter" in scene_builder_code, "Mwangaza civic building assets are not placed in the scene")
 require("CreateVegetation" in scene_builder_code and "PlaceTree" in scene_builder_code, "Mwangaza imported vegetation and LOD placement missing")
