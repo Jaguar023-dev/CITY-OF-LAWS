@@ -72,6 +72,6 @@ The first Mwangaza crowd uses eight separately dressed, rigged human characters 
 - Businessman, Business Woman, Casual Man, Casual Woman, Doctor, Construction Worker, Police Officer and Judge.
 - GLB with embedded PBR textures, humanoid skeleton, Idle/Walk/Run animation takes.
 - Licence: CC0 1.0 Universal; free for commercial use, modification and redistribution, no attribution required.
-- Sources: https://grab3d.com/models/characters/businessman/ ; https://grab3d.com/models/characters/business-woman/ ; https://grab3d.com/models/characters/casual-man/ ; https://grab3d.com/models/characters/casual-woman/ ; https://grab3d.com/models/characters/doctor/ ; https://grab3d.com/models/characters/construction-worker/ ; https://grab3d.com/models/characters/police-officer/ ; https://grab3d.com/models/characters/judge/
+- Sources: https://grab3d.com/models/characters/businessman/ ; https://grab3d.com/models/characters/business-woman/ ; https://grab3d.com/models/characters/man/ ; https://grab3d.com/models/characters/woman/ ; https://grab3d.com/models/characters/doctor/ ; https://grab3d.com/models/characters/construction-worker/ ; https://grab3d.com/models/characters/police-officer/ ; https://grab3d.com/models/characters/judge/
 - Direct rigged GLBs are downloaded during CI and committed to the private repository; no runtime internet access.
 - High-detail meshes are deliberately selected for closer human appearance. Their mobile GPU cost must be measured and LOD/mesh optimisation may be needed before final release.
