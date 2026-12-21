@@ -455,22 +455,69 @@ public static class MwangazaCitySceneBuilder
         ground.transform.localScale = new Vector3(40f, 1f, 40f);
         ground.GetComponent<Renderer>().sharedMaterial = MakeMaterial("Ground", new Color(0.27f, 0.32f, 0.25f));
 
-        CreateBlock("Main Road", new Vector3(0f, -0.035f, 8f), new Vector3(12f, 0.08f, 300f), new Color(0.13f, 0.14f, 0.15f));
-        CreateBlock("Cross Street", new Vector3(0f, -0.03f, 18f), new Vector3(300f, 0.09f, 12f), new Color(0.13f, 0.14f, 0.15f));
-        CreateBlock("West Sidewalk", new Vector3(-7.2f, 0.02f, 8f), new Vector3(3.2f, 0.18f, 300f), new Color(0.48f, 0.48f, 0.44f));
-        CreateBlock("East Sidewalk", new Vector3(7.2f, 0.02f, 8f), new Vector3(2.8f, 0.18f, 150f), new Color(0.48f, 0.48f, 0.44f));
-        CreateBlock("North Sidewalk", new Vector3(0f, 0.02f, 25.2f), new Vector3(300f, 0.18f, 3.2f), new Color(0.48f, 0.48f, 0.44f));
-        CreateBlock("South Sidewalk", new Vector3(0f, 0.02f, 0.8f), new Vector3(110f, 0.18f, 2.8f), new Color(0.48f, 0.48f, 0.44f));
+        var asphalt = MakeAsphaltMaterial("Mwangaza PBR Asphalt", new Color(0.12f, 0.13f, 0.14f));
+        var concrete = MakeMaterial("Pavement Concrete", new Color(0.48f, 0.48f, 0.45f));
+        var yellow = MakeMaterial("Road Centreline Paint", new Color(0.93f, 0.72f, 0.18f));
+        var white = MakeMaterial("Road Edge and Crossing Paint", new Color(0.92f, 0.92f, 0.86f));
 
-        // Keep pedestrian navigation on the sidewalk surfaces, not the carriageway.
+        CreateBlock("Main Boulevard Asphalt", new Vector3(0f, -0.035f, 8f), new Vector3(12f, 0.08f, 300f), asphalt);
+        CreateBlock("Cross Street Asphalt", new Vector3(0f, -0.03f, 18f), new Vector3(300f, 0.09f, 12f), asphalt);
+        CreateBlock("West Avenue Asphalt", new Vector3(-60f, -0.03f, 8f), new Vector3(10f, 0.08f, 300f), asphalt);
+        CreateBlock("East Avenue Asphalt", new Vector3(60f, -0.03f, 8f), new Vector3(10f, 0.08f, 300f), asphalt);
+        CreateBlock("South Connector Asphalt", new Vector3(0f, -0.03f, -112f), new Vector3(300f, 0.09f, 10f), asphalt);
+
+        CreateBlock("West Sidewalk", new Vector3(-7.8f, 0.02f, 8f), new Vector3(3.2f, 0.18f, 300f), concrete);
+        CreateBlock("East Sidewalk", new Vector3(7.8f, 0.02f, 8f), new Vector3(3.2f, 0.18f, 300f), concrete);
+        CreateBlock("North Sidewalk", new Vector3(0f, 0.02f, 27.8f), new Vector3(300f, 0.18f, 3.2f), concrete);
+        CreateBlock("South Sidewalk", new Vector3(0f, 0.02f, 8.2f), new Vector3(300f, 0.18f, 3.2f), concrete);
+
         SetLayerRecursively(GameObject.Find("West Sidewalk"), 10);
         SetLayerRecursively(GameObject.Find("East Sidewalk"), 10);
         SetLayerRecursively(GameObject.Find("North Sidewalk"), 10);
         SetLayerRecursively(GameObject.Find("South Sidewalk"), 10);
 
-        var markingMaterial = MakeMaterial("Road Markings", new Color(0.88f, 0.84f, 0.62f));
-        for (int z = -142; z <= 158; z += 8)
-            CreateBlock("Centre Lane Marking", new Vector3(0f, 0.02f, z), new Vector3(0.16f, 0.025f, 3.2f), markingMaterial);
+        for (int z = -142; z <= 158; z += 12)
+        {
+            CreateBlock("Broken Yellow Centre Dash", new Vector3(0f, 0.022f, z), new Vector3(0.13f, 0.025f, 4.5f), yellow);
+            CreateBlock("West Lane Edge Line", new Vector3(-5.55f, 0.022f, z), new Vector3(0.10f, 0.025f, 4.5f), white);
+            CreateBlock("East Lane Edge Line", new Vector3(5.55f, 0.022f, z), new Vector3(0.10f, 0.025f, 4.5f), white);
+        }
+
+        // Raised zebra crossing and lane guidance at the main intersection.
+        for (float x = -4.5f; x <= 4.5f; x += 1.5f)
+            CreateBlock("Pedestrian Zebra Crossing", new Vector3(x, 0.035f, 18f), new Vector3(0.72f, 0.025f, 5.2f), white);
+
+        for (int x = -140; x <= 140; x += 14)
+        {
+            CreateBlock("Cross Street Centre Dash", new Vector3(x, 0.022f, 18f), new Vector3(5.0f, 0.025f, 0.13f), yellow);
+            CreateBlock("South Connector Centre Dash", new Vector3(x, 0.022f, -112f), new Vector3(5.0f, 0.025f, 0.13f), white);
+        }
+    }
+
+    private static Material MakeAsphaltMaterial(string name, Color baseColor)
+    {
+        var material = MakeMaterial(name, baseColor);
+        var texture = new Texture2D(256, 256, TextureFormat.RGB24, false);
+        texture.name = name + " Surface Texture";
+        texture.wrapMode = TextureWrapMode.Repeat;
+        texture.filterMode = FilterMode.Trilinear;
+        var pixels = new Color[256 * 256];
+        for (int y = 0; y < 256; y++)
+        {
+            for (int x = 0; x < 256; x++)
+            {
+                float broad = Mathf.PerlinNoise(x * 0.035f, y * 0.035f);
+                float fine = Mathf.PerlinNoise(x * 0.31f + 7.1f, y * 0.31f + 3.8f);
+                float grain = (float)(new System.Random(x * 257 + y * 31).NextDouble() - 0.5) * 0.10f;
+                float value = Mathf.Clamp(0.70f + broad * 0.18f + fine * 0.10f + grain, 0.48f, 1.0f);
+                pixels[y * 256 + x] = new Color(value, value, value, 1f);
+            }
+        }
+        texture.SetPixels(pixels);
+        texture.Apply(false, true);
+        material.mainTexture = texture;
+        material.mainTextureScale = new Vector2(9f, 30f);
+        return material;
     }
 
     private static void CreateVegetation(string realisticTreePath, string distantTreePath)
@@ -522,14 +569,16 @@ public static class MwangazaCitySceneBuilder
 
     private static void CreateAirportAndAircraft(string helicopterPath, string airlinerPath)
     {
-        // An outer-city runway and apron connect the regional terminal to Mwangaza.
-        var runwayMaterial = MakeMaterial("Airport Runway Asphalt", new Color(0.105f, 0.115f, 0.125f));
+        // The regional airfield sits beyond the dense civic blocks, with a runway,
+        // apron and a direct access road from the eastern edge of the city.
+        var runwayMaterial = MakeAsphaltMaterial("Airport Runway PBR Asphalt", new Color(0.10f, 0.11f, 0.12f));
         var apronMaterial = MakeMaterial("Airport Concrete Apron", new Color(0.43f, 0.44f, 0.42f));
-        CreateBlock("Mwangaza Regional Airport Runway", new Vector3(145f, -0.025f, 178f), new Vector3(34f, 0.12f, 190f), runwayMaterial);
-        CreateBlock("Airport Aircraft Apron", new Vector3(145f, 0.015f, 82f), new Vector3(82f, 0.12f, 42f), apronMaterial);
+        CreateBlock("Mwangaza Regional Airport Runway", new Vector3(110f, -0.025f, 80f), new Vector3(190f, 0.12f, 34f), runwayMaterial);
+        CreateBlock("Airport Aircraft Apron", new Vector3(110f, 0.015f, 111f), new Vector3(82f, 0.12f, 34f), apronMaterial);
+        CreateBlock("Airport Access Road", new Vector3(80f, -0.02f, 111f), new Vector3(120f, 0.09f, 9f), runwayMaterial);
         var runwayMarking = MakeMaterial("Airport Runway Markings", Color.white);
-        for (int z = 92; z < 260; z += 14)
-            CreateBlock("Runway Centre Dash", new Vector3(145f, 0.055f, z), new Vector3(0.45f, 0.025f, 7f), runwayMarking);
+        for (int x = 25; x < 205; x += 14)
+            CreateBlock("Runway Centre Dash", new Vector3(x, 0.055f, 80f), new Vector3(7f, 0.025f, 0.42f), runwayMarking);
 
         var heliPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(helicopterPath);
         var heli = PrefabUtility.InstantiatePrefab(heliPrefab) as GameObject;
@@ -543,7 +592,7 @@ public static class MwangazaCitySceneBuilder
         if (plane == null) plane = Object.Instantiate(planePrefab);
         plane.name = "Mwangaza Regional Airport - Parked Passenger Airliner";
         FitToHeight(plane, 8.5f);
-        plane.transform.position = new Vector3(145f, 0.1f, 82f);
+        plane.transform.position = new Vector3(110f, 0.1f, 111f);
         plane.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
     }
 
