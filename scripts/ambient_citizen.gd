@@ -15,12 +15,18 @@ var destination: Vector3
 var active_near_player: bool = false
 var idle_phase: float = 0.0
 var body_visual: Node3D
+var conversation_partner: AmbientCitizen
+var conversation_timer: float = 0.0
+var conversation_search_clock: float = 0.0
+var speech_bubble: Label3D
+var speech_phase: float = 0.0
 
 func _ready() -> void:
     add_to_group("ambient_citizens")
     name = "Citizen_" + citizen_name.replace(" ", "")
     destination = work_position
     _build_visual()
+    _build_speech_bubble()
 
 func set_city_hour(hour: float) -> void:
     city_hour = hour
@@ -39,6 +45,12 @@ func _process(delta: float) -> void:
     if not active_near_player:
         return
     idle_phase += delta
+    if _update_conversation(delta):
+        return
+    conversation_search_clock += delta
+    if conversation_search_clock >= 2.5:
+        conversation_search_clock = 0.0
+        _try_start_conversation()
     var offset := destination - global_position
     offset.y = 0.0
     if offset.length() > 0.55:
@@ -105,14 +117,67 @@ func _build_visual() -> void:
         _sphere(body_visual, "HeadWrap", Vector3(0.0, 1.88, 0.005), 0.17 * head_scale, accent, Vector3(1.02, 0.40, 1.0))
     elif hair_style == 3:
         _box(body_visual, "CapBrim", Vector3(0.0, 1.87, -0.07), Vector3(0.27, 0.025, 0.19), hair)
-    var label := Label3D.new()
-    label.text = citizen_name + " · " + occupation
-    label.position = Vector3(0.0, 2.15, 0.0)
-    label.font_size = 22
-    label.pixel_size = 0.006
-    label.modulate = Color(0.95, 0.91, 0.80, 0.0)
-    label.name = "IdentityLabel"
-    body_visual.add_child(label)
+func _build_speech_bubble() -> void:
+    speech_bubble = Label3D.new()
+    speech_bubble.name = "ConversationBubble"
+    speech_bubble.position = Vector3(0.0, 2.28, 0.0)
+    speech_bubble.font_size = 26
+    speech_bubble.pixel_size = 0.0045
+    speech_bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    speech_bubble.modulate = Color(1.0, 0.96, 0.82)
+    speech_bubble.outline_size = 8
+    speech_bubble.outline_modulate = Color(0.04, 0.05, 0.06, 0.95)
+    speech_bubble.visible = false
+    body_visual.add_child(speech_bubble)
+
+func _try_start_conversation() -> void:
+    if conversation_partner != null:
+        return
+    # Only the lower instance ID initiates a pair, preventing duplicate conversations.
+    for candidate in get_tree().get_nodes_in_group("ambient_citizens"):
+        if candidate == self or not candidate is AmbientCitizen:
+            continue
+        var other := candidate as AmbientCitizen
+        if get_instance_id() >= other.get_instance_id() or other.conversation_partner != null:
+            continue
+        var distance := global_position.distance_to(other.global_position)
+        if distance >= 2.0 and distance <= 4.2:
+            conversation_partner = other
+            other.conversation_partner = self
+            conversation_timer = 7.0
+            other.conversation_timer = 7.0
+            speech_phase = 0.0
+            other.speech_phase = 1.2
+            return
+
+func _update_conversation(delta: float) -> bool:
+    if conversation_partner == null or not is_instance_valid(conversation_partner):
+        conversation_partner = null
+        conversation_timer = 0.0
+        speech_bubble.visible = false
+        return false
+    if global_position.distance_to(conversation_partner.global_position) > 5.0:
+        conversation_partner.conversation_partner = null
+        conversation_partner.speech_bubble.visible = false
+        conversation_partner = null
+        speech_bubble.visible = false
+        return false
+    conversation_timer -= delta
+    speech_phase += delta
+    var other_position := conversation_partner.global_position
+    look_at(Vector3(other_position.x, global_position.y, other_position.z), Vector3.UP)
+    # Citizens take turns speaking; the floating subtitle is visible only during a line.
+    var speaking := fposmod(speech_phase, 3.2) < 1.65
+    speech_bubble.visible = speaking
+    if speaking:
+        var lines := ["Morning! How is work?", "The city is busy today.", "Have you heard the news?", "See you around."]
+        speech_bubble.text = lines[int(abs(hash(citizen_name)) + int(speech_phase * 0.5)) % lines.size()]
+    if conversation_timer <= 0.0:
+        conversation_partner.conversation_partner = null
+        conversation_partner.speech_bubble.visible = false
+        conversation_partner = null
+        speech_bubble.visible = false
+    return true
 
 func _capsule(parent: Node3D, part_name: String, pos: Vector3, radius: float, height: float, material: Material) -> void:
     var mesh := MeshInstance3D.new()
