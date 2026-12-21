@@ -55,7 +55,7 @@ shadow_normal_bias = 1.0
 directional_shadow_max_distance = 120.0
 
 [node name="Player" type="CharacterBody3D" parent="."]
-position = Vector3(0, 1.1, 5)
+position = Vector3(0, 0.96, 5)
 script = ExtResource("2_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
