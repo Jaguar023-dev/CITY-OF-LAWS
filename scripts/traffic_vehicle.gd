@@ -15,7 +15,7 @@ var body_root: Node3D
 func _ready() -> void:
     travel_axis = travel_axis.normalized()
     collision_layer = 2
-    collision_mask = 1
+    collision_mask = 3
     _build_vehicle()
     _add_vehicle_collision()
     if using_external_model:
@@ -201,8 +201,8 @@ func _build_external_vehicle() -> bool:
                 body_root = Node3D.new()
                 body_root.name = "RealisticCC0Vehicle"
                 add_child(body_root)
-                realistic_model.scale = Vector3.ONE * 2.4
                 body_root.add_child(realistic_model)
+                _fit_vehicle_model(realistic_model)
                 using_external_model = true
                 return true
 
@@ -254,10 +254,31 @@ func _build_external_vehicle() -> bool:
         body_root = null
         return false
     body_root.add_child(model)
+    _fit_vehicle_model(model)
     _collect_wheels(model)
     using_external_model = true
     return true
 
+
+func _fit_vehicle_model(model: Node3D) -> void:
+    var bounds := AABB()
+    var found := false
+    for mesh in model.find_children("*", "MeshInstance3D", true, false):
+        var instance := mesh as MeshInstance3D
+        var local_bounds := instance.get_aabb()
+        for corner_index in range(8):
+            var point := body_root.to_local(instance.to_global(local_bounds.get_endpoint(corner_index)))
+            if not found:
+                bounds = AABB(point, Vector3.ZERO)
+                found = true
+            else:
+                bounds = bounds.expand(point)
+    if not found or maxf(bounds.size.x, bounds.size.z) < 0.01:
+        push_warning("Vehicle model has no measurable mesh bounds.")
+        return
+    var factor := 4.35 / maxf(bounds.size.x, bounds.size.z)
+    model.scale *= factor
+    model.position.y -= bounds.position.y * factor
 
 func _collect_wheels(node: Node) -> void:
     if node.name in ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"]:
