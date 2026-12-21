@@ -48,8 +48,9 @@ require("CreatePedestrians()" in scene_builder_code and "BuildPedestrianNavigati
 require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
 require("Mwangaza City Police Station" in scene_builder_code and "Mwangaza Bus Terminal Shelter" in scene_builder_code, "Mwangaza civic building assets are not placed in the scene")
 require("CreateVegetation" in scene_builder_code and "PlaceTree" in scene_builder_code, "Mwangaza imported vegetation and LOD placement missing")
-require("ValidateRequiredContent(out string umaReport)" in scene_builder_code, "Mwangaza scene builder must stop until UMA content is ready")
-require("if (!JaguarUmaSetupMenu.ConfigureAnimation(umaAvatar))" in scene_builder_code, "Mwangaza must stop when UMA locomotion cannot be assigned")
+require("man-base-character-rigged.glb" in scene_builder_code, "ready-made rigged Jaguar asset is not required by the scene builder")
+require("ConfigureJaguarAnimation" in scene_builder_code and "idleState.motion = idle" in scene_builder_code and "runState.motion = run" in scene_builder_code, "ready-made Jaguar Idle/Walk/Run locomotion setup missing")
+require("DynamicCharacterAvatar" not in scene_builder_code and "JaguarUmaBootstrap" not in scene_builder_code, "ready-made Jaguar path must not depend on UMA runtime generation")
 traffic_code = TRAFFIC.read_text(encoding="utf-8")
 require("MwangazaTrafficCruise" in scene_builder_code and "speeds =" in scene_builder_code, "Mwangaza offline traffic vehicles are not configured")
 require("Mathf.Repeat" in traffic_code and "Time.deltaTime" in traffic_code, "offline traffic loop movement missing")
@@ -81,8 +82,8 @@ require("SphereCastNonAlloc" in camera_code and "height = 0.15f" in camera_code,
 require(SOURCE_REGISTER.is_file(), "asset licence register missing")
 
 bootstrap = BOOTSTRAP.read_text(encoding="utf-8")
-require("Human Male 3.0" in bootstrap, "Jaguar UMA race is not configured")
-require("GetComponentsInChildren<SkinnedMeshRenderer>" in bootstrap, "Jaguar skinned-mesh verification missing")
+require("Human Male 3.0" in bootstrap, "legacy UMA setup documentation/bootstrap missing")
+require("GetComponentsInChildren<SkinnedMeshRenderer>" in bootstrap, "legacy UMA Jaguar skinned-mesh verification missing")
 require("GetRecipeWardrobeTextCollection" in bootstrap, "Jaguar UMA wardrobe recipe lookup is not using the UMA 3 API")
 require("RequiredWardrobe" in bootstrap and "missing.Count > 0" in bootstrap, "Jaguar must fail when any required UMA wardrobe item is missing")
 require("animator.avatar.isHuman" in bootstrap and "runtimeAnimatorController == null" in bootstrap, "Jaguar must validate its Humanoid rig and locomotion controller")
@@ -90,13 +91,13 @@ readiness = EDITOR_MENU.read_text(encoding="utf-8")
 for required_path in ["HumanMale30.asset", "male_tshirt_white_Recipe.asset", "male_sportpants_alt_black_Recipe.asset", "male_shoe_low_white.001_Recipe.asset", "bb_male_haircut_Recipe.asset", "Beard_Goatee_Recipe.asset", "Locomotion.controller"]:
     require(required_path in readiness, f"UMA 3 content readiness check missing {required_path}")
 require("ValidateRequiredContent" in readiness and "GetRecipeWardrobeTextCollection" in readiness, "UMA content readiness must verify the indexed Global Library and wardrobe recipes")
-require("No primitive fallback" in bootstrap, "explicit no-fallback failure reporting missing")
+require("No primitive fallback" in bootstrap, "legacy UMA no-fallback failure reporting missing")
 require("male_tshirt_white_Recipe" in bootstrap and "male_sportpants_alt_black_Recipe" in bootstrap, "Jaguar outfit recipes missing")
 require("bb_male_haircut_Recipe" in bootstrap and "Beard_Goatee_Recipe" in bootstrap, "Jaguar hair/beard recipes missing")
 require("upperMuscle" in bootstrap and "lowerMuscle" in bootstrap and "shoulderWidth" in bootstrap, "Jaguar athletic body DNA configuration missing")
 require("OverlayColorData(6)" in bootstrap and "OverlayColorData(2)" in bootstrap, "Jaguar skin/hair shared-color channels are not configured")
 
-expected = {"Characters": 1, "People": 8, "Vehicles": 13, "Buildings": 5, "Vegetation": 2}
+expected = {"Characters": 1, "People": 9, "Vehicles": 13, "Buildings": 5, "Vegetation": 2}
 for category, minimum in expected.items():
     folder = PROJECT / "Assets" / "GameAssets" / category
     models = sorted(folder.glob("*.glb"))
@@ -117,7 +118,7 @@ for category, minimum in expected.items():
             require(any("idle" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Idle animation clip")
             require(any("walk" in name for name in animation_names), f"{model.relative_to(ROOT)} has no named Walk animation clip")
 
-print("PASS: Unity project metadata, UMA/Jaguar configuration, first mission, offline saving, Android build settings, moving traffic, mobile touch controls, pedestrian navigation, street furniture and offline GLB assets.")
+print("PASS: Unity project metadata, ready-made Jaguar rig/animation configuration, first mission, offline saving, Android build settings, moving traffic, mobile touch controls, pedestrian navigation, street furniture and offline GLB assets.")
 for category in expected:
     count = len(list((PROJECT / "Assets" / "GameAssets" / category).glob("*.glb")))
     print(f"  {category}: {count} valid GLB model(s)")
