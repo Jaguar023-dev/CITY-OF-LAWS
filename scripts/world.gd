@@ -46,16 +46,16 @@ func _spawn_city_traffic() -> void:
 func _spawn_ambient_population() -> void:
     var citizen_script: Script = load("res://scripts/ambient_citizen.gd")
     var population := [
-        {"name":"Amina","job":"Market vendor","home":Vector3(-48.0,0.0,0.0),"work":Vector3(-25.0,0.0,0.0),"leisure":Vector3(-12.0,0.0,0.0),"skin":Color(0.34,0.20,0.13),"clothes":Color(0.55,0.20,0.12)},
-        {"name":"Peter","job":"Delivery rider","home":Vector3(48.0,0.0,0.0),"work":Vector3(25.0,0.0,0.0),"leisure":Vector3(12.0,0.0,0.0),"skin":Color(0.22,0.12,0.08),"clothes":Color(0.12,0.25,0.48)},
-        {"name":"Grace","job":"Office clerk","home":Vector3(-48.0,0.0,-18.0),"work":Vector3(0.0,0.0,-18.0),"leisure":Vector3(0.0,0.0,-12.0),"skin":Color(0.40,0.25,0.17),"clothes":Color(0.28,0.31,0.38)},
-        {"name":"Samuel","job":"Mechanic","home":Vector3(48.0,0.0,18.0),"work":Vector3(0.0,0.0,18.0),"leisure":Vector3(0.0,0.0,12.0),"skin":Color(0.29,0.16,0.10),"clothes":Color(0.25,0.34,0.20)},
-        {"name":"Lydia","job":"Nurse","home":Vector3(-30.0,0.0,36.0),"work":Vector3(0.0,0.0,36.0),"leisure":Vector3(0.0,0.0,30.0),"skin":Color(0.36,0.21,0.14),"clothes":Color(0.72,0.75,0.78)},
-        {"name":"Joseph","job":"Taxi operator","home":Vector3(30.0,0.0,-36.0),"work":Vector3(0.0,0.0,-36.0),"leisure":Vector3(0.0,0.0,-30.0),"skin":Color(0.25,0.14,0.09),"clothes":Color(0.64,0.52,0.22)},
-        {"name":"Miriam","job":"Shop assistant","home":Vector3(-48.0,0.0,54.0),"work":Vector3(-25.0,0.0,54.0),"leisure":Vector3(-12.0,0.0,54.0),"skin":Color(0.43,0.27,0.18),"clothes":Color(0.38,0.19,0.35)},
-        {"name":"David","job":"Construction worker","home":Vector3(48.0,0.0,-54.0),"work":Vector3(25.0,0.0,-54.0),"leisure":Vector3(12.0,0.0,-54.0),"skin":Color(0.31,0.18,0.12),"clothes":Color(0.70,0.39,0.12)},
-        {"name":"Esther","job":"Student","home":Vector3(-48.0,0.0,-36.0),"work":Vector3(0.0,0.0,-36.0),"leisure":Vector3(0.0,0.0,-30.0),"skin":Color(0.37,0.23,0.15),"clothes":Color(0.22,0.32,0.48)},
-        {"name":"Michael","job":"Security guard","home":Vector3(48.0,0.0,36.0),"work":Vector3(0.0,0.0,36.0),"leisure":Vector3(12.0,0.0,30.0),"skin":Color(0.24,0.13,0.08),"clothes":Color(0.10,0.15,0.20)}
+        {"name":"Amina","job":"Market vendor","home":Vector3(-45.0,0.0,-9.0),"work":Vector3(-27.0,0.0,9.0),"leisure":Vector3(-9.0,0.0,9.0),"skin":Color(0.34,0.20,0.13),"clothes":Color(0.55,0.20,0.12)},
+        {"name":"Peter","job":"Delivery rider","home":Vector3(45.0,0.0,-9.0),"work":Vector3(27.0,0.0,9.0),"leisure":Vector3(9.0,0.0,9.0),"skin":Color(0.22,0.12,0.08),"clothes":Color(0.12,0.25,0.48)},
+        {"name":"Grace","job":"Office clerk","home":Vector3(-45.0,0.0,-27.0),"work":Vector3(9.0,0.0,-27.0),"leisure":Vector3(9.0,0.0,-9.0),"skin":Color(0.40,0.25,0.17),"clothes":Color(0.28,0.31,0.38)},
+        {"name":"Samuel","job":"Mechanic","home":Vector3(45.0,0.0,27.0),"work":Vector3(27.0,0.0,9.0),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.29,0.16,0.10),"clothes":Color(0.25,0.34,0.20)},
+        {"name":"Lydia","job":"Nurse","home":Vector3(-27.0,0.0,45.0),"work":Vector3(-9.0,0.0,45.0),"leisure":Vector3(-9.0,0.0,27.0),"skin":Color(0.36,0.21,0.14),"clothes":Color(0.72,0.75,0.78)},
+        {"name":"Joseph","job":"Taxi operator","home":Vector3(27.0,0.0,-45.0),"work":Vector3(9.0,0.0,-45.0),"leisure":Vector3(9.0,0.0,-27.0),"skin":Color(0.25,0.14,0.09),"clothes":Color(0.64,0.52,0.22)},
+        {"name":"Miriam","job":"Shop assistant","home":Vector3(-45.0,0.0,45.0),"work":Vector3(-27.0,0.0,45.0),"leisure":Vector3(-9.0,0.0,45.0),"skin":Color(0.43,0.27,0.18),"clothes":Color(0.38,0.19,0.35)},
+        {"name":"David","job":"Construction worker","home":Vector3(45.0,0.0,-45.0),"work":Vector3(27.0,0.0,-45.0),"leisure":Vector3(9.0,0.0,-45.0),"skin":Color(0.31,0.18,0.12),"clothes":Color(0.70,0.39,0.12)},
+        {"name":"Esther","job":"Student","home":Vector3(-45.0,0.0,-27.0),"work":Vector3(-9.0,0.0,-27.0),"leisure":Vector3(-9.0,0.0,-9.0),"skin":Color(0.37,0.23,0.15),"clothes":Color(0.22,0.32,0.48)},
+        {"name":"Michael","job":"Security guard","home":Vector3(45.0,0.0,27.0),"work":Vector3(27.0,0.0,27.0),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.24,0.13,0.08),"clothes":Color(0.10,0.15,0.20)}
     ]
     for data in population:
         var citizen := Node3D.new()
@@ -342,6 +342,7 @@ func _labelled_building(label: String, pos: Vector3, size: Vector3, color: Color
     _decorate_building(body, size)
     var sign := Label3D.new()
     sign.text = label
+    sign.rotation.y = PI
     sign.position = Vector3(0.0, size.y * 0.5 + 0.8, -size.z * 0.5 - 0.12)
     sign.font_size = 32
     sign.pixel_size = 0.009
@@ -364,6 +365,7 @@ func _build_sunrise_guest_house() -> void:
     _add_box_mesh(exterior, "SignBoard", Vector3(0.0, 5.0, -6.15), Vector3(5.4, 0.8, 0.18), Color(0.08, 0.20, 0.15), false)
     var sign_text := Label3D.new()
     sign_text.text = "SUNRISE GUEST HOUSE"
+    sign_text.rotation.y = PI
     sign_text.position = Vector3(0.0, 5.0, -6.27)
     sign_text.font_size = 48
     sign_text.pixel_size = 0.008
