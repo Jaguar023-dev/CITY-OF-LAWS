@@ -12,6 +12,8 @@ class_name JaguarController
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var look_pitch: float = 0.0
 var character_root: Node3D
+var authored_animation_player: AnimationPlayer
+var authored_current_animation: String = ""
 var left_arm: Node3D
 var right_arm: Node3D
 var left_leg: Node3D
@@ -43,6 +45,10 @@ func _build_jaguar_character() -> void:
             var authored_model := character_scene.instantiate()
             authored_model.name = "JaguarRealisticModel"
             character_root.add_child(authored_model)
+            authored_animation_player = authored_model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+            if authored_animation_player != null and authored_animation_player.has_animation("Idle_Breathing"):
+                authored_animation_player.play("Idle_Breathing")
+                authored_current_animation = "Idle_Breathing"
             return
     var old_visual := get_node_or_null("Visual")
     if old_visual is MeshInstance3D:
@@ -224,7 +230,16 @@ func _physics_process(delta: float) -> void:
         _try_interact()
 
 func _animate_character(delta: float, moving: bool) -> void:
-    # The Blender-authored GLB is currently a static high-detail model; its rigged animation is a later pass.
+    if authored_animation_player != null:
+        var desired_animation := "Idle_Breathing"
+        if moving:
+            desired_animation = "Run_Cycle" if Input.is_action_pressed("sprint") else "Walk_Cycle"
+        if authored_animation_player.has_animation(desired_animation):
+            if authored_current_animation != desired_animation:
+                authored_animation_player.play(desired_animation, 0.18)
+                authored_current_animation = desired_animation
+            authored_animation_player.speed_scale = 1.15 if desired_animation == "Run_Cycle" else 1.0
+        return
     if left_leg == null or right_leg == null or left_arm == null or right_arm == null:
         return
     if moving:
