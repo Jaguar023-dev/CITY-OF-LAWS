@@ -502,13 +502,14 @@ public static class MwangazaCitySceneBuilder
         texture.wrapMode = TextureWrapMode.Repeat;
         texture.filterMode = FilterMode.Trilinear;
         var pixels = new Color[256 * 256];
+        var random = new System.Random(7319);
         for (int y = 0; y < 256; y++)
         {
             for (int x = 0; x < 256; x++)
             {
                 float broad = Mathf.PerlinNoise(x * 0.035f, y * 0.035f);
                 float fine = Mathf.PerlinNoise(x * 0.31f + 7.1f, y * 0.31f + 3.8f);
-                float grain = (float)(new System.Random(x * 257 + y * 31).NextDouble() - 0.5) * 0.10f;
+                float grain = (float)(random.NextDouble() - 0.5) * 0.10f;
                 float value = Mathf.Clamp(0.70f + broad * 0.18f + fine * 0.10f + grain, 0.48f, 1.0f);
                 pixels[y * 256 + x] = new Color(value, value, value, 1f);
             }
