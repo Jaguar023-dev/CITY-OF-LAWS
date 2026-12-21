@@ -4,19 +4,20 @@
 
 A proprietary, fully offline, single-player 3D open-world Android game set in the fictional Republic of KENIYAA.
 
-## Current development milestone: first mission prototype
+## Current development milestone: city navigation and population pass
 
-- Godot 4 project using the Compatibility renderer for broad desktop and mobile device support.
-- Jaguar third-person controller with a detailed procedural character, facial features, clothing, backpack, articulated limbs and a basic walk cycle, alongside walking, sprinting, jumping, camera look and interaction.
-- Procedural Mwangaza City streets with lane markings, pavements, detailed windowed facades, shopfronts, rooftop details, trees and street lamps.
-- Named landmarks: Mwangaza Central, City Police Station and Bus Terminal.
-- Bus-terminal information kiosk with a first-time interaction.
+- Godot 4 project using the Compatibility renderer for scalable mobile graphics.
+- Third-person Jaguar controller with keyboard and touchscreen movement, sprint, jump, camera look, interaction and local saves.
+- Full-screen immersive Android export preset with landscape orientation and no internet permission.
+- Live minimap showing the road grid, Jaguar's position and direction, nearby residents, civic landmarks and the Sunrise Guest House mission destination.
+- A seven-by-seven urban street grid with road markings, pavements, facade windows, storefront details, rooftop equipment, street lamps and trees.
+- Named locations include Mwangaza Central, City Police Station, Bus Terminal, Mwangaza Market, Mwangaza Clinic, Mwangaza Primary School, City Motor Works and Sunrise Guest House.
+- NPC residents have home, work and leisure destinations; their home spawn points and workplace arrival points are placed away from the carriageways.
+- NPC nameplates have been removed. Nearby residents can stop, face one another and exchange short visible dialogue bubbles.
+- Procedural traffic includes rounded sedan and taxi body silhouettes, glazing, door seams, lights, bumpers, wheels and alloy hubs.
 - First mission framework: **A Place to Sleep**, with an objective tracker, interactive dialogue and local save progression.
-- First enterable location: Sunrise Guest House, with a detailed furnished room, framed window opening, curtains, bed, wardrobe, desk, chair, lighting and entrance/exit transitions.
-- First named NPC, Daniel, with a detailed procedural uniform, face, clothing details, idle movement and a three-stage conversation.
-- On-screen touch buttons for movement, sprint, jump and interaction on touchscreen devices.
-- Local save data stored on the device through Godot's `user://` path.
-- Offline-first architecture: no network calls, online accounts, remote assets or online dependencies.
+- Sunrise Guest House has an enterable furnished room and entrance/exit transitions.
+- All game content is intended to work offline after installation. No online accounts, cloud services, remote assets or runtime network calls are required.
 
 ## Run
 
@@ -31,13 +32,15 @@ Desktop controls:
 - F5: save locally
 - Escape: release/capture cursor
 
-On touchscreen devices, the prototype displays on-screen movement, sprint, jump and interaction buttons. Drag on the right side of the screen to look around.
+On touchscreen devices, the prototype displays on-screen movement, sprint, jump and interaction buttons. Drag on the right side of the screen to look around. The minimap is displayed in the upper-right corner.
 
 ## Android and validation status
 
-This is an early prototype, not a finished game or Android release. Android export templates, device testing, proper character art and animation, recorded voice acting, advanced NPC behaviour, vehicles, more enterable buildings, expanded missions and performance profiling remain to be implemented.
+This remains an early development prototype, not a finished open-world game. The new minimap, NPC routines, dialogue bubbles, building placements and vehicle meshes require a successful current CI run and real-device testing before they can be considered verified.
 
-A GitHub Actions workflow now attempts a headless Godot import and scene launch on pushes to the development branch. Its result must be checked before treating the project as validated. No physical Android device test has been completed. The current art is custom procedural geometry; it is an improved visual-development pass, not photorealistic final art. Recorded voice performances, a full skeletal animation rig, high-detail original environment assets, expanded NPC behaviour, vehicles, more enterable buildings, expanded missions and Android performance profiling remain outstanding.
+The character and environment are still procedural development art, not photorealistic final assets. Recorded NPC voice acting, advanced pathfinding, full traffic rules and collision avoidance, expressive facial animation, high-detail authored vehicle and building assets, a much larger world, and deeper mission systems remain outstanding. NPC conversation bubbles are visual dialogue, not recorded speech.
+
+The GitHub Actions workflow imports and launches the Godot project, generates Jaguar's GLB asset and attempts an Android debug APK export. Check the Actions run and its artifact before installing a build. No physical Android device test has been completed.
 
 ## Project principles
 
