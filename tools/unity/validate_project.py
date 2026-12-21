@@ -56,7 +56,7 @@ require("Assets/GameAssets/Characters/man-base-character-rigged.glb" in scene_bu
 require("ConfigureJaguarAnimation" in scene_builder_code and "idleState.motion = null" in scene_builder_code and "runState.motion = run" in scene_builder_code, "ready-made Jaguar Idle/Walk/Run locomotion setup missing")
 require("DynamicCharacterAvatar" not in scene_builder_code and "JaguarUmaBootstrap" not in scene_builder_code, "ready-made Jaguar path must not depend on UMA runtime generation")
 traffic_code = TRAFFIC.read_text(encoding="utf-8")
-require("MwangazaTrafficCruise" in scene_builder_code and "speeds =" in scene_builder_code, "Mwangaza offline traffic vehicles are not configured")
+require("MwangazaTrafficCruise" in scene_builder_code and "CreateTrafficFleet" in scene_builder_code and "cruise.Configure(eastbound ? 1f : -1f" in scene_builder_code, "Mwangaza offline traffic fleet is not configured")
 require("Mathf.Repeat" in traffic_code and "Time.deltaTime" in traffic_code, "offline traffic loop movement missing")
 require("CreateMinimap" in scene_builder_code and "RenderTexture" in MINIMAP.read_text(encoding="utf-8"), "Mwangaza offline minimap is missing")
 mission_code = MISSION.read_text(encoding="utf-8")
