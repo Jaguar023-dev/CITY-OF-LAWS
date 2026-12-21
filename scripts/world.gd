@@ -267,10 +267,10 @@ func _labelled_building(label: String, pos: Vector3, size: Vector3, color: Color
     collision.shape = shape
     body.add_child(collision)
 
-func _material(color: Color) -> StandardMaterial3D:
+func _material(color: Color, roughness: float = 0.82) -> StandardMaterial3D:
     var mat := StandardMaterial3D.new()
     mat.albedo_color = color
-    mat.roughness = 0.82
+    mat.roughness = roughness
     return mat
 
 func _build_sunrise_guest_house() -> void:
@@ -316,6 +316,13 @@ func _build_guest_house_interior() -> void:
     _add_box_mesh(room, "Wardrobe", Vector3(4.4, 1.3, 3.7), Vector3(1.8, 2.6, 1.1), Color(0.31, 0.22, 0.15), false)
     _add_box_mesh(room, "SmallDesk", Vector3(3.8, 0.65, -2.0), Vector3(2.6, 1.3, 1.0), Color(0.35, 0.25, 0.17), false)
     _add_box_mesh(room, "Window", Vector3(0.0, 2.4, 5.78), Vector3(2.5, 1.5, 0.05), Color(0.22, 0.42, 0.55), false)
+    var room_light := OmniLight3D.new()
+    room_light.name = "GuestHouseCeilingLight"
+    room_light.position = Vector3(0.0, 3.65, 0.0)
+    room_light.light_color = Color(1.0, 0.84, 0.64)
+    room_light.light_energy = 1.35
+    room_light.omni_range = 11.0
+    room.add_child(room_light)
 
     var exit_door := _make_door("GuestHouseExit", Vector3(240.0, 1.1, -5.65), Vector3(1.8, 2.2, 0.25))
     exit_door.set("destination", Vector3(63.0, 1.0, 60.0))
