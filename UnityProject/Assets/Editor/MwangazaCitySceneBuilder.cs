@@ -778,10 +778,10 @@ public static class MwangazaCitySceneBuilder
         Vector3 centre = new Vector3(-78f, 23.92f, 68f);
         CreateBlock("Mwangaza General Hospital Rooftop Helipad", centre, new Vector3(18f, 0.22f, 18f), pad);
         float edgeY = 24.055f;
-        CreateBlock("Helipad North Safety Edge", centre + new Vector3(0f, 0.02f, 8.1f), new Vector3(16.4f, 0.035f, 0.18f), marking);
-        CreateBlock("Helipad South Safety Edge", centre + new Vector3(0f, 0.02f, -8.1f), new Vector3(16.4f, 0.035f, 0.18f), marking);
-        CreateBlock("Helipad East Safety Edge", centre + new Vector3(8.1f, 0.02f, 0f), new Vector3(0.18f, 0.035f, 16.4f), marking);
-        CreateBlock("Helipad West Safety Edge", centre + new Vector3(-8.1f, 0.02f, 0f), new Vector3(0.18f, 0.035f, 16.4f), marking);
+        CreateBlock("Helipad North Safety Edge", centre + new Vector3(0f, 0.13f, 8.1f), new Vector3(16.4f, 0.035f, 0.18f), marking);
+        CreateBlock("Helipad South Safety Edge", centre + new Vector3(0f, 0.13f, -8.1f), new Vector3(16.4f, 0.035f, 0.18f), marking);
+        CreateBlock("Helipad East Safety Edge", centre + new Vector3(8.1f, 0.13f, 0f), new Vector3(0.18f, 0.035f, 16.4f), marking);
+        CreateBlock("Helipad West Safety Edge", centre + new Vector3(-8.1f, 0.13f, 0f), new Vector3(0.18f, 0.035f, 16.4f), marking);
         var letter = new GameObject("Hospital Helipad H");
         letter.transform.position = new Vector3(centre.x, edgeY, centre.z);
         letter.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
