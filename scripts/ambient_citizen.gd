@@ -26,7 +26,7 @@ var voice_player: AudioStreamPlayer3D
 func _ready() -> void:
     add_to_group("ambient_citizens")
     collision_layer = 4
-    collision_mask = 1
+    collision_mask = 5
     var body_collision := CollisionShape3D.new()
     var capsule := CapsuleShape3D.new()
     capsule.radius = 0.28
