@@ -57,18 +57,69 @@ pupil = material("Pupils", (0.004, 0.003, 0.002), 0.18)
 metal = material("Brushed metal", (0.27, 0.29, 0.27), 0.32, 0.72)
 lip = material("Natural lips", (0.12, 0.045, 0.037), 0.62)
 
-# Add subtle procedural skin grain without a costly image texture.
-nodes = skin.node_tree.nodes
-links = skin.node_tree.links
-bsdf = nodes.get("Principled BSDF")
-noise = nodes.new("ShaderNodeTexNoise")
-noise.inputs["Scale"].default_value = 145.0
-noise.inputs["Detail"].default_value = 2.0
-bump = nodes.new("ShaderNodeBump")
-bump.inputs["Strength"].default_value = 0.12
-bump.inputs["Distance"].default_value = 0.012
-links.new(noise.outputs["Fac"], bump.inputs["Height"])
-links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+# Procedural surface detail: subtle skin tone variation, fine pores and woven fabric.
+# These node graphs are generated locally in Blender; no external textures or paid assets.
+def add_skin_surface_detail(mat):
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    shader = nodes.get("Principled BSDF")
+    broad = nodes.new("ShaderNodeTexNoise")
+    broad.name = "Natural skin tone variation"
+    broad.inputs["Scale"].default_value = 34.0
+    broad.inputs["Detail"].default_value = 4.0
+    broad.inputs["Roughness"].default_value = 0.72
+    ramp = nodes.new("ShaderNodeValToRGB")
+    base = mat.diffuse_color[:3]
+    dark = tuple(max(0.0, v * 0.88) for v in base) + (1.0,)
+    light = tuple(min(1.0, v * 1.10) for v in base) + (1.0,)
+    ramp.color_ramp.elements[0].position = 0.20
+    ramp.color_ramp.elements[0].color = dark
+    ramp.color_ramp.elements[1].position = 0.82
+    ramp.color_ramp.elements[1].color = light
+    links.new(broad.outputs["Fac"], ramp.inputs["Fac"])
+    links.new(ramp.outputs["Color"], shader.inputs["Base Color"])
+
+    pores = nodes.new("ShaderNodeTexNoise")
+    pores.name = "Fine skin pores"
+    pores.inputs["Scale"].default_value = 185.0
+    pores.inputs["Detail"].default_value = 2.0
+    pores.inputs["Roughness"].default_value = 0.68
+    bump = nodes.new("ShaderNodeBump")
+    bump.name = "Soft pore normal"
+    bump.inputs["Strength"].default_value = 0.10
+    bump.inputs["Distance"].default_value = 0.006
+    links.new(pores.outputs["Fac"], bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], shader.inputs["Normal"])
+    shader.inputs["Roughness"].default_value = 0.52
+
+def add_fabric_surface_detail(mat, scale=175.0, strength=0.16):
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    shader = nodes.get("Principled BSDF")
+    texcoord = nodes.new("ShaderNodeTexCoord")
+    mapping = nodes.new("ShaderNodeVectorMath")
+    mapping.operation = "SCALE"
+    mapping.inputs[3].default_value = 1.0
+    links.new(texcoord.outputs["Generated"], mapping.inputs[0])
+    noise = nodes.new("ShaderNodeTexNoise")
+    noise.name = "Woven textile microstructure"
+    noise.inputs["Scale"].default_value = scale
+    noise.inputs["Detail"].default_value = 2.0
+    noise.inputs["Roughness"].default_value = 0.8
+    links.new(mapping.outputs["Vector"], noise.inputs["Vector"])
+    bump = nodes.new("ShaderNodeBump")
+    bump.name = "Fine fabric weave"
+    bump.inputs["Strength"].default_value = strength
+    bump.inputs["Distance"].default_value = 0.008
+    links.new(noise.outputs["Fac"], bump.inputs["Height"])
+    links.new(bump.outputs["Normal"], shader.inputs["Normal"])
+    shader.inputs["Roughness"].default_value = 0.84
+
+add_skin_surface_detail(skin)
+add_skin_surface_detail(skin_light)
+add_fabric_surface_detail(shirt, 210.0, 0.13)
+add_fabric_surface_detail(trousers, 165.0, 0.11)
+add_fabric_surface_detail(canvas, 125.0, 0.19)
 
 def smooth(obj, mat, name):
     obj.name = name
