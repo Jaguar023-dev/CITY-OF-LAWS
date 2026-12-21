@@ -63,6 +63,8 @@ func _build_jaguar_character() -> void:
         return
     character_root = Node3D.new()
     character_root.name = "JaguarCharacter"
+    # CharacterBody origin is at capsule centre; offset the visual to the capsule soles.
+    character_root.position.y = -0.9
     add_child(character_root)
     var model := packed.instantiate() as Node3D
     if model == null:
