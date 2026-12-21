@@ -81,6 +81,7 @@ public static class MwangazaCitySceneBuilder
         var follow = cameraObject.AddComponent<ThirdPersonFollowCamera>();
         follow.target = cameraTarget;
         jaguar.GetComponent<MwangazaThirdPersonController>().SetCamera(cameraObject.transform);
+        CreateMinimap(jaguar.transform);
 
         CreatePedestrians();
         BuildPedestrianNavigation();
@@ -98,6 +99,19 @@ public static class MwangazaCitySceneBuilder
             "The scene uses three imported building models, a detailed CC0 vehicle, eight imported human pedestrian models, street lamps, traffic signals, a marked crossing and an UMA Jaguar actor. Install UMA 3 Content and build the Global Library before Play. Jaguar will report a clear failure if its rigged human mesh is not generated.", "OK");
     }
 
+
+
+    private static void CreateMinimap(Transform player)
+    {
+        var mapObject = new GameObject("Mwangaza Minimap Camera");
+        var mapCamera = mapObject.AddComponent<Camera>();
+        mapCamera.enabled = true;
+        mapCamera.depth = -2f;
+        mapCamera.cullingMask = 1 << 0 | 1 << 8 | 1 << 9;
+        var minimap = mapObject.AddComponent<MwangazaMinimapFollow>();
+        minimap.target = player;
+        minimap.mapCamera = mapCamera;
+    }
 
     private static void CreatePedestrians()
     {
