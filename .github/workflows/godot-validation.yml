@@ -33,7 +33,7 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz --output "$RUNNER_TEMP/blender.tar.xz"
           tar -xJf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/blender-4.2.5-linux-x64" >> "$GITHUB_PATH"
-          blender --version
+          "$RUNNER_TEMP/blender-4.2.5-linux-x64/blender" --version
 
       - name: Download free third-party city assets
         run: |
