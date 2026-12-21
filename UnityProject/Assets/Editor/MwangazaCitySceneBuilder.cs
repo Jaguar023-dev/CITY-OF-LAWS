@@ -61,10 +61,10 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[0], "Mwangaza Office Tower", new Vector3(-23f, 0f, 42f), 20f);
         PlaceBuilding(required[1], "Mwangaza Commercial Centre", new Vector3(23f, 0f, 42f), 13f);
         PlaceBuilding(required[2], "Mwangaza Guest House", new Vector3(0f, 0f, 65f), 9f);
-        PlaceBuilding(required[4], "Mwangaza City Police Station", new Vector3(-24f, 0f, -34f), 12f);
-        PlaceBuilding(required[5], "Mwangaza Bus Terminal Shelter", new Vector3(24f, 0f, -34f), 3.2f);
-        PlaceVehicle(required[6], new Vector3(0f, 0f, -11f));
-        CreateVegetation(required[7], required[8]);
+        PlaceBuilding(required[3], "Mwangaza City Police Station", new Vector3(-24f, 0f, -34f), 12f);
+        PlaceBuilding(required[4], "Mwangaza Bus Terminal Shelter", new Vector3(24f, 0f, -34f), 3.2f);
+        PlaceVehicle(required[5], new Vector3(0f, 0f, -11f));
+        CreateVegetation(required[6], required[7]);
         CreateStreetFurniture();
 
         var jaguar = new GameObject("Jaguar");
