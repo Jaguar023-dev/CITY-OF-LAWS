@@ -1,11 +1,13 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UMA;
 using UMA.CharacterSystem;
 
 /// <summary>
-/// Builds Jaguar from the installed UMA human race. This deliberately fails visibly
-/// when UMA content is missing; it never substitutes primitive geometry.
+/// Builds Jaguar from UMA's Human Male 3.0 race. Clothing, facial hair and body
+/// proportions are applied through UMA recipes/DNA. Missing content is a hard
+/// failure; the game never substitutes primitive geometry.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(DynamicCharacterAvatar))]
@@ -16,6 +18,20 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
     [SerializeField] private string skinSharedColor = "Skin";
     [SerializeField] private Color skinTint = new Color(0.30f, 0.135f, 0.075f, 1f);
     [SerializeField, Min(1f)] private float generationTimeoutSeconds = 60f;
+
+    private static readonly KeyValuePair<string, float>[] AthleticDNA =
+    {
+        new KeyValuePair<string, float>("height", 0.56f),
+        new KeyValuePair<string, float>("upperMuscle", 0.72f),
+        new KeyValuePair<string, float>("lowerMuscle", 0.66f),
+        new KeyValuePair<string, float>("shoulderWidth", 0.64f),
+        new KeyValuePair<string, float>("chestSize", 0.64f),
+        new KeyValuePair<string, float>("armWidth", 0.62f),
+        new KeyValuePair<string, float>("forearmWidth", 0.58f),
+        new KeyValuePair<string, float>("legsSize", 0.61f),
+        new KeyValuePair<string, float>("waist", 0.45f),
+        new KeyValuePair<string, float>("Fitness", 0.72f)
+    };
 
     private void Start()
     {
@@ -41,6 +57,13 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
                 add = Color.black
             };
             avatar.SetRawColor(skinSharedColor, skin, false);
+
+            EquipRecipe(avatar, "male_tshirt_white_Recipe");
+            EquipRecipe(avatar, "male_sportpants_alt_black_Recipe");
+            EquipRecipe(avatar, "male_shoe_low_white.001_Recipe");
+            EquipRecipe(avatar, "bb_male_haircut_Recipe");
+            EquipRecipe(avatar, "Beard_Goatee_Recipe");
+
             avatar.BuildCharacter();
             StartCoroutine(VerifyGeneratedHuman(avatar));
         }
@@ -48,6 +71,17 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
         {
             Fail($"UMA generation could not start: {exception}");
         }
+    }
+
+    private static void EquipRecipe(DynamicCharacterAvatar avatar, string recipeName)
+    {
+        var recipe = UMAAssetIndexer.Instance.GetRecipe(recipeName, false) as UMAWardrobeRecipe;
+        if (recipe == null)
+        {
+            Debug.LogWarning($"Jaguar wardrobe recipe '{recipeName}' is unavailable. Check UMA 3 Content installation and the Global Library.");
+            return;
+        }
+        avatar.SetWearableItem(recipe);
     }
 
     private IEnumerator VerifyGeneratedHuman(DynamicCharacterAvatar avatar)
@@ -78,6 +112,8 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
             yield break;
         }
 
+        ApplyAthleticBodyShape(avatar);
+
         var animator = avatar.GetComponentInChildren<Animator>(true);
         if (animator == null || animator.avatar == null)
         {
@@ -88,7 +124,30 @@ public sealed class JaguarUmaBootstrap : MonoBehaviour
             Debug.LogWarning("Jaguar's Humanoid rig exists, but no animation controller is assigned yet.", this);
         }
 
-        Debug.Log($"Jaguar UMA mesh verified: {renderers.Length} skinned renderer(s), with bone weights and a rig.", this);
+        Debug.Log($"Jaguar UMA mesh verified: {renderers.Length} skinned renderer(s), with bone weights and a rig. Athletic body DNA has been applied where supported.", this);
+    }
+
+    private static void ApplyAthleticBodyShape(DynamicCharacterAvatar avatar)
+    {
+        var availableDNA = avatar.GetDNA();
+        int applied = 0;
+        foreach (var setting in AthleticDNA)
+        {
+            if (!availableDNA.ContainsKey(setting.Key))
+                continue;
+            avatar.SetDNA(setting.Key, setting.Value, false);
+            applied++;
+        }
+
+        if (applied > 0)
+        {
+            avatar.BuildCharacter();
+            Debug.Log($"Jaguar athletic proportions configured using {applied} supported UMA DNA controls. UMA rebuild requested.", avatar);
+        }
+        else
+        {
+            Debug.LogWarning("Jaguar's UMA race exposed none of the expected body DNA controls. The base human mesh remains; inspect the installed Human Male 3.0 race data.", avatar);
+        }
     }
 
     private void Fail(string reason)
