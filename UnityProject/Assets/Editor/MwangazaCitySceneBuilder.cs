@@ -62,10 +62,23 @@ public static class MwangazaCitySceneBuilder
         }
         foreach (string path in GetPedestrianAssetPaths())
         {
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null)
+            var npcPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (npcPrefab == null)
             {
                 EditorUtility.DisplayDialog("Mwangaza NPC assets not ready",
                     "Could not import required human NPC model " + path + ". Scene generation stopped; no NPC will be silently omitted.", "OK");
+                return;
+            }
+            var npcAnimator = npcPrefab.GetComponentInChildren<Animator>(true);
+            var npcClips = System.Array.FindAll(
+                System.Array.ConvertAll(AssetDatabase.LoadAllAssetsAtPath(path), asset => asset as AnimationClip),
+                clip => clip != null && !clip.name.StartsWith("__preview__", System.StringComparison.OrdinalIgnoreCase));
+            bool hasWalk = System.Array.Exists(npcClips,
+                clip => clip.name.IndexOf("walk", System.StringComparison.OrdinalIgnoreCase) >= 0);
+            if (npcAnimator == null || !hasWalk)
+            {
+                EditorUtility.DisplayDialog("Mwangaza NPC animation missing",
+                    "Required NPC " + path + " must import with an Animator and embedded Walk clip. Scene generation stopped.", "OK");
                 return;
             }
         }
