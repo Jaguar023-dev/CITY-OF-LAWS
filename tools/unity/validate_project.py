@@ -53,7 +53,9 @@ require("Mwangaza City Police Station" in scene_builder_code and "Mwangaza Bus T
 require("CreateVegetation" in scene_builder_code and "PlaceTree" in scene_builder_code, "Mwangaza imported vegetation and LOD placement missing")
 require("man-base-character-rigged.glb" in scene_builder_code, "ready-made rigged Jaguar asset is not required by the scene builder")
 require("Assets/GameAssets/Characters/man-base-character-rigged.glb" in scene_builder_code, "ready-made Jaguar must be staged in the Characters folder")
-require("ConfigureJaguarAnimation" in scene_builder_code and "idleState.motion = null" in scene_builder_code and "runState.motion = run" in scene_builder_code, "ready-made Jaguar Idle/Walk/Run locomotion setup missing")
+require("ConfigureJaguarAnimation" in scene_builder_code and "idleState.motion = idle != null ? idle : walk" in scene_builder_code and "runState.motion = run" in scene_builder_code, "ready-made Jaguar Idle/Walk/Run locomotion setup missing")
+require("GetPedestrianAssetPaths()" in scene_builder_code and "Mwangaza NPC assets not ready" in scene_builder_code, "all eight ready-made NPCs must pass scene preflight; no silent omissions")
+require("idleState.motion = idle != null ? idle : walk" in scene_builder_code and "if (idle == null) idleState.speed = 0f" in scene_builder_code, "NPCs and Jaguar need a safe static idle pose when source GLBs omit Idle clips")
 require("DynamicCharacterAvatar" not in scene_builder_code and "JaguarUmaBootstrap" not in scene_builder_code, "ready-made Jaguar path must not depend on UMA runtime generation")
 traffic_code = TRAFFIC.read_text(encoding="utf-8")
 require("MwangazaTrafficCruise" in scene_builder_code and "CreateTrafficFleet" in scene_builder_code and "cruise.Configure(eastbound ? 1f : -1f" in scene_builder_code, "Mwangaza offline traffic fleet is not configured")
@@ -118,6 +120,8 @@ for npc in npc_files:
     clips = [animation.get("name", "").lower() for animation in gltf.get("animations", [])]
     for clip_name in ("walk", "run"):
         require(any(clip_name in name for name in clips), f"{npc} is missing {clip_name.title()} animation")
+    # Idle is optional: the Unity builder deliberately freezes the first Walk
+    # frame as a static standing pose when a source model has no Idle take.
 
 expected = {"Characters": 2, "People": 8, "Vehicles": 15, "Buildings": 17, "Vegetation": 2, "Aircraft": 2, "Interiors": 4}
 for category, minimum in expected.items():
