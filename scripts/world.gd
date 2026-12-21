@@ -46,14 +46,14 @@ func _spawn_city_traffic() -> void:
 func _spawn_ambient_population() -> void:
     var citizen_script: Script = load("res://scripts/ambient_citizen.gd")
     var population := [
-        {"name":"Amina","job":"Market vendor","home":Vector3(-45.0,0.0,-9.0),"work":Vector3(-27.0,0.0,4.6),"leisure":Vector3(-9.0,0.0,9.0),"skin":Color(0.34,0.20,0.13),"clothes":Color(0.55,0.20,0.12)},
-        {"name":"Peter","job":"Delivery rider","home":Vector3(45.0,0.0,-9.0),"work":Vector3(45.0,0.0,4.6),"leisure":Vector3(9.0,0.0,9.0),"skin":Color(0.22,0.12,0.08),"clothes":Color(0.12,0.25,0.48)},
-        {"name":"Grace","job":"Office clerk","home":Vector3(-45.0,0.0,-27.0),"work":Vector3(9.0,0.0,-13.5),"leisure":Vector3(9.0,0.0,-9.0),"skin":Color(0.40,0.25,0.17),"clothes":Color(0.28,0.31,0.38)},
-        {"name":"Samuel","job":"Mechanic","home":Vector3(45.0,0.0,27.0),"work":Vector3(45.0,0.0,2.5),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.29,0.16,0.10),"clothes":Color(0.25,0.34,0.20)},
-        {"name":"Lydia","job":"Nurse","home":Vector3(-27.0,0.0,45.0),"work":Vector3(-9.0,0.0,40.5),"leisure":Vector3(-9.0,0.0,27.0),"skin":Color(0.36,0.21,0.14),"clothes":Color(0.72,0.75,0.78)},
-        {"name":"Joseph","job":"Taxi operator","home":Vector3(27.0,0.0,-45.0),"work":Vector3(-27.0,0.0,22.5),"leisure":Vector3(9.0,0.0,-27.0),"skin":Color(0.25,0.14,0.09),"clothes":Color(0.64,0.52,0.22)},
-        {"name":"Miriam","job":"Shop assistant","home":Vector3(-45.0,0.0,45.0),"work":Vector3(-27.0,0.0,2.8),"leisure":Vector3(-9.0,0.0,45.0),"skin":Color(0.43,0.27,0.18),"clothes":Color(0.38,0.19,0.35)},
-        {"name":"David","job":"Construction worker","home":Vector3(45.0,0.0,-45.0),"work":Vector3(27.0,0.0,-45.0),"leisure":Vector3(9.0,0.0,-45.0),"skin":Color(0.31,0.18,0.12),"clothes":Color(0.70,0.39,0.12)},
+        {"name":"Amina","job":"Market vendor","home":Vector3(-50.0,0.0,-13.0),"work":Vector3(-27.0,0.0,4.6),"leisure":Vector3(-9.0,0.0,9.0),"skin":Color(0.34,0.20,0.13),"clothes":Color(0.55,0.20,0.12)},
+        {"name":"Peter","job":"Delivery rider","home":Vector3(50.0,0.0,-13.0),"work":Vector3(45.0,0.0,4.6),"leisure":Vector3(9.0,0.0,9.0),"skin":Color(0.22,0.12,0.08),"clothes":Color(0.12,0.25,0.48)},
+        {"name":"Grace","job":"Office clerk","home":Vector3(-50.0,0.0,-31.0),"work":Vector3(9.0,0.0,-13.5),"leisure":Vector3(9.0,0.0,-9.0),"skin":Color(0.40,0.25,0.17),"clothes":Color(0.28,0.31,0.38)},
+        {"name":"Samuel","job":"Mechanic","home":Vector3(50.0,0.0,31.0),"work":Vector3(45.0,0.0,2.5),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.29,0.16,0.10),"clothes":Color(0.25,0.34,0.20)},
+        {"name":"Lydia","job":"Nurse","home":Vector3(-32.0,0.0,50.0),"work":Vector3(-9.0,0.0,40.5),"leisure":Vector3(-9.0,0.0,27.0),"skin":Color(0.36,0.21,0.14),"clothes":Color(0.72,0.75,0.78)},
+        {"name":"Joseph","job":"Taxi operator","home":Vector3(32.0,0.0,-50.0),"work":Vector3(-27.0,0.0,22.5),"leisure":Vector3(9.0,0.0,-27.0),"skin":Color(0.25,0.14,0.09),"clothes":Color(0.64,0.52,0.22)},
+        {"name":"Miriam","job":"Shop assistant","home":Vector3(-50.0,0.0,50.0),"work":Vector3(-27.0,0.0,2.8),"leisure":Vector3(-9.0,0.0,45.0),"skin":Color(0.43,0.27,0.18),"clothes":Color(0.38,0.19,0.35)},
+        {"name":"David","job":"Construction worker","home":Vector3(50.0,0.0,-50.0),"work":Vector3(27.0,0.0,-45.0),"leisure":Vector3(9.0,0.0,-45.0),"skin":Color(0.31,0.18,0.12),"clothes":Color(0.70,0.39,0.12)},
         {"name":"Esther","job":"Student","home":Vector3(-45.0,0.0,-27.0),"work":Vector3(9.0,0.0,-31.5),"leisure":Vector3(-9.0,0.0,-9.0),"skin":Color(0.37,0.23,0.15),"clothes":Color(0.22,0.32,0.48)},
         {"name":"Michael","job":"Security guard","home":Vector3(45.0,0.0,27.0),"work":Vector3(27.0,0.0,22.5),"leisure":Vector3(9.0,0.0,27.0),"skin":Color(0.24,0.13,0.08),"clothes":Color(0.10,0.15,0.20)}
     ]
