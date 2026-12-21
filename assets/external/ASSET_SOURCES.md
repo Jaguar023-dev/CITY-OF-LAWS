@@ -47,3 +47,12 @@ This project is proprietary. Third-party asset files remain under their own lice
 - **Realistic Modern Car** by Mint, GLB with embedded PBR textures, 19,326 triangles, CC0 1.0 Universal. Source: https://mint.gg/free-3d-models/realistic-modern-car
 - Used as the detailed sedan/hatchback traffic model; the existing Vinish CC BY 4.0 fleet remains for taxis, police, buses, vans, trucks and other vehicle classes.
 - Direct GLB is downloaded in CI from Mint's public asset CDN and committed into this repository.
+
+
+## Mwangaza civic buildings and savanna vegetation (Mint)
+
+- **Police Station Building**: realistic two-storey civic building, 19,730 triangles, 3 embedded textures, CC0 1.0. Source: https://mint.gg/free-3d-models/police-station-building
+- **Bus Station**: glass-roofed waiting shelter with benches and kiosk, 19,824 triangles, 3 embedded textures, CC0 1.0. Source: https://mint.gg/free-3d-models/bus-station
+- **Savanna Acacia Tree**: detailed tree for near-field landscaping, 19,546 triangles, 3 embedded textures, CC0 1.0. Source: https://mint.gg/free-3d-models/savanna-acacia-tree
+- **Low-Poly Savanna Acacia Tree** by Kenney: 215 triangles, CC0 1.0; used only for distant vegetation LOD. Source: https://mint.gg/free-3d-models/low-poly-savanna-acacia-tree
+- All four GLBs are downloaded in CI and bundled locally. The finished game has no runtime asset downloads.
