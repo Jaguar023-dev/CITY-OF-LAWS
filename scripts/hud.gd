@@ -1,5 +1,46 @@
 extends CanvasLayer
 
+class CityMiniMap extends Control:
+    var player_ref: Node3D
+
+    func _process(_delta: float) -> void:
+        queue_redraw()
+
+    func _draw() -> void:
+        var map_size := size
+        draw_rect(Rect2(Vector2.ZERO, map_size), Color(0.035, 0.055, 0.065, 0.94), true)
+        var scale_factor := minf(map_size.x, map_size.y) / 180.0
+        var centre := map_size * 0.5
+        # The map mirrors the actual 180 m city grid and its seven-by-seven roads.
+        for index in range(-3, 4):
+            var road_x := centre.x + float(index) * 18.0 * scale_factor
+            var road_y := centre.y + float(index) * 18.0 * scale_factor
+            draw_rect(Rect2(Vector2(road_x - 4.0 * scale_factor, 0.0), Vector2(8.0 * scale_factor, map_size.y)), Color(0.20, 0.23, 0.24), true)
+            draw_rect(Rect2(Vector2(0.0, road_y - 4.0 * scale_factor), Vector2(map_size.x, 8.0 * scale_factor)), Color(0.20, 0.23, 0.24), true)
+        # Civic destinations and the opening mission's guest house.
+        _point(Vector3(9.0, 0.0, -9.0), centre, scale_factor, Color(0.35, 0.72, 0.95), 4.0)
+        _point(Vector3(27.0, 0.0, 27.0), centre, scale_factor, Color(0.35, 0.72, 0.95), 4.0)
+        _point(Vector3(-27.0, 0.0, 27.0), centre, scale_factor, Color(0.35, 0.72, 0.95), 4.0)
+        _point(Vector3(45.0, 0.0, 45.0), centre, scale_factor, Color(1.0, 0.78, 0.25), 5.0)
+        if player_ref == null or not is_instance_valid(player_ref):
+            return
+        for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
+            if citizen is Node3D:
+                _point(citizen.global_position, centre, scale_factor, Color(0.42, 0.82, 0.62), 2.0)
+        var player_point := _map_position(player_ref.global_position, centre, scale_factor)
+        draw_circle(player_point, 6.0, Color(1.0, 1.0, 1.0))
+        var forward := -player_ref.global_transform.basis.z
+        var direction := Vector2(forward.x, forward.z).normalized()
+        draw_line(player_point, player_point + direction * 13.0, Color(1.0, 0.88, 0.48), 3.0)
+        draw_rect(Rect2(Vector2.ZERO, map_size), Color(0.65, 0.72, 0.70, 0.85), false, 2.0)
+
+    func _map_position(world_position: Vector3, centre: Vector2, scale_factor: float) -> Vector2:
+        return centre + Vector2(world_position.x, world_position.z) * scale_factor
+
+    func _point(world_position: Vector3, centre: Vector2, scale_factor: float, colour: Color, radius: float) -> void:
+        draw_circle(_map_position(world_position, centre, scale_factor), radius, colour)
+
+
 var objective_label: Label
 var dialogue_panel: PanelContainer
 var dialogue_label: Label
@@ -32,10 +73,30 @@ func _ready() -> void:
     content.add_child(status_label)
 
     objective_label = Label.new()
-    objective_label.text = "FIRST MISSION: A PLACE TO SLEEP\nExplore the bus terminal and find someone who can help."
+    objective_label.text = "FIRST MISSION: A PLACE TO SLEEP\\nExplore the bus terminal and find someone who can help."
     objective_label.add_theme_font_size_override("font_size", 14)
     objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     content.add_child(objective_label)
+
+    var minimap_panel := PanelContainer.new()
+    minimap_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+    minimap_panel.position = Vector2(-212.0, 16.0)
+    minimap_panel.custom_minimum_size = Vector2(196.0, 214.0)
+    minimap_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    root.add_child(minimap_panel)
+    var map_content := VBoxContainer.new()
+    map_content.add_theme_constant_override("separation", 3)
+    minimap_panel.add_child(map_content)
+    var map_title := Label.new()
+    map_title.text = "MWANGAZA  •  CITY MAP"
+    map_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    map_title.add_theme_font_size_override("font_size", 12)
+    map_content.add_child(map_title)
+    var minimap := CityMiniMap.new()
+    minimap.custom_minimum_size = Vector2(180.0, 180.0)
+    minimap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    minimap.player_ref = get_tree().get_first_node_in_group("player") as Node3D
+    map_content.add_child(minimap)
 
     var controls := Label.new()
     controls.text = "WASD move  •  SHIFT sprint  •  SPACE jump  •  E interact  •  Drag to look"
@@ -116,8 +177,8 @@ func _close_dialogue() -> void:
     dialogue_panel.visible = false
 
 func _on_objective_changed(objective: String) -> void:
-    objective_label.text = "FIRST MISSION: A PLACE TO SLEEP\n" + objective
+    objective_label.text = "FIRST MISSION: A PLACE TO SLEEP\\n" + objective
 
 func _on_dialogue_requested(speaker: String, line: String) -> void:
-    dialogue_label.text = speaker + "\n" + line
+    dialogue_label.text = speaker + "\\n" + line
     dialogue_panel.visible = true
