@@ -27,4 +27,4 @@ UMA is the chosen character system: the official UMA repository describes UMA 3 
 
 ## Current migration status
 
-This is the project foundation only. UMA Core is configured as a package dependency; the editable UMA 3 content, Jaguar recipe, animations, Unity scene and Android build have **not** yet been verified. No successful Unity build is claimed.
+This is the project foundation only. UMA Core 3.1.7 is pinned as a package dependency; the editable UMA 3 content, Jaguar recipe, animations, Unity scene and Android build have **not** yet been verified. The upstream 3.1.7 release was published 6 December 2026. Its Core package and content are separate; use the UMA Welcome workflow to install matching URP support and UMA 3 Content. No successful Unity build is claimed.
