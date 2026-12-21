@@ -28,26 +28,14 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
-        characterAnimator = GetComponentInChildren<Animator>(true);
         if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
-
-        if (characterAnimator != null)
-        {
-            foreach (var parameter in characterAnimator.parameters)
-            {
-                if (parameter.nameHash == speedParameter && parameter.type == AnimatorControllerParameterType.Float)
-                {
-                    hasSpeedParameter = true;
-                    break;
-                }
-            }
-            characterAnimator.applyRootMotion = false;
-        }
+        TryBindAnimator();
     }
 
     private void Update()
     {
+        TryBindAnimator();
         ReadMovementInput();
 
         Vector3 forward = cameraTransform != null ? cameraTransform.forward : transform.forward;
@@ -77,6 +65,25 @@ public sealed class MwangazaThirdPersonController : MonoBehaviour
 
         if (characterAnimator != null && hasSpeedParameter)
             characterAnimator.SetFloat(speedParameter, direction.magnitude * (sprinting ? 1.5f : 1f), 0.12f, Time.deltaTime);
+    }
+
+    private void TryBindAnimator()
+    {
+        if (characterAnimator != null)
+            return;
+        characterAnimator = GetComponentInChildren<Animator>(true);
+        if (characterAnimator == null)
+            return;
+
+        foreach (var parameter in characterAnimator.parameters)
+        {
+            if (parameter.nameHash == speedParameter && parameter.type == AnimatorControllerParameterType.Float)
+            {
+                hasSpeedParameter = true;
+                break;
+            }
+        }
+        characterAnimator.applyRootMotion = false;
     }
 
     private void ReadMovementInput()
