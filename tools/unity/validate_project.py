@@ -14,6 +14,7 @@ SCENE_BUILDER = PROJECT / "Assets" / "Editor" / "MwangazaCitySceneBuilder.cs"
 PLAYER_CONTROLLER = PROJECT / "Assets" / "Scripts" / "MwangazaThirdPersonController.cs"
 FOLLOW_CAMERA = PROJECT / "Assets" / "Scripts" / "ThirdPersonFollowCamera.cs"
 NPC_WANDER = PROJECT / "Assets" / "Scripts" / "MwangazaNpcWander.cs"
+MINIMAP = PROJECT / "Assets" / "Scripts" / "MwangazaMinimapFollow.cs"
 SOURCE_REGISTER = ROOT / "assets" / "external" / "ASSET_SOURCES.md"
 
 def require(condition: bool, message: str) -> None:
@@ -26,7 +27,7 @@ require("v3.1.7" in dependencies.get("com.umasteeringgroup.uma", ""), "UMA Core 
 require(dependencies.get("com.unity.cloud.gltfast") == "6.21.0", "glTFast 6.21.0 dependency missing")
 require("6000.3.26f1" in VERSION.read_text(encoding="utf-8"), "Unity editor version mismatch")
 require(BOOTSTRAP.is_file() and EDITOR_MENU.is_file(), "Jaguar UMA bootstrap or editor menu missing")
-require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file() and NPC_WANDER.is_file(), "Mwangaza scene builder, NPC or mobile controller scripts missing")
+require(SCENE_BUILDER.is_file() and PLAYER_CONTROLLER.is_file() and FOLLOW_CAMERA.is_file() and NPC_WANDER.is_file() and MINIMAP.is_file(), "Mwangaza scene builder, NPC, minimap or mobile controller scripts missing")
 ANIMATION_SETUP = PROJECT / "Assets" / "Editor" / "JaguarUmaSetupMenu.cs"
 require("Locomotion.controller" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA locomotion controller assignment missing")
 require("defaultAnimationController" in ANIMATION_SETUP.read_text(encoding="utf-8"), "UMA default animation controller not configured")
@@ -34,6 +35,8 @@ require("Direction" in PLAYER_CONTROLLER.read_text(encoding="utf-8"), "UMA direc
 scene_builder_code = SCENE_BUILDER.read_text(encoding="utf-8")
 require("CreatePedestrians()" in scene_builder_code and "BuildPedestrianNavigation()" in scene_builder_code, "Mwangaza pedestrian population or navigation setup missing")
 require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
+require("CreateMinimap" in scene_builder_code and "RenderTexture" in MINIMAP.read_text(encoding="utf-8"), "Mwangaza offline minimap is missing")
+require("MWANGAZA CITY" in MINIMAP.read_text(encoding="utf-8"), "Mwangaza minimap label missing")
 require("NavMeshAgent" in NPC_WANDER.read_text(encoding="utf-8"), "offline NPC navigation behaviour missing")
 require("ConfigurePedestrianAnimation" in scene_builder_code and "AnimatorController.CreateAnimatorControllerAtPath" in scene_builder_code, "NPC locomotion controller generation missing")
 require("IndexOf(\"idle\"" in scene_builder_code and "IndexOf(\"walk\"" in scene_builder_code, "NPC embedded Idle/Walk clip assignment missing")
