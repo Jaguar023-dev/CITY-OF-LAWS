@@ -43,6 +43,14 @@ jobs:
           test "$character_count" -ge 8
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/e01d7a71c3c62bb2fc18bff17a46f7d195cec2bf17cc15c91a57b6727862d0e8 --output assets/external/buildings/1-kanal-house.glb
           test -s assets/external/buildings/1-kanal-house.glb
+          # CC0 Mint architecture models: embedded PBR textures, no runtime network dependency.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3 --output assets/external/buildings/modern-office-building.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/3094f93bea5b77c8ff2e29b1de8067310a795b3e6d4f00b5cfbdd3475c5809e5 --output assets/external/buildings/modern-commercial-building.glb
+          test -s assets/external/buildings/modern-office-building.glb
+          test -s assets/external/buildings/modern-commercial-building.glb
+          # CC0 detailed road sedan; keep Vinish fleet models for specialist vehicle types.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922 --output assets/external/vehicles/realistic-modern-car.glb
+          test -s assets/external/vehicles/realistic-modern-car.glb
           curl --fail --location --retry 3 --retry-delay 2 https://models.vinish.dev/low-poly-cars/low-poly-cars.zip --output "$RUNNER_TEMP/vinish-vehicles.zip"
           mkdir -p "$RUNNER_TEMP/vinish-vehicles"
           unzip -q "$RUNNER_TEMP/vinish-vehicles.zip" -d "$RUNNER_TEMP/vinish-vehicles"
