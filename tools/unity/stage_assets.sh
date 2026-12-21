@@ -3,6 +3,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DEST="$ROOT/UnityProject/Assets/GameAssets"
 mkdir -p "$DEST/Characters" "$DEST/People" "$DEST/Vehicles" "$DEST/Buildings" "$DEST/Vegetation"
+mkdir -p "$ROOT/assets/external/grab3d-people"
 
 # CC0 high-detail rigged human base model (includes Walk and Run takes).
 if [[ ! -s "$ROOT/assets/characters/man-base-character-rigged.glb" ]]; then
@@ -16,7 +17,7 @@ copy_models_and_textures() {
 }
 
 copy_models_and_textures "$ROOT/assets/characters" "$DEST/Characters"
-copy_models_and_textures "$ROOT/assets/external/people" "$DEST/People"
+copy_models_and_textures "$ROOT/assets/external/grab3d-people" "$DEST/People"
 copy_models_and_textures "$ROOT/assets/external/vehicles" "$DEST/Vehicles"
 copy_models_and_textures "$ROOT/assets/external/buildings" "$DEST/Buildings"
 copy_models_and_textures "$ROOT/assets/external/vegetation" "$DEST/Vegetation"
