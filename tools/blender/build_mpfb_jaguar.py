@@ -57,22 +57,36 @@ TargetService.reapply_macro_details(human)
 
 skin_path = AssetService.find_asset_absolute_path("young_african_male.mhmat", asset_subdir="skins")
 if not skin_path:
-    raise RuntimeError("CC0 young_african_male skin was not found after pack installation")
+    african_skins = [
+        str(path) for path in AssetService.list_mhmat_assets("skins")
+        if "african" in path.name.lower()
+    ]
+    skin_path = african_skins[0] if african_skins else None
+if not skin_path:
+    raise RuntimeError("CC0 African male skin was not found after pack installation")
 HumanService.set_character_skin(skin_path, human, skin_type="GAMEENGINE")
 
 # Add real eyes, brows, lashes, teeth, hair and clothing; never substitute primitives.
+def find_asset(subdir, preferred_names):
+    for filename in preferred_names:
+        path = AssetService.find_asset_absolute_path(filename, asset_subdir=subdir)
+        if path:
+            return path
+    available = AssetService.list_mhclo_assets(subdir)
+    return str(available[0]) if available else None
+
 assets = [
-    ("eyes", "brown.mhclo", "Eyes"),
-    ("eyebrows", "eyebrow001.mhclo", "Eyebrows"),
-    ("eyelashes", "eyelashes01.mhclo", "Eyelashes"),
-    ("teeth", "teeth_base.mhclo", "Teeth"),
-    ("hair", "short01.mhclo", "Hair"),
-    ("clothes", "male_casualsuit01.mhclo", "Clothes"),
+    ("eyes", ["low-poly/low-poly.mhclo", "low-poly.mhclo"], "Eyes"),
+    ("eyebrows", ["eyebrow001.mhclo"], "Eyebrows"),
+    ("eyelashes", ["eyelashes01.mhclo"], "Eyelashes"),
+    ("teeth", ["teeth_base.mhclo"], "Teeth"),
+    ("hair", ["long01.mhclo", "short01.mhclo"], "Hair"),
+    ("clothes", ["male_casualsuit01.mhclo", "female_casualsuit01.mhclo"], "Clothes"),
 ]
-for subdir, filename, asset_type in assets:
-    path = AssetService.find_asset_absolute_path(filename, asset_subdir=subdir)
+for subdir, preferred_names, asset_type in assets:
+    path = find_asset(subdir, preferred_names)
     if path is None:
-        raise RuntimeError("Required MPFB asset is missing: " + subdir + "/" + filename)
+        raise RuntimeError("Required MPFB asset category is missing: " + subdir)
     HumanService.add_mhclo_asset(path, human, asset_type=asset_type, material_type="GAMEENGINE")
 
 HumanService.add_builtin_rig(human, "mixamo")
