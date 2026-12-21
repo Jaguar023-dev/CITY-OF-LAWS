@@ -5,15 +5,22 @@ class_name JaguarController
 @export var sprint_speed: float = 8.0
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
+
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera: Camera3D = $CameraPivot/Camera3D
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var look_pitch: float = 0.0
+var character_root: Node3D
+var left_arm: Node3D
+var right_arm: Node3D
+var left_leg: Node3D
+var right_leg: Node3D
+var walk_clock: float = 0.0
 
 func _ready() -> void:
     add_to_group("player")
-    _build_jaguar_placeholder()
+    _build_jaguar_character()
     var saved := SaveManager.load_game()
     if not saved.is_empty():
         var position_data: Dictionary = saved.get("player_position", {})
@@ -23,28 +30,90 @@ func _ready() -> void:
     if not DisplayServer.is_touchscreen_available():
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func _build_jaguar_placeholder() -> void:
+func _build_jaguar_character() -> void:
     var old_visual := get_node_or_null("Visual")
     if old_visual is MeshInstance3D:
         old_visual.visible = false
 
-    var skin := _make_material(Color(0.34, 0.20, 0.13))
-    var shirt := _make_material(Color(0.12, 0.20, 0.25))
-    var trousers := _make_material(Color(0.10, 0.12, 0.15))
-    var shoes := _make_material(Color(0.035, 0.04, 0.045))
-    var hair := _make_material(Color(0.045, 0.035, 0.03))
+    character_root = Node3D.new()
+    character_root.name = "JaguarCharacter"
+    character_root.position.y = -0.9
+    add_child(character_root)
 
-    _add_capsule_part("JaguarTorso", Vector3(0.0, 0.12, 0.0), 0.30, 0.82, shirt)
-    _add_sphere_part("JaguarHead", Vector3(0.0, 0.88, 0.0), 0.22, skin)
-    _add_sphere_part("JaguarHair", Vector3(0.0, 1.02, -0.015), 0.205, hair)
-    _add_capsule_part("JaguarLeftArm", Vector3(-0.36, 0.13, 0.0), 0.105, 0.70, shirt)
-    _add_capsule_part("JaguarRightArm", Vector3(0.36, 0.13, 0.0), 0.105, 0.70, shirt)
-    _add_capsule_part("JaguarLeftLeg", Vector3(-0.15, -0.55, 0.0), 0.135, 0.72, trousers)
-    _add_capsule_part("JaguarRightLeg", Vector3(0.15, -0.55, 0.0), 0.135, 0.72, trousers)
-    _add_box_part("JaguarLeftShoe", Vector3(-0.15, -0.91, -0.055), Vector3(0.25, 0.13, 0.38), shoes)
-    _add_box_part("JaguarRightShoe", Vector3(0.15, -0.91, -0.055), Vector3(0.25, 0.13, 0.38), shoes)
+    var skin := _material(Color(0.40, 0.245, 0.16), 0.88)
+    var shirt := _material(Color(0.055, 0.19, 0.20), 0.92)
+    var shirt_trim := _material(Color(0.025, 0.095, 0.105), 0.9)
+    var trousers := _material(Color(0.105, 0.12, 0.13), 0.92)
+    var shoes := _material(Color(0.035, 0.04, 0.045), 0.72)
+    var hair := _material(Color(0.035, 0.027, 0.023), 0.95)
+    var eye_white := _material(Color(0.88, 0.85, 0.78), 0.55)
+    var iris := _material(Color(0.10, 0.055, 0.025), 0.45)
+    var canvas := _material(Color(0.30, 0.19, 0.11), 0.98)
+    var metal := _material(Color(0.42, 0.45, 0.43), 0.35)
 
-func _add_capsule_part(part_name: String, part_position: Vector3, radius: float, height: float, material: Material) -> void:
+    # Feet, trousers and articulated legs.
+    _box_part(character_root, "LeftShoe", Vector3(-0.14, 0.075, -0.055), Vector3(0.24, 0.14, 0.38), shoes)
+    _box_part(character_root, "RightShoe", Vector3(0.14, 0.075, -0.055), Vector3(0.24, 0.14, 0.38), shoes)
+    _box_part(character_root, "LeftSole", Vector3(-0.14, 0.025, -0.055), Vector3(0.245, 0.045, 0.39), hair)
+    _box_part(character_root, "RightSole", Vector3(0.14, 0.025, -0.055), Vector3(0.245, 0.045, 0.39), hair)
+
+    left_leg = _limb_pivot("LeftLeg", Vector3(-0.145, 0.91, 0.0), character_root)
+    right_leg = _limb_pivot("RightLeg", Vector3(0.145, 0.91, 0.0), character_root)
+    _capsule_part(left_leg, "LeftThigh", Vector3(0.0, -0.22, 0.0), 0.125, 0.43, trousers)
+    _capsule_part(right_leg, "RightThigh", Vector3(0.0, -0.22, 0.0), 0.125, 0.43, trousers)
+    _capsule_part(left_leg, "LeftShin", Vector3(0.0, -0.62, 0.0), 0.095, 0.39, trousers)
+    _capsule_part(right_leg, "RightShin", Vector3(0.0, -0.62, 0.0), 0.095, 0.39, trousers)
+    _box_part(character_root, "LeftPocket", Vector3(-0.255, 0.66, -0.115), Vector3(0.09, 0.15, 0.025), shirt_trim)
+    _box_part(character_root, "RightPocket", Vector3(0.255, 0.66, -0.115), Vector3(0.09, 0.15, 0.025), shirt_trim)
+
+    # Torso, tailored shirt, collar and small clothing details.
+    _capsule_part(character_root, "Torso", Vector3(0.0, 1.20, 0.0), 0.275, 0.70, shirt)
+    _box_part(character_root, "ShirtHem", Vector3(0.0, 0.88, 0.0), Vector3(0.47, 0.10, 0.27), shirt_trim)
+    _box_part(character_root, "ShirtPlacket", Vector3(0.0, 1.22, -0.268), Vector3(0.045, 0.43, 0.018), shirt_trim)
+    _box_part(character_root, "LeftCollar", Vector3(-0.075, 1.52, -0.205), Vector3(0.13, 0.09, 0.07), shirt_trim)
+    _box_part(character_root, "RightCollar", Vector3(0.075, 1.52, -0.205), Vector3(0.13, 0.09, 0.07), shirt_trim)
+    for button_y in [1.34, 1.21, 1.08]:
+        _sphere_part(character_root, "ShirtButton", Vector3(0.0, button_y, -0.285), 0.018, metal)
+
+    # Arms use separate shoulder pivots so a walk cycle can move them.
+    left_arm = _limb_pivot("LeftArm", Vector3(-0.34, 1.43, 0.0), character_root)
+    right_arm = _limb_pivot("RightArm", Vector3(0.34, 1.43, 0.0), character_root)
+    for arm in [left_arm, right_arm]:
+        _sphere_part(arm, "Shoulder", Vector3(0.0, -0.015, 0.0), 0.125, shirt)
+        _capsule_part(arm, "UpperArm", Vector3(0.0, -0.20, 0.0), 0.095, 0.38, shirt)
+        _capsule_part(arm, "Forearm", Vector3(0.0, -0.48, -0.008), 0.078, 0.30, skin)
+        _sphere_part(arm, "Hand", Vector3(0.0, -0.68, -0.015), 0.072, skin)
+        _capsule_part(arm, "SleeveCuff", Vector3(0.0, -0.36, 0.0), 0.098, 0.075, shirt_trim)
+    _box_part(left_arm, "WristWatch", Vector3(0.0, -0.56, -0.07), Vector3(0.07, 0.045, 0.025), metal)
+
+    # Neck and face, with visible eyes, brows, nose and hair silhouette.
+    _capsule_part(character_root, "Neck", Vector3(0.0, 1.62, 0.0), 0.085, 0.19, skin)
+    _sphere_part(character_root, "Head", Vector3(0.0, 1.79, -0.005), 0.185, skin, Vector3(0.88, 1.15, 0.92))
+    _sphere_part(character_root, "HairCap", Vector3(0.0, 1.91, 0.015), 0.188, hair, Vector3(0.95, 0.58, 1.0))
+    _box_part(character_root, "Hairline", Vector3(0.0, 1.88, -0.17), Vector3(0.27, 0.055, 0.035), hair)
+    for eye_x in [-0.067, 0.067]:
+        _sphere_part(character_root, "Ear", Vector3(eye_x * 2.5, 1.80, -0.005), 0.052, skin, Vector3(0.65, 1.0, 0.65))
+        _sphere_part(character_root, "EyeWhite", Vector3(eye_x, 1.823, -0.188), 0.024, eye_white, Vector3(1.0, 0.8, 0.5))
+        _sphere_part(character_root, "Iris", Vector3(eye_x, 1.823, -0.204), 0.012, iris)
+        _box_part(character_root, "Eyebrow", Vector3(eye_x, 1.865, -0.185), Vector3(0.065, 0.014, 0.018), hair)
+    _sphere_part(character_root, "Nose", Vector3(0.0, 1.77, -0.205), 0.035, skin, Vector3(0.75, 0.85, 0.8))
+    _box_part(character_root, "Mouth", Vector3(0.0, 1.725, -0.18), Vector3(0.07, 0.012, 0.012), hair)
+
+    # The backpack is part of Jaguar's arrival story.
+    _box_part(character_root, "Backpack", Vector3(0.0, 1.22, 0.22), Vector3(0.34, 0.43, 0.17), canvas)
+    _box_part(character_root, "BackpackTop", Vector3(0.0, 1.48, 0.22), Vector3(0.30, 0.12, 0.18), canvas)
+    _box_part(character_root, "BackpackPocket", Vector3(0.0, 1.12, 0.315), Vector3(0.22, 0.15, 0.025), canvas)
+    for strap_x in [-0.13, 0.13]:
+        _box_part(character_root, "BackpackStrap", Vector3(strap_x, 1.22, -0.12), Vector3(0.055, 0.48, 0.045), canvas)
+
+func _limb_pivot(part_name: String, part_position: Vector3, parent: Node3D) -> Node3D:
+    var pivot := Node3D.new()
+    pivot.name = part_name
+    pivot.position = part_position
+    parent.add_child(pivot)
+    return pivot
+
+func _capsule_part(parent: Node3D, part_name: String, part_position: Vector3, radius: float, height: float, material: Material) -> void:
     var part := MeshInstance3D.new()
     part.name = part_name
     var mesh := CapsuleMesh.new()
@@ -53,20 +122,21 @@ func _add_capsule_part(part_name: String, part_position: Vector3, radius: float,
     part.mesh = mesh
     part.position = part_position
     part.material_override = material
-    add_child(part)
+    parent.add_child(part)
 
-func _add_sphere_part(part_name: String, part_position: Vector3, radius: float, material: Material) -> void:
+func _sphere_part(parent: Node3D, part_name: String, part_position: Vector3, radius: float, material: Material, scale: Vector3 = Vector3.ONE) -> void:
     var part := MeshInstance3D.new()
     part.name = part_name
     var mesh := SphereMesh.new()
     mesh.radius = radius
     mesh.height = radius * 2.0
     part.mesh = mesh
+    part.scale = scale
     part.position = part_position
     part.material_override = material
-    add_child(part)
+    parent.add_child(part)
 
-func _add_box_part(part_name: String, part_position: Vector3, dimensions: Vector3, material: Material) -> void:
+func _box_part(parent: Node3D, part_name: String, part_position: Vector3, dimensions: Vector3, material: Material) -> void:
     var part := MeshInstance3D.new()
     part.name = part_name
     var mesh := BoxMesh.new()
@@ -74,12 +144,12 @@ func _add_box_part(part_name: String, part_position: Vector3, dimensions: Vector
     part.mesh = mesh
     part.position = part_position
     part.material_override = material
-    add_child(part)
+    parent.add_child(part)
 
-func _make_material(color: Color) -> StandardMaterial3D:
+func _material(color: Color, roughness: float = 0.85) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
     material.albedo_color = color
-    material.roughness = 0.88
+    material.roughness = roughness
     return material
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -117,9 +187,27 @@ func _physics_process(delta: float) -> void:
         velocity.z = move_toward(velocity.z, 0.0, walk_speed * 7.0 * delta)
 
     move_and_slide()
+    _animate_character(delta, input_2d.length() > 0.08 and is_on_floor())
 
     if Input.is_action_just_pressed("interact"):
         _try_interact()
+
+func _animate_character(delta: float, moving: bool) -> void:
+    if moving:
+        var pace := 11.0 if Input.is_action_pressed("sprint") else 8.0
+        walk_clock += delta * pace
+        var swing := sin(walk_clock) * 0.48
+        left_leg.rotation.x = swing
+        right_leg.rotation.x = -swing
+        left_arm.rotation.x = -swing * 0.72
+        right_arm.rotation.x = swing * 0.72
+        character_root.position.y = -0.9 + absf(sin(walk_clock * 2.0)) * 0.025
+    else:
+        left_leg.rotation.x = lerpf(left_leg.rotation.x, 0.0, delta * 8.0)
+        right_leg.rotation.x = lerpf(right_leg.rotation.x, 0.0, delta * 8.0)
+        left_arm.rotation.x = lerpf(left_arm.rotation.x, 0.0, delta * 8.0)
+        right_arm.rotation.x = lerpf(right_arm.rotation.x, 0.0, delta * 8.0)
+        character_root.position.y = lerpf(character_root.position.y, -0.9, delta * 8.0)
 
 func _try_interact() -> void:
     var from := camera.global_position
