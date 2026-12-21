@@ -51,6 +51,12 @@ require("Assets/GameAssets/People/business-man.glb" not in scene_builder_code, "
 require("CreateStreetFurniture()" in scene_builder_code and "CreateTrafficSignal" in scene_builder_code, "Mwangaza street furniture/traffic signals missing")
 require("Mwangaza City Police Station" in scene_builder_code and "Mwangaza Bus Terminal Shelter" in scene_builder_code, "Mwangaza civic building assets are not placed in the scene")
 require("CreateVegetation" in scene_builder_code and "PlaceTree" in scene_builder_code, "Mwangaza imported vegetation and LOD placement missing")
+debug_build_script = ROOT / "UnityProject/Assets/Editor/MwangazaAndroidDebugBuild.cs"
+require(debug_build_script.exists(), "automated Android debug build entry point missing")
+debug_build_code = debug_build_script.read_text(encoding="utf-8")
+require("MwangazaCitySceneBuilder.BuildScene()" in debug_build_code and "BuildOptions.Development | BuildOptions.AllowDebugging" in debug_build_code, "debug APK must regenerate Mwangaza scene and include development debugging")
+android_workflow = (ROOT / ".github/workflows/android-apk.yml").read_text(encoding="utf-8")
+require("buildMethod: MwangazaAndroidDebugBuild.BuildDebugApk" in android_workflow, "Android workflow does not call the Mwangaza debug build entry point")
 require("CreateHospitalHelipad()" in scene_builder_code and "Mwangaza General Hospital Rooftop Helipad" in scene_builder_code and all(name in scene_builder_code for name in ["Hospital Helipad H - Left Stroke", "Hospital Helipad H - Right Stroke", "Hospital Helipad H - Crossbar"]), "marked hospital rooftop helipad geometry missing")
 require("man-base-character-rigged.glb" in scene_builder_code, "ready-made rigged Jaguar asset is not required by the scene builder")
 require("Assets/GameAssets/Characters/man-base-character-rigged.glb" in scene_builder_code, "ready-made Jaguar must be staged in the Characters folder")
