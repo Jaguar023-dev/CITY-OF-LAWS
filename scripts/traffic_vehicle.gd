@@ -42,38 +42,103 @@ func _process(delta: float) -> void:
 func _build_vehicle() -> void:
     body_root = Node3D.new()
     add_child(body_root)
-    var body_material := _material(paint, 0.32, 0.18)
-    var glass := _material(Color(0.045, 0.10, 0.14), 0.18, 0.35)
-    var rubber := _material(Color(0.025, 0.028, 0.03), 0.95)
-    var metal := _material(Color(0.62, 0.64, 0.65), 0.24, 0.72)
-    _box(body_root, "Chassis", Vector3(0.0, 0.62, 0.0), Vector3(2.0, 0.48, 4.25), body_material)
-    _box(body_root, "Cabin", Vector3(0.0, 1.02, 0.18), Vector3(1.72, 0.68, 2.25), body_material)
-    _box(body_root, "Windscreen", Vector3(0.0, 1.05, -0.96), Vector3(1.52, 0.48, 0.045), glass)
-    _box(body_root, "RearGlass", Vector3(0.0, 1.05, 1.30), Vector3(1.48, 0.44, 0.045), glass)
-    _box(body_root, "FrontBumper", Vector3(0.0, 0.40, -2.13), Vector3(1.92, 0.16, 0.14), metal)
-    _box(body_root, "RearBumper", Vector3(0.0, 0.40, 2.13), Vector3(1.92, 0.16, 0.14), metal)
+    var body_material := _material(paint, 0.28, 0.22)
+    var glass := _material(Color(0.035, 0.085, 0.12), 0.16, 0.28)
+    var rubber := _material(Color(0.018, 0.020, 0.022), 0.96)
+    var alloy := _material(Color(0.48, 0.52, 0.55), 0.24, 0.78)
+    var trim := _material(Color(0.10, 0.115, 0.12), 0.52, 0.25)
+    var chrome := _material(Color(0.68, 0.70, 0.69), 0.22, 0.82)
+
+    # Rounded continuous lower body and raised cabin replace the old stack of boxes.
+    var chassis := MeshInstance3D.new()
+    var chassis_mesh := CapsuleMesh.new()
+    chassis_mesh.radius = 0.86
+    chassis_mesh.height = 4.15
+    chassis.mesh = chassis_mesh
+    chassis.rotation.x = PI * 0.5
+    chassis.scale = Vector3(1.08, 0.78, 1.0)
+    chassis.position = Vector3(0.0, 0.61, 0.0)
+    chassis.material_override = body_material
+    body_root.add_child(chassis)
+
+    var cabin := MeshInstance3D.new()
+    var cabin_mesh := CapsuleMesh.new()
+    cabin_mesh.radius = 0.64
+    cabin_mesh.height = 2.35
+    cabin.mesh = cabin_mesh
+    cabin.rotation.x = PI * 0.5
+    cabin.scale = Vector3(0.94, 0.68, 1.0)
+    cabin.position = Vector3(0.0, 1.13, 0.16)
+    cabin.material_override = body_material
+    body_root.add_child(cabin)
+
+    # Windscreens, side glazing, pillars and door seams.
+    _box(body_root, "FrontWindscreen", Vector3(0.0, 1.25, -0.91), Vector3(1.22, 0.48, 0.045), glass)
+    _box(body_root, "RearWindscreen", Vector3(0.0, 1.25, 1.22), Vector3(1.18, 0.43, 0.045), glass)
     for side in [-1.0, 1.0]:
-        for axle in [-1.35, 1.35]:
+        _box(body_root, "FrontSideWindow", Vector3(side * 0.665, 1.27, -0.38), Vector3(0.035, 0.42, 0.78), glass)
+        _box(body_root, "RearSideWindow", Vector3(side * 0.665, 1.27, 0.56), Vector3(0.035, 0.40, 0.72), glass)
+        _box(body_root, "WindowPillar", Vector3(side * 0.69, 1.27, 0.10), Vector3(0.055, 0.52, 0.07), trim)
+        _box(body_root, "DoorSeamFront", Vector3(side * 0.83, 0.72, -0.22), Vector3(0.018, 0.52, 0.018), trim)
+        _box(body_root, "DoorSeamRear", Vector3(side * 0.83, 0.72, 0.72), Vector3(0.018, 0.52, 0.018), trim)
+        _box(body_root, "DoorHandle", Vector3(side * 0.86, 0.91, 0.18), Vector3(0.035, 0.045, 0.16), chrome)
+        _box(body_root, "SideMirror", Vector3(side * 0.91, 1.28, -0.83), Vector3(0.16, 0.12, 0.22), trim)
+
+    _box(body_root, "FrontBumper", Vector3(0.0, 0.39, -2.03), Vector3(1.75, 0.15, 0.16), trim)
+    _box(body_root, "RearBumper", Vector3(0.0, 0.39, 2.03), Vector3(1.75, 0.15, 0.16), trim)
+    _box(body_root, "FrontGrille", Vector3(0.0, 0.65, -2.02), Vector3(0.72, 0.22, 0.045), trim)
+    _box(body_root, "GrilleChrome", Vector3(0.0, 0.65, -2.05), Vector3(0.46, 0.025, 0.02), chrome)
+    _box(body_root, "FrontPlate", Vector3(0.0, 0.43, -2.12), Vector3(0.42, 0.13, 0.025), chrome)
+    _box(body_root, "RearPlate", Vector3(0.0, 0.48, 2.08), Vector3(0.42, 0.13, 0.025), chrome)
+
+    for side in [-1.0, 1.0]:
+        _box(body_root, "Headlamp", Vector3(side * 0.67, 0.72, -1.94), Vector3(0.36, 0.17, 0.06), _material(Color(0.96,0.89,0.68),0.18,0.08))
+        _box(body_root, "TailLamp", Vector3(side * 0.68, 0.70, 1.94), Vector3(0.28, 0.20, 0.07), _material(Color(0.72,0.035,0.025),0.24))
+        _box(body_root, "LowerSideTrim", Vector3(side * 0.82, 0.43, 0.0), Vector3(0.045, 0.075, 2.55), chrome)
+
+    for side in [-1.0, 1.0]:
+        for axle in [-1.32, 1.32]:
             var wheel := MeshInstance3D.new()
             var wheel_mesh := CylinderMesh.new()
             wheel_mesh.top_radius = 0.32
             wheel_mesh.bottom_radius = 0.32
-            wheel_mesh.height = 0.20
+            wheel_mesh.height = 0.22
             wheel.mesh = wheel_mesh
             wheel.rotation.z = PI * 0.5
-            wheel.position = Vector3(side * 0.96, 0.34, axle)
+            wheel.position = Vector3(side * 0.91, 0.34, axle)
             wheel.material_override = rubber
             body_root.add_child(wheel)
+            var rim := MeshInstance3D.new()
+            var rim_mesh := CylinderMesh.new()
+            rim_mesh.top_radius = 0.19
+            rim_mesh.bottom_radius = 0.19
+            rim_mesh.height = 0.235
+            rim.mesh = rim_mesh
+            rim.rotation.z = PI * 0.5
+            rim.material_override = alloy
+            wheel.add_child(rim)
+            var hub := MeshInstance3D.new()
+            var hub_mesh := CylinderMesh.new()
+            hub_mesh.top_radius = 0.075
+            hub_mesh.bottom_radius = 0.075
+            hub_mesh.height = 0.245
+            hub.mesh = hub_mesh
+            hub.rotation.z = PI * 0.5
+            hub.material_override = chrome
+            wheel.add_child(hub)
             wheel_nodes.append(wheel)
-    for side in [-1.0, 1.0]:
-        _box(body_root, "Headlamp", Vector3(side * 0.69, 0.67, -2.14), Vector3(0.34, 0.18, 0.06), _material(Color(0.96,0.88,0.62),0.22,0.15))
-        _box(body_root, "TailLamp", Vector3(side * 0.69, 0.67, 2.14), Vector3(0.30, 0.17, 0.06), _material(Color(0.68,0.045,0.025),0.3))
+
     if vehicle_kind == "Taxi":
-        _box(body_root, "TaxiRoofSign", Vector3(0.0, 1.42, 0.0), Vector3(0.48, 0.13, 0.30), _material(Color(0.95,0.72,0.08),0.5))
+        _box(body_root, "TaxiRoofSign", Vector3(0.0, 1.64, 0.12), Vector3(0.48, 0.13, 0.30), _material(Color(0.95,0.72,0.08),0.5))
     elif vehicle_kind == "Van":
-        _box(body_root, "VanCargo", Vector3(0.0, 1.04, 0.36), Vector3(1.82, 0.76, 2.25), body_material)
+        _box(body_root, "VanCargoBody", Vector3(0.0, 1.12, 0.42), Vector3(1.82, 1.05, 2.65), body_material)
+        _box(body_root, "VanSideGlassLeft", Vector3(-0.925, 1.42, 0.25), Vector3(0.035, 0.38, 1.0), glass)
+        _box(body_root, "VanSideGlassRight", Vector3(0.925, 1.42, 0.25), Vector3(0.035, 0.38, 1.0), glass)
     elif vehicle_kind == "Bus":
-        _box(body_root, "BusBody", Vector3(0.0, 1.20, 0.0), Vector3(2.35, 1.55, 6.7), body_material)
+        _box(body_root, "BusBody", Vector3(0.0, 1.32, 0.0), Vector3(2.25, 1.75, 6.1), body_material)
+        for window_z in [-2.2, -1.1, 0.0, 1.1, 2.2]:
+            for side in [-1.0, 1.0]:
+                _box(body_root, "BusPassengerWindow", Vector3(side * 1.13, 1.65, window_z), Vector3(0.035, 0.72, 0.82), glass)
 
 func _box(parent: Node3D, part_name: String, pos: Vector3, size: Vector3, material: Material) -> void:
     var mesh := MeshInstance3D.new()
