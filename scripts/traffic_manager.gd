@@ -1,7 +1,7 @@
 extends Node3D
 class_name CityTrafficManager
 
-const TRAFFIC_COUNT: int = 18
+const TRAFFIC_COUNT: int = 24
 const ROUTE_LIMIT: float = 76.0
 var rng := RandomNumberGenerator.new()
 var player: Node3D
@@ -19,7 +19,7 @@ func _spawn_traffic() -> void:
         Color(0.72,0.72,0.69), Color(0.36,0.16,0.12)
     ]
     for index in range(TRAFFIC_COUNT):
-        var vehicle := AnimatableBody3D.new()
+        var vehicle := CharacterBody3D.new()
         vehicle.set_script(vehicle_script)
         var horizontal := index % 2 == 0
         var direction := 1.0 if (index / 2) % 2 == 0 else -1.0
@@ -46,13 +46,22 @@ func _spawn_traffic() -> void:
             9, 11:
                 kind = "Bus"
         vehicle.set("vehicle_kind", kind)
-        var lane := 2.0 if direction > 0.0 else -2.0
-        var route_index := int(index / 4) - 2
-        var road_coordinate := route_index * 18.0 + lane
-        if index >= 14:
-            road_coordinate = (70.0 if index % 4 < 2 else -70.0) + lane * 0.65
-        if horizontal:
-            vehicle.position = Vector3(rng.randf_range(-ROUTE_LIMIT,ROUTE_LIMIT),0.06,road_coordinate)
-        else:
-            vehicle.position = Vector3(road_coordinate,0.06,rng.randf_range(-ROUTE_LIMIT,ROUTE_LIMIT))
+        # Vehicles follow a four-sided street circuit, turning at real intersections
+        # instead of travelling endlessly through the same buildings.
+        var route: Array[Vector3] = [
+            Vector3(-52.0, 0.0, -52.0),
+            Vector3(52.0, 0.0, -52.0),
+            Vector3(52.0, 0.0, 52.0),
+            Vector3(-52.0, 0.0, 52.0)
+        ]
+        if index % 2 == 1:
+            route.reverse()
+        var segment := index % route.size()
+        var spacing_slot := int(index / route.size())
+        var fraction := float(spacing_slot) / 6.0
+        var next_segment := (segment + 1) % route.size()
+        vehicle.set("route_points", route)
+        vehicle.set("route_index", next_segment)
+        vehicle.position = route[segment].lerp(route[next_segment], fraction)
+        vehicle.position.y = 0.06
         add_child(vehicle)
