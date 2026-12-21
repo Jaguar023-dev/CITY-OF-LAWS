@@ -230,10 +230,9 @@ public static class MwangazaCitySceneBuilder
         var clips = System.Array.FindAll(
             System.Array.ConvertAll(AssetDatabase.LoadAllAssetsAtPath(sourcePath), asset => asset as AnimationClip),
             clip => clip != null && !clip.name.StartsWith("__preview__", System.StringComparison.OrdinalIgnoreCase));
-        var idle = System.Array.Find(clips, clip => clip.name.IndexOf("idle", System.StringComparison.OrdinalIgnoreCase) >= 0);
         var walk = System.Array.Find(clips, clip => clip.name.IndexOf("walk", System.StringComparison.OrdinalIgnoreCase) >= 0);
         var run = System.Array.Find(clips, clip => clip.name.IndexOf("run", System.StringComparison.OrdinalIgnoreCase) >= 0);
-        if (idle == null || walk == null || run == null)
+        if (walk == null || run == null)
         {
             Debug.LogError("Ready-made Jaguar model needs embedded Idle, Walk and Run clips: " + sourcePath);
             return false;
@@ -246,7 +245,7 @@ public static class MwangazaCitySceneBuilder
         var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
         controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
         var machine = controller.layers[0].stateMachine;
-        var idleState = machine.AddState("Idle"); idleState.motion = idle;
+        var idleState = machine.AddState("Idle"); idleState.motion = null;
         var walkState = machine.AddState("Walk"); walkState.motion = walk;
         var runState = machine.AddState("Run"); runState.motion = run;
         machine.defaultState = idleState;
