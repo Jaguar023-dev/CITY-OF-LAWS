@@ -21,7 +21,7 @@ class CityMiniMap extends Control:
         _point(Vector3(9.0, 0.0, -9.0), centre, scale_factor, Color(0.35, 0.72, 0.95), 4.0)
         _point(Vector3(27.0, 0.0, 27.0), centre, scale_factor, Color(0.35, 0.72, 0.95), 4.0)
         _point(Vector3(-27.0, 0.0, 27.0), centre, scale_factor, Color(0.35, 0.72, 0.95), 4.0)
-        _point(Vector3(45.0, 0.0, 45.0), centre, scale_factor, Color(1.0, 0.78, 0.25), 5.0)
+        _point(Vector3(45.0, 0.0, 45.0), centre, scale_factor, Color(1.0, 0.78, 0.25), 5.0)\n        _point(Vector3(-27.0, 0.0, 9.0), centre, scale_factor, Color(0.95, 0.66, 0.28), 4.0)\n        _point(Vector3(-9.0, 0.0, 45.0), centre, scale_factor, Color(0.35, 0.80, 0.72), 4.0)\n        _point(Vector3(9.0, 0.0, -27.0), centre, scale_factor, Color(0.88, 0.82, 0.48), 4.0)\n        _point(Vector3(45.0, 0.0, 9.0), centre, scale_factor, Color(0.70, 0.72, 0.76), 4.0)
         if player_ref == null or not is_instance_valid(player_ref):
             return
         for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
