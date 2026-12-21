@@ -71,7 +71,7 @@ public static class MwangazaCitySceneBuilder
         PlaceBuilding(required[8], "Mwangaza Apartments", new Vector3(78f, 0f, -58f), 21f);
         PlaceBuilding(required[9], "Mwangaza Grand Hotel", new Vector3(0f, 0f, 112f), 25f);
         PlaceBuilding(required[10], "Mwangaza Regional Airport Terminal", new Vector3(145f, 0f, 145f), 18f);
-        PlaceVehicle(required[11], new Vector3(0f, 0f, -11f));
+        CreateTrafficFleet(required[11]);
         CreateAirportAndAircraft(required[12], required[13]);
         CreateVegetation(required[6], required[7]);
         CreateStreetFurniture();
@@ -597,26 +597,40 @@ public static class MwangazaCitySceneBuilder
         plane.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
     }
 
-    private static void PlaceVehicle(string path, Vector3 ignoredPosition)
+    private static void CreateTrafficFleet(string detailedSedanPath)
     {
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-        float[] startZ = { -48f, -12f, 26f, 64f };
-        float[] lanes = { -2.45f, 2.45f, -2.45f, 2.45f };
-        float[] directions = { 1f, -1f, 1f, -1f };
-        float[] speeds = { 6.2f, 5.8f, 6.8f, 6.0f };
-
-        for (int i = 0; i < startZ.Length; i++)
+        string[] paths =
         {
+            detailedSedanPath,
+            "Assets/GameAssets/Vehicles/box-truck-01.glb",
+            "Assets/GameAssets/Vehicles/city-bus-01.glb",
+            "Assets/GameAssets/Vehicles/delivery-van-01.glb",
+            "Assets/GameAssets/Vehicles/hatchback-01.glb",
+            "Assets/GameAssets/Vehicles/pickup-truck-01.glb",
+            "Assets/GameAssets/Vehicles/police-car-01.glb",
+            "Assets/GameAssets/Vehicles/race-car-01.glb",
+            "Assets/GameAssets/Vehicles/rally-car-01.glb",
+            "Assets/GameAssets/Vehicles/sedan-01.glb",
+            "Assets/GameAssets/Vehicles/sports-car-01.glb",
+            "Assets/GameAssets/Vehicles/suv-01.glb",
+            "Assets/GameAssets/Vehicles/taxi-01.glb"
+        };
+        float[] heights = { 1.55f, 3.1f, 3.2f, 2.2f, 1.5f, 1.8f, 1.55f, 1.25f, 1.35f, 1.5f, 1.3f, 1.8f, 1.55f };
+        for (int i = 0; i < paths.Length; i++)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(paths[i]);
+            if (prefab == null)
+                throw new System.InvalidOperationException("Required ready-made traffic model failed to import: " + paths[i]);
             var instance = PrefabUtility.InstantiatePrefab(prefab) as GameObject;
-            if (instance == null)
-                instance = Object.Instantiate(prefab);
-            instance.name = "Mwangaza Traffic - Sedan " + (i + 1);
+            if (instance == null) instance = Object.Instantiate(prefab);
+            bool eastbound = (i % 2) == 0;
+            instance.name = "Mwangaza Traffic - " + System.IO.Path.GetFileNameWithoutExtension(paths[i]);
             SetLayerRecursively(instance, 9);
-            instance.transform.position = new Vector3(lanes[i], 0f, startZ[i]);
-            FitToHeight(instance, 1.55f);
+            instance.transform.position = new Vector3(eastbound ? -2.65f : 2.65f, 0f, -120f + i * 19f);
+            FitToHeight(instance, heights[i]);
             AddBoundsCollider(instance);
             var cruise = instance.AddComponent<MwangazaTrafficCruise>();
-            cruise.Configure(directions[i], speeds[i], -65f, 82f);
+            cruise.Configure(eastbound ? 1f : -1f, eastbound ? 6.2f : 6.0f, -145f, 158f);
         }
     }
 
