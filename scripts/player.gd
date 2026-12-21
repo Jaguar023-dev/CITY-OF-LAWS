@@ -83,7 +83,7 @@ func _build_jaguar_character() -> void:
         _capsule_part(arm, "UpperArm", Vector3(0.0, -0.20, 0.0), 0.095, 0.38, shirt)
         _capsule_part(arm, "Forearm", Vector3(0.0, -0.48, -0.008), 0.078, 0.30, skin)
         _sphere_part(arm, "Hand", Vector3(0.0, -0.68, -0.015), 0.072, skin)
-        _capsule_part(arm, "SleeveCuff", Vector3(0.0, -0.36, 0.0), 0.098, 0.075, shirt_trim)
+        _capsule_part(arm, "SleeveCuff", Vector3(0.0, -0.36, 0.0), 0.098, 0.22, shirt_trim)
     _box_part(left_arm, "WristWatch", Vector3(0.0, -0.56, -0.07), Vector3(0.07, 0.045, 0.025), metal)
 
     # Neck and face, with visible eyes, brows, nose and hair silhouette.
