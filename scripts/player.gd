@@ -33,7 +33,29 @@ func _ready() -> void:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _build_jaguar_character() -> void:
-    # Prefer the authored Blender character when it has been generated and imported.
+    # Use the licensed rigged human pack as Jaguar's base mesh. The existing
+    # custom GLB remains a last-resort development fallback if the pack is absent.
+    var human_path := "res://assets/external/people/casual-man.glb"
+    if ResourceLoader.exists(human_path):
+        var human_scene := load(human_path) as PackedScene
+        if human_scene != null:
+            character_root = Node3D.new()
+            character_root.name = "JaguarCharacter"
+            add_child(character_root)
+            var human_model := human_scene.instantiate() as Node3D
+            if human_model != null:
+                human_model.name = "JaguarRiggedHuman"
+                human_model.rotation.y = PI
+                character_root.add_child(human_model)
+                authored_animation_player = human_model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+                if authored_animation_player != null:
+                    authored_current_animation = _play_human_animation("idle")
+                else:
+                    push_error("Jaguar's imported human model has no AnimationPlayer.")
+                return
+            character_root.queue_free()
+            character_root = null
+    # Keep the existing authored Jaguar model only as a compatibility fallback.
     var glb_path := "res://assets/characters/jaguar.glb"
     if ResourceLoader.exists(glb_path):
         var character_scene: PackedScene = load(glb_path)
@@ -43,13 +65,26 @@ func _build_jaguar_character() -> void:
             character_root.position.y = -0.9
             add_child(character_root)
             var authored_model := character_scene.instantiate()
-            authored_model.name = "JaguarRealisticModel"
+            authored_model.name = "JaguarAuthoredFallback"
             character_root.add_child(authored_model)
             authored_animation_player = authored_model.find_child("AnimationPlayer", true, false) as AnimationPlayer
             if authored_animation_player != null and authored_animation_player.has_animation("Idle_Breathing"):
                 authored_animation_player.play("Idle_Breathing")
                 authored_current_animation = "Idle_Breathing"
             return
+    push_error("No rigged human model or authored Jaguar model could be loaded.")
+
+func _play_human_animation(kind: String) -> String:
+    if authored_animation_player == null:
+        return ""
+    for animation_name in authored_animation_player.get_animation_list():
+        var lowered := animation_name.to_lower()
+        if lowered.contains(kind):
+            authored_animation_player.play(animation_name)
+            return animation_name
+    push_warning("Jaguar animation not found for state: " + kind)
+    return ""
+
     var old_visual := get_node_or_null("Visual")
     if old_visual is MeshInstance3D:
         old_visual.visible = false
@@ -231,14 +266,22 @@ func _physics_process(delta: float) -> void:
 
 func _animate_character(delta: float, moving: bool) -> void:
     if authored_animation_player != null:
-        var desired_animation := "Idle_Breathing"
+        var desired_kind := "idle"
         if moving:
-            desired_animation = "Run_Cycle" if Input.is_action_pressed("sprint") else "Walk_Cycle"
-        if authored_animation_player.has_animation(desired_animation):
+            desired_kind = "run" if Input.is_action_pressed("sprint") else "walk"
+        var desired_animation := ""
+        if character_root != null and character_root.get_node_or_null("JaguarRiggedHuman") != null:
+            for animation_name in authored_animation_player.get_animation_list():
+                if animation_name.to_lower().contains(desired_kind):
+                    desired_animation = animation_name
+                    break
+        else:
+            desired_animation = "Idle_Breathing" if desired_kind == "idle" else ("Run_Cycle" if desired_kind == "run" else "Walk_Cycle")
+        if desired_animation != "" and authored_animation_player.has_animation(desired_animation):
             if authored_current_animation != desired_animation:
                 authored_animation_player.play(desired_animation, 0.18)
                 authored_current_animation = desired_animation
-            authored_animation_player.speed_scale = 1.15 if desired_animation == "Run_Cycle" else 1.0
+            authored_animation_player.speed_scale = 1.15 if desired_kind == "run" else 1.0
         return
     if left_leg == null or right_leg == null or left_arm == null or right_arm == null:
         return
