@@ -10,17 +10,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: unity-migration-validation-\${{ github.ref }}
+  group: unity-migration-validation
   cancel-in-progress: true
 
 jobs:
   validate:
     name: Validate Unity project foundation and offline assets
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out project
         uses: actions/checkout@v5
@@ -30,6 +30,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Download additional CC0 city models
+        run: |
+          set -euo pipefail
+          mkdir -p assets/external/buildings assets/external/vehicles
+          if [ ! -s assets/external/buildings/modern-office-building.glb ]; then
+            curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3 --output assets/external/buildings/modern-office-building.glb
+          fi
+          if [ ! -s assets/external/buildings/modern-commercial-building.glb ]; then
+            curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/3094f93bea5b77c8ff2e29b1de8067310a795b3e6d4f00b5cfbdd3475c5809e5 --output assets/external/buildings/modern-commercial-building.glb
+          fi
+          if [ ! -s assets/external/vehicles/realistic-modern-car.glb ]; then
+            curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922 --output assets/external/vehicles/realistic-modern-car.glb
+          fi
+
       - name: Check asset staging script syntax
         run: bash -n tools/unity/stage_assets.sh
 
@@ -38,3 +52,14 @@ jobs:
 
       - name: Validate project metadata and GLB files
         run: python tools/unity/validate_project.py
+
+      - name: Commit downloaded CC0 models to the private repository
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/external/buildings/modern-office-building.glb assets/external/buildings/modern-commercial-building.glb assets/external/vehicles/realistic-modern-car.glb
+          if ! git diff --cached --quiet; then
+            git commit -m "Add CC0 city buildings and detailed traffic vehicle"
+            git push
+          fi
