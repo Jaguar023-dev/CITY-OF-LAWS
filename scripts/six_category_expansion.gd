@@ -318,22 +318,26 @@ func _make_flag(pos: Vector3, flag_name: String, size_scale := 1.0, parent: Node
     cloth.name = "AnimatedNationalFlag"
     cloth.position = Vector3(1.25 * size_scale, 3.65 * size_scale, 0)
     assembly.add_child(cloth)
-    var width := 2.5 * size_scale
-    var stripe_height := 0.52 * size_scale
-    _box(cloth, "BlackBand", Vector3(0, stripe_height * 1.0, 0), Vector3(width, stripe_height, 0.045), Color(0.025, 0.025, 0.025))
-    _box(cloth, "WhiteSeparatorTop", Vector3(0, stripe_height * 0.5, 0), Vector3(width, 0.09 * size_scale, 0.05), Color(0.94, 0.93, 0.88))
-    _box(cloth, "RedBand", Vector3(0, 0, 0), Vector3(width, stripe_height, 0.045), Color(0.72, 0.055, 0.055))
-    _box(cloth, "WhiteSeparatorBottom", Vector3(0, -stripe_height * 0.5, 0), Vector3(width, 0.09 * size_scale, 0.05), Color(0.94, 0.93, 0.88))
-    _box(cloth, "GreenBand", Vector3(0, -stripe_height, 0), Vector3(width, stripe_height, 0.045), Color(0.035, 0.34, 0.13))
-    var emblem := MeshInstance3D.new()
-    var disc := CylinderMesh.new()
-    disc.top_radius = 0.20 * size_scale
-    disc.bottom_radius = 0.20 * size_scale
-    disc.height = 0.06 * size_scale
-    emblem.mesh = disc
-    emblem.position = Vector3(0, 0, 0.055 * size_scale)
-    emblem.material_override = _material(Color(0.90, 0.86, 0.70))
-    cloth.add_child(emblem)
+    var width := 3.0 * size_scale
+    var height := 2.0 * size_scale
+    var official_flag := load("res://assets/national/keniyaa-national-flag.svg") as Texture2D
+    if official_flag != null:
+        var flag_surface := MeshInstance3D.new()
+        flag_surface.name = "OfficialKENIYAAFlagArtwork"
+        var flag_mesh := PlaneMesh.new()
+        flag_mesh.size = Vector2(width, height)
+        flag_surface.mesh = flag_mesh
+        flag_surface.rotation.x = PI * 0.5
+        flag_surface.position.z = 0.055 * size_scale
+        var flag_material := StandardMaterial3D.new()
+        flag_material.albedo_texture = official_flag
+        flag_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+        flag_material.roughness = 0.92
+        flag_surface.material_override = flag_material
+        cloth.add_child(flag_surface)
+    else:
+        push_warning("Official KENIYAA flag SVG did not import; using a visible emergency flag marker.")
+        _box(cloth, "FlagArtworkFallback", Vector3(0, 0, 0), Vector3(width, height, 0.05), Color(0.06, 0.28, 0.30))
     flag_nodes.append(cloth)
 
 func _spawn_expansion_citizens() -> void:
