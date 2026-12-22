@@ -20,6 +20,8 @@ var external_supermarket_scene: PackedScene
 var external_police_station_scene: PackedScene
 var external_guard_tower_scene: PackedScene
 var external_fire_station_scene: PackedScene
+var external_army_base_scene: PackedScene
+var external_barracks_scene: PackedScene
 
 func _ready() -> void:
     rng.seed = 20261221
@@ -62,6 +64,12 @@ func _ready() -> void:
     var fire_station_resource = load("res://assets/external/security/facilities/fire-station-lod1.glb")
     if fire_station_resource is PackedScene:
         external_fire_station_scene = fire_station_resource
+    var army_base_resource = load("res://assets/external/security/military/army-base.glb")
+    if army_base_resource is PackedScene:
+        external_army_base_scene = army_base_resource
+    var barracks_resource = load("res://assets/external/security/military/military-barracks-building.glb")
+    if barracks_resource is PackedScene:
+        external_barracks_scene = barracks_resource
     _build_ground()
     _build_roads()
     _build_city_blocks()
@@ -541,6 +549,22 @@ func _build_security_landmarks() -> void:
             Vector3(-63.0, 0.0, 63.0),
             8.0
         )
+    # A compact Republic Defence Force compound occupies the outer edge of the city.
+    # The source is a small static CC0 diorama; uniform scaling preserves its proportions.
+    if external_army_base_scene != null:
+        var base_model := external_army_base_scene.instantiate() as Node3D
+        if base_model != null:
+            base_model.name = "KENIYAA_Defence_Force_Compound"
+            base_model.position = Vector3(62.0, 0.0, 62.0)
+            base_model.scale = Vector3.ONE * 13.0
+            add_child(base_model)
+    if external_barracks_scene != null:
+        var barracks_model := external_barracks_scene.instantiate() as Node3D
+        if barracks_model != null:
+            barracks_model.name = "KENIYAA_Defence_Force_Barracks"
+            barracks_model.position = Vector3(55.0, 0.0, 42.0)
+            barracks_model.scale = Vector3.ONE * 8.0
+            add_child(barracks_model)
     # Military perimeter observation post sits outside the dense city blocks.
     if external_guard_tower_scene != null:
         var tower := external_guard_tower_scene.instantiate() as Node3D
