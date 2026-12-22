@@ -48,11 +48,31 @@ func _build_local_roads() -> void:
         _road_visual(Vector3(0.0,0.07,side * (road_width * 0.5 + 2.0)), Vector3(Layout.CHUNK_SIZE,0.12,2.6), Color(0.42,0.42,0.38))
     # Corridor segments come from the same master registry used by the future map.
     _build_major_corridors()
-    # Continuous dashed centre markings; each segment ends inside the next chunk's join.
+    # Batch dashed markings into two MultiMeshes to keep mobile draw calls low.
+    var vertical_markings := MultiMeshInstance3D.new()
+    var vertical_batch := MultiMesh.new()
+    vertical_batch.transform_format = MultiMesh.TRANSFORM_3D
+    var vertical_dash := BoxMesh.new()
+    vertical_dash.size = Vector3(0.18,0.025,4.8)
+    vertical_batch.mesh = vertical_dash
+    vertical_batch.instance_count = 10
+    var horizontal_markings := MultiMeshInstance3D.new()
+    var horizontal_batch := MultiMesh.new()
+    horizontal_batch.transform_format = MultiMesh.TRANSFORM_3D
+    var horizontal_dash := BoxMesh.new()
+    horizontal_dash.size = Vector3(4.8,0.025,0.18)
+    horizontal_batch.mesh = horizontal_dash
+    horizontal_batch.instance_count = 10
     for segment in range(10):
         var offset := -144.0 + float(segment) * 32.0
-        _road_visual(Vector3(0.0,0.145,offset), Vector3(0.18,0.025,4.8), Color(0.86,0.78,0.54))
-        _road_visual(Vector3(offset,0.145,0.0), Vector3(4.8,0.025,0.18), Color(0.86,0.78,0.54))
+        vertical_batch.set_instance_transform(segment, Transform3D(Basis(),Vector3(0.0,0.145,offset)))
+        horizontal_batch.set_instance_transform(segment, Transform3D(Basis(),Vector3(offset,0.145,0.0)))
+    vertical_markings.multimesh = vertical_batch
+    vertical_markings.material_override = _material(Color(0.86,0.78,0.54))
+    horizontal_markings.multimesh = horizontal_batch
+    horizontal_markings.material_override = _material(Color(0.86,0.78,0.54))
+    add_child(vertical_markings)
+    add_child(horizontal_markings)
 
 func _build_major_corridors() -> void:
     var half := Layout.CHUNK_SIZE * 0.5
