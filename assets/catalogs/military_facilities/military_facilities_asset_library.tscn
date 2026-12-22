@@ -1,0 +1,224 @@
+[gd_scene load_steps=53 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/external/security/military/army-base.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/military-barracks-building.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/apc-8x8.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/armored-personnel-carrier.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/army-cargo-truck.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/cargo-truck-6x6.glb" id="6"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/mrap-4x4.glb" id="7"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/battle-tank.glb" id="8"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-command-vehicle-8dff6e86.glb" id="9"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb" id="10"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-truck-a0414d94.glb" id="11"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-fuel-tanker-3c9eb52e.glb" id="12"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-camp-gate-8eb20a37.glb" id="13"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-checkpoint-hut-b8ad14ac.glb" id="14"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-guard-tower-0840fcb9.glb" id="15"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-floodlight-86ab1674.glb" id="16"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-25992505.glb" id="17"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-3aac4c43.glb" id="18"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-gat-b683838a.glb" id="19"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-observation-post-55d09c6a.glb" id="20"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-flag-pole-2e8e6a45.glb" id="21"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-concrete-barrier-c268875f.glb" id="22"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-office-ecddf835.glb" id="23"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-mess-tent-ce387997.glb" id="24"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-kitchen-f714a640.glb" id="25"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-latrine-block-611d34f4.glb" id="26"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-squad-tent-347ece68.glb" id="27"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-storage-container-8310d6ee.glb" id="28"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-point-3ade4565.glb" id="29"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-ration-crate-7a8b0c5d.glb" id="30"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-water-bladder-b5ebc75e.glb" id="31"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-generator-trailer-eddef7d9.glb" id="32"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-folding-cot-2d5f9b27.glb" id="33"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-ambulance-e6493b21.glb" id="34"]
+[ext_resource type="PackedScene" path="res://assets/external/people/soldier.glb" id="35"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/special-forces-soldier.glb" id="36"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-man.glb" id="37"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-woman.glb" id="38"]
+[ext_resource type="PackedScene" path="res://assets/external/people/business-man.glb" id="39"]
+[ext_resource type="PackedScene" path="res://assets/external/people/business-woman.glb" id="40"]
+[ext_resource type="PackedScene" path="res://assets/external/people/construction-worker.glb" id="41"]
+[ext_resource type="PackedScene" path="res://assets/external/people/doctor.glb" id="42"]
+[ext_resource type="PackedScene" path="res://assets/external/people/pit-crew-mechanic-lod0.glb" id="43"]
+[ext_resource type="PackedScene" path="res://assets/external/people/pit-crew-mechanic-lod1.glb" id="44"]
+[ext_resource type="PackedScene" path="res://assets/external/people/pit-crew-mechanic-lod2.glb" id="45"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-walker-lod0.glb" id="46"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-walker-lod1.glb" id="47"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-walker-lod2.glb" id="48"]
+[ext_resource type="PackedScene" path="res://assets/external/people/road-worker-lod0.glb" id="49"]
+[ext_resource type="PackedScene" path="res://assets/external/people/road-worker-lod1.glb" id="50"]
+[ext_resource type="PackedScene" path="res://assets/external/people/road-worker-lod2.glb" id="51"]
+[ext_resource type="PackedScene" path="res://assets/external/people/runner-woman.glb" id="52"]
+
+[node name="MilitaryFacilitiesAssetLibrary" type="Node3D"]
+
+[node name="Category1" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="ArmyBase" parent="Category1" instance=ExtResource("1")]
+position = Vector3(0, 0, 0)
+
+[node name="BarracksBuilding" parent="Category1" instance=ExtResource("2")]
+position = Vector3(8, 0, 0)
+
+[node name="APC8x8" parent="Category1" instance=ExtResource("3")]
+position = Vector3(16, 0, 0)
+
+[node name="ArmoredPersonnelCarrier" parent="Category1" instance=ExtResource("4")]
+position = Vector3(24, 0, 0)
+
+[node name="ArmyCargoTruck" parent="Category1" instance=ExtResource("5")]
+position = Vector3(0, 0, 8)
+
+[node name="CargoTruck6x6" parent="Category1" instance=ExtResource("6")]
+position = Vector3(8, 0, 8)
+
+[node name="MRAP4x4" parent="Category1" instance=ExtResource("7")]
+position = Vector3(16, 0, 8)
+
+[node name="BattleTank" parent="Category1" instance=ExtResource("8")]
+position = Vector3(24, 0, 8)
+
+[node name="CommandVehicle" parent="Category1" instance=ExtResource("9")]
+position = Vector3(0, 0, 16)
+
+[node name="RecoveryVehicle" parent="Category1" instance=ExtResource("10")]
+position = Vector3(8, 0, 16)
+
+[node name="SupplyTruck" parent="Category1" instance=ExtResource("11")]
+position = Vector3(16, 0, 16)
+
+[node name="FuelTanker" parent="Category1" instance=ExtResource("12")]
+position = Vector3(24, 0, 16)
+
+[node name="Category2" type="Node3D" parent="."]
+position = Vector3(55, 0, 0)
+
+[node name="CampGate" parent="Category2" instance=ExtResource("13")]
+position = Vector3(0, 0, 0)
+
+[node name="CheckpointHut" parent="Category2" instance=ExtResource("14")]
+position = Vector3(8, 0, 0)
+
+[node name="GuardTower" parent="Category2" instance=ExtResource("15")]
+position = Vector3(16, 0, 0)
+
+[node name="Floodlight" parent="Category2" instance=ExtResource("16")]
+position = Vector3(24, 0, 0)
+
+[node name="PerimeterFenceA" parent="Category2" instance=ExtResource("17")]
+position = Vector3(0, 0, 8)
+
+[node name="PerimeterFenceB" parent="Category2" instance=ExtResource("18")]
+position = Vector3(8, 0, 8)
+
+[node name="PerimeterGate" parent="Category2" instance=ExtResource("19")]
+position = Vector3(16, 0, 8)
+
+[node name="ObservationPost" parent="Category2" instance=ExtResource("20")]
+position = Vector3(24, 0, 8)
+
+[node name="FlagPole" parent="Category2" instance=ExtResource("21")]
+position = Vector3(0, 0, 16)
+
+[node name="ConcreteBarrier" parent="Category2" instance=ExtResource("22")]
+position = Vector3(8, 0, 16)
+
+[node name="Category3" type="Node3D" parent="."]
+position = Vector3(110, 0, 0)
+
+[node name="FieldOffice" parent="Category3" instance=ExtResource("23")]
+position = Vector3(0, 0, 0)
+
+[node name="MessTent" parent="Category3" instance=ExtResource("24")]
+position = Vector3(8, 0, 0)
+
+[node name="FieldKitchen" parent="Category3" instance=ExtResource("25")]
+position = Vector3(16, 0, 0)
+
+[node name="LatrineBlock" parent="Category3" instance=ExtResource("26")]
+position = Vector3(24, 0, 0)
+
+[node name="SquadTent" parent="Category3" instance=ExtResource("27")]
+position = Vector3(0, 0, 8)
+
+[node name="StorageContainer" parent="Category3" instance=ExtResource("28")]
+position = Vector3(8, 0, 8)
+
+[node name="SupplyPoint" parent="Category3" instance=ExtResource("29")]
+position = Vector3(16, 0, 8)
+
+[node name="RationCrate" parent="Category3" instance=ExtResource("30")]
+position = Vector3(24, 0, 8)
+
+[node name="WaterBladder" parent="Category3" instance=ExtResource("31")]
+position = Vector3(0, 0, 16)
+
+[node name="GeneratorTrailer" parent="Category3" instance=ExtResource("32")]
+position = Vector3(8, 0, 16)
+
+[node name="FoldingCot" parent="Category3" instance=ExtResource("33")]
+position = Vector3(16, 0, 16)
+
+[node name="FieldAmbulance" parent="Category3" instance=ExtResource("34")]
+position = Vector3(24, 0, 16)
+
+[node name="Category4" type="Node3D" parent="."]
+position = Vector3(165, 0, 0)
+
+[node name="Soldier" parent="Category4" instance=ExtResource("35")]
+position = Vector3(0, 0, 0)
+
+[node name="SpecialForcesSoldier" parent="Category4" instance=ExtResource("36")]
+position = Vector3(8, 0, 0)
+
+[node name="CasualMan" parent="Category4" instance=ExtResource("37")]
+position = Vector3(16, 0, 0)
+
+[node name="CasualWoman" parent="Category4" instance=ExtResource("38")]
+position = Vector3(24, 0, 0)
+
+[node name="BusinessMan" parent="Category4" instance=ExtResource("39")]
+position = Vector3(0, 0, 8)
+
+[node name="BusinessWoman" parent="Category4" instance=ExtResource("40")]
+position = Vector3(8, 0, 8)
+
+[node name="ConstructionWorker" parent="Category4" instance=ExtResource("41")]
+position = Vector3(16, 0, 8)
+
+[node name="Doctor" parent="Category4" instance=ExtResource("42")]
+position = Vector3(24, 0, 8)
+
+[node name="PitCrewMechanicLOD0" parent="Category4" instance=ExtResource("43")]
+position = Vector3(0, 0, 16)
+
+[node name="PitCrewMechanicLOD1" parent="Category4" instance=ExtResource("44")]
+position = Vector3(8, 0, 16)
+
+[node name="PitCrewMechanicLOD2" parent="Category4" instance=ExtResource("45")]
+position = Vector3(16, 0, 16)
+
+[node name="CasualWalkerLOD0" parent="Category4" instance=ExtResource("46")]
+position = Vector3(24, 0, 16)
+
+[node name="CasualWalkerLOD1" parent="Category4" instance=ExtResource("47")]
+position = Vector3(0, 0, 24)
+
+[node name="CasualWalkerLOD2" parent="Category4" instance=ExtResource("48")]
+position = Vector3(8, 0, 24)
+
+[node name="RoadWorkerLOD0" parent="Category4" instance=ExtResource("49")]
+position = Vector3(16, 0, 24)
+
+[node name="RoadWorkerLOD1" parent="Category4" instance=ExtResource("50")]
+position = Vector3(24, 0, 24)
+
+[node name="RoadWorkerLOD2" parent="Category4" instance=ExtResource("51")]
+position = Vector3(0, 0, 32)
+
+[node name="RunnerWoman" parent="Category4" instance=ExtResource("52")]
+position = Vector3(8, 0, 32)
