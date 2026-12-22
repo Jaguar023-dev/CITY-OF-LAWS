@@ -306,7 +306,7 @@ func _build_civic_infrastructure() -> void:
     district.position = Vector3(-82, 0, 82)
     add_child(district)
     _box(district, "BusTerminalApron", Vector3(0, -0.08, 0), Vector3(48, 0.16, 24), Color(0.25, 0.28, 0.27), true)
-    _place_asset("res://assets/external/vehicles/city-bus-01.glb", district, "CivicBusTerminalVehicle", Vector3(-12, 0, -5), 1.6, PI * 0.5)
+    _place_asset("res://assets/external/vehicles/city-bus-01.glb", district, "CivicBusTerminalVehicle", Vector3(-12, 0, 8), 1.6, PI * 0.5)
     _box(district, "BusTerminalConcourseExterior", Vector3(-12, 2, -5), Vector3(15, 4, 9), Color(0.67, 0.66, 0.57), true)
     _place_asset(VOXEL_DIR + "voxel-city-districts-arcade-market-80e7a9d7.glb", district, "CivicMarketArcade", Vector3(12, 0, -8), 1.7)
     _place_asset(VOXEL_DIR + "voxel-city-districts-market-stall-2214718c.glb", district, "CivicMarketStallA", Vector3(8, 0, 8), 1.5)
