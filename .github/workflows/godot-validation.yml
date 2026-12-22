@@ -224,9 +224,7 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/mini-excavator-1-7-t-69b4079c/download --output assets/external/security/engineering/mini-excavator.glb
           # CC0 flagpole assemblies. Generic flags are source meshes only; the KENIYAA artwork is applied separately.
           curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/flag-pole-with-generic-flag-030eb8a0/download --output assets/external/national/flag-pole-generic-innerscene.glb
-          curl --fail --location --retry 3 --retry-delay 2 https://grab3d.com/dl/flag-pole/flag-pole.glb --output assets/external/national/flag-pole-grab3d.glb
-          # The extended downloader retains complete CC0 model packs and per-model licence metadata.
-          python3 tools/assets/download_extended_assets.py
+          # CC0 rural, civic, school, office and command-bunker packs are downloaded in the preceding extended-library step.
           for asset in assets/external/security/engineering/*.glb assets/external/national/*.glb; do
             test -s "$asset"
             head -c 4 "$asset" | grep -q 'glTF'
