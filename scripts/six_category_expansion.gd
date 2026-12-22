@@ -10,6 +10,8 @@ const PEOPLE_DIR := "res://assets/external/people/"
 const RURAL_DIR := "res://assets/external/packs/rural-scavenging-settlements/"
 const VOXEL_DIR := "res://assets/external/packs/voxel-city-districts/"
 const BUNKER_DIR := "res://assets/external/packs/cold-war-missile-silo-and-command-bunker/"
+const MILITARY_PACK_DIR := "res://assets/external/packs/armoured-column-and-field-camp/"
+const ARMOURY_DIR := "res://assets/external/packs/fps-weapon-set-and-firing-range/"
 
 var flag_nodes: Array[Node3D] = []
 var elapsed := 0.0
@@ -94,8 +96,22 @@ func _build_military_compound() -> void:
     for side in [-1.0, 1.0]:
         _box(compound, "PerimeterWall", Vector3(side * 20.0, 1.5, 0), Vector3(0.6, 3.0, 34), Color(0.38, 0.40, 0.34), true)
         _box(compound, "PerimeterWall", Vector3(0, 1.5, side * 16.5), Vector3(40, 3.0, 0.6), Color(0.38, 0.40, 0.34), true)
-    _box(compound, "CommandHQ", Vector3(-8, 3.0, -7), Vector3(17, 6, 11), Color(0.64, 0.65, 0.58), true)
-    _box(compound, "BarracksBlock", Vector3(11, 2.3, 7), Vector3(13, 4.6, 10), Color(0.53, 0.58, 0.48), true)
+    _place_asset(MILITARY_DIR + "army-base.glb", compound, "RepublicOfKENIYAAArmyBaseBuilding", Vector3(-8, 0, -7), 1.0)
+    _place_asset(MILITARY_DIR + "military-barracks-building.glb", compound, "RepublicOfKENIYAABarracksBuilding", Vector3(11, 0, 7), 1.0)
+    _box(compound, "CommandHQCollisionFootprint", Vector3(-8, 3.0, -7), Vector3(17, 6, 11), Color(0.64, 0.65, 0.58, 0.0), true)
+    _box(compound, "BarracksCollisionFootprint", Vector3(11, 2.3, 7), Vector3(13, 4.6, 10), Color(0.53, 0.58, 0.48, 0.0), true)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-camp-gate-8eb20a37.glb", compound, "MainDefenceCompoundVehicleGate", Vector3(0, 0, 16.0), 1.1)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-checkpoint-hut-b8ad14ac.glb", compound, "MainGateGuardCheckpoint", Vector3(4.0, 0, 15.0), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-guard-tower-0840fcb9.glb", compound, "NorthWestGuardTower", Vector3(-18.0, 0, -14.0), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-guard-tower-0840fcb9.glb", compound, "NorthEastGuardTower", Vector3(18.0, 0, -14.0), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-floodlight-86ab1674.glb", compound, "CompoundFloodlightWest", Vector3(-18.0, 0, 12.0), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-floodlight-86ab1674.glb", compound, "CompoundFloodlightEast", Vector3(18.0, 0, 12.0), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-field-office-ecddf835.glb", compound, "DefenceFieldOfficeAnnex", Vector3(-17.0, 0, 3.0), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-mess-tent-ce387997.glb", compound, "DefencePersonnelMess", Vector3(16.0, 0, 1.0), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-latrine-block-611d34f4.glb", compound, "DefencePersonnelSanitaryBlock", Vector3(17.0, 0, -7.0), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-storage-container-8310d6ee.glb", compound, "DefenceLogisticsContainer", Vector3(-16.0, 0, -8.0), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-generator-trailer-eddef7d9.glb", compound, "DefenceBackupGenerator", Vector3(-17.0, 0, -3.0), 0.85)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-radio-set-e2dd3ccc.glb", compound, "CompoundFieldRadioStation", Vector3(0, 0, -14.0), 0.8)
     _label(compound, "REPUBLIC OF KENIYAA • DEFENCE COMMAND", Vector3(-8, 6.5, -12.7), 26)
     _label(compound, "SERVICE BARRACKS", Vector3(11, 5.0, 1.6), 24)
     _build_enterable_room("Defence Command Headquarters", Vector3(320, 0, 0), Vector3(78, 0, 43) + Vector3(-8, 0, -7), Vector3(17, 6, 11), "HQ")
@@ -131,6 +147,9 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
     var desk_color := Color(0.24, 0.19, 0.13)
     if kind == "HQ":
         _box(room, "CommandConferenceTable", Vector3(0, 0.85, -0.2), Vector3(w * 0.48, 0.18, 2.4), desk_color)
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-map-table-f2cad1bd.glb", room, "PhysicalOperationsMapTable", Vector3(0, 0, 1.6), 0.55)
+        _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-field-telephone-cda704df.glb", room, "CommandSecureFieldTelephone", Vector3(-w * 0.36, 0, d * 0.25), 0.55)
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-teletype-mach-5fba0b7d.glb", room, "CommandMessageTerminal", Vector3(w * 0.34, 0, d * 0.23), 0.55)
         for x in [-w * 0.22, w * 0.22]:
             for z in [-1.7, 1.3]:
                 _box(room, "BriefingChair", Vector3(x, 0.55, z), Vector3(0.7, 1.1, 0.7), Color(0.18, 0.23, 0.20))
@@ -140,6 +159,8 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
         _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-communication-c7172f36.glb", room, "SecureCommunicationsConsole", Vector3(w * 0.28, 0, -d * 0.2), 0.55)
         _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-wall-map-boar-b6bce47c.glb", room, "OperationalWallMap", Vector3(0, 0.2, -d * 0.5 + 0.65), 0.7)
     elif kind == "BARRACKS":
+        _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-mess-tins-78f0b9bb.glb", room, "BarracksPersonalMessEquipment", Vector3(0, 0, d * 0.32), 0.45)
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-ration-tin-st-05b0b951.glb", room, "BarracksRationStorage", Vector3(-w * 0.40, 0, -d * 0.36), 0.5)
         for x in [-w * 0.32, w * 0.32]:
             for z in [-d * 0.28, d * 0.24]:
                 _box(room, "BunkBedFrame", Vector3(x, 0.5, z), Vector3(2.2, 0.35, 0.9), Color(0.20, 0.25, 0.21))
@@ -148,6 +169,8 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
                 _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-folding-cot-14cc0a5f.glb", room, "BarracksFoldableCot", Vector3(x, 0, z), 0.55)
     elif kind == "BRIEFING":
         _box(room, "BriefingTable", Vector3(0, 0.82, 0), Vector3(w * 0.58, 0.18, 2.0), desk_color)
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-wall-map-boar-b6bce47c.glb", room, "BriefingOperationsWallMap", Vector3(0, 0.1, -d * 0.5 + 0.65), 0.65)
+        _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-radio-set-e2dd3ccc.glb", room, "BriefingRoomRadioSet", Vector3(w * 0.38, 0, -d * 0.20), 0.45)
         _box(room, "BriefingDisplay", Vector3(0, 2.1, -d * 0.5 + 0.4), Vector3(w * 0.58, 1.3, 0.08), Color(0.12, 0.23, 0.26))
         for i in range(6):
             _box(room, "BriefingSeat", Vector3(-w * 0.34 + float(i) * 1.35, 0.5, 2.0), Vector3(0.65, 1.0, 0.65), Color(0.22, 0.27, 0.23))
@@ -173,6 +196,9 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
                 _box(room, "ProduceCrates", Vector3(sx, 1.42, sz), Vector3(1.8, 0.25, 0.9), Color(0.29, 0.43, 0.16))
     elif kind == "OFFICE":
         _box(room, "AdminDesk", Vector3(0, 0.85, -1.0), Vector3(3.2, 0.16, 1.1), desk_color)
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-filing-cabine-7f691433.glb", room, "MilitaryPersonnelRecordsCabinet", Vector3(w * 0.34, 0, -d * 0.25), 0.55)
+        _place_asset("res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-large-format-printer-abcb3755.glb", room, "AdministrationDocumentPrinter", Vector3(-w * 0.34, 0, -d * 0.25), 0.45)
+        _place_asset("res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-office-waste-bin-4f708eb2.glb", room, "AdministrationWasteBin", Vector3(w * 0.38, 0, d * 0.32), 0.5)
         _box(room, "OfficeFilingCabinet", Vector3(-w * 0.34, 1.1, -d * 0.25), Vector3(0.9, 2.2, 0.7), Color(0.27, 0.32, 0.30))
         _box(room, "OfficeMeetingTable", Vector3(0, 0.82, 2.0), Vector3(w * 0.45, 0.16, 1.1), desk_color)
     elif kind == "TERMINAL":
@@ -188,6 +214,15 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
         _box(room, "HomesteadBed", Vector3(-1.2, 0.52, -1.0), Vector3(2.4, 0.3, 1.4), Color(0.53, 0.42, 0.31))
         _box(room, "HomesteadTable", Vector3(1.4, 0.78, 1.0), Vector3(1.5, 0.15, 0.9), desk_color)
         _box(room, "HomesteadStorageChest", Vector3(1.8, 0.45, -1.7), Vector3(1.2, 0.8, 0.8), Color(0.31, 0.21, 0.12))
+    elif kind == "STORES":
+        for i in range(3):
+            var rack_x := -w * 0.32 + float(i) * w * 0.32
+            _place_asset(ARMOURY_DIR + "fps-weapon-set-and-firing-range-wall-weapon-rack-319c25b3.glb", room, "SecuredEquipmentRack_%02d" % i, Vector3(rack_x, 0, -d * 0.28), 0.55)
+            _place_asset(ARMOURY_DIR + "fps-weapon-set-and-firing-range-ammo-shelf-ede2c0cc.glb", room, "SealedSupplyShelf_%02d" % i, Vector3(rack_x, 0, d * 0.20), 0.5)
+        _place_asset(ARMOURY_DIR + "fps-weapon-set-and-firing-range-armourer-cabinet-a11c76c7.glb", room, "ArmourerSecureCabinet", Vector3(-w * 0.34, 0, d * 0.34), 0.5)
+        _place_asset(ARMOURY_DIR + "fps-weapon-set-and-firing-range-gun-safe-a56b99f2.glb", room, "LockedEquipmentSafe", Vector3(w * 0.34, 0, d * 0.34), 0.5)
+        _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-ammo-box-stack-75283474.glb", room, "SealedStoresCrates", Vector3(0, 0, d * 0.36), 0.5)
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-filing-cabine-61f2d009.glb", room, "SecureDocumentCabinet", Vector3(0, 0, -d * 0.42), 0.45)
     else:
         for i in range(4):
             _box(room, "StorageRack", Vector3(-w * 0.32 + float(i) * 1.8, 1.1, -1.5), Vector3(1.3, 2.2, 0.45), Color(0.26, 0.32, 0.27))
