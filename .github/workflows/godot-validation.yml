@@ -266,6 +266,26 @@ jobs:
           test -s assets/audio/vehicle_engine.wav
           test -s assets/audio/npc_morning.wav
 
+      - name: Convert quantized GLBs to Godot-compatible glTF
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global @gltf-transform/cli@4.5.1
+          converted=0
+          while IFS= read -r -d '' asset; do
+            if grep -a -q 'KHR_mesh_quantization' "$asset"; then
+              temporary="${asset%.glb}.godot-compat.glb"
+              gltf-transform dequantize "$asset" "$temporary"
+              mv "$temporary" "$asset"
+              converted=$((converted + 1))
+            fi
+          done < <(find assets -type f -iname '*.glb' -print0)
+          echo "Dequantized $converted GLB assets for Godot 4.3 compatibility."
+          if grep -a -l 'KHR_mesh_quantization' $(find assets -type f -iname '*.glb' -print) 2>/dev/null; then
+            echo "Some GLBs still require KHR_mesh_quantization."
+            exit 1
+          fi
+
       - name: Commit requested offline asset collections before validation
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/Repo'
         run: |
