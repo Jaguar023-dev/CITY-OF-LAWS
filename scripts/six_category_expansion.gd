@@ -159,7 +159,7 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
     var desk_color := Color(0.24, 0.19, 0.13)
     if kind == "HQ":
         _box(room, "CommandConferenceTable", Vector3(0, 0.85, -0.2), Vector3(w * 0.48, 0.18, 2.4), desk_color)
-        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-map-table-f2cad1bd.glb", room, "PhysicalOperationsMapTable", Vector3(0, 0, 1.6), 0.55)
+        _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-map-table-f2cad1bd.glb", room, "PhysicalOperationsMapTable", Vector3(0, 0, 1.6), 0.55)
         _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-field-telephone-cda704df.glb", room, "CommandSecureFieldTelephone", Vector3(-w * 0.36, 0, d * 0.25), 0.55)
         _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-teletype-mach-5fba0b7d.glb", room, "CommandMessageTerminal", Vector3(w * 0.34, 0, d * 0.23), 0.55)
         for x in [-w * 0.22, w * 0.22]:
