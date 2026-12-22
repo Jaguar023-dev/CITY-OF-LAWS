@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://cg0v4vid40nc0"
+path="res://.godot/imported/battle-tank_track.jpg-b186599fc2aadd472eb1cead03484ccd.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "1ade1df70e5d37a20751770b05a3f838"
+}
+
+[deps]
+
+source_file="res://assets/external/security/military/battle-tank_track.jpg"
+dest_files=["res://.godot/imported/battle-tank_track.jpg-b186599fc2aadd472eb1cead03484ccd.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

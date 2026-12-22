@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://b0gcnaavksjlu"
+path="res://.godot/imported/special-forces-soldier_normal.jpg-33603ec096781f07a0aa69870dda77fa.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "531664ba12e5d9ad0ecd13dd371858b5"
+}
+
+[deps]
+
+source_file="res://assets/external/security/military/special-forces-soldier_normal.jpg"
+dest_files=["res://.godot/imported/special-forces-soldier_normal.jpg-33603ec096781f07a0aa69870dda77fa.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
