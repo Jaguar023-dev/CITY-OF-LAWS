@@ -120,19 +120,21 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     var role := occupation.to_lower()
     var preferred: Array[String] = []
     if role.contains("nurse") or role.contains("doctor") or role.contains("medical"):
-        preferred = ["doctor.glb"]
-    elif role.contains("construction") or role.contains("mechanic"):
-        preferred = ["construction-worker.glb", "casual-man.glb"]
-    elif role.contains("security") or role.contains("police") or role.contains("guard"):
+        preferred = ["doctor.glb", "business-woman.glb"]
+    elif role.contains("mechanic") or role.contains("recovery") or role.contains("technician"):
+        preferred = ["pit-crew-mechanic-lod0.glb", "construction-worker.glb"]
+    elif role.contains("road worker") or role.contains("engineer") or role.contains("construction"):
+        preferred = ["road-worker-lod0.glb", "construction-worker.glb"]
+    elif role.contains("security") or role.contains("police") or role.contains("guard") or role.contains("military"):
         preferred = ["soldier.glb", "business-man.glb"]
-    elif role.contains("office") or role.contains("clerk") or role.contains("manager"):
-        preferred = ["business-man.glb", "business-woman.glb"]
+    elif role.contains("teacher") or role.contains("office") or role.contains("clerk") or role.contains("manager"):
+        preferred = ["business-woman.glb", "business-man.glb"]
     elif role.contains("student") or role.contains("runner"):
-        preferred = ["runner-woman.glb", "casual-man.glb", "casual-woman.glb"]
-    elif role.contains("vendor") or role.contains("shop") or role.contains("taxi") or role.contains("delivery"):
-        preferred = ["casual-man.glb", "casual-woman.glb"]
+        preferred = ["runner-woman.glb", "casual-walker-lod0.glb", "casual-man.glb", "casual-woman.glb"]
+    elif role.contains("vendor") or role.contains("trader") or role.contains("shop") or role.contains("taxi") or role.contains("driver") or role.contains("delivery"):
+        preferred = ["casual-walker-lod0.glb", "casual-man.glb", "casual-woman.glb"]
     else:
-        preferred = ["casual-man.glb", "casual-woman.glb", "business-man.glb", "business-woman.glb"]
+        preferred = ["casual-walker-lod0.glb", "casual-man.glb", "casual-woman.glb", "business-man.glb", "business-woman.glb"]
 
     var suitable: Array[String] = []
     for candidate in preferred:
