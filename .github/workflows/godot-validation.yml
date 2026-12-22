@@ -299,7 +299,7 @@ jobs:
             echo "No new asset files to commit."
           else
             git commit -m "Add requested military, civilian, rural, city and national asset collections"
-            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git pull --rebase -X ours --autostash origin "$GITHUB_REF_NAME"
             git push
           fi
 
@@ -453,6 +453,6 @@ jobs:
             echo "Jaguar model is already current."
           else
             git commit -m "Add generated Jaguar 3D character model and offline asset libraries"
-            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git pull --rebase -X ours --autostash origin "$GITHUB_REF_NAME"
             git push
           fi
