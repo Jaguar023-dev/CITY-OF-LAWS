@@ -81,6 +81,9 @@ func _ready() -> void:
     _spawn_city_traffic()
     _create_population_simulation()
     _build_sunrise_guest_house()
+    var six_category_layer := Node3D.new()
+    six_category_layer.set_script(load("res://scripts/six_category_expansion.gd"))
+    add_child(six_category_layer)
     var city_audio := Node.new()
     city_audio.name = "CityAudioManager"
     city_audio.set_script(load("res://scripts/audio_manager.gd"))
