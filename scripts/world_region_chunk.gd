@@ -3,6 +3,7 @@ class_name WorldRegionChunk
 ## A lightweight streamed district cell. The world layout supplies all positions.
 
 const Layout = preload("res://scripts/mwangaza_world_layout.gd")
+const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 var district_data: Dictionary = {}
 var instantiated_asset_paths: Array[String] = []
 var failed_asset_paths: Array[String] = []
@@ -175,36 +176,8 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
         failed_asset_paths.append(path)
         push_warning("District asset root is not Node3D: " + path)
         return
-    var bounds := AABB()
-    var found := false
-    var mesh_nodes: Array[MeshInstance3D] = []
-    if model_root is MeshInstance3D:
-        mesh_nodes.append(model_root as MeshInstance3D)
-    for child in model_root.find_children("*", "MeshInstance3D", true, false):
-        mesh_nodes.append(child as MeshInstance3D)
-    for mesh_instance in mesh_nodes:
-        # Some imported glTF scenes contain empty MeshInstance3D nodes; ignore them.
-        if mesh_instance.mesh == null:
-            continue
-        var mesh_bounds := mesh_instance.get_aabb()
-        # Build the child-to-root transform from local transforms. to_global()
-        # is invalid before this instantiated model has entered the scene tree.
-        var transform_to_root := Transform3D()
-        if mesh_instance != model_root:
-            transform_to_root = mesh_instance.transform
-            var ancestor: Node = mesh_instance.get_parent()
-            while ancestor != null and ancestor != model_root:
-                if ancestor is Node3D:
-                    transform_to_root = (ancestor as Node3D).transform * transform_to_root
-                ancestor = ancestor.get_parent()
-        for corner_index in range(8):
-            var point: Vector3 = transform_to_root * mesh_bounds.get_endpoint(corner_index)
-            if not found:
-                bounds = AABB(point, Vector3.ZERO)
-                found = true
-            else:
-                bounds = bounds.expand(point)
-    if not found or bounds.size.y <= 0.01:
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(model_root)
+    if bounds.size.y <= 0.01:
         failed_asset_paths.append(path)
         push_warning("District building has no measurable mesh bounds: " + path)
         model_root.queue_free()

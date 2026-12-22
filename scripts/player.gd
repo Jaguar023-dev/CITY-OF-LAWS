@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name JaguarController
 
+const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
+
 @export var walk_speed: float = 5.2
 @export var sprint_speed: float = 8.0
 @export var jump_velocity: float = 4.5
@@ -91,19 +93,8 @@ func _build_jaguar_character() -> void:
     set_meta("footstep_clock", 0.0)
 
 func _fit_humanoid_to_ground(model: Node3D, target_height: float) -> void:
-    var bounds := AABB()
-    var found := false
-    for mesh in model.find_children("*", "MeshInstance3D", true, false):
-        var instance := mesh as MeshInstance3D
-        var local_bounds := instance.get_aabb()
-        for corner_index in range(8):
-            var point := character_root.to_local(instance.to_global(local_bounds.get_endpoint(corner_index)))
-            if not found:
-                bounds = AABB(point, Vector3.ZERO)
-                found = true
-            else:
-                bounds = bounds.expand(point)
-    if not found or bounds.size.y <= 0.01:
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(model)
+    if bounds.size.y <= 0.01:
         push_error("Could not measure Jaguar model bounds; refusing an ungrounded spawn.")
         return
     var factor := target_height / bounds.size.y

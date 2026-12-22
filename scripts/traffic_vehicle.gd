@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name TrafficVehicle
 
+const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
+
 @export var travel_axis: Vector3 = Vector3(1.0, 0.0, 0.0)
 @export var cruise_speed: float = 9.0
 @export var lane_offset: float = 2.0
@@ -40,8 +42,9 @@ func _ready() -> void:
     if ResourceLoader.exists(engine_path):
         engine_player.stream = load(engine_path)
         engine_player.finished.connect(_loop_engine)
-        engine_player.play()
     add_child(engine_player)
+    if engine_player.stream != null:
+        engine_player.play()
     if using_external_model:
         if travel_axis.x > 0.5:
             rotation.y = PI * 0.5
@@ -399,19 +402,8 @@ func _add_police_lightbar() -> void:
         body_root.add_child(lamp)
 
 func _fit_vehicle_model(model: Node3D) -> void:
-    var bounds := AABB()
-    var found := false
-    for mesh in model.find_children("*", "MeshInstance3D", true, false):
-        var instance := mesh as MeshInstance3D
-        var local_bounds := instance.get_aabb()
-        for corner_index in range(8):
-            var point := body_root.to_local(instance.to_global(local_bounds.get_endpoint(corner_index)))
-            if not found:
-                bounds = AABB(point, Vector3.ZERO)
-                found = true
-            else:
-                bounds = bounds.expand(point)
-    if not found or maxf(bounds.size.x, bounds.size.z) < 0.01:
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(model)
+    if bounds.size.y <= 0.01 or maxf(bounds.size.x, bounds.size.z) < 0.01:
         push_warning("Vehicle model has no measurable mesh bounds.")
         return
     var factor := 4.35 / maxf(bounds.size.x, bounds.size.z)

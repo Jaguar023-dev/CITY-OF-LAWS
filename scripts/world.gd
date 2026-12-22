@@ -2,6 +2,7 @@ extends Node3D
 class_name CityWorld
 
 const WorldLayout = preload("res://scripts/mwangaza_world_layout.gd")
+const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 const BLOCK_SPACING: float = 18.0
 const ROAD_WIDTH: float = 8.0
 
@@ -390,19 +391,8 @@ func _place_external_building(scene: PackedScene, label: String, plot_position: 
         push_warning("Could not instantiate architecture model: " + label)
         return
     model_root.name = label.replace(" ", "") + "GLB"
-    var bounds := AABB()
-    var found := false
-    for mesh in model_root.find_children("*", "MeshInstance3D", true, false):
-        var instance := mesh as MeshInstance3D
-        var mesh_bounds := instance.get_aabb()
-        for corner_index in range(8):
-            var point := model_root.to_local(instance.to_global(mesh_bounds.get_endpoint(corner_index)))
-            if not found:
-                bounds = AABB(point, Vector3.ZERO)
-                found = true
-            else:
-                bounds = bounds.expand(point)
-    if not found or bounds.size.y < 0.01:
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(model_root)
+    if bounds.size.y < 0.01:
         push_warning("Architecture model has no measurable mesh bounds: " + label)
         model_root.queue_free()
         return

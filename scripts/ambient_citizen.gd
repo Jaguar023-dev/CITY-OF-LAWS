@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name AmbientCitizen
 
+const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
+
 @export var citizen_name: String = "Citizen"
 @export var occupation: String = "Resident"
 @export var home_position: Vector3 = Vector3.ZERO
@@ -191,19 +193,8 @@ func _apply_clothing_variation(node: Node, tint: Color) -> void:
         _apply_clothing_variation(child, tint)
 
 func _fit_npc_to_ground(model: Node3D) -> void:
-    var bounds := AABB()
-    var found := false
-    for mesh in model.find_children("*", "MeshInstance3D", true, false):
-        var instance := mesh as MeshInstance3D
-        var local_bounds := instance.get_aabb()
-        for corner_index in range(8):
-            var point := body_visual.to_local(instance.to_global(local_bounds.get_endpoint(corner_index)))
-            if not found:
-                bounds = AABB(point, Vector3.ZERO)
-                found = true
-            else:
-                bounds = bounds.expand(point)
-    if found and bounds.size.y > 0.01:
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(model)
+    if bounds.size.y > 0.01:
         var factor := 1.76 / bounds.size.y
         model.scale *= factor
         model.position.y -= bounds.position.y * factor
