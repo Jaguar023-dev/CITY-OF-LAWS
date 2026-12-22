@@ -142,7 +142,7 @@ func _spawn_ambient_population() -> void:
     # Residents are placed on sidewalk strips and their daily routes stay on those strips.
     var sidewalk_x: Array[float] = [-59.0, -49.0, -41.0, -31.0, -23.0, -13.0, -5.0, 5.0, 13.0, 23.0, 31.0, 41.0, 49.0, 59.0]
     var sidewalk_z: Array[float] = [-45.0, -27.0, -9.0, 9.0, 27.0, 45.0]
-    var extra_jobs: Array[String] = ["Nurse", "Shop assistant", "Office clerk", "Mechanic", "Student", "Security guard", "Market vendor", "Delivery rider", "Teacher", "Construction worker"]
+    var extra_jobs: Array[String] = ["Nurse", "Doctor", "Shop assistant", "Office clerk", "Mechanic", "Student", "Security guard", "Market vendor", "Trader", "Delivery rider", "Teacher", "Driver", "Road worker", "Construction worker"]
     var extra_names: Array[String] = ["Wanjiku", "Brian", "Njeri", "Kevin", "Faith", "Daniel", "Zawadi", "Eric", "Mercy", "Collins", "Asha", "Noah", "Ruth", "Dennis", "Imani", "Victor", "Joy", "Hassan", "Alice", "Moses", "Beatrice", "Ethan", "Miriam", "Felix", "Naomi", "Patrick", "Leah", "George", "Diana", "Isaac"]
     var extra_skin: Array[Color] = [Color(0.25,0.14,0.09), Color(0.34,0.20,0.13), Color(0.42,0.27,0.18), Color(0.29,0.16,0.10), Color(0.37,0.23,0.15)]
     var extra_clothes: Array[Color] = [Color(0.18,0.30,0.46), Color(0.52,0.22,0.16), Color(0.24,0.36,0.25), Color(0.62,0.52,0.22), Color(0.34,0.25,0.43), Color(0.72,0.72,0.68)]
@@ -170,13 +170,13 @@ func _build_ground() -> void:
     add_child(ground)
     var mesh := MeshInstance3D.new()
     var plane := PlaneMesh.new()
-    plane.size = Vector2(180.0, 180.0)
+    plane.size = Vector2(320.0, 320.0)
     mesh.mesh = plane
     mesh.material_override = _material(Color(0.16, 0.23, 0.18))
     ground.add_child(mesh)
     var collision := CollisionShape3D.new()
     var shape := BoxShape3D.new()
-    shape.size = Vector3(180.0, 0.4, 180.0)
+    shape.size = Vector3(320.0, 0.4, 320.0)
     collision.shape = shape
     collision.position.y = -0.2
     ground.add_child(collision)
