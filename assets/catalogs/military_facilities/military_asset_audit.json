@@ -1,0 +1,80 @@
+{
+  "scope": {
+    "militaryPoliceAircraftGlbs": 181,
+    "relatedTextureImages": 79,
+    "missingGlbImportSidecars": 0,
+    "missingTextureImportSidecars": 0
+  },
+  "externalAircraftCandidates": [
+    {
+      "name": "Stealth Fighter",
+      "sourcePage": "https://tevy.dev/models/stealth-fighter",
+      "lod0": "https://tevy.dev/models/stealth-fighter/v1/lod0.glb",
+      "lod1": "https://tevy.dev/models/stealth-fighter/v1/lod1.glb",
+      "lod2": "https://tevy.dev/models/stealth-fighter/v1/lod2.glb",
+      "license": "CC0-1.0",
+      "status": "identified_not_downloaded",
+      "triangles": {
+        "lod0": 40467,
+        "lod1": 13269,
+        "lod2": 3976
+      }
+    },
+    {
+      "name": "Maritime Patrol Plane",
+      "sourcePage": "https://mint.gg/free-3d-models/maritime-patrol-plane",
+      "downloadPage": "https://mint.gg/free-3d-models/maritime-patrol-plane?download=glb",
+      "license": "CC0-1.0",
+      "status": "identified_not_downloaded",
+      "triangles": 19910,
+      "meshes": 1,
+      "materials": 1,
+      "embeddedTextures": 3,
+      "animated": false
+    }
+  ],
+  "uniformAssets": {
+    "armyBaseModels": [
+      "assets/external/people/soldier.glb",
+      "assets/external/security/military/special-forces-soldier.glb"
+    ],
+    "policeBaseModels": [
+      "assets/external/security/police/riot-police-officer.glb",
+      "assets/external/security/police/swat-police-officer.glb"
+    ],
+    "exactKeniyaaInsigniaAppliedAndVerified": false
+  },
+  "rigAnimation": {
+    "standaloneAnimationFilesFound": 0,
+    "embeddedGlbAnimationInspection": "pending",
+    "retargetCompatibility": "unverified"
+  },
+  "vehicleFamilies": [
+    "8x8 APC",
+    "armoured personnel carrier",
+    "tracked APC",
+    "wheeled APC",
+    "MRAP 4x4",
+    "armoured car",
+    "light tank",
+    "main battle tank",
+    "battle tank",
+    "army cargo truck",
+    "6x6 cargo truck",
+    "supply truck",
+    "command vehicle",
+    "recovery vehicle",
+    "fuel tanker",
+    "armoured security van",
+    "SWAT armoured truck",
+    "police SUV",
+    "police patrol car LOD0/LOD1",
+    "police patrol helicopter"
+  ],
+  "limitations": [
+    "Git tree and sidecar presence do not prove successful Godot import or runtime material/collision validity.",
+    "External aircraft binaries not downloaded or committed in this pass.",
+    "Exact KENIYAA uniform markings not verified on the existing meshes.",
+    "No standalone military character animation files found; embedded GLB clips require inspection."
+  ]
+}
