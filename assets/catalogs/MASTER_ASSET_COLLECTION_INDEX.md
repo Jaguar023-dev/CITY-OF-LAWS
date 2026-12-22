@@ -9,7 +9,7 @@
 
 | Measure | Repository-tree result |
 |---|---:|
-| Files under `assets/` | 4,185 |
+| Files under `assets/` | 4,186 |
 | GLB models across the repository | 1,371 |
 | GLB models listed in the pack inventory | 1,276 |
 | Standalone GLBs outside the pack inventory | 95 |
