@@ -89,6 +89,12 @@ func _ready() -> void:
     city_audio.set_script(load("res://scripts/audio_manager.gd"))
     add_child(city_audio)
 
+    # Nearby outer districts are streamed from the single authoritative layout.
+    var district_streamer := Node3D.new()
+    district_streamer.name = "WorldDistrictStreamer"
+    district_streamer.set_script(load("res://scripts/world_streamer.gd"))
+    add_child(district_streamer)
+
 
 func _process(delta: float) -> void:
     # A complete local day passes in 72 real minutes; distant citizens sleep/update cheaply.
@@ -165,21 +171,44 @@ func _spawn_ambient_population() -> void:
         add_child(citizen)
 
 func _build_ground() -> void:
+    # One inexpensive continuous ground collider supports the 1.6 km streamed city.
     var ground := StaticBody3D.new()
     ground.name = "Ground"
     add_child(ground)
     var mesh := MeshInstance3D.new()
     var plane := PlaneMesh.new()
-    plane.size = Vector2(320.0, 320.0)
+    plane.size = Vector2(1600.0, 1600.0)
     mesh.mesh = plane
     mesh.material_override = _material(Color(0.16, 0.23, 0.18))
     ground.add_child(mesh)
     var collision := CollisionShape3D.new()
     var shape := BoxShape3D.new()
-    shape.size = Vector3(320.0, 0.4, 320.0)
+    shape.size = Vector3(1600.0, 0.4, 1600.0)
     collision.shape = shape
     collision.position.y = -0.2
     ground.add_child(collision)
+
+    # Invisible perimeter walls prevent the player leaving the authored world bounds.
+    for side in [-1.0, 1.0]:
+        var east_west_wall := StaticBody3D.new()
+        east_west_wall.name = "WorldBoundaryEastWest"
+        east_west_wall.position = Vector3(side * 795.0, 35.0, 0.0)
+        var ew_shape := CollisionShape3D.new()
+        var ew_box := BoxShape3D.new()
+        ew_box.size = Vector3(10.0, 70.0, 1600.0)
+        ew_shape.shape = ew_box
+        east_west_wall.add_child(ew_shape)
+        add_child(east_west_wall)
+
+        var north_south_wall := StaticBody3D.new()
+        north_south_wall.name = "WorldBoundaryNorthSouth"
+        north_south_wall.position = Vector3(0.0, 35.0, side * 795.0)
+        var ns_shape := CollisionShape3D.new()
+        var ns_box := BoxShape3D.new()
+        ns_box.size = Vector3(1600.0, 70.0, 10.0)
+        ns_shape.shape = ns_box
+        north_south_wall.add_child(ns_shape)
+        add_child(north_south_wall)
 
 func _build_roads() -> void:
     for i in range(-3, 4):

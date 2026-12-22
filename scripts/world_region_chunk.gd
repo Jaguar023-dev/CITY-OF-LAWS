@@ -1,0 +1,270 @@
+extends Node3D
+class_name WorldRegionChunk
+## A lightweight streamed district cell. The world layout supplies all positions.
+
+const Layout = preload("res://scripts/mwangaza_world_layout.gd")
+var district_data: Dictionary = {}
+
+func configure(data: Dictionary) -> void:
+    district_data = data.duplicate(true)
+    name = "District_" + str(district_data.get("id", "Unknown"))
+
+func _ready() -> void:
+    add_to_group("world_district_chunks")
+    _build_ground_patch()
+    _build_local_roads()
+    _build_district_assets()
+    _build_landscape_features()
+    _build_district_sign()
+
+func _build_ground_patch() -> void:
+    var ground := MeshInstance3D.new()
+    ground.name = "DistrictGround"
+    var plane := PlaneMesh.new()
+    plane.size = Vector2(Layout.CHUNK_SIZE, Layout.CHUNK_SIZE)
+    ground.mesh = plane
+    var material := StandardMaterial3D.new()
+    material.albedo_color = district_data.get("ground", Color(0.34,0.36,0.32))
+    material.roughness = 0.96
+    ground.material_override = material
+    ground.position.y = 0.012
+    add_child(ground)
+
+func _build_local_roads() -> void:
+    var road_width := 14.0
+    if district_data.get("kind", "") in ["rural", "outskirts", "informal"]:
+        road_width = 10.0
+    _road(Vector3(0.0,0.055,0.0), Vector3(road_width,0.16,Layout.CHUNK_SIZE), Color(0.075,0.085,0.092))
+    _road(Vector3(0.0,0.055,0.0), Vector3(Layout.CHUNK_SIZE,0.16,road_width), Color(0.075,0.085,0.092))
+    for side in [-1.0, 1.0]:
+        _road_visual(Vector3(side * (road_width * 0.5 + 2.0),0.07,0.0), Vector3(2.6,0.12,Layout.CHUNK_SIZE), Color(0.42,0.42,0.38))
+        _road_visual(Vector3(0.0,0.07,side * (road_width * 0.5 + 2.0)), Vector3(Layout.CHUNK_SIZE,0.12,2.6), Color(0.42,0.42,0.38))
+    # Continuous dashed centre markings; each segment ends inside the next chunk's join.
+    for segment in range(10):
+        var offset := -144.0 + float(segment) * 32.0
+        _road_visual(Vector3(0.0,0.145,offset), Vector3(0.18,0.025,4.8), Color(0.86,0.78,0.54))
+        _road_visual(Vector3(offset,0.145,0.0), Vector3(4.8,0.025,0.18), Color(0.86,0.78,0.54))
+
+func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
+    var body := StaticBody3D.new()
+    body.name = "DistrictRoadCollision"
+    body.position = position_value
+    var mesh := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh.mesh = box
+    mesh.material_override = _material(color)
+    body.add_child(mesh)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    body.add_child(collision)
+    add_child(body)
+
+func _road_visual(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
+    var mesh := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh.mesh = box
+    mesh.position = position_value
+    mesh.material_override = _material(color)
+    add_child(mesh)
+
+func _material(color: Color) -> StandardMaterial3D:
+    var material := StandardMaterial3D.new()
+    material.albedo_color = color
+    material.roughness = 0.9
+    return material
+
+func _build_district_assets() -> void:
+    var buildings: Array = district_data.get("buildings", [])
+    for item in buildings:
+        _place_building(
+            str(item.get("path", "")),
+            str(item.get("name", "DistrictBuilding")),
+            item.get("position", Vector3.ZERO),
+            float(item.get("height", 12.0))
+        )
+    var props: Array = district_data.get("props", [])
+    for item in props:
+        _place_prop(
+            str(item.get("path", "")),
+            str(item.get("name", "DistrictProp")),
+            item.get("position", Vector3.ZERO),
+            float(item.get("scale", 1.0)),
+            float(item.get("yaw", 0.0))
+        )
+
+func _place_building(path: String, label: String, local_position: Vector3, target_height: float) -> void:
+    if not ResourceLoader.exists(path):
+        push_warning("District asset missing: " + path)
+        return
+    var packed := load(path) as PackedScene
+    if packed == null:
+        push_warning("District asset did not import as a PackedScene: " + path)
+        return
+    var model_root := packed.instantiate() as Node3D
+    if model_root == null:
+        push_warning("District asset root is not Node3D: " + path)
+        return
+    var bounds := AABB()
+    var found := false
+    for child in model_root.find_children("*", "MeshInstance3D", true, false):
+        var mesh_instance := child as MeshInstance3D
+        var mesh_bounds := mesh_instance.get_aabb()
+        for corner_index in range(8):
+            var point := model_root.to_local(mesh_instance.to_global(mesh_bounds.get_endpoint(corner_index)))
+            if not found:
+                bounds = AABB(point, Vector3.ZERO)
+                found = true
+            else:
+                bounds = bounds.expand(point)
+    if not found or bounds.size.y <= 0.01:
+        push_warning("District building has no measurable mesh bounds: " + path)
+        model_root.queue_free()
+        return
+    var footprint := maxf(bounds.size.x, bounds.size.z)
+    var scale_factor := minf(target_height / bounds.size.y, 58.0 / maxf(footprint, 0.01))
+    model_root.name = label.replace(" ", "")
+    model_root.scale = Vector3.ONE * scale_factor
+    model_root.position = local_position + Vector3(
+        -(bounds.position.x + bounds.size.x * 0.5) * scale_factor,
+        -bounds.position.y * scale_factor,
+        -(bounds.position.z + bounds.size.z * 0.5) * scale_factor
+    )
+    add_child(model_root)
+    _apply_visibility_range(model_root, 520.0)
+
+    # A single measured box collider is cheaper than per-triangle imported mesh collision.
+    var collider := StaticBody3D.new()
+    collider.name = label.replace(" ", "") + "Collision"
+    collider.position = local_position + Vector3(0.0, bounds.size.y * scale_factor * 0.5, 0.0)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = Vector3(
+        maxf(2.5, bounds.size.x * scale_factor * 0.88),
+        maxf(2.0, bounds.size.y * scale_factor * 0.92),
+        maxf(2.5, bounds.size.z * scale_factor * 0.88)
+    )
+    collision.shape = shape
+    collider.add_child(collision)
+    add_child(collider)
+
+func _place_prop(path: String, label: String, local_position: Vector3, scale_value: float, yaw: float) -> void:
+    if not ResourceLoader.exists(path):
+        push_warning("District prop missing: " + path)
+        return
+    var packed := load(path) as PackedScene
+    if packed == null:
+        push_warning("District prop did not import as PackedScene: " + path)
+        return
+    var instance := packed.instantiate() as Node3D
+    if instance == null:
+        push_warning("District prop root is not Node3D: " + path)
+        return
+    instance.name = label.replace(" ", "")
+    instance.position = local_position
+    instance.rotation.y = yaw
+    instance.scale = Vector3.ONE * scale_value
+    add_child(instance)
+    _apply_visibility_range(instance, 420.0)
+
+func _apply_visibility_range(root: Node3D, distance: float) -> void:
+    for child in root.find_children("*", "GeometryInstance3D", true, false):
+        var geometry := child as GeometryInstance3D
+        geometry.visibility_range_end = distance
+
+func _build_landscape_features() -> void:
+    var kind := str(district_data.get("kind", ""))
+    if kind == "park":
+        _build_river_corridor()
+        _build_park_greenery()
+    elif kind == "rural" or kind == "outskirts":
+        _build_rolling_ground()
+        _build_drainage_ditch()
+    elif kind == "industrial" or kind == "logistics":
+        _build_drainage_ditch()
+
+func _build_river_corridor() -> void:
+    var water := MeshInstance3D.new()
+    water.name = "MwangazaRiverGreenbelt"
+    var plane := PlaneMesh.new()
+    plane.size = Vector2(270.0, 13.0)
+    water.mesh = plane
+    water.position = Vector3(0.0,0.025,96.0)
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color(0.10,0.31,0.39,0.86)
+    material.roughness = 0.22
+    material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    water.material_override = material
+    add_child(water)
+    _road_visual(Vector3(0.0,0.08,87.5), Vector3(270.0,0.14,1.2), Color(0.36,0.39,0.31))
+    _road_visual(Vector3(0.0,0.08,104.5), Vector3(270.0,0.14,1.2), Color(0.36,0.39,0.31))
+
+func _build_park_greenery() -> void:
+    var tree_material := _material(Color(0.19,0.31,0.18))
+    for x in [-112.0,-88.0,88.0,112.0]:
+        for z in [-112.0,112.0]:
+            var trunk := MeshInstance3D.new()
+            var trunk_mesh := CylinderMesh.new()
+            trunk_mesh.height = 3.0
+            trunk_mesh.top_radius = 0.14
+            trunk_mesh.bottom_radius = 0.22
+            trunk.mesh = trunk_mesh
+            trunk.position = Vector3(x,1.5,z)
+            trunk.material_override = _material(Color(0.28,0.18,0.11))
+            add_child(trunk)
+            var crown := MeshInstance3D.new()
+            var crown_mesh := SphereMesh.new()
+            crown_mesh.radius = 2.0
+            crown_mesh.height = 3.4
+            crown.mesh = crown_mesh
+            crown.position = Vector3(x,3.8,z)
+            crown.material_override = tree_material
+            add_child(crown)
+
+func _build_rolling_ground() -> void:
+    for index in range(2):
+        var hill := StaticBody3D.new()
+        hill.name = "LowRollingTerrain"
+        hill.position = Vector3(-95.0 + float(index) * 190.0, -7.0, 80.0)
+        var visual := MeshInstance3D.new()
+        var sphere_mesh := SphereMesh.new()
+        sphere_mesh.radius = 1.0
+        sphere_mesh.height = 2.0
+        visual.mesh = sphere_mesh
+        visual.scale = Vector3(48.0,15.0,42.0)
+        visual.material_override = _material(Color(0.34,0.40,0.28))
+        hill.add_child(visual)
+        var collision := CollisionShape3D.new()
+        var sphere := SphereShape3D.new()
+        sphere.radius = 1.0
+        collision.shape = sphere
+        collision.scale = Vector3(48.0,15.0,42.0)
+        hill.add_child(collision)
+        add_child(hill)
+
+func _build_drainage_ditch() -> void:
+    var channel := MeshInstance3D.new()
+    channel.name = "DrainageCorridor"
+    var plane := PlaneMesh.new()
+    plane.size = Vector2(260.0,5.0)
+    channel.mesh = plane
+    channel.position = Vector3(0.0,0.018,-94.0)
+    channel.material_override = _material(Color(0.12,0.25,0.27))
+    add_child(channel)
+    for side in [-1.0,1.0]:
+        _road_visual(Vector3(0.0,0.09,-94.0 + side * 3.0), Vector3(260.0,0.18,0.6), Color(0.38,0.39,0.32))
+
+func _build_district_sign() -> void:
+    var sign := Label3D.new()
+    sign.name = "DistrictIdentitySign"
+    sign.text = str(district_data.get("name", "Mwangaza District")).to_upper()
+    sign.position = Vector3(0.0,8.0,-126.0)
+    sign.font_size = 30
+    sign.pixel_size = 0.006
+    sign.modulate = Color(0.96,0.90,0.74)
+    sign.outline_size = 5
+    sign.outline_modulate = Color(0.05,0.06,0.05)
+    add_child(sign)
