@@ -158,3 +158,11 @@ The workflow downloads and validates these models as binary glTF files and keeps
 All the above are downloaded by CI into local project folders and checked for the GLB file signature. The police car has separate moving-part nodes and multiple LODs; the police motorcycle and SUV are static source meshes. The station and guard tower are exterior/structure assets, not finished enterable interiors. They still require collision setup, interaction triggers, fictional Republic of KENIYAA branding, and placement in streamed world districts.
 
 **Still not sourced as complete, verified free assets:** a purpose-built presidential stretch limousine/motorcade pack, military barracks and command HQ with enterable interiors, military engineering plant, and a full specialist police equipment set. The generic executive SUV is not a limousine. Do not substitute paid assets or claim these gaps are filled.
+
+
+## Defence compound and barracks additions
+
+- **Army Base** by Mint: CC0 1.0 static GLB, 19,810 triangles, 3.4 MB. Small compound with a two-storey structure, watchtower and perimeter walls. Source: https://mint.gg/free-3d-models/army-base. Stored as `assets/external/security/military/army-base.glb`.
+- **Military Barracks Building** by Mint: CC0 1.0 static GLB, 19,032 triangles, 1.8 MB, embedded textures. Source: https://mint.gg/free-3d-models/military-barracks-building. Stored as `assets/external/security/military/military-barracks-building.glb`.
+
+Both are placed as static exterior models in the outer defence district by `scripts/world.gd`. They are visual source meshes, not yet walkable/enterable structures; collision, interior rooms, barracks NPC schedules and military base interactions remain separate implementation work.
