@@ -80,6 +80,8 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/control-tower/v2/lod0.glb --output assets/external/buildings/airport-control-tower.glb
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/aircraft-hangar/v2/lod0.glb --output assets/external/buildings/aircraft-hangar.glb
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/regional-turboprop/v1/lod1.glb --output assets/external/vehicles/regional-turboprop-lod1.glb
+          # CC0 animated light helicopter with cockpit and opening cabin doors; LOD1 for mobile budgets.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/light-helicopter/v1/lod1.glb --output assets/external/vehicles/light-helicopter-lod1.glb
           test -s assets/external/roads/elevated-expressway-straight.glb
           test -s assets/external/roads/elevated-expressway-ramp.glb
           test -s assets/external/roads/highway-overpass.glb
