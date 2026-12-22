@@ -1,0 +1,273 @@
+[gd_scene load_steps=63 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-heavy-lift-helicopter-b2f9f0bb.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tandem-rotor-helicopter-21c8a5f4.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-medium-twin-helicopter-2fc3750d.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-light-turbine-helicopter-d4734be7.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-coaxial-helicopter-90b22ff0.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-utility-helicopter-7a6086ac.glb" id="6"]
+[ext_resource type="PackedScene" path="res://assets/external/security/police/police-patrol-helicopter.glb" id="7"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-utility-transport-92771a0b.glb" id="8"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-freighter-conversion-6c986288.glb" id="9"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-boom-utility-1ab36e9c.glb" id="10"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-regional-turboprop-357cfb0a.glb" id="11"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-single-turboprop-0024e97e.glb" id="12"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-turboprop-survey-32d32e92.glb" id="13"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-surveillance-drone-79504ea8.glb" id="14"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-quadcopter-drone-bf85eb66.glb" id="15"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-jet-trainer-e5ce1a6e.glb" id="16"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-radial-warbird-fighter-95c4cb8f.glb" id="17"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb" id="18"]
+[ext_resource type="PackedScene" path="res://assets/external/buildings/aircraft-hangar.glb" id="19"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-t-hangar-row-35698132.glb" id="20"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-arch-bay-94117b01.glb" id="21"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-door-wall-fab08899.glb" id="22"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-rear-wall-7b387fe9.glb" id="23"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-control-tower-1516b0e8.glb" id="24"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-helipad-ca0cfeb1.glb" id="25"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-runway-slab-aebd24e0.glb" id="26"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-taxiway-slab-555a6916.glb" id="27"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-apron-hardstand-65982515.glb" id="28"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-radar-dish-fc40e440.glb" id="29"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-perimeter-fence-bay-6fc1d8aa.glb" id="30"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-perimeter-gate-59ca11d0.glb" id="31"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-aircraft-tug-2c52813e.glb" id="32"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8.glb" id="33"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-ground-power-cart-69186e50.glb" id="34"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-ground-crew-marshaller-07489e09.glb" id="35"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tool-trolley-8fcb30a6.glb" id="36"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-drum-pallet-8abe06a7.glb" id="37"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-store-c507fee9.glb" id="38"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-wheel-chocks-f50926d1.glb" id="39"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-windsock-mast-90d20d88.glb" id="40"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-safety-cone-88633514.glb" id="41"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/apc-8x8.glb" id="42"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/armored-personnel-carrier.glb" id="43"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/mrap-4x4.glb" id="44"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/battle-tank.glb" id="45"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/army-cargo-truck.glb" id="46"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/cargo-truck-6x6.glb" id="47"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-light-tank-588bca75.glb" id="48"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-main-battle-tank-c801caf7.glb" id="49"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-tracked-apc-e2a9da27.glb" id="50"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-wheeled-apc-10bee541.glb" id="51"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-armoured-car-152ca19b.glb" id="52"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-command-vehicle-8dff6e86.glb" id="53"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb" id="54"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-truck-a0414d94.glb" id="55"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-fuel-tanker-3c9eb52e.glb" id="56"]
+[ext_resource type="PackedScene" path="res://assets/external/people/soldier.glb" id="57"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/special-forces-soldier.glb" id="58"]
+[ext_resource type="PackedScene" path="res://assets/external/people/construction-worker.glb" id="59"]
+[ext_resource type="PackedScene" path="res://assets/external/people/pit-crew-mechanic-lod0.glb" id="60"]
+[ext_resource type="PackedScene" path="res://assets/external/people/pit-crew-mechanic-lod1.glb" id="61"]
+[ext_resource type="PackedScene" path="res://assets/external/people/pit-crew-mechanic-lod2.glb" id="62"]
+
+[node name="MilitaryAirAndGroundAssetLibrary" type="Node3D"]
+
+[node name="Group1" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="HeavyLiftHelicopter" parent="Group1" instance=ExtResource("1")]
+position = Vector3(0, 0, 0)
+
+[node name="TandemRotorHelicopter" parent="Group1" instance=ExtResource("2")]
+position = Vector3(9, 0, 0)
+
+[node name="MediumTwinHelicopter" parent="Group1" instance=ExtResource("3")]
+position = Vector3(18, 0, 0)
+
+[node name="LightTurbineHelicopter" parent="Group1" instance=ExtResource("4")]
+position = Vector3(27, 0, 0)
+
+[node name="CoaxialHelicopter" parent="Group1" instance=ExtResource("5")]
+position = Vector3(0, 0, 9)
+
+[node name="UtilityHelicopter" parent="Group1" instance=ExtResource("6")]
+position = Vector3(9, 0, 9)
+
+[node name="PolicePatrolHelicopter" parent="Group1" instance=ExtResource("7")]
+position = Vector3(18, 0, 9)
+
+[node name="Group2" type="Node3D" parent="."]
+position = Vector3(65, 0, 0)
+
+[node name="UtilityTransportAircraft" parent="Group2" instance=ExtResource("8")]
+position = Vector3(0, 0, 0)
+
+[node name="FreighterConversion" parent="Group2" instance=ExtResource("9")]
+position = Vector3(9, 0, 0)
+
+[node name="TwinBoomUtilityAircraft" parent="Group2" instance=ExtResource("10")]
+position = Vector3(18, 0, 0)
+
+[node name="RegionalTurboprop" parent="Group2" instance=ExtResource("11")]
+position = Vector3(27, 0, 0)
+
+[node name="SingleTurboprop" parent="Group2" instance=ExtResource("12")]
+position = Vector3(0, 0, 9)
+
+[node name="TwinTurbopropSurvey" parent="Group2" instance=ExtResource("13")]
+position = Vector3(9, 0, 9)
+
+[node name="SurveillanceDrone" parent="Group2" instance=ExtResource("14")]
+position = Vector3(18, 0, 9)
+
+[node name="QuadcopterDrone" parent="Group2" instance=ExtResource("15")]
+position = Vector3(27, 0, 9)
+
+[node name="Group3" type="Node3D" parent="."]
+position = Vector3(130, 0, 0)
+
+[node name="JetTrainer" parent="Group3" instance=ExtResource("16")]
+position = Vector3(0, 0, 0)
+
+[node name="RadialWarbirdFighter" parent="Group3" instance=ExtResource("17")]
+position = Vector3(9, 0, 0)
+
+[node name="TwoSeatTrainer" parent="Group3" instance=ExtResource("18")]
+position = Vector3(18, 0, 0)
+
+[node name="Group4" type="Node3D" parent="."]
+position = Vector3(195, 0, 0)
+
+[node name="AircraftHangar" parent="Group4" instance=ExtResource("19")]
+position = Vector3(0, 0, 0)
+
+[node name="THangarRow" parent="Group4" instance=ExtResource("20")]
+position = Vector3(9, 0, 0)
+
+[node name="HangarArchBay" parent="Group4" instance=ExtResource("21")]
+position = Vector3(18, 0, 0)
+
+[node name="HangarDoorWall" parent="Group4" instance=ExtResource("22")]
+position = Vector3(27, 0, 0)
+
+[node name="HangarRearWall" parent="Group4" instance=ExtResource("23")]
+position = Vector3(0, 0, 9)
+
+[node name="ControlTower" parent="Group4" instance=ExtResource("24")]
+position = Vector3(9, 0, 9)
+
+[node name="Helipad" parent="Group4" instance=ExtResource("25")]
+position = Vector3(18, 0, 9)
+
+[node name="RunwaySlab" parent="Group4" instance=ExtResource("26")]
+position = Vector3(27, 0, 9)
+
+[node name="TaxiwaySlab" parent="Group4" instance=ExtResource("27")]
+position = Vector3(0, 0, 18)
+
+[node name="ApronHardstand" parent="Group4" instance=ExtResource("28")]
+position = Vector3(9, 0, 18)
+
+[node name="RadarDish" parent="Group4" instance=ExtResource("29")]
+position = Vector3(18, 0, 18)
+
+[node name="PerimeterFence" parent="Group4" instance=ExtResource("30")]
+position = Vector3(27, 0, 18)
+
+[node name="PerimeterGate" parent="Group4" instance=ExtResource("31")]
+position = Vector3(0, 0, 27)
+
+[node name="Group5" type="Node3D" parent="."]
+position = Vector3(260, 0, 0)
+
+[node name="AircraftTug" parent="Group5" instance=ExtResource("32")]
+position = Vector3(0, 0, 0)
+
+[node name="FuelBowser" parent="Group5" instance=ExtResource("33")]
+position = Vector3(9, 0, 0)
+
+[node name="GroundPowerCart" parent="Group5" instance=ExtResource("34")]
+position = Vector3(18, 0, 0)
+
+[node name="GroundCrewMarshaller" parent="Group5" instance=ExtResource("35")]
+position = Vector3(27, 0, 0)
+
+[node name="ToolTrolley" parent="Group5" instance=ExtResource("36")]
+position = Vector3(0, 0, 9)
+
+[node name="FuelDrumPallet" parent="Group5" instance=ExtResource("37")]
+position = Vector3(9, 0, 9)
+
+[node name="FuelStore" parent="Group5" instance=ExtResource("38")]
+position = Vector3(18, 0, 9)
+
+[node name="WheelChocks" parent="Group5" instance=ExtResource("39")]
+position = Vector3(27, 0, 9)
+
+[node name="WindsockMast" parent="Group5" instance=ExtResource("40")]
+position = Vector3(0, 0, 18)
+
+[node name="SafetyCone" parent="Group5" instance=ExtResource("41")]
+position = Vector3(9, 0, 18)
+
+[node name="Group6" type="Node3D" parent="."]
+position = Vector3(325, 0, 0)
+
+[node name="APC8x8" parent="Group6" instance=ExtResource("42")]
+position = Vector3(0, 0, 0)
+
+[node name="ArmouredPersonnelCarrier" parent="Group6" instance=ExtResource("43")]
+position = Vector3(9, 0, 0)
+
+[node name="MRAP4x4" parent="Group6" instance=ExtResource("44")]
+position = Vector3(18, 0, 0)
+
+[node name="BattleTank" parent="Group6" instance=ExtResource("45")]
+position = Vector3(27, 0, 0)
+
+[node name="ArmyCargoTruck" parent="Group6" instance=ExtResource("46")]
+position = Vector3(0, 0, 9)
+
+[node name="CargoTruck6x6" parent="Group6" instance=ExtResource("47")]
+position = Vector3(9, 0, 9)
+
+[node name="FieldLightTank" parent="Group6" instance=ExtResource("48")]
+position = Vector3(18, 0, 9)
+
+[node name="FieldMainBattleTank" parent="Group6" instance=ExtResource("49")]
+position = Vector3(27, 0, 9)
+
+[node name="TrackedAPC" parent="Group6" instance=ExtResource("50")]
+position = Vector3(0, 0, 18)
+
+[node name="WheeledAPC" parent="Group6" instance=ExtResource("51")]
+position = Vector3(9, 0, 18)
+
+[node name="ArmouredCar" parent="Group6" instance=ExtResource("52")]
+position = Vector3(18, 0, 18)
+
+[node name="CommandVehicle" parent="Group6" instance=ExtResource("53")]
+position = Vector3(27, 0, 18)
+
+[node name="RecoveryVehicle" parent="Group6" instance=ExtResource("54")]
+position = Vector3(0, 0, 27)
+
+[node name="SupplyTruck" parent="Group6" instance=ExtResource("55")]
+position = Vector3(9, 0, 27)
+
+[node name="FuelTanker" parent="Group6" instance=ExtResource("56")]
+position = Vector3(18, 0, 27)
+
+[node name="Group7" type="Node3D" parent="."]
+position = Vector3(390, 0, 0)
+
+[node name="Soldier" parent="Group7" instance=ExtResource("57")]
+position = Vector3(0, 0, 0)
+
+[node name="SpecialForcesSoldier" parent="Group7" instance=ExtResource("58")]
+position = Vector3(9, 0, 0)
+
+[node name="ConstructionWorker" parent="Group7" instance=ExtResource("59")]
+position = Vector3(18, 0, 0)
+
+[node name="MechanicLOD0" parent="Group7" instance=ExtResource("60")]
+position = Vector3(27, 0, 0)
+
+[node name="MechanicLOD1" parent="Group7" instance=ExtResource("61")]
+position = Vector3(0, 0, 9)
+
+[node name="MechanicLOD2" parent="Group7" instance=ExtResource("62")]
+position = Vector3(9, 0, 9)
