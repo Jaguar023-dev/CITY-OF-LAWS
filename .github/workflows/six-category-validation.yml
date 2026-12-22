@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: six-category-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-six-category-world:
     name: Import and launch six-category Android world
