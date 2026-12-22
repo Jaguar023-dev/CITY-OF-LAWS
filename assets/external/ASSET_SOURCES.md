@@ -76,3 +76,47 @@ This project is proprietary. Third-party asset files remain under their own lice
 - **Regional Turboprop** by Tevy: pinned v1 GLB LOD1 for mobile-conscious detail, 21,778 triangles, 577 KB, three LODs, CC0 1.0. Source: https://tevy.dev/models/regional-turboprop. Download: https://tevy.dev/models/regional-turboprop/v1/lod1.glb. CI path: `assets/external/vehicles/regional-turboprop-lod1.glb`.
 
 All above are bundled locally by CI for offline use. They are source assets only until imported and deliberately instantiated in a scene. Airport runway length, markings, terminal interior, apron layout, lighting, navigation, access control and aircraft movement still need game-side implementation and testing. Do not scale or place the modular highway pieces until their dimensions and joins are checked in Godot.
+
+
+## Extended asset library — airport, interiors, aircraft, nature and regional infrastructure
+
+The extended downloader at `tools/assets/download_extended_assets.py` reads each published pack's public manifest, verifies that the pack and individual model declare CC0 1.0, downloads each published GLB from its CDN URL, and records an inventory at `assets/external/packs/ASSET_INVENTORY.json`. It also stores the packs' assembled starter scenes. These files are bundled locally; no game-time network access is used.
+
+### Airport terminal and ground operations
+
+- **Airport Terminal and Ground Operations** by 3DAssets.dev: 62 CC0 GLB models (about 4.7 MB total source library), including check-in, security, baggage handling, apron paving, jet bridge, apron bus, baggage tugs, carts, ground support equipment, crew buildings and terminal fittings. Pack page: https://3dassets.dev/packs/airport-terminal-and-ground-operations. Manifest: https://3dassets.dev/api/v1/packs/airport-terminal-and-ground-operations. Starter scene and individual model CDN URLs are downloaded by the extended downloader.
+- **Airport Terminal** by Innerscene: CC0 GLB, 128 × 114.7 m plan and 25.1 m high, with departures hall, glazed concourse, check-in islands and three passenger boarding bridges. Source: https://www.innerscene.com/tools/library/3d-parts/airport-terminal-dac2ab00. Download endpoint: https://www.innerscene.com/api/library/airport-terminal-dac2ab00/download. CI path: `assets/external/buildings/airport-terminal-innerscene.glb`.
+- **Runway Segment** by Grab3D: CC0 GLB, 70 × 60 m tileable segment, 1,492 triangles, 2K PBR textures, runway asphalt, markings, shoulders, grass strips and edge lights. Source: https://grab3d.com/models/city/runway/. Direct download: https://grab3d.com/dl/runway/runway.glb. CI path: `assets/external/roads/airport-runway-segment.glb`.
+- **Taxiway Slab** and **Apron Paving Tile** by 3DAssets.dev are included in the airport pack; the earlier 8 m taxiway slab remains separately at `assets/external/roads/airport-taxiway-slab.glb`. The runway, taxiway and apron pieces have different markings and should not be substituted for one another.
+
+### Aircraft and airfield
+
+- **Aircraft Fleet and Airfield** by 3DAssets.dev: 86 CC0 models (about 79.9 MB total), including light aircraft, commuter and regional turboprops, narrow-body airliners, business jets, helicopters, aircraft ground equipment, hangars, runway, taxiways, aprons, lighting and airfield infrastructure. Pack page: https://3dassets.dev/packs/aircraft-fleet-and-airfield. Manifest: https://3dassets.dev/api/v1/packs/aircraft-fleet-and-airfield.
+- To limit repository and Android import bloat, CI downloads the assembled airfield starter scene and only individual models whose names match the aircraft/airfield/ground-support selection in the downloader; it does not pull all 86 models. All are CC0 1.0.
+- Existing Tevy regional turboprop LOD1 remains available at `assets/external/vehicles/regional-turboprop-lod1.glb`. The aircraft fleet adds optional aircraft variants and airport ground-service equipment. Flight physics, passenger operations, collision and taxi/parking logic are game systems still to implement.
+
+### Interiors and enterable buildings
+
+- **Bedroom and Living Room Furniture** by 3DAssets.dev: 55 CC0 GLB models including modular floors/walls, beds, sofas, tables, wardrobes, lamps, curtains and accessories. Pack page: https://3dassets.dev/packs/bedroom-and-living-room-furniture. Manifest: https://3dassets.dev/api/v1/packs/bedroom-and-living-room-furniture.
+- **Fitted Kitchen and Bathroom Builder** by 3DAssets.dev: 132 CC0 GLB models for kitchen carcasses, worktops, appliances housings, bathroom fixtures and fittings. Pack page: https://3dassets.dev/packs/fitted-kitchen-and-bathroom-builder. Manifest: https://3dassets.dev/api/v1/packs/fitted-kitchen-and-bathroom-builder.
+- **Restaurant Kitchen and Dining Room** by 3DAssets.dev: 143 CC0 GLB models for restaurant seating, dining tables, counters and commercial kitchen equipment. Pack page: https://3dassets.dev/packs/restaurant-kitchen-and-dining. Manifest: https://3dassets.dev/api/v1/packs/restaurant-kitchen-and-dining.
+- The extended downloader stores the individual modular models and starter scenes in `assets/external/packs/`. These are construction kits, not automatically completed or interactive building interiors. Door, drawer, appliance and furniture interactions, room collision, navigation and mission triggers require game-side implementation.
+
+### Nature, rural settlements and two-wheelers
+
+- **Stylized Trees and Rocks Kit** by 3DAssets.dev: 49 CC0 models (about 1.6 MB total) including trees, palms, shrubs, grass, ferns, flowers and rocks. Pack page: https://3dassets.dev/packs/stylized-trees-and-rocks-kit. Manifest: https://3dassets.dev/api/v1/packs/stylized-trees-and-rocks-kit.
+- **African Village House** by Mint: CC0 GLB, 18,806 triangles, 2.2 MB. Source: https://mint.gg/free-3d-models/african-village-house. Direct GLB: https://cdn.mint.gg/owned-artifacts/1a92f6aa456a0622a292d19de7430476b91441eefe1d049a52bbfb16933ce147. CI path: `assets/external/buildings/african-village-house.glb`. It is a single rural building asset, not a full village set.
+- **Motor Scooter** by Tevy: CC0, three LODs; CI takes LOD1 (12,072 triangles) for mobile. Source: https://tevy.dev/models/motor-scooter. Download: https://tevy.dev/models/motor-scooter/v1/lod1.glb. CI path: `assets/external/vehicles/motor-scooter-lod1.glb`.
+- **Road Motorcycle** by Innerscene: CC0 GLB, 0.8 × 2.1 × 1.4 m; static display model, no riding animation or physics. Source: https://www.innerscene.com/tools/library/3d-parts/road-motorcycle-f2519759. Download endpoint: https://www.innerscene.com/api/library/road-motorcycle-f2519759/download. CI path: `assets/external/vehicles/road-motorcycle.glb`.
+- The scooter and motorcycle are base models for boda-boda variants; rider, helmet, passenger, cargo box, local decals, wheel physics and traffic behaviour must be added in-game.
+
+### Bridges and tunnels
+
+- **Tunnel Portal** by Tevy: CC0, pinned LOD0 GLB. Source: https://tevy.dev/models/tunnel-portal. Download: https://tevy.dev/models/tunnel-portal/v1/lod0.glb. CI path: `assets/external/roads/tunnel-portal.glb`.
+- **Steel Truss Bridge** by Tevy: CC0, pinned LOD0 GLB. Source: https://tevy.dev/models/steel-truss-bridge. Download: https://tevy.dev/models/steel-truss-bridge/v1/lod0.glb. CI path: `assets/external/roads/steel-truss-bridge.glb`.
+
+### Kenyan transport and character limitations
+
+- The existing Vinish.Dev vehicle pack supplies a general bus and cars, and the new CC0 motorcycle/scooter assets provide two-wheel bases. A dedicated Kenyan matatu/nganya with authentic interior, custom paintwork, LED/signage and passenger layout has not yet been added as a verified downloadable binary. The Sketchfab Kenyan Bus/Nganya reference is CC BY but has no textures/interior and must be manually downloaded/verified before inclusion: https://sketchfab.com/3d-models/kenyan-bus-nganya-ba7429ec5c534804bcf02f88f631dd8b.
+- Existing Vinish.Dev rigged people remain the animation base (Idle/Walk/Run). The new CC0 character catalog models are not automatically suitable for the existing rig or NPC animation pipeline. Kenyan everyday clothing (shirts, trousers, dresses, school uniforms, workwear, market aprons, boda rider gear and contemporary kitenge) still needs compatible rigged variants, retargeting and validation. Do not use ceremonial or West African traditional dress as generic everyday Kenyan clothing.
+- The asset pipeline downloads models; it does not certify that every model is photorealistic, collision-ready, correctly scaled for the player, optimised for mobile, placed in a game scene, or interactive. The Godot import/build workflow is the next validation gate. Large airport and residential areas should be split into streamed regional scenes/chunks to preserve Android performance.
