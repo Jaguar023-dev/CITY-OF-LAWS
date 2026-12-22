@@ -213,7 +213,7 @@ jobs:
       - name: Download military engineering, national flag installations and expanded rural/city assets
         run: |
           set -euxo pipefail
-          mkdir -p assets/external/security/engineering assets/external/security/facilities assets/external/national assets/external/people assets/external/buildings assets/external/roads assets/external/packs
+          mkdir -p assets/external/security/engineering assets/external/security/facilities assets/external/security/recovery assets/external/national assets/external/people assets/external/buildings assets/external/roads assets/external/packs assets/external/rural/animals
           # CC0 engineering fleet, mobile LOD1 for the tracked machines.
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/bulldozer/v1/lod1.glb --output assets/external/security/engineering/bulldozer-lod1.glb
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/excavator/v1/lod1.glb --output assets/external/security/engineering/excavator-lod1.glb
@@ -222,6 +222,12 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/crawler-bulldozer-with-blade-and-ripper-18bb044a/download --output assets/external/security/engineering/crawler-bulldozer.glb
           curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/crawler-excavator-20-t-aab6919f/download --output assets/external/security/engineering/crawler-excavator-20t.glb
           curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/mini-excavator-1-7-t-69b4079c/download --output assets/external/security/engineering/mini-excavator.glb
+          # CC0 recovery vehicle with a dedicated rotator boom and wheel-lift.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/tow-truck/v1/lod1.glb --output assets/external/security/recovery/tow-truck-lod1.glb
+          # CC0 livestock models for the village barnyard: goats, cattle and poultry.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/1cd9be8dabb2e34210019893d0eed558ece8a2dc4ac88009dac70d080b67d280 --output assets/external/rural/animals/nubian-goat.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/7bb6ac39d3e3faa586c098049f726c9bb68d7b20c6752b9408778dbd246dd9c9 --output assets/external/rural/animals/belted-galloway-cow.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/4b70685d7395397a9a9a4c813f28b95c7a01769929e6bf21a43057bb02ed8004 --output assets/external/rural/animals/farm-chicken.glb
           # CC0 flagpole assemblies. Generic flags are source meshes only; the KENIYAA artwork is applied separately.
           curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/flag-pole-with-generic-flag-030eb8a0/download --output assets/external/national/flag-pole-generic-innerscene.glb
           # Rigged CC0 civilian bases with three mobile LODs and idle/walk/wave/look-around clips.
@@ -235,7 +241,7 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/pit-crew/v1/lod1.glb --output assets/external/people/pit-crew-mechanic-lod1.glb
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/pit-crew/v1/lod2.glb --output assets/external/people/pit-crew-mechanic-lod2.glb
           # CC0 rural, civic, school, office and command-bunker packs are downloaded in the preceding extended-library step.
-          for asset in assets/external/security/engineering/*.glb assets/external/national/*.glb; do
+          for asset in assets/external/security/engineering/*.glb assets/external/security/recovery/*.glb assets/external/rural/animals/*.glb assets/external/national/*.glb; do
             test -s "$asset"
             head -c 4 "$asset" | grep -q 'glTF'
           done
