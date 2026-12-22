@@ -182,7 +182,7 @@ func _apply_clothing_variation(node: Node, tint: Color) -> void:
             if mesh_name.contains(token):
                 clothing_mesh = true
                 break
-        if clothing_mesh and mesh_instance.mesh != null:
+        if clothing_mesh and mesh_instance.mesh != null and mesh_instance.mesh.get_rid().is_valid():
             for surface_index in range(mesh_instance.mesh.get_surface_count()):
                 var source_material := mesh_instance.get_active_material(surface_index)
                 if source_material is StandardMaterial3D:

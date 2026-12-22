@@ -15,9 +15,14 @@ static func get_local_bounds(root: Node3D) -> AABB:
         if child is MeshInstance3D:
             mesh_nodes.append(child as MeshInstance3D)
     for mesh_instance in mesh_nodes:
-        if mesh_instance.mesh == null:
+        var mesh_resource: Mesh = mesh_instance.mesh
+        if mesh_resource == null or not mesh_resource.get_rid().is_valid():
+            _discard_invalid_mesh_instance(mesh_instance)
             continue
-        var mesh_bounds := mesh_instance.get_aabb()
+        if mesh_resource.get_surface_count() <= 0:
+            _discard_invalid_mesh_instance(mesh_instance)
+            continue
+        var mesh_bounds := mesh_resource.get_aabb()
         var transform_to_root := Transform3D()
         if mesh_instance != root:
             transform_to_root = mesh_instance.transform
@@ -34,3 +39,11 @@ static func get_local_bounds(root: Node3D) -> AABB:
             else:
                 bounds = bounds.expand(point)
     return bounds if found else AABB()
+
+static func _discard_invalid_mesh_instance(mesh_instance: MeshInstance3D) -> void:
+    # Hide immediately so an invalid imported node cannot reach the renderer.
+    mesh_instance.visible = false
+    if mesh_instance.is_inside_tree():
+        mesh_instance.queue_free()
+    else:
+        mesh_instance.free()
