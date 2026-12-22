@@ -95,3 +95,28 @@ This index is a repository inventory, not a completion certificate. The followin
 ## Working rule
 
 Only call an asset **sourced** when its source and licence are recorded; **downloaded** when the file exists in the repository; **imported** after Godot successfully imports it; and **validated** after its geometry, materials, rig/animation (where applicable), and Android suitability have been checked.
+
+
+## Additional whole-pack sources identified for the next acquisition batch
+
+These are complete packs, not one-off models. They have been located in the public 3D Assets catalogue and are **not yet downloaded into this repository**. They should be checked against the existing inventory before any acquisition.
+
+| Whole pack | Catalogue scope | Published pack size | Important limitations | Source |
+|---|---|---:|---|---|
+| Arctic Station FPS Kit | Modular military-style station, snow vehicles, 12 posed operators, field props | 81 listed assets; 47.4 MB pack total | Operators are separate static poses with no rig or animation; polar theme requires adaptation to KENIYAA | https://3dassets.dev/packs/arctic-station-fps-kit |
+| Farm and Working Animals HD | Horses, cattle, sheep, pigs, poultry, working dog, farm yard | 58 assets; 26.4 MB | Animals are static posed meshes with no rig or animation | https://3dassets.dev/packs/farm-and-working-animals-hd |
+| Prison Complex Builder | Modular cell blocks, perimeter, intake, care and workshop facilities | 127 assets; 29.2 MB | No skinning; no collision or navigation data | https://3dassets.dev/packs/prison-complex-builder |
+| Hospital Wards and Clinic Operations | Ward, diagnostics, theatre, pharmacy, reception, staff and ambulance bay | 80 assets; 3.6 MB | Pack page/API retrieval should be rechecked before acquisition; no claim of download | https://3dassets.dev/packs/hospital-wards-and-clinic-operations |
+
+The catalogue describes these packs as CC0 1.0 Universal. Source pages should be rechecked at acquisition time and their manifests, individual model licences and exact files recorded. Do not treat the above as repository contents.
+
+## Acquisition priorities across the whole project
+
+1. Complete rural life pack coverage: farm animals, crops, fencing, homesteads and village props.
+2. Civilian services and institutions: hospital/clinic, school, police/prison, shops, transport terminals and workplaces.
+3. Military coverage: field camp, command facilities, barracks, vehicles and personnel. Static posed figures are supplementary only; they do not replace rigged soldiers.
+4. City and infrastructure coverage: modular buildings, roads, intersections, street furniture, utilities, construction and public transport.
+5. Nature and environment coverage: trees, shrubs, terrain, rocks, water edges and region-appropriate vegetation.
+6. People and vehicles: rigged/animated civilian populations, suitable vehicle fleets and service variants.
+
+Acquisition should be performed pack-by-pack in batches, with source manifest and licence checks, duplicate detection, Android size/triangle review and Godot import verification. The 3D Assets catalogue explicitly warns against mirroring its entire catalogue; only project-relevant packs should be selected.
