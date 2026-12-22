@@ -360,7 +360,7 @@ jobs:
           set -euxo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/jaguar.glb assets/external/people assets/external/buildings assets/external/vehicles assets/external/roads assets/external/interiors assets/external/packs assets/audio
+          git add assets/characters/jaguar.glb assets/external/people assets/external/buildings assets/external/vehicles assets/external/roads assets/external/interiors assets/external/packs assets/audio assets/external/security
           if git diff --cached --quiet; then
             echo "Jaguar model is already current."
           else
