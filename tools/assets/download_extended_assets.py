@@ -20,10 +20,12 @@ PACKS = [
     ("restaurant-kitchen-and-dining", "all"),
     ("stylized-trees-and-rocks-kit", "all"),
     ("aircraft-fleet-and-airfield", "aircraft"),
+    ("battle-royale-town-and-airfield", "all"),
+    ("fps-weapon-set-and-firing-range", "all"),
 ]
 AIRCRAFT_RE = re.compile(
-    r"airliner|aircraft|regional|commuter|business.jet|narrow.body|freighter|"
-    r"helicopter|pushback|tug|fuel|baggage|stairs|runway|taxiway|apron|"
+    r"airliner|aircraft|airplane|aeroplane|plane|jet|regional|commuter|business.jet|narrow.body|freighter|"
+    r"helicopter|rotorcraft|glider|sailplane|pushback|tug|fuel|baggage|stairs|runway|taxiway|apron|"
     r"windsock|threshold|hangar|control.tower|airfield|ground.power",
     re.I,
 )
