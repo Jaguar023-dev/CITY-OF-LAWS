@@ -23,6 +23,9 @@ PACKS = [
     ("battle-royale-town-and-airfield", "all"),
     ("fps-weapon-set-and-firing-range", "all"),
     ("armoured-column-and-field-camp", "all"),
+    ("rural-scavenging-settlements", "all"),
+    ("voxel-city-districts", "all"),
+    ("japanese-school-and-city-street", "all"),
 ]
 AIRCRAFT_RE = re.compile(
     r"airliner|aircraft|airplane|aeroplane|plane|jet|regional|commuter|business.jet|narrow.body|freighter|"
