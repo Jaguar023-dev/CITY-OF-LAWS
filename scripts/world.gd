@@ -17,6 +17,9 @@ var external_apartment_tower_scene: PackedScene
 var external_small_apartment_scene: PackedScene
 var external_grocery_scene: PackedScene
 var external_supermarket_scene: PackedScene
+var external_police_station_scene: PackedScene
+var external_guard_tower_scene: PackedScene
+var external_fire_station_scene: PackedScene
 
 func _ready() -> void:
     rng.seed = 20261221
@@ -50,10 +53,20 @@ func _ready() -> void:
     var supermarket_resource = load("res://assets/external/buildings/supermarket-building.glb")
     if supermarket_resource is PackedScene:
         external_supermarket_scene = supermarket_resource
+    var police_station_resource = load("res://assets/external/security/facilities/police-station-lod1.glb")
+    if police_station_resource is PackedScene:
+        external_police_station_scene = police_station_resource
+    var guard_tower_resource = load("res://assets/external/security/facilities/military-guard-tower-lod1.glb")
+    if guard_tower_resource is PackedScene:
+        external_guard_tower_scene = guard_tower_resource
+    var fire_station_resource = load("res://assets/external/security/facilities/fire-station-lod1.glb")
+    if fire_station_resource is PackedScene:
+        external_fire_station_scene = fire_station_resource
     _build_ground()
     _build_roads()
     _build_city_blocks()
     _build_landmarks()
+    _build_security_landmarks()
     _build_street_furniture()
     _spawn_terminal_attendant()
     _spawn_ambient_population()
@@ -509,6 +522,32 @@ func _build_landmarks() -> void:
     _labelled_building("MWANGAZA PRIMARY SCHOOL", Vector3(9.0, 0.0, -27.0), Vector3(15.0, 8.0, 12.0), Color(0.62, 0.49, 0.30))
     _labelled_building("CITY MOTOR WORKS", Vector3(45.0, 0.0, 9.0), Vector3(12.0, 6.0, 10.0), Color(0.34, 0.38, 0.40))
     _create_welcome_interaction()
+
+func _build_security_landmarks() -> void:
+    # Replace the placeholder police landmark with the real CC0 station model.
+    if external_police_station_scene != null:
+        _place_external_building(
+            external_police_station_scene,
+            "Mwangaza Central Police Station",
+            Vector3(27.0, 0.0, 27.0),
+            8.5
+        )
+    # Public emergency response facility at the southern edge of the core.
+    if external_fire_station_scene != null:
+        _place_external_building(
+            external_fire_station_scene,
+            "Mwangaza Fire and Rescue Station",
+            Vector3(-63.0, 0.0, 63.0),
+            8.0
+        )
+    # Military perimeter observation post sits outside the dense city blocks.
+    if external_guard_tower_scene != null:
+        var tower := external_guard_tower_scene.instantiate() as Node3D
+        if tower != null:
+            tower.name = "KENIYAA_Defence_Perimeter_Guard_Tower"
+            tower.position = Vector3(66.0, 0.0, -66.0)
+            tower.scale = Vector3.ONE * 0.85
+            add_child(tower)
 
 func _create_welcome_interaction() -> void:
     var kiosk := StaticBody3D.new()
