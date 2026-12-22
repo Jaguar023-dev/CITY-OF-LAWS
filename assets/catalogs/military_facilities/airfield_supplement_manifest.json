@@ -1,0 +1,123 @@
+{
+  "title": "Military Airfield Supplemental Asset Collection",
+  "purpose": "Editor-only supplemental inspection library. Candidate roles are not assertions of military specification.",
+  "assets": [
+    {
+      "name": "TiltrotorTransport",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tiltrotor-f1b40717.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tiltrotor-f1b40717.glb.import",
+      "candidateRole": "rotary_wing_transport_candidate"
+    },
+    {
+      "name": "LightPistonUtilityHelicopter",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-light-piston-helicopter-829e9bcf.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-light-piston-helicopter-829e9bcf.glb.import",
+      "candidateRole": "light_utility_helicopter_candidate"
+    },
+    {
+      "name": "TurbineAmphibian",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-turbine-amphibian-c46d74f1.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-turbine-amphibian-c46d74f1.glb.import",
+      "candidateRole": "amphibious_utility_aircraft_candidate"
+    },
+    {
+      "name": "TwinTurbopropCommuter",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-turboprop-commuter-dc63ecb3.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-turboprop-commuter-dc63ecb3.glb.import",
+      "candidateRole": "transport_aircraft_candidate"
+    },
+    {
+      "name": "TwinPistonAircraft",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-piston-be652abb.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-piston-be652abb.glb.import",
+      "candidateRole": "light_patrol_aircraft_candidate"
+    },
+    {
+      "name": "TwinPistonInFlight",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-piston-in-flight-4e82186b.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-piston-in-flight-4e82186b.glb.import",
+      "candidateRole": "flight_pose_variant"
+    },
+    {
+      "name": "SkydivingJumpPlane",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-skydiving-jump-plane-e6f728ea.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-skydiving-jump-plane-e6f728ea.glb.import",
+      "candidateRole": "utility_transport_candidate"
+    },
+    {
+      "name": "BushPlane",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-bush-plane-1e3588db.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-bush-plane-1e3588db.glb.import",
+      "candidateRole": "short_takeoff_utility_candidate"
+    },
+    {
+      "name": "HighWingMaintenance",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-high-wing-single-maintenan-0d7305e6.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-high-wing-single-maintenan-0d7305e6.glb.import",
+      "candidateRole": "maintenance_utility_candidate"
+    },
+    {
+      "name": "AmphibianAircraft",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-amphibian-6dda6092.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-amphibian-6dda6092.glb.import",
+      "candidateRole": "amphibious_patrol_candidate"
+    },
+    {
+      "name": "NarrowbodyTwinjet",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb.import",
+      "candidateRole": "large_transport_candidate"
+    },
+    {
+      "name": "RegionalJet",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-regional-jet-cbdafd5d.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-regional-jet-cbdafd5d.glb.import",
+      "candidateRole": "regional_transport_candidate"
+    },
+    {
+      "name": "TieDownRow",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tie-down-row-dbc05cd3.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tie-down-row-dbc05cd3.glb.import",
+      "candidateRole": "aircraft_parking_support"
+    },
+    {
+      "name": "RunwayThreshold",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-runway-threshold-8a8c0940.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-runway-threshold-8a8c0940.glb.import",
+      "candidateRole": "airfield_infrastructure"
+    },
+    {
+      "name": "TaxiwayTurn",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-taxiway-turn-1c2f82a3.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-taxiway-turn-1c2f82a3.glb.import",
+      "candidateRole": "airfield_infrastructure"
+    },
+    {
+      "name": "RotatingBeacon",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-rotating-beacon-mast-0e949eff.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-rotating-beacon-mast-0e949eff.glb.import",
+      "candidateRole": "airfield_navigation_support"
+    },
+    {
+      "name": "PAPILighting",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-papi-unit-c9e07d67.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-papi-unit-c9e07d67.glb.import",
+      "candidateRole": "airfield_lighting"
+    },
+    {
+      "name": "HoldShortSign",
+      "source": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hold-short-sign-e9ffc43b.glb",
+      "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hold-short-sign-e9ffc43b.glb.import",
+      "candidateRole": "airfield_signage"
+    }
+  ],
+  "verification": {
+    "glbCount": 18,
+    "allSourcesAndImportSidecarsPresent": true
+  },
+  "limitations": [
+    "Several aircraft are civilian utility airframes that may be considered as fictional KENIYAA transport, liaison, training or patrol candidates only after visual review and rebranding.",
+    "This collection does not contain a verified modern combat fighter model.",
+    "These are asset catalog entries only; no gameplay or scene integration is performed."
+  ]
+}
