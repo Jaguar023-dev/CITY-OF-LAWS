@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/external/people/soldier.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/external/security/military/special-forces-soldier.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/external/security/police/riot-police-officer.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/external/security/police/swat-police-officer.glb" id="4"]
+
+[node name="ReadyMadeSecurityPersonnelLibrary" type="Node3D"]
+
+[node name="KENIYAAArmySoldierBase" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0, 0)
+
+[node name="KENIYAAArmySpecialForcesBase" parent="." instance=ExtResource("2")]
+position = Vector3(5, 0, 0)
+
+[node name="KENIYAAPoliceRiotOfficerBase" parent="." instance=ExtResource("3")]
+position = Vector3(10, 0, 0)
+
+[node name="KENIYAAPoliceTacticalOfficerBase" parent="." instance=ExtResource("4")]
+position = Vector3(15, 0, 0)
