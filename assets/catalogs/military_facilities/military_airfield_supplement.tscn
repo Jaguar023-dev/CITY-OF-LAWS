@@ -1,0 +1,76 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tiltrotor-f1b40717.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-light-piston-helicopter-829e9bcf.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-turbine-amphibian-c46d74f1.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-turboprop-commuter-dc63ecb3.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-piston-be652abb.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-piston-in-flight-4e82186b.glb" id="6"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-skydiving-jump-plane-e6f728ea.glb" id="7"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-bush-plane-1e3588db.glb" id="8"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-high-wing-single-maintenan-0d7305e6.glb" id="9"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-amphibian-6dda6092.glb" id="10"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb" id="11"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-regional-jet-cbdafd5d.glb" id="12"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tie-down-row-dbc05cd3.glb" id="13"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-runway-threshold-8a8c0940.glb" id="14"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-taxiway-turn-1c2f82a3.glb" id="15"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-rotating-beacon-mast-0e949eff.glb" id="16"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-papi-unit-c9e07d67.glb" id="17"]
+[ext_resource type="PackedScene" path="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hold-short-sign-e9ffc43b.glb" id="18"]
+
+[node name="MilitaryAirfieldSupplementalAssets" type="Node3D"]
+
+[node name="TiltrotorTransport" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0, 0)
+
+[node name="LightPistonUtilityHelicopter" parent="." instance=ExtResource("2")]
+position = Vector3(12, 0, 0)
+
+[node name="TurbineAmphibian" parent="." instance=ExtResource("3")]
+position = Vector3(24, 0, 0)
+
+[node name="TwinTurbopropCommuter" parent="." instance=ExtResource("4")]
+position = Vector3(36, 0, 0)
+
+[node name="TwinPistonAircraft" parent="." instance=ExtResource("5")]
+position = Vector3(0, 0, 12)
+
+[node name="TwinPistonInFlight" parent="." instance=ExtResource("6")]
+position = Vector3(12, 0, 12)
+
+[node name="SkydivingJumpPlane" parent="." instance=ExtResource("7")]
+position = Vector3(24, 0, 12)
+
+[node name="BushPlane" parent="." instance=ExtResource("8")]
+position = Vector3(36, 0, 12)
+
+[node name="HighWingMaintenance" parent="." instance=ExtResource("9")]
+position = Vector3(0, 0, 24)
+
+[node name="AmphibianAircraft" parent="." instance=ExtResource("10")]
+position = Vector3(12, 0, 24)
+
+[node name="NarrowbodyTwinjet" parent="." instance=ExtResource("11")]
+position = Vector3(24, 0, 24)
+
+[node name="RegionalJet" parent="." instance=ExtResource("12")]
+position = Vector3(36, 0, 24)
+
+[node name="TieDownRow" parent="." instance=ExtResource("13")]
+position = Vector3(0, 0, 36)
+
+[node name="RunwayThreshold" parent="." instance=ExtResource("14")]
+position = Vector3(12, 0, 36)
+
+[node name="TaxiwayTurn" parent="." instance=ExtResource("15")]
+position = Vector3(24, 0, 36)
+
+[node name="RotatingBeacon" parent="." instance=ExtResource("16")]
+position = Vector3(36, 0, 36)
+
+[node name="PAPILighting" parent="." instance=ExtResource("17")]
+position = Vector3(0, 0, 48)
+
+[node name="HoldShortSign" parent="." instance=ExtResource("18")]
+position = Vector3(12, 0, 48)
