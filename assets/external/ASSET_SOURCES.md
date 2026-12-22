@@ -166,3 +166,14 @@ All the above are downloaded by CI into local project folders and checked for th
 - **Military Barracks Building** by Mint: CC0 1.0 static GLB, 19,032 triangles, 1.8 MB, embedded textures. Source: https://mint.gg/free-3d-models/military-barracks-building. Stored as `assets/external/security/military/military-barracks-building.glb`.
 
 Both are placed as static exterior models in the outer defence district by `scripts/world.gd`. They are visual source meshes, not yet walkable/enterable structures; collision, interior rooms, barracks NPC schedules and military base interactions remain separate implementation work.
+
+
+## Executive motorcade and specialist response personnel
+
+- **Black Stretch Limousine** by Mint: CC0 1.0 static GLB, 19,684 triangles, black formal stretch-limo silhouette. Source: https://mint.gg/free-3d-models/black-stretch-limousine. Stored as `assets/external/security/government/black-stretch-limousine.glb`. This is a generic limousine, not a purpose-built armoured presidential limousine.
+- **SWAT Police Officer** by Mint: CC0 1.0 static GLB, 19,984 triangles, tactical helmet, visor, plated vest and utility gear. Source: https://mint.gg/free-3d-models/swat-police-officer. Stored as `assets/external/security/police/swat-police-officer.glb`.
+- **Riot Police Officer** by Mint: CC0 1.0 static GLB, 19,462 triangles, shield and baton visual equipment. Source: https://mint.gg/free-3d-models/riot-police-officer. Stored as `assets/external/security/police/riot-police-officer.glb`.
+- **Special Forces Soldier** by Mint: CC0 1.0 static GLB, 19,148 triangles, dark tactical gear and helmet-mounted night-vision prop. Source: https://mint.gg/free-3d-models/special-forces-soldier. Stored as `assets/external/security/military/special-forces-soldier.glb`.
+- **Riot Shield** by 3DAssets.dev: CC0 1.0, 964 triangles, static shield with vision port and rear grip. Source: https://3dassets.dev/assets/tactical-shooter-hill-town-riot-shield-dbe37eaa. Direct model: https://cdn.3dassets.dev/assets/27562/v1/model.glb. Stored as `assets/external/security/police/equipment/riot-shield.glb`.
+
+These are static visual models, not rigged/animated personnel. The existing rigged character library remains the source for walking NPCs; tactical models need rigging/animation or should be used as scene props until that work is done. The limousine needs a driveable vehicle controller, door/seat interactions, collision and convoy AI before it can function as a playable motorcade.
