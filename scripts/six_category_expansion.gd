@@ -1,0 +1,293 @@
+extends Node3D
+class_name SixCategoryExpansion
+
+# Additive world layer for the six requested asset families. All placed content
+# is local/offline and uses mobile-friendly collision primitives and LOD assets.
+
+const ENGINEERING_DIR := "res://assets/external/security/engineering/"
+const MILITARY_DIR := "res://assets/external/security/military/"
+const PEOPLE_DIR := "res://assets/external/people/"
+const RURAL_DIR := "res://assets/external/packs/rural-scavenging-settlements/"
+const VOXEL_DIR := "res://assets/external/packs/voxel-city-districts/"
+
+var flag_nodes: Array[Node3D] = []
+var elapsed := 0.0
+
+func _ready() -> void:
+    name = "SixCategoryWorldExpansion"
+    _build_military_compound()
+    _build_engineering_yard()
+    _build_rural_settlement()
+    _build_civic_infrastructure()
+    _install_national_flags()
+
+func _process(delta: float) -> void:
+    elapsed += delta
+    for index in range(flag_nodes.size()):
+        var flag := flag_nodes[index]
+        if is_instance_valid(flag):
+            flag.rotation.z = sin(elapsed * 1.35 + float(index) * 0.7) * 0.075
+
+func _material(color: Color, roughness := 0.84) -> StandardMaterial3D:
+    var m := StandardMaterial3D.new()
+    m.albedo_color = color
+    m.roughness = roughness
+    return m
+
+func _box(parent: Node3D, label: String, pos: Vector3, size: Vector3, color: Color, collision := false) -> Node3D:
+    var holder: Node3D = StaticBody3D.new() if collision else Node3D.new()
+    holder.name = label
+    holder.position = pos
+    parent.add_child(holder)
+    var mesh := MeshInstance3D.new()
+    var shape_mesh := BoxMesh.new()
+    shape_mesh.size = size
+    mesh.mesh = shape_mesh
+    mesh.material_override = _material(color)
+    holder.add_child(mesh)
+    if collision:
+        var cs := CollisionShape3D.new()
+        var shape := BoxShape3D.new()
+        shape.size = size
+        cs.shape = shape
+        holder.add_child(cs)
+    return holder
+
+func _label(parent: Node3D, value: String, pos: Vector3, size := 30) -> void:
+    var label := Label3D.new()
+    label.text = value
+    label.position = pos
+    label.font_size = size
+    label.pixel_size = 0.006
+    label.modulate = Color(0.97, 0.91, 0.75)
+    label.outline_size = 5
+    label.outline_modulate = Color(0.05, 0.06, 0.05)
+    parent.add_child(label)
+
+func _place_asset(path: String, parent: Node3D, node_name: String, pos: Vector3, scale_value: float, yaw := 0.0) -> Node3D:
+    if not ResourceLoader.exists(path):
+        push_warning("Optional six-category asset missing: " + path)
+        return null
+    var packed := load(path) as PackedScene
+    if packed == null:
+        push_warning("Asset did not import as a PackedScene: " + path)
+        return null
+    var instance := packed.instantiate() as Node3D
+    if instance == null:
+        push_warning("Asset root is not Node3D: " + path)
+        return null
+    instance.name = node_name
+    instance.position = pos
+    instance.rotation.y = yaw
+    instance.scale = Vector3.ONE * scale_value
+    parent.add_child(instance)
+    return instance
+
+func _build_military_compound() -> void:
+    var compound := Node3D.new()
+    compound.name = "RepublicanDefenceCommandCompound"
+    compound.position = Vector3(78.0, 0.0, 43.0)
+    add_child(compound)
+    _box(compound, "CommandCompoundApron", Vector3(0, -0.12, 0), Vector3(42, 0.22, 34), Color(0.28, 0.31, 0.27), true)
+    for side in [-1.0, 1.0]:
+        _box(compound, "PerimeterWall", Vector3(side * 20.0, 1.5, 0), Vector3(0.6, 3.0, 34), Color(0.38, 0.40, 0.34), true)
+        _box(compound, "PerimeterWall", Vector3(0, 1.5, side * 16.5), Vector3(40, 3.0, 0.6), Color(0.38, 0.40, 0.34), true)
+    _box(compound, "CommandHQ", Vector3(-8, 3.0, -7), Vector3(17, 6, 11), Color(0.64, 0.65, 0.58), true)
+    _box(compound, "BarracksBlock", Vector3(11, 2.3, 7), Vector3(13, 4.6, 10), Color(0.53, 0.58, 0.48), true)
+    _label(compound, "REPUBLIC OF KENIYAA • DEFENCE COMMAND", Vector3(-8, 6.5, -12.7), 26)
+    _label(compound, "SERVICE BARRACKS", Vector3(11, 5.0, 1.6), 24)
+    _build_enterable_room("Defence Command Headquarters", Vector3(320, 0, 0), Vector3(78, 0, 43) + Vector3(-8, 0, -12.7), Vector3(17, 6, 11), "HQ")
+    _build_enterable_room("Military Barracks", Vector3(350, 0, 0), Vector3(78, 0, 43) + Vector3(11, 0, 1.8), Vector3(13, 4.6, 10), "BARRACKS")
+    _build_enterable_room("Military Briefing and Operations Wing", Vector3(380, 0, 0), Vector3(78, 0, 43) + Vector3(-8, 0, 10), Vector3(12, 4.0, 8), "BRIEFING")
+    # Dedicated support buildings inside the same compound.
+    _box(compound, "VehicleWorkshop", Vector3(-7, 2.1, 12), Vector3(12, 4.2, 7), Color(0.48, 0.52, 0.48), true)
+    _box(compound, "StoresAndArmouryExterior", Vector3(7, 2.0, -9), Vector3(9, 4, 7), Color(0.45, 0.49, 0.43), true)
+    _label(compound, "ENGINEERING WORKSHOP", Vector3(-7, 4.5, 8.2), 20)
+    _label(compound, "SECURE STORES", Vector3(7, 4.3, -12.8), 20)
+    _build_enterable_room("Military Stores and Equipment Room", Vector3(410, 0, 0), Vector3(78, 0, 43) + Vector3(7, 0, -13), Vector3(9, 4, 7), "STORES")
+
+func _build_enterable_room(title: String, interior_origin: Vector3, exterior_origin: Vector3, dimensions: Vector3, kind: String) -> void:
+    var room := Node3D.new()
+    room.name = title.replace(" ", "") + "Interior"
+    room.position = interior_origin
+    add_child(room)
+    var w := dimensions.x
+    var d := dimensions.z
+    var h := maxf(3.4, dimensions.y)
+    _box(room, "InteriorFloor", Vector3(0, -0.18, 0), Vector3(w, 0.36, d), Color(0.38, 0.39, 0.35), true)
+    _box(room, "BackWall", Vector3(0, h * 0.5, -d * 0.5), Vector3(w, h, 0.28), Color(0.68, 0.69, 0.63), true)
+    _box(room, "LeftWall", Vector3(-w * 0.5, h * 0.5, 0), Vector3(0.28, h, d), Color(0.62, 0.64, 0.58), true)
+    _box(room, "RightWall", Vector3(w * 0.5, h * 0.5, 0), Vector3(0.28, h, d), Color(0.62, 0.64, 0.58), true)
+    _box(room, "FrontLeftWall", Vector3(-w * 0.34, h * 0.5, d * 0.5), Vector3(w * 0.32, h, 0.28), Color(0.62, 0.64, 0.58), true)
+    _box(room, "FrontRightWall", Vector3(w * 0.34, h * 0.5, d * 0.5), Vector3(w * 0.32, h, 0.28), Color(0.62, 0.64, 0.58), true)
+    _box(room, "Ceiling", Vector3(0, h, 0), Vector3(w, 0.2, d), Color(0.48, 0.50, 0.46), true)
+    _label(room, title.to_upper(), Vector3(0, h - 0.45, -d * 0.5 + 0.4), 24)
+    var desk_color := Color(0.24, 0.19, 0.13)
+    if kind == "HQ":
+        _box(room, "CommandConferenceTable", Vector3(0, 0.85, -0.2), Vector3(w * 0.48, 0.18, 2.4), desk_color)
+        for x in [-w * 0.22, w * 0.22]:
+            for z in [-1.7, 1.3]:
+                _box(room, "BriefingChair", Vector3(x, 0.55, z), Vector3(0.7, 1.1, 0.7), Color(0.18, 0.23, 0.20))
+        _box(room, "OperationsMapBoard", Vector3(0, 2.0, -d * 0.5 + 0.4), Vector3(w * 0.48, 1.3, 0.08), Color(0.16, 0.31, 0.25))
+        _box(room, "CommandConsole", Vector3(-w * 0.32, 0.8, -d * 0.2), Vector3(2.2, 1.5, 0.8), Color(0.12, 0.17, 0.18))
+    elif kind == "BARRACKS":
+        for x in [-w * 0.32, w * 0.32]:
+            for z in [-d * 0.28, d * 0.24]:
+                _box(room, "BunkBedFrame", Vector3(x, 0.5, z), Vector3(2.2, 0.35, 0.9), Color(0.20, 0.25, 0.21))
+                _box(room, "BunkMattress", Vector3(x, 0.74, z), Vector3(2.05, 0.16, 0.82), Color(0.42, 0.48, 0.39))
+                _box(room, "Locker", Vector3(x * 0.72, 1.1, z + 1.0), Vector3(0.7, 2.1, 0.7), Color(0.25, 0.31, 0.26))
+    elif kind == "BRIEFING":
+        _box(room, "BriefingTable", Vector3(0, 0.82, 0), Vector3(w * 0.58, 0.18, 2.0), desk_color)
+        _box(room, "BriefingDisplay", Vector3(0, 2.1, -d * 0.5 + 0.4), Vector3(w * 0.58, 1.3, 0.08), Color(0.12, 0.23, 0.26))
+        for i in range(6):
+            _box(room, "BriefingSeat", Vector3(-w * 0.34 + float(i) * 1.35, 0.5, 2.0), Vector3(0.65, 1.0, 0.65), Color(0.22, 0.27, 0.23))
+    else:
+        for i in range(4):
+            _box(room, "StorageRack", Vector3(-w * 0.32 + float(i) * 1.8, 1.1, -1.5), Vector3(1.3, 2.2, 0.45), Color(0.26, 0.32, 0.27))
+    var inside := interior_origin + Vector3(0, 1.0, d * 0.5 - 1.4)
+    var outside := exterior_origin + Vector3(0, 1.0, dimensions.z * 0.5 + 1.8)
+    _door(title, exterior_origin + Vector3(0, 1.0, dimensions.z * 0.5 + 0.1), outside, inside, false)
+    _door(title, interior_origin + Vector3(0, 1.0, d * 0.5 - 0.25), outside, inside, true)
+    var light := OmniLight3D.new()
+    light.position = Vector3(0, h - 0.35, 0)
+    light.light_energy = 0.9
+    light.omni_range = maxf(w, d) * 1.2
+    room.add_child(light)
+
+func _door(title: String, pos: Vector3, outside: Vector3, inside: Vector3, is_exit: bool) -> void:
+    var door := StaticBody3D.new()
+    door.name = title.replace(" ", "") + ("Exit" if is_exit else "Entrance")
+    door.position = pos
+    door.set_script(load("res://scripts/building_entrance.gd"))
+    door.set("building_name", title)
+    door.set("outside_position", outside)
+    door.set("inside_position", inside)
+    door.set("inside_door", is_exit)
+    var mesh := MeshInstance3D.new()
+    var box_mesh := BoxMesh.new()
+    box_mesh.size = Vector3(1.5, 2.2, 0.16)
+    mesh.mesh = box_mesh
+    mesh.material_override = _material(Color(0.18, 0.24, 0.21))
+    door.add_child(mesh)
+    var cs := CollisionShape3D.new()
+    var box_shape := BoxShape3D.new()
+    box_shape.size = box_mesh.size
+    cs.shape = box_shape
+    door.add_child(cs)
+    add_child(door)
+
+func _build_engineering_yard() -> void:
+    var yard := Node3D.new()
+    yard.name = "MilitaryEngineeringAndRecoveryYard"
+    yard.position = Vector3(78, 0, 66)
+    add_child(yard)
+    _box(yard, "EngineeringHardstand", Vector3(0, -0.1, 0), Vector3(38, 0.2, 23), Color(0.34, 0.35, 0.31), true)
+    var equipment := [
+        ["bulldozer-lod1.glb", Vector3(-12, 0, -5), 1.8],
+        ["crawler-bulldozer.glb", Vector3(-3, 0, -5), 1.5],
+        ["crawler-excavator-20t.glb", Vector3(7, 0, -5), 1.5],
+        ["excavator-lod1.glb", Vector3(15, 0, 5), 1.8],
+        ["mini-excavator.glb", Vector3(-3, 0, 6), 1.5],
+        ["wheel-loader.glb", Vector3(8, 0, 6), 1.5]
+    ]
+    for item in equipment:
+        _place_asset(ENGINEERING_DIR + str(item[0]), yard, str(item[0]).get_basename(), item[1], float(item[2]))
+    _place_asset(MILITARY_DIR + "army-cargo-truck.glb", yard, "EngineeringSupportTruck", Vector3(-15, 0, 6), 1.2)
+    _place_asset(MILITARY_DIR + "cargo-truck-6x6.glb", yard, "HeavyRecoverySupportTruck", Vector3(0, 0, 10), 1.0)
+    _label(yard, "DEFENCE ENGINEERING • PLANT & RECOVERY", Vector3(0, 3.2, -10), 22)
+    _box(yard, "ServiceBay", Vector3(-18, 2, -10), Vector3(7, 4, 6), Color(0.48, 0.51, 0.46), true)
+    _label(yard, "FLEET SERVICE BAY", Vector3(-18, 4.3, -13.2), 18)
+
+func _build_rural_settlement() -> void:
+    var village := Node3D.new()
+    village.name = "KijijiChaMwangazaRuralSettlement"
+    village.position = Vector3(118, 0, 8)
+    add_child(village)
+    _box(village, "VillageEarthRoad", Vector3(0, -0.08, 0), Vector3(75, 0.16, 10), Color(0.42, 0.34, 0.23), true)
+    var houses := [
+        Vector3(-25, 0, -15), Vector3(-10, 0, -18), Vector3(8, 0, -17),
+        Vector3(24, 0, -12), Vector3(-23, 0, 15), Vector3(-5, 0, 18),
+        Vector3(15, 0, 15), Vector3(30, 0, 13)
+    ]
+    for i in range(houses.size()):
+        var pos: Vector3 = houses[i]
+        var model := _place_asset("res://assets/external/buildings/african-village-house.glb", village, "VillageHome_%02d" % i, pos, 2.6, float(i % 3) * 0.18)
+        if model == null:
+            _box(village, "VillageHomeFallback", pos + Vector3(0, 1.6, 0), Vector3(7, 3.2, 6), Color(0.62, 0.48, 0.31), true)
+    _place_asset(RURAL_DIR + "rural-scavenging-settlements-hand-pump-well-head-3d244b64.glb", village, "CommunityWaterWell", Vector3(-2, 0, 2), 1.5)
+    _place_asset(RURAL_DIR + "rural-scavenging-settlements-barn-mansard-roof-34cb3c49.glb", village, "LivestockBarn", Vector3(34, 0, -20), 1.8)
+    _place_asset(RURAL_DIR + "rural-scavenging-settlements-rural-water-trough-a5f61574.glb", village, "LivestockWaterTrough", Vector3(32, 0, -12), 1.5)
+    _place_asset(RURAL_DIR + "rural-scavenging-settlements-market-notice-shelter-636d94cf.glb", village, "VillageMarketShelter", Vector3(4, 0, 3), 1.6)
+    _place_asset(RURAL_DIR + "rural-scavenging-settlements-village-notice-board-8d9e4391.glb", village, "VillageNoticeBoard", Vector3(-9, 0, 4), 1.4)
+    _place_asset(RURAL_DIR + "rural-scavenging-settlements-washhouse-shell-fc544348.glb", village, "VillageWashhouse", Vector3(24, 0, 23), 1.6)
+    _box(village, "CommunityFarmPlot", Vector3(-28, 0.02, 29), Vector3(20, 0.08, 14), Color(0.25, 0.31, 0.16), false)
+    for row in range(5):
+        for col in range(8):
+            _box(village, "CropRow", Vector3(-36 + float(col) * 2.2, 0.18, 24 + float(row) * 2.2), Vector3(0.12, 0.25, 1.3), Color(0.31, 0.44, 0.18))
+    _box(village, "VillageSchool", Vector3(-33, 2.2, -25), Vector3(12, 4.4, 8), Color(0.76, 0.67, 0.46), true)
+    _label(village, "KIJIJI PRIMARY SCHOOL", Vector3(-33, 4.8, -29.2), 20)
+    _box(village, "VillageClinic", Vector3(34, 2.0, 20), Vector3(11, 4, 8), Color(0.73, 0.75, 0.68), true)
+    _label(village, "COMMUNITY HEALTH CLINIC", Vector3(34, 4.4, 15.8), 18)
+    _box(village, "VillageMarketStalls", Vector3(3, 1.2, 11), Vector3(18, 2.4, 5), Color(0.49, 0.28, 0.16), true)
+    _label(village, "KIJIJI MARKET", Vector3(3, 2.7, 8.2), 20)
+    _box(village, "LivestockPen", Vector3(40, 0.7, -8), Vector3(13, 1.4, 10), Color(0.48, 0.38, 0.25), true)
+    for x in [-6.0, -3.0, 0.0, 3.0, 6.0]:
+        _box(village, "PenRail", Vector3(40 + x, 0.75, -13), Vector3(0.12, 1.3, 0.12), Color(0.26, 0.18, 0.11))
+        _box(village, "PenRail", Vector3(40 + x, 0.75, -3), Vector3(0.12, 1.3, 0.12), Color(0.26, 0.18, 0.11))
+    _label(village, "LIVESTOCK & SMALLHOLDER FARMS", Vector3(20, 3.0, -28), 18)
+    _build_enterable_room("Kijiji Primary School", Vector3(440, 0, 0), village.global_position + Vector3(-33, 0, -29), Vector3(12, 4.4, 8), "SCHOOL")
+    _build_enterable_room("Kijiji Community Clinic", Vector3(470, 0, 0), village.global_position + Vector3(34, 0, 16), Vector3(11, 4, 8), "CLINIC")
+    _build_enterable_room("Kijiji Market Cooperative", Vector3(500, 0, 0), village.global_position + Vector3(3, 0, 8.5), Vector3(18, 3.5, 8), "MARKET")
+
+func _build_civic_infrastructure() -> void:
+    var district := Node3D.new()
+    district.name = "ExpandedCivicInfrastructureDistrict"
+    district.position = Vector3(-82, 0, 82)
+    add_child(district)
+    _box(district, "BusTerminalApron", Vector3(0, -0.08, 0), Vector3(48, 0.16, 24), Color(0.25, 0.28, 0.27), true)
+    _place_asset("res://assets/external/vehicles/city-bus-01.glb", district, "CivicBusTerminalVehicle", Vector3(-12, 0, -5), 1.6, PI * 0.5)
+    _place_asset(VOXEL_DIR + "voxel-city-districts-arcade-market-80e7a9d7.glb", district, "CivicMarketArcade", Vector3(12, 0, -8), 1.7)
+    _place_asset(VOXEL_DIR + "voxel-city-districts-market-stall-2214718c.glb", district, "CivicMarketStallA", Vector3(8, 0, 8), 1.5)
+    _place_asset(VOXEL_DIR + "voxel-city-districts-market-stall-2214718c.glb", district, "CivicMarketStallB", Vector3(15, 0, 8), 1.5)
+    _place_asset(VOXEL_DIR + "voxel-city-districts-clinic-cross-ea2616a4.glb", district, "CivicClinicLandmark", Vector3(-20, 0, -8), 1.8)
+    _place_asset(VOXEL_DIR + "voxel-city-districts-primary-school-04d29a6e.glb", district, "CivicPrimarySchool", Vector3(-20, 0, 8), 1.8)
+    _label(district, "MWANGAZA PUBLIC TRANSPORT & MARKET DISTRICT", Vector3(0, 3.4, -13), 20)
+    # Connect the existing urban grid to the rural settlement and civic extension.
+    _box(self, "NorthRuralConnectorRoad", Vector3(101, 0.03, 8), Vector3(65, 0.12, 8), Color(0.075, 0.085, 0.095), true)
+    _box(self, "WestCivicConnectorRoad", Vector3(-82, 0.03, 81), Vector3(8, 0.12, 48), Color(0.075, 0.085, 0.095), true)
+
+func _install_national_flags() -> void:
+    _make_flag(Vector3(78, 8.2, 30), "DefenceCommandNationalFlag")
+    _make_flag(Vector3(-82, 7.2, 82), "MwangazaCivicFlag")
+    _make_flag(Vector3(78, 4.0, 69), "EngineeringYardFlag")
+    _make_flag(Vector3(0, 7.0, -14), "CentralGovernmentFlag")
+    # Official support vehicle flag: a compact pole fixed to the engineering truck bay.
+    _make_flag(Vector3(63, 3.0, 72), "OfficialEngineeringVehicleFlag", 0.55)
+
+func _make_flag(pos: Vector3, flag_name: String, size_scale := 1.0) -> void:
+    var assembly := Node3D.new()
+    assembly.name = flag_name
+    assembly.position = pos
+    add_child(assembly)
+    _box(assembly, "Flagpole", Vector3(0, 2.0 * size_scale, 0), Vector3(0.09, 4.0 * size_scale, 0.09), Color(0.72, 0.74, 0.73))
+    var cloth := Node3D.new()
+    cloth.name = "AnimatedNationalFlag"
+    cloth.position = Vector3(1.25 * size_scale, 3.65 * size_scale, 0)
+    assembly.add_child(cloth)
+    var width := 2.5 * size_scale
+    var stripe_height := 0.52 * size_scale
+    _box(cloth, "BlackBand", Vector3(0, stripe_height * 1.0, 0), Vector3(width, stripe_height, 0.045), Color(0.025, 0.025, 0.025))
+    _box(cloth, "WhiteSeparatorTop", Vector3(0, stripe_height * 0.5, 0), Vector3(width, 0.09 * size_scale, 0.05), Color(0.94, 0.93, 0.88))
+    _box(cloth, "RedBand", Vector3(0, 0, 0), Vector3(width, stripe_height, 0.045), Color(0.72, 0.055, 0.055))
+    _box(cloth, "WhiteSeparatorBottom", Vector3(0, -stripe_height * 0.5, 0), Vector3(width, 0.09 * size_scale, 0.05), Color(0.94, 0.93, 0.88))
+    _box(cloth, "GreenBand", Vector3(0, -stripe_height, 0), Vector3(width, stripe_height, 0.045), Color(0.035, 0.34, 0.13))
+    var emblem := MeshInstance3D.new()
+    var disc := CylinderMesh.new()
+    disc.top_radius = 0.20 * size_scale
+    disc.bottom_radius = 0.20 * size_scale
+    disc.height = 0.06 * size_scale
+    emblem.mesh = disc
+    emblem.position = Vector3(0, 0, 0.055 * size_scale)
+    emblem.material_override = _material(Color(0.90, 0.86, 0.70))
+    cloth.add_child(emblem)
+    flag_nodes.append(cloth)
