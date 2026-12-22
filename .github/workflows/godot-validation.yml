@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: godot-validation-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate:
@@ -271,7 +271,7 @@ jobs:
             echo "No new asset files to commit."
           else
             git commit -m "Add requested military, civilian, rural, city and national asset collections"
-            git pull --rebase origin "$GITHUB_REF_NAME"
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
             git push
           fi
 
@@ -392,7 +392,7 @@ jobs:
           retention-days: 30
 
       - name: Upload Android APK
-        if: always()
+        if: always() && hashFiles('build/CITY-OF-LAWS-debug.apk') != ''
         uses: actions/upload-artifact@v4
         with:
           name: CITY-OF-LAWS-Android-debug
@@ -411,6 +411,6 @@ jobs:
             echo "Jaguar model is already current."
           else
             git commit -m "Add generated Jaguar 3D character model and offline asset libraries"
-            git pull --rebase origin "$GITHUB_REF_NAME"
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
             git push
           fi
