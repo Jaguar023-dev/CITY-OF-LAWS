@@ -56,3 +56,10 @@ This project is proprietary. Third-party asset files remain under their own lice
 - Source and pinned download: https://tevy.dev/models/four-lane-city-road-12-m
 - Direct GLB: https://tevy.dev/models/four-lane-city-road-12-m/v1/lod0.glb
 - CI downloads this asset into `assets/external/roads/four-lane-city-road-12m.glb`; Godot's headless editor import step processes the GLB. The asset is bundled locally and has no runtime network dependency.
+
+
+## Street furniture and market scene props (Mint)
+
+- **Bus Stop Shelter** by Mint: static GLB, approximately 18,890 triangles, 1.9 MB, embedded textures; CC0 1.0 Universal. Source: https://mint.gg/free-3d-models/bus-stop-shelter. Direct GLB: https://cdn.mint.gg/owned-artifacts/135ca8f584c8edbf710d5bb8fcd0940e06cf64cc5926019d4fe48b31e63e1e63. Intended for the Mwangaza Bus Terminal and selected roadside stops; scale and orientation must be checked in Godot.
+- **Street Food Kiosk** by Mint: static GLB, 19,108 triangles, approximately 2.2 MB, one material and three embedded textures; CC0 1.0 Universal. Source: https://mint.gg/free-3d-models/street-food-kiosk. Direct GLB: https://cdn.mint.gg/owned-artifacts/8feb146ce71f240ed78e40e955f34efd4588ef67b0590e3e942bc2c181f8d794. Intended as market/street dressing; branding and local visual details can be customised after import.
+- CI downloads both into `assets/external/roads/` so they can be bundled offline. Their presence in the repository does not by itself mean they are instantiated in a live scene.
