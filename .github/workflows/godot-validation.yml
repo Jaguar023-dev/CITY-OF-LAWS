@@ -224,6 +224,16 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/mini-excavator-1-7-t-69b4079c/download --output assets/external/security/engineering/mini-excavator.glb
           # CC0 flagpole assemblies. Generic flags are source meshes only; the KENIYAA artwork is applied separately.
           curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/flag-pole-with-generic-flag-030eb8a0/download --output assets/external/national/flag-pole-generic-innerscene.glb
+          # Rigged CC0 civilian bases with three mobile LODs and idle/walk/wave/look-around clips.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/casual-walker/v1/lod0.glb --output assets/external/people/casual-walker-lod0.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/casual-walker/v1/lod1.glb --output assets/external/people/casual-walker-lod1.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/casual-walker/v1/lod2.glb --output assets/external/people/casual-walker-lod2.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/road-worker/v1/lod0.glb --output assets/external/people/road-worker-lod0.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/road-worker/v1/lod1.glb --output assets/external/people/road-worker-lod1.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/road-worker/v1/lod2.glb --output assets/external/people/road-worker-lod2.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/pit-crew/v1/lod0.glb --output assets/external/people/pit-crew-mechanic-lod0.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/pit-crew/v1/lod1.glb --output assets/external/people/pit-crew-mechanic-lod1.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/pit-crew/v1/lod2.glb --output assets/external/people/pit-crew-mechanic-lod2.glb
           # CC0 rural, civic, school, office and command-bunker packs are downloaded in the preceding extended-library step.
           for asset in assets/external/security/engineering/*.glb assets/external/national/*.glb; do
             test -s "$asset"
@@ -250,6 +260,21 @@ jobs:
           test -s assets/audio/vehicle_engine.wav
           test -s assets/audio/npc_morning.wav
 
+      - name: Commit requested offline asset collections before validation
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/Repo'
+        run: |
+          set -euxo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/external/people assets/external/buildings assets/external/vehicles assets/external/roads assets/external/interiors assets/external/packs assets/external/security assets/external/national assets/audio
+          if git diff --cached --quiet; then
+            echo "No new asset files to commit."
+          else
+            git commit -m "Add requested military, civilian, rural, city and national asset collections"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push
+          fi
+
       - name: Install Godot 4.3
         shell: bash
         run: |
@@ -264,7 +289,7 @@ jobs:
       - name: Import resources and parse project
         run: |
           set -euxo pipefail
-          "$GODOT_BIN" --headless --editor --path . --quit 2>&1 | tee /tmp/godot-import.log
+          "$GODOT_BIN" --headless --editor --import --path . --quit 2>&1 | tee /tmp/godot-import.log
           if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/godot-import.log; then
             exit 1
           fi
