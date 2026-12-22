@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://4sm4xqv3k72d"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-wheel-chocks-f50926d1.glb-4656d5a50c8f3074af83e1d0a3e0bc7f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-wheel-chocks-f50926d1.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-wheel-chocks-f50926d1.glb-4656d5a50c8f3074af83e1d0a3e0bc7f.scn"]
 
 [params]
 

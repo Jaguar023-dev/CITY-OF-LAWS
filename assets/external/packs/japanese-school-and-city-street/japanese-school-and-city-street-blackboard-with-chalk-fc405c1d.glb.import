@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d2pvlhoqfrr0d"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-blackboard-with-chalk-fc405c1d.glb-f6bae57476907355c1fbcb71746aa3d7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-blackboard-with-chalk-fc405c1d.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-blackboard-with-chalk-fc405c1d.glb-f6bae57476907355c1fbcb71746aa3d7.scn"]
 
 [params]
 

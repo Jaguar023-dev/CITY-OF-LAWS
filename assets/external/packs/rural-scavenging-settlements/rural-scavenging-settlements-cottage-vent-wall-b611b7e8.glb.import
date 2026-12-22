@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://265qxltduvru"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cottage-vent-wall-b611b7e8.glb-1dc587c38f4eb2a0e1caacb9742abf66.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-vent-wall-b611b7e8.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cottage-vent-wall-b611b7e8.glb-1dc587c38f4eb2a0e1caacb9742abf66.scn"]
 
 [params]
 

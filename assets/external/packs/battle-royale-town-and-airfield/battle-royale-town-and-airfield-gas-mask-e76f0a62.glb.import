@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://7en1ucndig65"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-gas-mask-e76f0a62.glb-b2f211147587a7d58a6e84ce6e771722.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-gas-mask-e76f0a62.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-gas-mask-e76f0a62.glb-b2f211147587a7d58a6e84ce6e771722.scn"]
 
 [params]
 

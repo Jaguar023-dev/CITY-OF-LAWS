@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cs00o64earcjk"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-grass-patch-b18b3255.glb-c8d7b0fcd9323211b4025383ba1faf7f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-grass-patch-b18b3255.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-grass-patch-b18b3255.glb-c8d7b0fcd9323211b4025383ba1faf7f.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cg52fycm35b65"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-comms-cabinet-wall-f206fb32.glb-5fc9043293a58544dc79f89117191c4e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-comms-cabinet-wall-f206fb32.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-comms-cabinet-wall-f206fb32.glb-5fc9043293a58544dc79f89117191c4e.scn"]
 
 [params]
 

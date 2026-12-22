@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b47urffb5ur75"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-apron-bus-81db436a.glb-b91705240a4dcb8821188e9a671126e0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-apron-bus-81db436a.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-apron-bus-81db436a.glb-b91705240a4dcb8821188e9a671126e0.scn"]
 
 [params]
 

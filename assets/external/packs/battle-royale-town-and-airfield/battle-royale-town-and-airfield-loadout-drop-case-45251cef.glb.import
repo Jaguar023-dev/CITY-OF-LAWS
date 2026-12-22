@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bq6hhnbs1sf5q"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-loadout-drop-case-45251cef.glb-ad5df9451d7769aea8979c4280199c4e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-loadout-drop-case-45251cef.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-loadout-drop-case-45251cef.glb-ad5df9451d7769aea8979c4280199c4e.scn"]
 
 [params]
 

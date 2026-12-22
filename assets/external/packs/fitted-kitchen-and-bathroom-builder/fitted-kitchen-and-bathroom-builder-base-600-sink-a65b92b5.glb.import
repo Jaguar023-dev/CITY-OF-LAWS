@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://oy1htvmhfkfg"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-600-sink-a65b92b5.glb-ca0ec6d90e011c5b1efb58a0aab2e105.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-base-600-sink-a65b92b5.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-600-sink-a65b92b5.glb-ca0ec6d90e011c5b1efb58a0aab2e105.scn"]
 
 [params]
 

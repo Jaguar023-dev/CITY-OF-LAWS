@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://chfppo035jwcm"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-fern-single-db912ec2.glb-a827c5abcae4218c926e3beddcfbb963.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-fern-single-db912ec2.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-fern-single-db912ec2.glb-a827c5abcae4218c926e3beddcfbb963.scn"]
 
 [params]
 

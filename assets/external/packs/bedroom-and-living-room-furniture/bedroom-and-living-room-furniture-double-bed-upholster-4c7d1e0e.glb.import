@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cxjno0r2qfqek"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-double-bed-upholster-4c7d1e0e.glb-1b87ab3e92d4987345affb126228cf89.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-double-bed-upholster-4c7d1e0e.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-double-bed-upholster-4c7d1e0e.glb-1b87ab3e92d4987345affb126228cf89.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cbc15ufkj4pup"
-valid=false
+path="res://.godot/imported/voxel-city-districts-water-tank-b3c273a1.glb-b90d7f780b21736221f032ceb347c44b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-water-tank-b3c273a1.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-water-tank-b3c273a1.glb-b90d7f780b21736221f032ceb347c44b.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bo4wb213e3o61"
-valid=false
+path="res://.godot/imported/voxel-city-districts-sidewalk-stepped-access-fb3ee3d9.glb-be4c93e7b3fcda8e7b08234257ff3bcf.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-sidewalk-stepped-access-fb3ee3d9.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-sidewalk-stepped-access-fb3ee3d9.glb-be4c93e7b3fcda8e7b08234257ff3bcf.scn"]
 
 [params]
 

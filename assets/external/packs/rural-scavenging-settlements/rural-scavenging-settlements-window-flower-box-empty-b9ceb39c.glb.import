@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ci6y6hg0vs6mp"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-window-flower-box-empty-b9ceb39c.glb-8df78c667c5b82ee2985bd0cafc5ca92.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-window-flower-box-empty-b9ceb39c.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-window-flower-box-empty-b9ceb39c.glb-8df78c667c5b82ee2985bd0cafc5ca92.scn"]
 
 [params]
 

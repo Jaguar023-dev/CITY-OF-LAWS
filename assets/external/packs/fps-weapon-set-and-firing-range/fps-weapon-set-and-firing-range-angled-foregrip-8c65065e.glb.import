@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ddgvm2enjbrae"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-angled-foregrip-8c65065e.glb-f5027daa7e73c275cda037cd7ecb4e6b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-angled-foregrip-8c65065e.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-angled-foregrip-8c65065e.glb-f5027daa7e73c275cda037cd7ecb4e6b.scn"]
 
 [params]
 

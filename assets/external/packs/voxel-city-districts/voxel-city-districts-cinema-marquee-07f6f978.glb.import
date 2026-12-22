@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ctpusnr0031rf"
-valid=false
+path="res://.godot/imported/voxel-city-districts-cinema-marquee-07f6f978.glb-dd04cc4fe1373eecd028d53c8d0e542a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-cinema-marquee-07f6f978.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-cinema-marquee-07f6f978.glb-dd04cc4fe1373eecd028d53c8d0e542a.scn"]
 
 [params]
 

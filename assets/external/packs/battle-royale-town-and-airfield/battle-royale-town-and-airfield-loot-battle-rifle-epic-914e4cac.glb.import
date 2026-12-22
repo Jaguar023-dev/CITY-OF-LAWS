@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://csyj20oc33ttx"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-loot-battle-rifle-epic-914e4cac.glb-5c5db8a25d2ec77dc4b249cc0fad988c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-loot-battle-rifle-epic-914e4cac.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-loot-battle-rifle-epic-914e4cac.glb-5c5db8a25d2ec77dc4b249cc0fad988c.scn"]
 
 [params]
 

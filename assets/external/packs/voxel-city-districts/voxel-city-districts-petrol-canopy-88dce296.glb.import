@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cylx5kkbvdvbr"
-valid=false
+path="res://.godot/imported/voxel-city-districts-petrol-canopy-88dce296.glb-df412e0839ce28ce36a47ddd1845037d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-petrol-canopy-88dce296.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-petrol-canopy-88dce296.glb-df412e0839ce28ce36a47ddd1845037d.scn"]
 
 [params]
 

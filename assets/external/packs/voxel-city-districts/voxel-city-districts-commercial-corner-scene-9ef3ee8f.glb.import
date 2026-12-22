@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bcwua4ol5xiwq"
-valid=false
+path="res://.godot/imported/voxel-city-districts-commercial-corner-scene-9ef3ee8f.glb-7b915f6a2c1556657742786865d2c581.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-commercial-corner-scene-9ef3ee8f.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-commercial-corner-scene-9ef3ee8f.glb-7b915f6a2c1556657742786865d2c581.scn"]
 
 [params]
 

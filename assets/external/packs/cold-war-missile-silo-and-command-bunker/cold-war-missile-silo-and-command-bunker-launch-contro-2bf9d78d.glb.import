@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dc47v80qfh67y"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-launch-contro-2bf9d78d.glb-fc5c21db09a869820886e4cee6f011a3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-launch-contro-2bf9d78d.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-launch-contro-2bf9d78d.glb-fc5c21db09a869820886e4cee6f011a3.scn"]
 
 [params]
 

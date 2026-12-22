@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ctcfgxlipi315"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-fuel-tanker-3c9eb52e.glb-5de8687f08aef0da0bfc67ef76f8493f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-fuel-tanker-3c9eb52e.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-fuel-tanker-3c9eb52e.glb-5de8687f08aef0da0bfc67ef76f8493f.scn"]
 
 [params]
 

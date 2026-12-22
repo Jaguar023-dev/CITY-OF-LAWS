@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cpdes2q5gocgq"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-crew-building-938fb9c9.glb-33e47c820cb80ec526884f41f6a3ec96.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-crew-building-938fb9c9.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-crew-building-938fb9c9.glb-33e47c820cb80ec526884f41f6a3ec96.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cuysak1jntph0"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-radar-dish-fc40e440.glb-c2e6ccd68c3f0c1121c4591da5384d9d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-radar-dish-fc40e440.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-radar-dish-fc40e440.glb-c2e6ccd68c3f0c1121c4591da5384d9d.scn"]
 
 [params]
 

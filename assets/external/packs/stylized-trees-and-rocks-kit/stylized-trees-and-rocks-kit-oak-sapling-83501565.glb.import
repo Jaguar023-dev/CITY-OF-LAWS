@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://lhuckdcqv274"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-oak-sapling-83501565.glb-fa4369eb78e7ac231800ac56dff47145.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-oak-sapling-83501565.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-oak-sapling-83501565.glb-fa4369eb78e7ac231800ac56dff47145.scn"]
 
 [params]
 

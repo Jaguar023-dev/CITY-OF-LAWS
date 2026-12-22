@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dvn24rpyjn8si"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-taxiway-slab-555a6916.glb-3e60aed757e8a7729126e8ec9ac3c48c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-taxiway-slab-555a6916.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-taxiway-slab-555a6916.glb-3e60aed757e8a7729126e8ec9ac3c48c.scn"]
 
 [params]
 

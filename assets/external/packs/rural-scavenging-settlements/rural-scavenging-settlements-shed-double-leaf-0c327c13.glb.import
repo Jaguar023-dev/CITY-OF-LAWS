@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://7a5dgc8epihh"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-shed-double-leaf-0c327c13.glb-cafc28dafdf8ad4fee398fc3f7883870.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-shed-double-leaf-0c327c13.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-shed-double-leaf-0c327c13.glb-cafc28dafdf8ad4fee398fc3f7883870.scn"]
 
 [params]
 

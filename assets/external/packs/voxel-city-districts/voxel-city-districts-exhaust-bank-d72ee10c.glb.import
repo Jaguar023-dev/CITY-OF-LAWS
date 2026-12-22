@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bn4i1fhgcl65e"
-valid=false
+path="res://.godot/imported/voxel-city-districts-exhaust-bank-d72ee10c.glb-db1f6ee485026dfd71c3865e1ca239c8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-exhaust-bank-d72ee10c.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-exhaust-bank-d72ee10c.glb-db1f6ee485026dfd71c3865e1ca239c8.scn"]
 
 [params]
 

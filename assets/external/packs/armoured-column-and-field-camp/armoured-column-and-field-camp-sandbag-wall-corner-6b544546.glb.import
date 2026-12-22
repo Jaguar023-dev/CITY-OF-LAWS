@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dby8vupx7upju"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-sandbag-wall-corner-6b544546.glb-8373d7642874983896c67f0f50d595aa.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-sandbag-wall-corner-6b544546.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-sandbag-wall-corner-6b544546.glb-8373d7642874983896c67f0f50d595aa.scn"]
 
 [params]
 

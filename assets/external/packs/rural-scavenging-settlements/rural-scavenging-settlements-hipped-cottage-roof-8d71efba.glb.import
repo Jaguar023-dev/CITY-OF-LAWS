@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://slntjfg7jftg"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-hipped-cottage-roof-8d71efba.glb-6802adaaf66cd87a68e06e00f835162f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-hipped-cottage-roof-8d71efba.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-hipped-cottage-roof-8d71efba.glb-6802adaaf66cd87a68e06e00f835162f.scn"]
 
 [params]
 

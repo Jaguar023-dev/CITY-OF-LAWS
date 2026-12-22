@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://pirmw67cx3n1"
-valid=false
+path="res://.godot/imported/voxel-city-districts-roof-garden-bed-aea5220e.glb-5e744d30f14643f0cf3614d056025c1d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-roof-garden-bed-aea5220e.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-roof-garden-bed-aea5220e.glb-5e744d30f14643f0cf3614d056025c1d.scn"]
 
 [params]
 

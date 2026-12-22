@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bhpfc2lmx1h0o"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-floor-pdu-6e62ee4e.glb-b6a24d590b42896bb064006ce3b1db35.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-floor-pdu-6e62ee4e.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-floor-pdu-6e62ee4e.glb-b6a24d590b42896bb064006ce3b1db35.scn"]
 
 [params]
 

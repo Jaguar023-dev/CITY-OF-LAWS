@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dt0wjygpt1pl0"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-pasta-bowl-4d030569.glb-84b28fb243bc732d200c532d0fa4f43e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-pasta-bowl-4d030569.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-pasta-bowl-4d030569.glb-84b28fb243bc732d200c532d0fa4f43e.scn"]
 
 [params]
 

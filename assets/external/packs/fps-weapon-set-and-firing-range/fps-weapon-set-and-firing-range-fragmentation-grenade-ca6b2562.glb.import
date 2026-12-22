@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://wy3rro7mb502"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-fragmentation-grenade-ca6b2562.glb-374655ddb507a40a074af5e1328c833e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-fragmentation-grenade-ca6b2562.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-fragmentation-grenade-ca6b2562.glb-374655ddb507a40a074af5e1328c833e.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://hy7h482se7xe"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-floor-scrubber-c87ccd4d.glb-e07af98b47504f0974841e5cd883cb94.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-floor-scrubber-c87ccd4d.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-floor-scrubber-c87ccd4d.glb-e07af98b47504f0974841e5cd883cb94.scn"]
 
 [params]
 

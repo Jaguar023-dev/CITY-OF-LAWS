@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://be2eb8o0rhpp1"
-valid=false
+path="res://.godot/imported/voxel-city-districts-electrical-cabinet-ab8d60d3.glb-c2bbbaa417604592c748876bc7542a3c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-electrical-cabinet-ab8d60d3.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-electrical-cabinet-ab8d60d3.glb-c2bbbaa417604592c748876bc7542a3c.scn"]
 
 [params]
 

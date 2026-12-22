@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dxlp5w5otlrr5"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-rocking-chair-timber-56f3ad40.glb-974c9679a69706e4bfc9ed01e8380e73.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-rocking-chair-timber-56f3ad40.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-rocking-chair-timber-56f3ad40.glb-974c9679a69706e4bfc9ed01e8380e73.scn"]
 
 [params]
 

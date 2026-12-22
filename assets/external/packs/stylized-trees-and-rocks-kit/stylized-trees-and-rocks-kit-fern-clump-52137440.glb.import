@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dk6i8omuvajw2"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-fern-clump-52137440.glb-a3759e95ef556b5d7241499465acf2da.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-fern-clump-52137440.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-fern-clump-52137440.glb-a3759e95ef556b5d7241499465acf2da.scn"]
 
 [params]
 

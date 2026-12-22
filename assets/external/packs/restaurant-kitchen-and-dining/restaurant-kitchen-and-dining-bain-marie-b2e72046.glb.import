@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://3ccsdj1iosy"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-bain-marie-b2e72046.glb-76b356e1cca5047a997eadc4421974c2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-bain-marie-b2e72046.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-bain-marie-b2e72046.glb-76b356e1cca5047a997eadc4421974c2.scn"]
 
 [params]
 

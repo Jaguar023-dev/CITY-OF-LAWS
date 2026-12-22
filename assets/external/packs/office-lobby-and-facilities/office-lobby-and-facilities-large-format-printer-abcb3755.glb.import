@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d00lroyqti7hd"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-large-format-printer-abcb3755.glb-5bc836043bca3c0d61b96a2fcae141d7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-large-format-printer-abcb3755.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-large-format-printer-abcb3755.glb-5bc836043bca3c0d61b96a2fcae141d7.scn"]
 
 [params]
 

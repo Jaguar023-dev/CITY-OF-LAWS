@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bhne5iehtjqmy"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-table-vase-3e7cd6a3.glb-91b07d249c0c931d05dd9c137b5932d6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-table-vase-3e7cd6a3.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-table-vase-3e7cd6a3.glb-91b07d249c0c931d05dd9c137b5932d6.scn"]
 
 [params]
 

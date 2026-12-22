@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://blnmlof1dm6i3"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-heat-lamp-gantry-a01770f8.glb-dd46dc9bcdd5fae21d003d68a9af18f4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-heat-lamp-gantry-a01770f8.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-heat-lamp-gantry-a01770f8.glb-dd46dc9bcdd5fae21d003d68a9af18f4.scn"]
 
 [params]
 

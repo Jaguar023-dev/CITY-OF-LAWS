@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bttc5337jexpr"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-field-howitzer-754a96b5.glb-3df60b8897358cf4d7a36d0774eff578.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-howitzer-754a96b5.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-field-howitzer-754a96b5.glb-3df60b8897358cf4d7a36d0774eff578.scn"]
 
 [params]
 

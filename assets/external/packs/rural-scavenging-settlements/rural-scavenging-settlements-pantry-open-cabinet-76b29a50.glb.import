@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cdtdkisnv5t2w"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-pantry-open-cabinet-76b29a50.glb-ad48aabc0b823154f5791e240a5633af.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-pantry-open-cabinet-76b29a50.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-pantry-open-cabinet-76b29a50.glb-ad48aabc0b823154f5791e240a5633af.scn"]
 
 [params]
 

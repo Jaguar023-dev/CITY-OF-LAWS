@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://opxocd323ojf"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-mandoline-and-board-set-5bf7836f.glb-e5662bbf26c8015c4d7d09013abc6a0c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-mandoline-and-board-set-5bf7836f.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-mandoline-and-board-set-5bf7836f.glb-e5662bbf26c8015c4d7d09013abc6a0c.scn"]
 
 [params]
 

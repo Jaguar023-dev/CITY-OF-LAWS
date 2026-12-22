@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://djussq812ub83"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-mess-tins-78f0b9bb.glb-9fcbc97b14c8247b08f5e9455010c698.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-mess-tins-78f0b9bb.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-mess-tins-78f0b9bb.glb-9fcbc97b14c8247b08f5e9455010c698.scn"]
 
 [params]
 

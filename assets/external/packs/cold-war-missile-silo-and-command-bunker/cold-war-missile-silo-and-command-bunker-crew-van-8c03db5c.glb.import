@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b3fos7t5af4b2"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-crew-van-8c03db5c.glb-4b6bbde21989e09cade7f6bd33c2a3dc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-crew-van-8c03db5c.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-crew-van-8c03db5c.glb-4b6bbde21989e09cade7f6bd33c2a3dc.scn"]
 
 [params]
 

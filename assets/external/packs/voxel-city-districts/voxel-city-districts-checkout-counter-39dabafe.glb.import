@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dne03hkiufvqy"
-valid=false
+path="res://.godot/imported/voxel-city-districts-checkout-counter-39dabafe.glb-b5f53e55cdf4ceb62b273382c4fe7848.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-checkout-counter-39dabafe.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-checkout-counter-39dabafe.glb-b5f53e55cdf4ceb62b273382c4fe7848.scn"]
 
 [params]
 

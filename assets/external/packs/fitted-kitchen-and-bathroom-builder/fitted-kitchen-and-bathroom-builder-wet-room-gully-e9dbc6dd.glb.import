@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cp1xiywnm8ha0"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-wet-room-gully-e9dbc6dd.glb-df7558b17d961ca55f20931def320b7a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-wet-room-gully-e9dbc6dd.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-wet-room-gully-e9dbc6dd.glb-df7558b17d961ca55f20931def320b7a.scn"]
 
 [params]
 

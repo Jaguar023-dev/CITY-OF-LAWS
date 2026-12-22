@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cp75abvspukik"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-student-chair-826ccbf4.glb-52e5e56c891cda8f49e95faf982cdf37.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-student-chair-826ccbf4.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-student-chair-826ccbf4.glb-52e5e56c891cda8f49e95faf982cdf37.scn"]
 
 [params]
 

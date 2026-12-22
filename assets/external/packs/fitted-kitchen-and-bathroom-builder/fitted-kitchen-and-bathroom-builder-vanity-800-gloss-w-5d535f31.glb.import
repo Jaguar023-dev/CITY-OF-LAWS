@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cbm2hqm33g7kc"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-vanity-800-gloss-w-5d535f31.glb-b351fe8c119d3fd2be4df29ab27c8aa3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-vanity-800-gloss-w-5d535f31.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-vanity-800-gloss-w-5d535f31.glb-b351fe8c119d3fd2be4df29ab27c8aa3.scn"]
 
 [params]
 

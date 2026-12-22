@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://geyeb4nsdk4b"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-stump-oak-57c0438a.glb-f004e6e044ba93df0f3871e23506dcde.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-stump-oak-57c0438a.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-stump-oak-57c0438a.glb-f004e6e044ba93df0f3871e23506dcde.scn"]
 
 [params]
 

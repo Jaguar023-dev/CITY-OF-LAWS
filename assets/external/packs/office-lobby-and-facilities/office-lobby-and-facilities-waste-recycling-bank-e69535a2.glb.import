@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://5h6dssodtqrd"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-waste-recycling-bank-e69535a2.glb-ef00a767bf48fd7e3cbe024ab0c140d1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-waste-recycling-bank-e69535a2.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-waste-recycling-bank-e69535a2.glb-ef00a767bf48fd7e3cbe024ab0c140d1.scn"]
 
 [params]
 

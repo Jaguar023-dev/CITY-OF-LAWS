@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c7laqgsl8ak8p"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-assault-carbine-5a5b3ffe.glb-f7cba1fc8f319dcdcbd56dcaacd308fb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-assault-carbine-5a5b3ffe.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-assault-carbine-5a5b3ffe.glb-f7cba1fc8f319dcdcbd56dcaacd308fb.scn"]
 
 [params]
 

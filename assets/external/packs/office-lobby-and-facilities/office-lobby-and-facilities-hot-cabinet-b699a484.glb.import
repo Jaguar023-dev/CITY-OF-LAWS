@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://rs00x3kaeg0w"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-hot-cabinet-b699a484.glb-fb66b4b558ba2c0fcd4fbab4b911856b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-hot-cabinet-b699a484.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-hot-cabinet-b699a484.glb-fb66b4b558ba2c0fcd4fbab4b911856b.scn"]
 
 [params]
 

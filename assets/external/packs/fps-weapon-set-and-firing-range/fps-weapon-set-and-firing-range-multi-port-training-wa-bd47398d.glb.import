@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://4cgyylj5scec"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-multi-port-training-wa-bd47398d.glb-0af7ed37c011204a0a9079d41f89d7d1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-multi-port-training-wa-bd47398d.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-multi-port-training-wa-bd47398d.glb-0af7ed37c011204a0a9079d41f89d7d1.scn"]
 
 [params]
 

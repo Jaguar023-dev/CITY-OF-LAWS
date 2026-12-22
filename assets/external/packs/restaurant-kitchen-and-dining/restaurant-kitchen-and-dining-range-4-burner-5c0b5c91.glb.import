@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://4onc5ff7l8j3"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-range-4-burner-5c0b5c91.glb-1786e16b5cb0619e626af38c1ec47bd2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-range-4-burner-5c0b5c91.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-range-4-burner-5c0b5c91.glb-1786e16b5cb0619e626af38c1ec47bd2.scn"]
 
 [params]
 

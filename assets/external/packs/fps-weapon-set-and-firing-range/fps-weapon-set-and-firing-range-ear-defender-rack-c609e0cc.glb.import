@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://de8iet4m6n1bs"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-ear-defender-rack-c609e0cc.glb-410c7cea27d3cb6f8c9fb7db3e80b3d2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-ear-defender-rack-c609e0cc.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-ear-defender-rack-c609e0cc.glb-410c7cea27d3cb6f8c9fb7db3e80b3d2.scn"]
 
 [params]
 

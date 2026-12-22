@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dcfjymcmk0n4u"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cottage-footing-c6b3b0bb.glb-09f8193084f8e74f1d21a0b95273a0e8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-footing-c6b3b0bb.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cottage-footing-c6b3b0bb.glb-09f8193084f8e74f1d21a0b95273a0e8.scn"]
 
 [params]
 

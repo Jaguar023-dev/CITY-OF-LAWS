@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bot5ut6xuyymc"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-stone-cottage-entry-wall-8ebae043.glb-79a0fe58ead31f5c2f2ae57f823937fc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-cottage-entry-wall-8ebae043.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-stone-cottage-entry-wall-8ebae043.glb-79a0fe58ead31f5c2f2ae57f823937fc.scn"]
 
 [params]
 

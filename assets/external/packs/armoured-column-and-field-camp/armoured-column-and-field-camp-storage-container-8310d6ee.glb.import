@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b06vbcwmese1e"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-storage-container-8310d6ee.glb-08414797fd7c604eab3562da472899a8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-storage-container-8310d6ee.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-storage-container-8310d6ee.glb-08414797fd7c604eab3562da472899a8.scn"]
 
 [params]
 

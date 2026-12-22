@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c0c4o6ooj2by6"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-stair-flight-37df86fe.glb-8dd063b6a10b2cf601f408f9c234c8ec.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-stair-flight-37df86fe.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-stair-flight-37df86fe.glb-8dd063b6a10b2cf601f408f9c234c8ec.scn"]
 
 [params]
 

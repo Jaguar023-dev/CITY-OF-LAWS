@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c4wn6q4xydxhs"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-comms-room-cf8b9842.glb-dc3688d6501f6255ec8d8ae9e8a17038.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-comms-room-cf8b9842.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-comms-room-cf8b9842.glb-dc3688d6501f6255ec8d8ae9e8a17038.scn"]
 
 [params]
 

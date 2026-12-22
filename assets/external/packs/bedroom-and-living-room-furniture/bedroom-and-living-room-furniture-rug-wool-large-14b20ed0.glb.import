@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bwxsbd2emlfpm"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-rug-wool-large-14b20ed0.glb-78e51369c8bebee72dc1641a4c394502.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-rug-wool-large-14b20ed0.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-rug-wool-large-14b20ed0.glb-78e51369c8bebee72dc1641a4c394502.scn"]
 
 [params]
 

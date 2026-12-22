@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c4cqrrhg41kvs"
-valid=false
+path="res://.godot/imported/voxel-city-districts-post-box-cdc441b9.glb-c16a3fb8b2b99c2fbf78b4387d4bbf9f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-post-box-cdc441b9.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-post-box-cdc441b9.glb-c16a3fb8b2b99c2fbf78b4387d4bbf9f.scn"]
 
 [params]
 

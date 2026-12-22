@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c733vx7jcptbe"
-valid=false
+path="res://.godot/imported/voxel-city-districts-parcel-lockers-7284f287.glb-37bf996ddfb06b5bf43090e254e6fb29.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-parcel-lockers-7284f287.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-parcel-lockers-7284f287.glb-37bf996ddfb06b5bf43090e254e6fb29.scn"]
 
 [params]
 

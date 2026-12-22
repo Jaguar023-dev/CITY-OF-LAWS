@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cnkuoruyrc8nh"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-mixing-bowl-cef75afa.glb-354e5e51ae1ef702b27f9adba6b12c25.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-mixing-bowl-cef75afa.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-mixing-bowl-cef75afa.glb-354e5e51ae1ef702b27f9adba6b12c25.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cncuds0uuhi7c"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-roof-corner-parapet-28eca3b2.glb-aaa94b6f956820444599e5e466a602d8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-roof-corner-parapet-28eca3b2.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-roof-corner-parapet-28eca3b2.glb-aaa94b6f956820444599e5e466a602d8.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://6gvwava3wydi"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-bush-flowering-6e410c7f.glb-7cf489f1dcd2f91bb65515ccc91b4844.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-bush-flowering-6e410c7f.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-bush-flowering-6e410c7f.glb-7cf489f1dcd2f91bb65515ccc91b4844.scn"]
 
 [params]
 

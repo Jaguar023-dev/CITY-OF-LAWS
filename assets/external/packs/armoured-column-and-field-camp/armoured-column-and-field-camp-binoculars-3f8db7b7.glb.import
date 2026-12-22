@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bcs7asii8ee2f"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-binoculars-3f8db7b7.glb-1ae28b59031af6737c6b6da39e66aef5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-binoculars-3f8db7b7.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-binoculars-3f8db7b7.glb-1ae28b59031af6737c6b6da39e66aef5.scn"]
 
 [params]
 

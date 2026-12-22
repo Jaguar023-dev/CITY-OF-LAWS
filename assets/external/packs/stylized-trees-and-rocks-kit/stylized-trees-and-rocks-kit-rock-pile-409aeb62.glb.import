@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cps7x10oeg3g7"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-rock-pile-409aeb62.glb-81c273dae06cec116e32211398f4f18e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-rock-pile-409aeb62.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-rock-pile-409aeb62.glb-81c273dae06cec116e32211398f4f18e.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bs2ttghrv5121"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-bush-flat-48781c84.glb-337715b0b56c683246da37ffa9171ffb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-bush-flat-48781c84.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-bush-flat-48781c84.glb-337715b0b56c683246da37ffa9171ffb.scn"]
 
 [params]
 

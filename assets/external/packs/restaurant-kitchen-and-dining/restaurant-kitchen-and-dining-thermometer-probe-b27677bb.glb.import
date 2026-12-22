@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bor17g5b1u18d"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-thermometer-probe-b27677bb.glb-b1b315ccad1387612a0356a34d0b576d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-thermometer-probe-b27677bb.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-thermometer-probe-b27677bb.glb-b1b315ccad1387612a0356a34d0b576d.scn"]
 
 [params]
 

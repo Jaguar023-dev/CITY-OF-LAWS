@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b1cqhsh7qqy12"
-valid=false
+path="res://.godot/imported/voxel-city-districts-arcade-market-80e7a9d7.glb-19cf29e625b2f3ca4b40189dd5c62695.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-arcade-market-80e7a9d7.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-arcade-market-80e7a9d7.glb-19cf29e625b2f3ca4b40189dd5c62695.scn"]
 
 [params]
 

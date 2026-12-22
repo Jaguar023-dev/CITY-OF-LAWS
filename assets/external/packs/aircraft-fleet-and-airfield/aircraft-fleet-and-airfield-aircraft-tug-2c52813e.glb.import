@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://1xsvxuy7jb10"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-aircraft-tug-2c52813e.glb-5dc22e898ab9f5b8bdf4f506b3b2c4ab.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-aircraft-tug-2c52813e.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-aircraft-tug-2c52813e.glb-5dc22e898ab9f5b8bdf4f506b3b2c4ab.scn"]
 
 [params]
 

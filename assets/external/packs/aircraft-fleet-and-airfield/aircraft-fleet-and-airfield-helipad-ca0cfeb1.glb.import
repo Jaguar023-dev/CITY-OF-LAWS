@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d25pao4uxiffi"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-helipad-ca0cfeb1.glb-c59e4468269d035633b978fc67179bab.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-helipad-ca0cfeb1.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-helipad-ca0cfeb1.glb-c59e4468269d035633b978fc67179bab.scn"]
 
 [params]
 

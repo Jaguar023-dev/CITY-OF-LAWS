@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b2khocx4nkysq"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-800-pan-drawe-38139b18.glb-b0a7435de08a3754350d36634ba3357e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-base-800-pan-drawe-38139b18.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-800-pan-drawe-38139b18.glb-b0a7435de08a3754350d36634ba3357e.scn"]
 
 [params]
 

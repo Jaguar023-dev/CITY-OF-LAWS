@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://183xnajtujut"
-valid=false
+path="res://.godot/imported/voxel-city-districts-tree-grille-a202b972.glb-ec69c91f90bb309ce6dc7b77b311b32c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-tree-grille-a202b972.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-tree-grille-a202b972.glb-ec69c91f90bb309ce6dc7b77b311b32c.scn"]
 
 [params]
 

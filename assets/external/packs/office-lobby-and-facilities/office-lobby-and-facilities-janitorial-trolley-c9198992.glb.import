@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d2fwifb0wurbj"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-janitorial-trolley-c9198992.glb-e5d8a535de80379eb82394cf3e6ecf2a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-janitorial-trolley-c9198992.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-janitorial-trolley-c9198992.glb-e5d8a535de80379eb82394cf3e6ecf2a.scn"]
 
 [params]
 

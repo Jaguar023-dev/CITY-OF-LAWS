@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cua6fwle37j0e"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-school-gate-81022cc1.glb-5c76148566ebc6e98c45358eec9e9895.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-school-gate-81022cc1.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-school-gate-81022cc1.glb-5c76148566ebc6e98c45358eec9e9895.scn"]
 
 [params]
 

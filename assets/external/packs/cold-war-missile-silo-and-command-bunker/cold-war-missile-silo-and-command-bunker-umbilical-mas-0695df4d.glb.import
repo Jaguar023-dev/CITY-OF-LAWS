@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bwx24saboeldf"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-umbilical-mas-0695df4d.glb-538959494a22206f108379f9f5326f8a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-umbilical-mas-0695df4d.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-umbilical-mas-0695df4d.glb-538959494a22206f108379f9f5326f8a.scn"]
 
 [params]
 

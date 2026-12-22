@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d14s8wsg4yor1"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-tall-600-broom-cup-beda64ad.glb-88a9ba9545b7a0835791fa4573daacad.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-tall-600-broom-cup-beda64ad.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-tall-600-broom-cup-beda64ad.glb-88a9ba9545b7a0835791fa4573daacad.scn"]
 
 [params]
 

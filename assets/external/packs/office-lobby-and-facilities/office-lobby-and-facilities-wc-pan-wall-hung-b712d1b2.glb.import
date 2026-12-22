@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cujy0ua7cf5fk"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-wc-pan-wall-hung-b712d1b2.glb-c19da1678adfe7598dcfbe9b48145894.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wc-pan-wall-hung-b712d1b2.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-wc-pan-wall-hung-b712d1b2.glb-c19da1678adfe7598dcfbe9b48145894.scn"]
 
 [params]
 

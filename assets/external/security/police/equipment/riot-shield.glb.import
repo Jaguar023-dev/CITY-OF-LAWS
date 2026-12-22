@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dk2u716odvbjt"
-valid=false
+path="res://.godot/imported/riot-shield.glb-5e4f7dbd829d803c248a01395dfcbd24.scn"
 
 [deps]
 
 source_file="res://assets/external/security/police/equipment/riot-shield.glb"
+dest_files=["res://.godot/imported/riot-shield.glb-5e4f7dbd829d803c248a01395dfcbd24.scn"]
 
 [params]
 

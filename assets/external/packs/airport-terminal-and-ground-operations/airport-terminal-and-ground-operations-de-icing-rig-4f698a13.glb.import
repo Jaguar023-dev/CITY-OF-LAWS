@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dslngooppv2bb"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-de-icing-rig-4f698a13.glb-df339342a15d1cae5c20802c25c7e530.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-de-icing-rig-4f698a13.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-de-icing-rig-4f698a13.glb-df339342a15d1cae5c20802c25c7e530.scn"]
 
 [params]
 

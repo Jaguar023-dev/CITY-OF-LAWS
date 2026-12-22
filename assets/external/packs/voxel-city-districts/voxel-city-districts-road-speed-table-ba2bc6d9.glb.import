@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://77h0ure7003n"
-valid=false
+path="res://.godot/imported/voxel-city-districts-road-speed-table-ba2bc6d9.glb-b2b2580334ddd887c25630a7dee73bb9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-road-speed-table-ba2bc6d9.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-road-speed-table-ba2bc6d9.glb-b2b2580334ddd887c25630a7dee73bb9.scn"]
 
 [params]
 

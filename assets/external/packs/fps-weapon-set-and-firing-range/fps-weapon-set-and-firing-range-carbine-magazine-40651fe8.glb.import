@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dnnw85fcvfpm5"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-carbine-magazine-40651fe8.glb-56a5168ebc5b3ce0b1425bbfd5c05bf0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-carbine-magazine-40651fe8.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-carbine-magazine-40651fe8.glb-56a5168ebc5b3ce0b1425bbfd5c05bf0.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bqljnyfvtnw3l"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-lift-door-module-22cb3894.glb-53f71a626d762c825400fbba7a99013c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lift-door-module-22cb3894.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-lift-door-module-22cb3894.glb-53f71a626d762c825400fbba7a99013c.scn"]
 
 [params]
 

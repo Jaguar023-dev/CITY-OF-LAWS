@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dghn50jnewq0f"
-valid=false
+path="res://.godot/imported/voxel-city-districts-vending-machine-cd45ca05.glb-b3fe7fce0026e4c6186b91d1472e939b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-vending-machine-cd45ca05.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-vending-machine-cd45ca05.glb-b3fe7fce0026e4c6186b91d1472e939b.scn"]
 
 [params]
 

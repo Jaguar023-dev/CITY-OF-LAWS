@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dq3wkud10tu83"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-server-rack-shelf-unit-ba984925.glb-9b8f4195dc96ead4cf04a888029eb621.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-server-rack-shelf-unit-ba984925.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-server-rack-shelf-unit-ba984925.glb-9b8f4195dc96ead4cf04a888029eb621.scn"]
 
 [params]
 

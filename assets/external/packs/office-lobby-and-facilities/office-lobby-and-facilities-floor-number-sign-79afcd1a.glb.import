@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://8fsrnnx4tlkr"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-floor-number-sign-79afcd1a.glb-12f3c1c4bef3e2bf42ba1f7aea7f96dd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-floor-number-sign-79afcd1a.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-floor-number-sign-79afcd1a.glb-12f3c1c4bef3e2bf42ba1f7aea7f96dd.scn"]
 
 [params]
 

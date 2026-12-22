@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c6t33350j02v4"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-escalator-7639aa30.glb-d32190bc21361926121ceffd28317da7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-escalator-7639aa30.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-escalator-7639aa30.glb-d32190bc21361926121ceffd28317da7.scn"]
 
 [params]
 

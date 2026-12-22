@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://qlrs1iehdb3q"
-valid=false
+path="res://.godot/imported/voxel-city-districts-road-parking-aed0e6c0.glb-59c1c9ab98dea126f1e5903a0dcd7a9a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-road-parking-aed0e6c0.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-road-parking-aed0e6c0.glb-59c1c9ab98dea126f1e5903a0dcd7a9a.scn"]
 
 [params]
 

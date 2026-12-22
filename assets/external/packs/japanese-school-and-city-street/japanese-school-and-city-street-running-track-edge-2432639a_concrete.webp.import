@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://c7mthx3ok2nwy"
+path="res://.godot/imported/japanese-school-and-city-street-running-track-edge-2432639a_concrete.webp-1a7d78334dad2e9cdee6dc53c1f63880.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "26b089a1cc5563ca23f45061631f868b"
+}
+
+[deps]
+
+source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-running-track-edge-2432639a_concrete.webp"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-running-track-edge-2432639a_concrete.webp-1a7d78334dad2e9cdee6dc53c1f63880.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

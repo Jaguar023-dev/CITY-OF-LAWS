@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dl5ra0k3wfisj"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-kitchen-li-dc3463f9-starter-scene.glb-e865fea9705882b157bc96e71472aea4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-kitchen-li-dc3463f9-starter-scene.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-kitchen-li-dc3463f9-starter-scene.glb-e865fea9705882b157bc96e71472aea4.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d4m8wqeq0ctv8"
-valid=false
+path="res://.godot/imported/voxel-city-districts-forklift-34e353bf.glb-37a906a005754274a46aba1476d55e11.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-forklift-34e353bf.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-forklift-34e353bf.glb-37a906a005754274a46aba1476d55e11.scn"]
 
 [params]
 

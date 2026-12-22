@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://co6nm1lkjw4aq"
-valid=false
+path="res://.godot/imported/voxel-city-districts-booth-seat-b35affc9.glb-387a93394845cf08f538431a6535a0f7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-booth-seat-b35affc9.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-booth-seat-b35affc9.glb-387a93394845cf08f538431a6535a0f7.scn"]
 
 [params]
 

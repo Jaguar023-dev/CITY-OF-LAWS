@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://corm5nc5vbaox"
-valid=false
+path="res://.godot/imported/voxel-city-districts-stepped-townhouse-6d6c521c.glb-c089fe41e30a78b7654220648a7866f0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-stepped-townhouse-6d6c521c.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-stepped-townhouse-6d6c521c.glb-c089fe41e30a78b7654220648a7866f0.scn"]
 
 [params]
 

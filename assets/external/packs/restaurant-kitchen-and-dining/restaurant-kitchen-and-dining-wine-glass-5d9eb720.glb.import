@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://k0jx41ypxth6"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-wine-glass-5d9eb720.glb-78c59109ef12be01fb0aa148ec6ce141.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-wine-glass-5d9eb720.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-wine-glass-5d9eb720.glb-78c59109ef12be01fb0aa148ec6ce141.scn"]
 
 [params]
 

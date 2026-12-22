@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bwas5qxt6178n"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-stainless-wall-shelf-dou-aeec6dd9.glb-b256c61269ac7709ffaac023d5d77d38.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-stainless-wall-shelf-dou-aeec6dd9.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-stainless-wall-shelf-dou-aeec6dd9.glb-b256c61269ac7709ffaac023d5d77d38.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://csf1s0bukpbva"
-valid=false
+path="res://.godot/imported/voxel-city-districts-shop-shelf-5ef239c1.glb-ebe22d0550dcf2b799fb37c971016584.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-shop-shelf-5ef239c1.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-shop-shelf-5ef239c1.glb-ebe22d0550dcf2b799fb37c971016584.scn"]
 
 [params]
 

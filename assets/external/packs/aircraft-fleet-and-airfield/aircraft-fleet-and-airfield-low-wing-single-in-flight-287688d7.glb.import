@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cdtejibnv7xjd"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-low-wing-single-in-flight-287688d7.glb-5bbc5b6e0024786777ab16c4f6286a70.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-low-wing-single-in-flight-287688d7.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-low-wing-single-in-flight-287688d7.glb-5bbc5b6e0024786777ab16c4f6286a70.scn"]
 
 [params]
 

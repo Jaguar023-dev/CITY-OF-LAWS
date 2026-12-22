@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bxvvds4dptkbw"
-valid=false
+path="res://.godot/imported/voxel-city-districts-bunk-bed-00cd725f.glb-27c4b16d565f7ed0e8a6984ae49e78d2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-bunk-bed-00cd725f.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-bunk-bed-00cd725f.glb-27c4b16d565f7ed0e8a6984ae49e78d2.scn"]
 
 [params]
 

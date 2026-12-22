@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cyj51vkmtb2sp"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-undercounter-fridge-draw-72395be9.glb-f33a27e600ba534cce5dccb9540bf95c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-undercounter-fridge-draw-72395be9.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-undercounter-fridge-draw-72395be9.glb-f33a27e600ba534cce5dccb9540bf95c.scn"]
 
 [params]
 

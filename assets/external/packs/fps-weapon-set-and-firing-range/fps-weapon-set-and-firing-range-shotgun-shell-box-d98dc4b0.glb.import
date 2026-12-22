@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d1yfytcuagjdl"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-shotgun-shell-box-d98dc4b0.glb-3d3ed5089052c6248ed40462537893b4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-shotgun-shell-box-d98dc4b0.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-shotgun-shell-box-d98dc4b0.glb-3d3ed5089052c6248ed40462537893b4.scn"]
 
 [params]
 

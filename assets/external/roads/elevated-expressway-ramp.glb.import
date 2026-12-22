@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dgra4x2haxwaf"
-valid=false
+path="res://.godot/imported/elevated-expressway-ramp.glb-c11e3fa5083a1aa0b3a4e598b0869fc8.scn"
 
 [deps]
 
 source_file="res://assets/external/roads/elevated-expressway-ramp.glb"
+dest_files=["res://.godot/imported/elevated-expressway-ramp.glb-c11e3fa5083a1aa0b3a4e598b0869fc8.scn"]
 
 [params]
 

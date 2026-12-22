@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://0hngboonsa5g"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-post-room-sorting-rack-dd1bfb09.glb-bd0390687ce81de439f366577d5904d5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-post-room-sorting-rack-dd1bfb09.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-post-room-sorting-rack-dd1bfb09.glb-bd0390687ce81de439f366577d5904d5.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://coq8bhvywq4fk"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-turbine-amphibian-c46d74f1.glb-9374ceffebb888ed79a5b4adbeda1922.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-turbine-amphibian-c46d74f1.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-turbine-amphibian-c46d74f1.glb-9374ceffebb888ed79a5b4adbeda1922.scn"]
 
 [params]
 

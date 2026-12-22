@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://drobgluly5bw3"
-valid=false
+path="res://.godot/imported/voxel-city-districts-garage-house-6fa7e8ae.glb-c10d90b6b2d59e7fa73cf250c7820e5c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-garage-house-6fa7e8ae.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-garage-house-6fa7e8ae.glb-c10d90b6b2d59e7fa73cf250c7820e5c.scn"]
 
 [params]
 

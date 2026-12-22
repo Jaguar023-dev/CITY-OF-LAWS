@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://uw22o0woluu0"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-wheelie-bin-4c370728.glb-2f30edb0f2e05d90b7e419cd60a995e1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-wheelie-bin-4c370728.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-wheelie-bin-4c370728.glb-2f30edb0f2e05d90b7e419cd60a995e1.scn"]
 
 [params]
 

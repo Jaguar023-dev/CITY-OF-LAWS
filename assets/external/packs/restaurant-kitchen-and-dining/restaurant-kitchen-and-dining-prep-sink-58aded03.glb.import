@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c1y2bs8rhm1af"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-prep-sink-58aded03.glb-fb5f0b92a3b8578319517811d57c0312.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-prep-sink-58aded03.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-prep-sink-58aded03.glb-fb5f0b92a3b8578319517811d57c0312.scn"]
 
 [params]
 

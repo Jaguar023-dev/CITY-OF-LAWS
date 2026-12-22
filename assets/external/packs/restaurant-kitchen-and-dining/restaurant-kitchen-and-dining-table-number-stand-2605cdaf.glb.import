@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cj024tygxj5qb"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-table-number-stand-2605cdaf.glb-add609afa54f5c3defa36a16b39331a4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-table-number-stand-2605cdaf.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-table-number-stand-2605cdaf.glb-add609afa54f5c3defa36a16b39331a4.scn"]
 
 [params]
 

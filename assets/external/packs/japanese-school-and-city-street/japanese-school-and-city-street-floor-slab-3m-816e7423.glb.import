@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cx5w72v7buddh"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-floor-slab-3m-816e7423.glb-472e5c3d2600d5f98c487c6e0dc26c3c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-floor-slab-3m-816e7423.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-floor-slab-3m-816e7423.glb-472e5c3d2600d5f98c487c6e0dc26c3c.scn"]
 
 [params]
 

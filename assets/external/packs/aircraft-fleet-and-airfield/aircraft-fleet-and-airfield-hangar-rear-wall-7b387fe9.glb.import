@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cbi154lqnqk58"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-hangar-rear-wall-7b387fe9.glb-f29fd6c1c1cb8fbef83242a99c114988.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-rear-wall-7b387fe9.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-hangar-rear-wall-7b387fe9.glb-f29fd6c1c1cb8fbef83242a99c114988.scn"]
 
 [params]
 

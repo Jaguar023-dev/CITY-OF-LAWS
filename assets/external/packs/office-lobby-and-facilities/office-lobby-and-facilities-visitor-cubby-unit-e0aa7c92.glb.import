@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bh7gbnsu4aedx"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-visitor-cubby-unit-e0aa7c92.glb-c934586634b905b65b4d619fe7c2b4e7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-visitor-cubby-unit-e0aa7c92.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-visitor-cubby-unit-e0aa7c92.glb-c934586634b905b65b4d619fe7c2b4e7.scn"]
 
 [params]
 

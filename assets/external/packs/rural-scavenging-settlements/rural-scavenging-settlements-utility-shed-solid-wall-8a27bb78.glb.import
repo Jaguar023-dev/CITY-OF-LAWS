@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://k523tcbsmgne"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-utility-shed-solid-wall-8a27bb78.glb-3962b6e9218571d9ebf7dc80a74d187b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-solid-wall-8a27bb78.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-utility-shed-solid-wall-8a27bb78.glb-3962b6e9218571d9ebf7dc80a74d187b.scn"]
 
 [params]
 

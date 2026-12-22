@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://e2thvgmkrfh5"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-flash-hider-0f396ad0.glb-7c011241a604d7b2fd46fabf4a357edc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-flash-hider-0f396ad0.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-flash-hider-0f396ad0.glb-7c011241a604d7b2fd46fabf4a357edc.scn"]
 
 [params]
 

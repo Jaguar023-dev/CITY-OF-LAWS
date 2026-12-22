@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://1vb7blmjyyd1"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-high-bar-table-1a2ed676.glb-7b7c7ac657020ae44c294c14237e7de9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-high-bar-table-1a2ed676.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-high-bar-table-1a2ed676.glb-7b7c7ac657020ae44c294c14237e7de9.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://vim682172vgg"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-medium-twin-air-ambulance-52d4f7fc.glb-8b5aa7d2824752be70f83f5b1e65040d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-medium-twin-air-ambulance-52d4f7fc.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-medium-twin-air-ambulance-52d4f7fc.glb-8b5aa7d2824752be70f83f5b1e65040d.scn"]
 
 [params]
 

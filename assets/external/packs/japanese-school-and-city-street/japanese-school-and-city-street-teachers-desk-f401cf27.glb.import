@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bxpuuhohe34c4"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-teachers-desk-f401cf27.glb-73382ee2be1ad17f797f97db4c54e698.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-teachers-desk-f401cf27.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-teachers-desk-f401cf27.glb-73382ee2be1ad17f797f97db4c54e698.scn"]
 
 [params]
 

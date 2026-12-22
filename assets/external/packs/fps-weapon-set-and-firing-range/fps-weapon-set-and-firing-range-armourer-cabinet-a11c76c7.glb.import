@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://2vjs5kdg8jr"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-armourer-cabinet-a11c76c7.glb-d262690f49a00b45f7b0e37b2e6679d5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-armourer-cabinet-a11c76c7.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-armourer-cabinet-a11c76c7.glb-d262690f49a00b45f7b0e37b2e6679d5.scn"]
 
 [params]
 

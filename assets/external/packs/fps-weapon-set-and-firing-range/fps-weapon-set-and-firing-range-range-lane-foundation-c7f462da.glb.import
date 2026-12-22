@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c05rrxtgblgqr"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-range-lane-foundation-c7f462da.glb-68df5c3cce1604247368fd548558d9eb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-range-lane-foundation-c7f462da.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-range-lane-foundation-c7f462da.glb-68df5c3cce1604247368fd548558d9eb.scn"]
 
 [params]
 

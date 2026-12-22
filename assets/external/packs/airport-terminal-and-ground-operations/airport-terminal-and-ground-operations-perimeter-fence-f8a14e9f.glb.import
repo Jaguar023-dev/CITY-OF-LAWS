@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dwdpvstnxggti"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-perimeter-fence-f8a14e9f.glb-cf27337cc0a95ac1a11c340291d179dc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-perimeter-fence-f8a14e9f.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-perimeter-fence-f8a14e9f.glb-cf27337cc0a95ac1a11c340291d179dc.scn"]
 
 [params]
 

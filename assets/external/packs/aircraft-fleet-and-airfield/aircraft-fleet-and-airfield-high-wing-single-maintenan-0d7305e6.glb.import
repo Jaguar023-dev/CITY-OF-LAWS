@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c7qx7antuamb7"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-high-wing-single-maintenan-0d7305e6.glb-905c7eb6b5bbbad4d6106bc2d547e64f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-high-wing-single-maintenan-0d7305e6.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-high-wing-single-maintenan-0d7305e6.glb-905c7eb6b5bbbad4d6106bc2d547e64f.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c34gsfoxc3o5b"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-hanging-meat-rail-9f1cc69e.glb-8432cdf2763cded65fb8fc7363faae0f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-hanging-meat-rail-9f1cc69e.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-hanging-meat-rail-9f1cc69e.glb-8432cdf2763cded65fb8fc7363faae0f.scn"]
 
 [params]
 

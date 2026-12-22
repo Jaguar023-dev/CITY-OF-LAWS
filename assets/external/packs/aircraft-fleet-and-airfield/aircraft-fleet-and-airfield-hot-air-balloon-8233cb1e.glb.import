@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b6x0s51mg8xm0"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-hot-air-balloon-8233cb1e.glb-8254374e21993435bda2c380e732fca9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hot-air-balloon-8233cb1e.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-hot-air-balloon-8233cb1e.glb-8254374e21993435bda2c380e732fca9.scn"]
 
 [params]
 

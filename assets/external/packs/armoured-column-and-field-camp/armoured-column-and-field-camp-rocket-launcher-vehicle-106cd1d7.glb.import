@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b0immcuqku4xj"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-rocket-launcher-vehicle-106cd1d7.glb-8aeaa91ad00523c2ea036ae54ceba1c2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-rocket-launcher-vehicle-106cd1d7.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-rocket-launcher-vehicle-106cd1d7.glb-8aeaa91ad00523c2ea036ae54ceba1c2.scn"]
 
 [params]
 

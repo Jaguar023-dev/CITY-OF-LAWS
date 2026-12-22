@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://csjckys8hcuro"
-valid=false
+path="res://.godot/imported/voxel-city-districts-pedestrian-plaza-b8225e6a.glb-1873fa45f7f27356410310a6f3aeec2f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-pedestrian-plaza-b8225e6a.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-pedestrian-plaza-b8225e6a.glb-1873fa45f7f27356410310a6f3aeec2f.scn"]
 
 [params]
 

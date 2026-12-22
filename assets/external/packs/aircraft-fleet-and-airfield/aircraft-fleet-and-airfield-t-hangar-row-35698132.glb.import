@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://frls5xb5rdg1"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-t-hangar-row-35698132.glb-92b5b6d3c1e1ad215ae2276d3a75cabb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-t-hangar-row-35698132.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-t-hangar-row-35698132.glb-92b5b6d3c1e1ad215ae2276d3a75cabb.scn"]
 
 [params]
 

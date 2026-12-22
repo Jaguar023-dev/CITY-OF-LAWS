@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://beattksjmh81q"
-valid=false
+path="res://.godot/imported/elevated-expressway-straight.glb-3f2160048b3504278319fd987830a21f.scn"
 
 [deps]
 
 source_file="res://assets/external/roads/elevated-expressway-straight.glb"
+dest_files=["res://.godot/imported/elevated-expressway-straight.glb-3f2160048b3504278319fd987830a21f.scn"]
 
 [params]
 

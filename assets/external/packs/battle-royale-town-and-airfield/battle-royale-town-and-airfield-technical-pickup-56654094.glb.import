@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cptktw6gxt0vg"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-technical-pickup-56654094.glb-ba72152e457cf3b91e1dcb4eeca7db03.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-technical-pickup-56654094.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-technical-pickup-56654094.glb-ba72152e457cf3b91e1dcb4eeca7db03.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bdyy45rbwg10g"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cottage-porch-frame-0b332a93.glb-a7cee1e674ac1d62c25a5f2ab9ac4739.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-porch-frame-0b332a93.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cottage-porch-frame-0b332a93.glb-a7cee1e674ac1d62c25a5f2ab9ac4739.scn"]
 
 [params]
 

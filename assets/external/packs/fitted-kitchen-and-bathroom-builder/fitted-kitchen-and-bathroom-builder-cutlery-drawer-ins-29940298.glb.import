@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://caswxcphqe78x"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-cutlery-drawer-ins-29940298.glb-263bfd7ae530cc8c6ebfb78b41288161.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-cutlery-drawer-ins-29940298.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-cutlery-drawer-ins-29940298.glb-263bfd7ae530cc8c6ebfb78b41288161.scn"]
 
 [params]
 

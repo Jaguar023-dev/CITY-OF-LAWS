@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cc2unxt0cwtjj"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-plinth-run-f24c81d4.glb-bf9c4a8cf780886b4309fc83562eaa55.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-plinth-run-f24c81d4.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-plinth-run-f24c81d4.glb-bf9c4a8cf780886b4309fc83562eaa55.scn"]
 
 [params]
 

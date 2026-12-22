@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://87puyla6nmbf"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-palm-young-c72a9dcb.glb-a37c7a81d04311055ea2002744a384bf.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-palm-young-c72a9dcb.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-palm-young-c72a9dcb.glb-a37c7a81d04311055ea2002744a384bf.scn"]
 
 [params]
 

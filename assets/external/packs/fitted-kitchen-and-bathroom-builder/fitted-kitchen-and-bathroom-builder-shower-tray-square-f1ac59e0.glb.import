@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://rgte0uw3pk55"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-tray-square-f1ac59e0.glb-b7a956477ef54cb3c12e431ee62b8649.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-shower-tray-square-f1ac59e0.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-tray-square-f1ac59e0.glb-b7a956477ef54cb3c12e431ee62b8649.scn"]
 
 [params]
 

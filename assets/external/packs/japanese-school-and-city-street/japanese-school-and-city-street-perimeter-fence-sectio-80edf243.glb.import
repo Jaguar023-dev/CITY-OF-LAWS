@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://tipw6c3oyn0k"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-perimeter-fence-sectio-80edf243.glb-ee9307cc40f57ba59d168bb357cccf67.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-perimeter-fence-sectio-80edf243.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-perimeter-fence-sectio-80edf243.glb-ee9307cc40f57ba59d168bb357cccf67.scn"]
 
 [params]
 

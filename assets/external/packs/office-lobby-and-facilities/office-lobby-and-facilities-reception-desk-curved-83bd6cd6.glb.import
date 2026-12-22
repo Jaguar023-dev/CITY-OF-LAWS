@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dude4jpo0u0l1"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-reception-desk-curved-83bd6cd6.glb-397710d8614ab60b932bca91231fa185.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-reception-desk-curved-83bd6cd6.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-reception-desk-curved-83bd6cd6.glb-397710d8614ab60b932bca91231fa185.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cmq6qewteehjr"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-hot-pass-with-gantry-909e2cff.glb-8cd971d4311c08238db6c520bec92edc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-hot-pass-with-gantry-909e2cff.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-hot-pass-with-gantry-909e2cff.glb-8cd971d4311c08238db6c520bec92edc.scn"]
 
 [params]
 

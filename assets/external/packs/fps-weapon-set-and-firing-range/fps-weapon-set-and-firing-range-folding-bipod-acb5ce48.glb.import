@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cr0we8ra31x4a"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-folding-bipod-acb5ce48.glb-ea8644a75a5d1e353ec8a4dc2eedad31.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-folding-bipod-acb5ce48.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-folding-bipod-acb5ce48.glb-ea8644a75a5d1e353ec8a4dc2eedad31.scn"]
 
 [params]
 

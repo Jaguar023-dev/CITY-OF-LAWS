@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cnvsf35yacr7a"
-valid=false
+path="res://.godot/imported/voxel-city-districts-street-bin-173b4017.glb-4fe5fe620819bd398882f28c2091de48.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-street-bin-173b4017.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-street-bin-173b4017.glb-4fe5fe620819bd398882f28c2091de48.scn"]
 
 [params]
 

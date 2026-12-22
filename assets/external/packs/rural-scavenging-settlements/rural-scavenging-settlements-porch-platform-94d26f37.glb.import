@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bvp3povp2c57n"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-porch-platform-94d26f37.glb-b86003562e6f9c6601bf399ee3ef1f82.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-porch-platform-94d26f37.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-porch-platform-94d26f37.glb-b86003562e6f9c6601bf399ee3ef1f82.scn"]
 
 [params]
 

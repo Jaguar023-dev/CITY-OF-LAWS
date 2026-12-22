@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bq4el7qnjurkd"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-amphibian-6dda6092.glb-99f8314274461a4afcca071d14d9198c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-amphibian-6dda6092.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-amphibian-6dda6092.glb-99f8314274461a4afcca071d14d9198c.scn"]
 
 [params]
 

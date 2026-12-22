@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d2jrwcgunhfru"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-soap-dispenser-d2ab4367.glb-bfb6e944cb156e5048c1b916b0eb9450.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-soap-dispenser-d2ab4367.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-soap-dispenser-d2ab4367.glb-bfb6e944cb156e5048c1b916b0eb9450.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://yvtgkybo8lao"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-parabolic-rad-00f7da73.glb-18565b2e9c61ade25185fc0dfe541020.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-parabolic-rad-00f7da73.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-parabolic-rad-00f7da73.glb-18565b2e9c61ade25185fc0dfe541020.scn"]
 
 [params]
 

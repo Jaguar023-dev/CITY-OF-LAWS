@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://6tqauqannl3w"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-prep-table-21e16598.glb-da977d3fd62f6b8afc2bc75fb57df9d1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-prep-table-21e16598.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-prep-table-21e16598.glb-da977d3fd62f6b8afc2bc75fb57df9d1.scn"]
 
 [params]
 

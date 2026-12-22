@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b2uqu1rrhdxkp"
-valid=false
+path="res://.godot/imported/voxel-city-districts-roof-terrace-9fa257e2.glb-5dcc4a9d6b012edd2ca7fd3d23f5220c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-roof-terrace-9fa257e2.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-roof-terrace-9fa257e2.glb-5dcc4a9d6b012edd2ca7fd3d23f5220c.scn"]
 
 [params]
 

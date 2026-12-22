@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://s70cgqhscd5b"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-quadcopter-drone-bf85eb66.glb-18aecf2a7ea81345b95dfbfc374e2926.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-quadcopter-drone-bf85eb66.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-quadcopter-drone-bf85eb66.glb-18aecf2a7ea81345b95dfbfc374e2926.scn"]
 
 [params]
 

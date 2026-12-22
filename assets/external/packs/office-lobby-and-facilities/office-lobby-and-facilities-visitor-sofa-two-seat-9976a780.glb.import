@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bmkunv0fel0qi"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-visitor-sofa-two-seat-9976a780.glb-a3a351876fd29a32967593e384d020e4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-visitor-sofa-two-seat-9976a780.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-visitor-sofa-two-seat-9976a780.glb-a3a351876fd29a32967593e384d020e4.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cvd63mk884okm"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-field-hospital-tent-47d1cc35.glb-849cb629a291d833d271a3a5c7171308.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-hospital-tent-47d1cc35.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-field-hospital-tent-47d1cc35.glb-849cb629a291d833d271a3a5c7171308.scn"]
 
 [params]
 

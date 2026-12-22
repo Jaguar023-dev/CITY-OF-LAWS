@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c0dooyhxdl28s"
-valid=false
+path="res://.godot/imported/voxel-city-districts-utility-trench-8385ae2e.glb-b599789f8e94123d988efaeac6ae347b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-utility-trench-8385ae2e.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-utility-trench-8385ae2e.glb-b599789f8e94123d988efaeac6ae347b.scn"]
 
 [params]
 

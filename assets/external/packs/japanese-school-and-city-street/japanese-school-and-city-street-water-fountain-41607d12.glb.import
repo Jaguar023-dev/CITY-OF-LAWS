@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://jfnc0rrk7g2m"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-water-fountain-41607d12.glb-f50398c320e7664efc0f4ee29a2157db.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-water-fountain-41607d12.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-water-fountain-41607d12.glb-f50398c320e7664efc0f4ee29a2157db.scn"]
 
 [params]
 

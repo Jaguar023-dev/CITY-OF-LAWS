@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dy8vtjiwfalbq"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-roof-slab-parapet-dd6b17f9.glb-bb9ff652c0918d9505323e218472f222.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-roof-slab-parapet-dd6b17f9.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-roof-slab-parapet-dd6b17f9.glb-bb9ff652c0918d9505323e218472f222.scn"]
 
 [params]
 

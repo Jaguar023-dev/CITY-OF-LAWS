@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dsdagnufprh07"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-street-lamp-d6bcc658.glb-860533c3cd5347ddab8f9b6dc2f81ddc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-street-lamp-d6bcc658.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-street-lamp-d6bcc658.glb-860533c3cd5347ddab8f9b6dc2f81ddc.scn"]
 
 [params]
 

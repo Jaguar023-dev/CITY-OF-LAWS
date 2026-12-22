@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://22efbvonfhax"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-apron-and-belt-2b78524e.glb-e436d65b8eac5d621b23c270f466cd41.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-apron-and-belt-2b78524e.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-apron-and-belt-2b78524e.glb-e436d65b8eac5d621b23c270f466cd41.scn"]
 
 [params]
 

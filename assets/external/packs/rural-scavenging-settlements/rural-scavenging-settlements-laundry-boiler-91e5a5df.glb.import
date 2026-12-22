@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c45bgrvsw4kfl"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-laundry-boiler-91e5a5df.glb-ca67290dd50c13f0da4f301c8f7107d5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-laundry-boiler-91e5a5df.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-laundry-boiler-91e5a5df.glb-ca67290dd50c13f0da4f301c8f7107d5.scn"]
 
 [params]
 

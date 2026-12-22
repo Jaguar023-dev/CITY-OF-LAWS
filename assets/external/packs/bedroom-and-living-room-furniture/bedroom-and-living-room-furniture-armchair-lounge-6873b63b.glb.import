@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dix72g0om6xaj"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-armchair-lounge-6873b63b.glb-285ef2ab8ee00e686016ec7c9026d80a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-armchair-lounge-6873b63b.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-armchair-lounge-6873b63b.glb-285ef2ab8ee00e686016ec7c9026d80a.scn"]
 
 [params]
 

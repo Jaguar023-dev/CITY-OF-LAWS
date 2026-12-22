@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bbumjfhpx8mhp"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-cleaning-locker-66eb1ddc.glb-56e10a4fb87a51aad831d15862fcc02a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-cleaning-locker-66eb1ddc.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-cleaning-locker-66eb1ddc.glb-56e10a4fb87a51aad831d15862fcc02a.scn"]
 
 [params]
 

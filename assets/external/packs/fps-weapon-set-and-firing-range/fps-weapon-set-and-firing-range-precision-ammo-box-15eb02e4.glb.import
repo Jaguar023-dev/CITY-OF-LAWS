@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b3ufu2dlbumms"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-precision-ammo-box-15eb02e4.glb-1c1e4e53b781e2261f086ae11aa74742.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-precision-ammo-box-15eb02e4.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-precision-ammo-box-15eb02e4.glb-1c1e4e53b781e2261f086ae11aa74742.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dfad17f3x4osq"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-vending-machine-e6d81bc5.glb-78248935dba7ca3aa4571d1b6e700639.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-vending-machine-e6d81bc5.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-vending-machine-e6d81bc5.glb-78248935dba7ca3aa4571d1b6e700639.scn"]
 
 [params]
 

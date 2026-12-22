@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bqoao8xacuk3a"
-valid=false
+path="res://.godot/imported/airport-taxiway-slab.glb-51b0348c152299549752083a73ee7161.scn"
 
 [deps]
 
 source_file="res://assets/external/roads/airport-taxiway-slab.glb"
+dest_files=["res://.godot/imported/airport-taxiway-slab.glb-51b0348c152299549752083a73ee7161.scn"]
 
 [params]
 

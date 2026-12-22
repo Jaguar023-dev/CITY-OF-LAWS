@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c4meehw80mvq4"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-perimeter-fen-3aac4c43.glb-2a836c3a7b1cbf8ca6b0774864d9a143.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-3aac4c43.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-perimeter-fen-3aac4c43.glb-2a836c3a7b1cbf8ca6b0774864d9a143.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://vd11yispivfs"
-valid=false
+path="res://.godot/imported/voxel-city-districts-terraced-penthouse-782c6097.glb-7cf0250f9831d4dc5bfc8106418228a3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-terraced-penthouse-782c6097.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-terraced-penthouse-782c6097.glb-7cf0250f9831d4dc5bfc8106418228a3.scn"]
 
 [params]
 

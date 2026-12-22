@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b4x8y4xwq1pbr"
-valid=false
+path="res://.godot/imported/voxel-city-districts-departure-board-9f6c899c.glb-51fe7f136fa2f505ef0349ca212ecfdf.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-departure-board-9f6c899c.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-departure-board-9f6c899c.glb-51fe7f136fa2f505ef0349ca212ecfdf.scn"]
 
 [params]
 

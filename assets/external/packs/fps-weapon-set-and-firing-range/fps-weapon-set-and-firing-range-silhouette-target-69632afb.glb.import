@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dxo2q3i6cbtt6"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-silhouette-target-69632afb.glb-c66b22fed61f6f0e247470e85d3fc1d3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-silhouette-target-69632afb.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-silhouette-target-69632afb.glb-c66b22fed61f6f0e247470e85d3fc1d3.scn"]
 
 [params]
 

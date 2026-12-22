@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://j14jksdp18if"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-vending-machine-snack-1311deb7.glb-89015651b09f1a0294a6c2a40b07316c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-vending-machine-snack-1311deb7.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-vending-machine-snack-1311deb7.glb-89015651b09f1a0294a6c2a40b07316c.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bd5ah1jtm1xs1"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-village-notice-board-8d9e4391.glb-02ec41bedbef47f00c63299aaa18217f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-notice-board-8d9e4391.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-village-notice-board-8d9e4391.glb-02ec41bedbef47f00c63299aaa18217f.scn"]
 
 [params]
 

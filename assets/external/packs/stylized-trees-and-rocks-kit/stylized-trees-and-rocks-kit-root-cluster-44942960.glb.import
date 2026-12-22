@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b45pky8a8xivg"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-root-cluster-44942960.glb-9a75da49f426bb810cfcd3ff0795b6e0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-root-cluster-44942960.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-root-cluster-44942960.glb-9a75da49f426bb810cfcd3ff0795b6e0.scn"]
 
 [params]
 

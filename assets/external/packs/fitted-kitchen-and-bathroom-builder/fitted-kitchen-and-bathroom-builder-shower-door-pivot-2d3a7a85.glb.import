@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cq1ead3d56gsa"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-door-pivot-2d3a7a85.glb-83cfcb657a69a494e404bae6c6d7f8b3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-shower-door-pivot-2d3a7a85.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-door-pivot-2d3a7a85.glb-83cfcb657a69a494e404bae6c6d7f8b3.scn"]
 
 [params]
 

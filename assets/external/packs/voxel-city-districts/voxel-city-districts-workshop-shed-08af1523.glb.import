@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bov2etxcjgbtr"
-valid=false
+path="res://.godot/imported/voxel-city-districts-workshop-shed-08af1523.glb-af18b8be3329686c2eea42a00d03d31c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-workshop-shed-08af1523.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-workshop-shed-08af1523.glb-af18b8be3329686c2eea42a00d03d31c.scn"]
 
 [params]
 

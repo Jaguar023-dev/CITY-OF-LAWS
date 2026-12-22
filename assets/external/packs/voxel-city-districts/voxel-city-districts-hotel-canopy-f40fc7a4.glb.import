@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dy6s74jh2ah7d"
-valid=false
+path="res://.godot/imported/voxel-city-districts-hotel-canopy-f40fc7a4.glb-c0b26b6f107d34b9bced9fdc626a1bc3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-hotel-canopy-f40fc7a4.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-hotel-canopy-f40fc7a4.glb-c0b26b6f107d34b9bced9fdc626a1bc3.scn"]
 
 [params]
 

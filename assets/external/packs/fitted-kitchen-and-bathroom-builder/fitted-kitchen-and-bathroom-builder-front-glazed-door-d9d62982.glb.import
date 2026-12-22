@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cg17hxulls3fk"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-front-glazed-door-d9d62982.glb-7517d7c23db87853663ad0aaf7311102.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-front-glazed-door-d9d62982.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-front-glazed-door-d9d62982.glb-7517d7c23db87853663ad0aaf7311102.scn"]
 
 [params]
 

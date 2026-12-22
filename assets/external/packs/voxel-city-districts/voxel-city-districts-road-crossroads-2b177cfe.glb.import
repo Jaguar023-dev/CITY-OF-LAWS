@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://duiik1xymu3lb"
-valid=false
+path="res://.godot/imported/voxel-city-districts-road-crossroads-2b177cfe.glb-710e6edad4850dd0456942a017c6d717.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-road-crossroads-2b177cfe.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-road-crossroads-2b177cfe.glb-710e6edad4850dd0456942a017c6d717.scn"]
 
 [params]
 

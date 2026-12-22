@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://1acu7j5kbsp5"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-four-lan-04475886-starter-scene.glb-8cda8a0c3b862c4220f8663c2db9f06d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-four-lan-04475886-starter-scene.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-four-lan-04475886-starter-scene.glb-8cda8a0c3b862c4220f8663c2db9f06d.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c7ysgfmuppmo3"
-valid=false
+path="res://.godot/imported/voxel-city-districts-sawtooth-roof-e6d20484.glb-5062d6c4f0aed9cc8db520ce0879a91a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-sawtooth-roof-e6d20484.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-sawtooth-roof-e6d20484.glb-5062d6c4f0aed9cc8db520ce0879a91a.scn"]
 
 [params]
 

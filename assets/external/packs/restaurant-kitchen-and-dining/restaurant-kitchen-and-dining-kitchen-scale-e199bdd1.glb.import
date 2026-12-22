@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://pcsx1ib4tsi7"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-kitchen-scale-e199bdd1.glb-be1d5b1bdaab71b2599507919a03d324.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-kitchen-scale-e199bdd1.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-kitchen-scale-e199bdd1.glb-be1d5b1bdaab71b2599507919a03d324.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://53566eonjhnb"
-valid=false
+path="res://.godot/imported/voxel-city-districts-flat-parapet-roof-c0779863.glb-c2d8567fb8ef8f9eb18bd2a506c8e038.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-flat-parapet-roof-c0779863.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-flat-parapet-roof-c0779863.glb-c2d8567fb8ef8f9eb18bd2a506c8e038.scn"]
 
 [params]
 

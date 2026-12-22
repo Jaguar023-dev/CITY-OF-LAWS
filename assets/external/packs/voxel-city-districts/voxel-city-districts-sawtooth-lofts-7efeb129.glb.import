@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d2v7471wq5mh6"
-valid=false
+path="res://.godot/imported/voxel-city-districts-sawtooth-lofts-7efeb129.glb-042e8d4955f0a3ca364559d89d9b6931.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-sawtooth-lofts-7efeb129.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-sawtooth-lofts-7efeb129.glb-042e8d4955f0a3ca364559d89d9b6931.scn"]
 
 [params]
 

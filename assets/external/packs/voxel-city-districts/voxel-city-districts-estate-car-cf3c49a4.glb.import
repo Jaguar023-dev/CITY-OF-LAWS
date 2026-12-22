@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bdgh14wga514h"
-valid=false
+path="res://.godot/imported/voxel-city-districts-estate-car-cf3c49a4.glb-1000252f60efae85a4554887a18a237b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-estate-car-cf3c49a4.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-estate-car-cf3c49a4.glb-1000252f60efae85a4554887a18a237b.scn"]
 
 [params]
 

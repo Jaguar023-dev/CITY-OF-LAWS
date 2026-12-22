@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cbh8qrb168thg"
-valid=false
+path="res://.godot/imported/bunker-shelter-construction-air-intake-stack-5abd544e.glb-61f6647cddb77662c55e5704a2d51573.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/bunker-shelter-construction-air-intake-stack-5abd544e.glb"
+dest_files=["res://.godot/imported/bunker-shelter-construction-air-intake-stack-5abd544e.glb-61f6647cddb77662c55e5704a2d51573.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://pe42iqa0es80"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-lift-call-panel-3c1ca44c.glb-1e74a014ceaadae47a82568c226d463c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lift-call-panel-3c1ca44c.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-lift-call-panel-3c1ca44c.glb-1e74a014ceaadae47a82568c226d463c.scn"]
 
 [params]
 

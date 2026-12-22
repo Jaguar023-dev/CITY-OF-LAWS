@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://r6xeumn3ujqh"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-folding-cot-2d5f9b27.glb-64727ffb3894d326641313e3bc1e7638.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-folding-cot-2d5f9b27.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-folding-cot-2d5f9b27.glb-64727ffb3894d326641313e3bc1e7638.scn"]
 
 [params]
 

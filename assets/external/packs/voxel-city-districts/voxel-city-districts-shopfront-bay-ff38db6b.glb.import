@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://h3qr63uiwiep"
-valid=false
+path="res://.godot/imported/voxel-city-districts-shopfront-bay-ff38db6b.glb-4a90af9651e803d4b965a482d20e0f33.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-shopfront-bay-ff38db6b.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-shopfront-bay-ff38db6b.glb-4a90af9651e803d4b965a482d20e0f33.scn"]
 
 [params]
 

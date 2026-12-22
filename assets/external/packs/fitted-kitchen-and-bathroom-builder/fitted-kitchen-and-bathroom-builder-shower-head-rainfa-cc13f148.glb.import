@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://berbqbd5tmywp"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-head-rainfa-cc13f148.glb-7e76af86f184ec4385f6af3f74859305.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-shower-head-rainfa-cc13f148.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-head-rainfa-cc13f148.glb-7e76af86f184ec4385f6af3f74859305.scn"]
 
 [params]
 

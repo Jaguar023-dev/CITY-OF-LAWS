@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://r6isbfuijrb"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-vanity-800-24368157.glb-163939b0bd89ae24c97eb789ea39edb6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-vanity-800-24368157.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-vanity-800-24368157.glb-163939b0bd89ae24c97eb789ea39edb6.scn"]
 
 [params]
 

@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://beaqwpf0wb8nk"
+path="res://.godot/imported/fire-station-lod1_stone_fire-station_color_lod1.png-08470092bf667381b7c64cd2d1a4a654.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "431588ebef2316a28f1c31006bdfac09"
+}
+
+[deps]
+
+source_file="res://assets/external/security/facilities/fire-station-lod1_stone_fire-station_color_lod1.png"
+dest_files=["res://.godot/imported/fire-station-lod1_stone_fire-station_color_lod1.png-08470092bf667381b7c64cd2d1a4a654.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

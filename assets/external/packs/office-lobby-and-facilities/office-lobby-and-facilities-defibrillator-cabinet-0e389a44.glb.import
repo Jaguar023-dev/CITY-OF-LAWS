@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b5lmcnbh5ikyo"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-defibrillator-cabinet-0e389a44.glb-03173f40ec4db9f46f0cc7962e413803.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-defibrillator-cabinet-0e389a44.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-defibrillator-cabinet-0e389a44.glb-03173f40ec4db9f46f0cc7962e413803.scn"]
 
 [params]
 

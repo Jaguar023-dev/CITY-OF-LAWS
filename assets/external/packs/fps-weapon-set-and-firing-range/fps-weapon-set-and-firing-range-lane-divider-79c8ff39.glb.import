@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d3xr1qar2qohm"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-lane-divider-79c8ff39.glb-abd7fca5537018fa13c0bf83f2f071bc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-lane-divider-79c8ff39.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-lane-divider-79c8ff39.glb-abd7fca5537018fa13c0bf83f2f071bc.scn"]
 
 [params]
 

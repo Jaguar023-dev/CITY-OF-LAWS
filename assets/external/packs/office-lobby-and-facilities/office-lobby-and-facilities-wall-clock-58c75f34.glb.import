@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://xxo66pny3n2v"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-wall-clock-58c75f34.glb-032310146cacc1533998b9572f1da5e2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wall-clock-58c75f34.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-wall-clock-58c75f34.glb-032310146cacc1533998b9572f1da5e2.scn"]
 
 [params]
 

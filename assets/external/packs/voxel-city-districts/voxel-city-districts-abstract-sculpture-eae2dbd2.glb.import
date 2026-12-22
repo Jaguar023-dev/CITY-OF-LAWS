@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bmjpbpa4qv8s2"
-valid=false
+path="res://.godot/imported/voxel-city-districts-abstract-sculpture-eae2dbd2.glb-d4417b3642b55f6f5695a32b75c9c5b8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-abstract-sculpture-eae2dbd2.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-abstract-sculpture-eae2dbd2.glb-d4417b3642b55f6f5695a32b75c9c5b8.scn"]
 
 [params]
 

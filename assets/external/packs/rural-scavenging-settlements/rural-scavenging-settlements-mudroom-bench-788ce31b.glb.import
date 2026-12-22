@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cmvvonei5p8bq"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-mudroom-bench-788ce31b.glb-e6c623a5c99a0515308d0ac5de04cb4f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-mudroom-bench-788ce31b.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-mudroom-bench-788ce31b.glb-e6c623a5c99a0515308d0ac5de04cb4f.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://vkrwbok5n2nr"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-bench-vice-0836ca04.glb-c026785d1ed3afa447e3054cd72d386e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-bench-vice-0836ca04.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-bench-vice-0836ca04.glb-c026785d1ed3afa447e3054cd72d386e.scn"]
 
 [params]
 

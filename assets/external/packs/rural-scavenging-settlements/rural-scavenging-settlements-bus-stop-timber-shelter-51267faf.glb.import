@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bxgjwoxq0ahyx"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-bus-stop-timber-shelter-51267faf.glb-409a733983ce62995322a3b382df9880.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-bus-stop-timber-shelter-51267faf.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-bus-stop-timber-shelter-51267faf.glb-409a733983ce62995322a3b382df9880.scn"]
 
 [params]
 

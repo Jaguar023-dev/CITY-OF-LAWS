@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ce50jcdrloxkm"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-flat-ceiling-4m-3da90d7e.glb-0f5dba3f94e6cd6586085239d32c2a92.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-flat-ceiling-4m-3da90d7e.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-flat-ceiling-4m-3da90d7e.glb-0f5dba3f94e6cd6586085239d32c2a92.scn"]
 
 [params]
 

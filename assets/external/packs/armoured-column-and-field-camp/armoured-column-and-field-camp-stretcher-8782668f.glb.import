@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c3kmu3qpx4akr"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-stretcher-8782668f.glb-a0dc035a8de333de9cd7ae3286bc841f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-stretcher-8782668f.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-stretcher-8782668f.glb-a0dc035a8de333de9cd7ae3286bc841f.scn"]
 
 [params]
 

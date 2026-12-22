@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://1sfbov3fw1mv"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-dead-snag-short-0457b77b.glb-752d4987fb308291b1b070e0a7c28d23.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-dead-snag-short-0457b77b.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-dead-snag-short-0457b77b.glb-752d4987fb308291b1b070e0a7c28d23.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://3glxn7q3wjvs"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-paper-target-frame-89407822.glb-0dd6158ca42cc6fbdce84bae03dad4e4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-paper-target-frame-89407822.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-paper-target-frame-89407822.glb-0dd6158ca42cc6fbdce84bae03dad4e4.scn"]
 
 [params]
 

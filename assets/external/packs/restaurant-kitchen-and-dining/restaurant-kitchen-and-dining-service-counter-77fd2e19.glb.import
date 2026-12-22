@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bcmpki4yjdy6q"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-service-counter-77fd2e19.glb-6b5558a5ff7317d1e7463f71ffd7b43d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-service-counter-77fd2e19.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-service-counter-77fd2e19.glb-6b5558a5ff7317d1e7463f71ffd7b43d.scn"]
 
 [params]
 

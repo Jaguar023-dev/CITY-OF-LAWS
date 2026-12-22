@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b4wgh6qix7685"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-twin-turboprop-commuter-dc63ecb3.glb-de39963a9a24c016c0ce59ee5e95c761.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-turboprop-commuter-dc63ecb3.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-twin-turboprop-commuter-dc63ecb3.glb-de39963a9a24c016c0ce59ee5e95c761.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://btp5ubbnetkw3"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-basin-countertop-r-32ee7600.glb-f1887caa515787e342330b45bf5b9688.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-basin-countertop-r-32ee7600.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-basin-countertop-r-32ee7600.glb-f1887caa515787e342330b45bf5b9688.scn"]
 
 [params]
 

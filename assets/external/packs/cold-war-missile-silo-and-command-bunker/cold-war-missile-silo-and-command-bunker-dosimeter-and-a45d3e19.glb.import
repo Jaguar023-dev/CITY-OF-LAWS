@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bvvvtegbstce7"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-dosimeter-and-a45d3e19.glb-c247e589ee8501ca46a1552e82a1c2c0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-dosimeter-and-a45d3e19.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-dosimeter-and-a45d3e19.glb-c247e589ee8501ca46a1552e82a1c2c0.scn"]
 
 [params]
 

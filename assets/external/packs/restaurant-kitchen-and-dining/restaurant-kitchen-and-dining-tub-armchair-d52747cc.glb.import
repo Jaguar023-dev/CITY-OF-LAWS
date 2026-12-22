@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bm3kxkuafuwd0"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-tub-armchair-d52747cc.glb-c26019515e3387c14baa8f11300c57b1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-tub-armchair-d52747cc.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-tub-armchair-d52747cc.glb-c26019515e3387c14baa8f11300c57b1.scn"]
 
 [params]
 

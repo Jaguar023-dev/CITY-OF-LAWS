@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ce2np1wqof76q"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-folding-chair-outdoor-3636024f.glb-9bea0e36af4c83841a97159f02bf2227.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-folding-chair-outdoor-3636024f.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-folding-chair-outdoor-3636024f.glb-9bea0e36af4c83841a97159f02bf2227.scn"]
 
 [params]
 

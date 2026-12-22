@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dg1bof3unp0vs"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-corridor-wall-module-e7d49ee5.glb-0b24301fe3e441d7f059b71b811a113c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-corridor-wall-module-e7d49ee5.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-corridor-wall-module-e7d49ee5.glb-0b24301fe3e441d7f059b71b811a113c.scn"]
 
 [params]
 

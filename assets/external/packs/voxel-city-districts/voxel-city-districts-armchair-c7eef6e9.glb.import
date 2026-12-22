@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://chxra5onk0o6y"
-valid=false
+path="res://.godot/imported/voxel-city-districts-armchair-c7eef6e9.glb-670907facb3790f7a027e752340c4c05.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-armchair-c7eef6e9.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-armchair-c7eef6e9.glb-670907facb3790f7a027e752340c4c05.scn"]
 
 [params]
 

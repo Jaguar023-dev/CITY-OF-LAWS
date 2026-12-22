@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cpeo7jqahgwdk"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-600-drawerlin-edbce05e.glb-46d7adc5dc7a273c34cdf2dc99a5fabb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-base-600-drawerlin-edbce05e.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-600-drawerlin-edbce05e.glb-46d7adc5dc7a273c34cdf2dc99a5fabb.scn"]
 
 [params]
 

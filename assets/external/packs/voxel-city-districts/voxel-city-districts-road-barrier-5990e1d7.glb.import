@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://do7b13ehlseuv"
-valid=false
+path="res://.godot/imported/voxel-city-districts-road-barrier-5990e1d7.glb-3a5036a0485ff3394e48b48b9c606b6d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-road-barrier-5990e1d7.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-road-barrier-5990e1d7.glb-3a5036a0485ff3394e48b48b9c606b6d.scn"]
 
 [params]
 

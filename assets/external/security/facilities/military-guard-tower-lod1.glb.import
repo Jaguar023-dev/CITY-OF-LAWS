@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dove83r20w2tk"
-valid=false
+path="res://.godot/imported/military-guard-tower-lod1.glb-c6195bc9d7fc9faa88a2f897bb4dbe5f.scn"
 
 [deps]
 
 source_file="res://assets/external/security/facilities/military-guard-tower-lod1.glb"
+dest_files=["res://.godot/imported/military-guard-tower-lod1.glb-c6195bc9d7fc9faa88a2f897bb4dbe5f.scn"]
 
 [params]
 

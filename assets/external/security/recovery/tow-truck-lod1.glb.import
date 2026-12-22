@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://2h6qbw1ed18l"
-valid=false
+path="res://.godot/imported/tow-truck-lod1.glb-6aa96fcd143ee3ab687506d273bb7cc8.scn"
 
 [deps]
 
 source_file="res://assets/external/security/recovery/tow-truck-lod1.glb"
+dest_files=["res://.godot/imported/tow-truck-lod1.glb-6aa96fcd143ee3ab687506d273bb7cc8.scn"]
 
 [params]
 

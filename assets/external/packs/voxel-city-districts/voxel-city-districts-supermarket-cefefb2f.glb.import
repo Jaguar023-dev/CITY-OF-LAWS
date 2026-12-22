@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dmjmwd5nmftkc"
-valid=false
+path="res://.godot/imported/voxel-city-districts-supermarket-cefefb2f.glb-077041ce9bc6e2e0508208e05b1badb0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-supermarket-cefefb2f.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-supermarket-cefefb2f.glb-077041ce9bc6e2e0508208e05b1badb0.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://o0odyj4isgow"
-valid=false
+path="res://.godot/imported/voxel-city-districts-balcony-walkup-f4b4e721.glb-48631245b4e13a177de6317e5a9ed7ca.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-balcony-walkup-f4b4e721.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-balcony-walkup-f4b4e721.glb-48631245b4e13a177de6317e5a9ed7ca.scn"]
 
 [params]
 

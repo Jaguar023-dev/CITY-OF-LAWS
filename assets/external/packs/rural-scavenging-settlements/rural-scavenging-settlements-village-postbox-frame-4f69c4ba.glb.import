@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://p3qvv12870kb"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-village-postbox-frame-4f69c4ba.glb-6a652bf8ffc2cde85d81f18f7e2746f8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-postbox-frame-4f69c4ba.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-village-postbox-frame-4f69c4ba.glb-6a652bf8ffc2cde85d81f18f7e2746f8.scn"]
 
 [params]
 

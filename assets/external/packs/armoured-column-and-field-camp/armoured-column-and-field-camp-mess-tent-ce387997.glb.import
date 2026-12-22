@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://csq00q7r4ywih"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-mess-tent-ce387997.glb-155413615657e5fc8c4d8578a54f1ad8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-mess-tent-ce387997.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-mess-tent-ce387997.glb-155413615657e5fc8c4d8578a54f1ad8.scn"]
 
 [params]
 

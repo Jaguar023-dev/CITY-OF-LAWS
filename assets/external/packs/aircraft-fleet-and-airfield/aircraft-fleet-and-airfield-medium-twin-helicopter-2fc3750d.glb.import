@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://csbspiaygmhk5"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-medium-twin-helicopter-2fc3750d.glb-c7f9ed5008e87d5bfc7fba73c54acd61.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-medium-twin-helicopter-2fc3750d.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-medium-twin-helicopter-2fc3750d.glb-c7f9ed5008e87d5bfc7fba73c54acd61.scn"]
 
 [params]
 

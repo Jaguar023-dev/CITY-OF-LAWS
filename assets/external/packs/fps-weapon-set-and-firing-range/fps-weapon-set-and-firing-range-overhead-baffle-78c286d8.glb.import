@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://y8f6t1bvjkxb"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-overhead-baffle-78c286d8.glb-09d2106db027642994b5c9a54277508d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-overhead-baffle-78c286d8.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-overhead-baffle-78c286d8.glb-09d2106db027642994b5c9a54277508d.scn"]
 
 [params]
 

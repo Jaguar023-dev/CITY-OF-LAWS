@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://byt3ss42p18rt"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cellar-trapdoor-b43ba5ef.glb-a7edd1a99d8d339f20cf15d19cb28ef2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-trapdoor-b43ba5ef.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cellar-trapdoor-b43ba5ef.glb-a7edd1a99d8d339f20cf15d19cb28ef2.scn"]
 
 [params]
 

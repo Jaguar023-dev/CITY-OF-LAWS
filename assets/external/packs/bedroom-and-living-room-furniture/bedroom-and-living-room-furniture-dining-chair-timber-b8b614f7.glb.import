@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://34u82bkyk1xi"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-dining-chair-timber-b8b614f7.glb-7ff8b23c97b526baee1c7523bc44279b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-dining-chair-timber-b8b614f7.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-dining-chair-timber-b8b614f7.glb-7ff8b23c97b526baee1c7523bc44279b.scn"]
 
 [params]
 

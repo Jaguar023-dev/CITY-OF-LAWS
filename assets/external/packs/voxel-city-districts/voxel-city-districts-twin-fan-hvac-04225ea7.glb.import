@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bu8m4psstv4fu"
-valid=false
+path="res://.godot/imported/voxel-city-districts-twin-fan-hvac-04225ea7.glb-aab28491c99447eb6599572f9ec67331.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-twin-fan-hvac-04225ea7.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-twin-fan-hvac-04225ea7.glb-aab28491c99447eb6599572f9ec67331.scn"]
 
 [params]
 

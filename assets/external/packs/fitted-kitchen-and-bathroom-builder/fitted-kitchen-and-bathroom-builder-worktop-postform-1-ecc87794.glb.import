@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://33r3xov5tdq6"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-postform-1-ecc87794.glb-8d88a601f7bb04c2309bd9bdbfad1f59.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-worktop-postform-1-ecc87794.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-postform-1-ecc87794.glb-8d88a601f7bb04c2309bd9bdbfad1f59.scn"]
 
 [params]
 

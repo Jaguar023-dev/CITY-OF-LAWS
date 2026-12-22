@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bkssdsnge4ss6"
-valid=false
+path="res://.godot/imported/voxel-city-districts-ventilation-bay-82107690.glb-7e1fadd88bbe17a01ac6dc3aebeba332.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-ventilation-bay-82107690.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-ventilation-bay-82107690.glb-7e1fadd88bbe17a01ac6dc3aebeba332.scn"]
 
 [params]
 

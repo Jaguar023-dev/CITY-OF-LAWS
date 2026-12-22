@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bkcralff50guo"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-servery-counter-module-3719c935.glb-0b386868848b3e45c676f091c2ec1064.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-servery-counter-module-3719c935.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-servery-counter-module-3719c935.glb-0b386868848b3e45c676f091c2ec1064.scn"]
 
 [params]
 

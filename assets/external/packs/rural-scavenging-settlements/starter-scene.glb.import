@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://s1r6c8msll8"
-valid=false
+path="res://.godot/imported/starter-scene.glb-8e29db622f866b1ab87bab1d04e3369d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-8e29db622f866b1ab87bab1d04e3369d.scn"]
 
 [params]
 

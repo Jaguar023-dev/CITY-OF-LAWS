@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cturleu1nsjgl"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-midsize-business-jet-eb74e396.glb-598862b3f8ae57a261660b26539fd75e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-midsize-business-jet-eb74e396.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-midsize-business-jet-eb74e396.glb-598862b3f8ae57a261660b26539fd75e.scn"]
 
 [params]
 

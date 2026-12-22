@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cahrfde6xgx5e"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-cistern-frame-conc-7d648aea.glb-825af810bb5a43f190ffd810b55dbe5d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-cistern-frame-conc-7d648aea.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-cistern-frame-conc-7d648aea.glb-825af810bb5a43f190ffd810b55dbe5d.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dxiuwbhls1mj4"
-valid=false
+path="res://.godot/imported/highway-overpass.glb-2cb0e21ebe8cc0d99c655f802c091e57.scn"
 
 [deps]
 
 source_file="res://assets/external/roads/highway-overpass.glb"
+dest_files=["res://.godot/imported/highway-overpass.glb-2cb0e21ebe8cc0d99c655f802c091e57.scn"]
 
 [params]
 

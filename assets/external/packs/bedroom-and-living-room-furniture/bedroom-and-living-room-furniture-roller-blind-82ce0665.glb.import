@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b6n7vf6tmgb1j"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-roller-blind-82ce0665.glb-24f0150bee90155a82563176cdaf42df.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-roller-blind-82ce0665.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-roller-blind-82ce0665.glb-24f0150bee90155a82563176cdaf42df.scn"]
 
 [params]
 

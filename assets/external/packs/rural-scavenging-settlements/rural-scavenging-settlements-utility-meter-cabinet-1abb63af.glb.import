@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cape2ukeehc"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-utility-meter-cabinet-1abb63af.glb-b4fd00997376d8e18a7923eff5740c92.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-meter-cabinet-1abb63af.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-utility-meter-cabinet-1abb63af.glb-b4fd00997376d8e18a7923eff5740c92.scn"]
 
 [params]
 

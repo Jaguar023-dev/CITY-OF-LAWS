@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bo5gjsifmw7iy"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-security-speedgate-pair-47e9073d.glb-7833741a548192917b53868dc131ba2d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-security-speedgate-pair-47e9073d.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-security-speedgate-pair-47e9073d.glb-7833741a548192917b53868dc131ba2d.scn"]
 
 [params]
 

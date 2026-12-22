@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://8cb4bn1jqktc"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-hangar-arch-bay-c38620ca.glb-832e8ac5a2beb228881fb8168f52d8cb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-hangar-arch-bay-c38620ca.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-hangar-arch-bay-c38620ca.glb-832e8ac5a2beb228881fb8168f52d8cb.scn"]
 
 [params]
 

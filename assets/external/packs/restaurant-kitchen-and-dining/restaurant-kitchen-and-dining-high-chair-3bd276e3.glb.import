@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ciejbqyajtjfu"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-high-chair-3bd276e3.glb-338a8e1e17d92c8b1908b188fb975315.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-high-chair-3bd276e3.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-high-chair-3bd276e3.glb-338a8e1e17d92c8b1908b188fb975315.scn"]
 
 [params]
 

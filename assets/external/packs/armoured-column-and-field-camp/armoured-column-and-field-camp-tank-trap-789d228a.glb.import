@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cihog1ewphker"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-tank-trap-789d228a.glb-b63189e096854b693f5832f6a2fad7c1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-tank-trap-789d228a.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-tank-trap-789d228a.glb-b63189e096854b693f5832f6a2fad7c1.scn"]
 
 [params]
 

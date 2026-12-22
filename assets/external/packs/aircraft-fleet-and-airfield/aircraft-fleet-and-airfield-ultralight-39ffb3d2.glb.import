@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dn6lcwmjiwmpd"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-ultralight-39ffb3d2.glb-f534dc61ddb1a49917b98a5f8ed3c4fb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-ultralight-39ffb3d2.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-ultralight-39ffb3d2.glb-f534dc61ddb1a49917b98a5f8ed3c4fb.scn"]
 
 [params]
 

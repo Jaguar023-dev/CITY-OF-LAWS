@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://877rsm6oj1mp"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-fence-bay-bcf80d80.glb-ccf098fdc6389cc3e1c0772829ca96f7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-fence-bay-bcf80d80.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-fence-bay-bcf80d80.glb-ccf098fdc6389cc3e1c0772829ca96f7.scn"]
 
 [params]
 

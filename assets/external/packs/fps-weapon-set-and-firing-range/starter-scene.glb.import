@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cdut48vbeny35"
-valid=false
+path="res://.godot/imported/starter-scene.glb-da51b63cb97c51297602c7704fd6ffbc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-da51b63cb97c51297602c7704fd6ffbc.scn"]
 
 [params]
 

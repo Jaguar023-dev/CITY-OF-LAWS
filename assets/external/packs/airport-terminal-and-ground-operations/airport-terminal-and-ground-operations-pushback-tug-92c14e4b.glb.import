@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cnb0wgv5wxua8"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-pushback-tug-92c14e4b.glb-ce103ef0318ca705f82493c769b0baf5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-pushback-tug-92c14e4b.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-pushback-tug-92c14e4b.glb-ce103ef0318ca705f82493c769b0baf5.scn"]
 
 [params]
 

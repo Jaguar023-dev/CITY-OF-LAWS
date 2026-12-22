@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bh6gwdo7r084e"
-valid=false
+path="res://.godot/imported/voxel-city-districts-taxi-rank-sign-400701b1.glb-dd33741207bb787d2efda8d6a4ab955e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-taxi-rank-sign-400701b1.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-taxi-rank-sign-400701b1.glb-dd33741207bb787d2efda8d6a4ab955e.scn"]
 
 [params]
 

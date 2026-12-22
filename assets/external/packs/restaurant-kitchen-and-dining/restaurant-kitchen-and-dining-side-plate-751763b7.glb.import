@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bqwfjnoniymm8"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-side-plate-751763b7.glb-27cd8953c27384af362e1abbf9a0a669.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-side-plate-751763b7.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-side-plate-751763b7.glb-27cd8953c27384af362e1abbf9a0a669.scn"]
 
 [params]
 

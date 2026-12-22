@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://biccnuhglaosn"
-valid=false
+path="res://.godot/imported/voxel-city-districts-sidewalk-straight-a8b57ac7.glb-589e307aa8268ad088a3aeaa998330a0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-sidewalk-straight-a8b57ac7.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-sidewalk-straight-a8b57ac7.glb-589e307aa8268ad088a3aeaa998330a0.scn"]
 
 [params]
 

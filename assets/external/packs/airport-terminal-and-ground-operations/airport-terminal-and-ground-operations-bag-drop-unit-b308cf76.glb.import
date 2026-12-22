@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dn6htemsye5l5"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-bag-drop-unit-b308cf76.glb-fe9da9493d1f2308c5aa171408aad47f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-bag-drop-unit-b308cf76.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-bag-drop-unit-b308cf76.glb-fe9da9493d1f2308c5aa171408aad47f.scn"]
 
 [params]
 

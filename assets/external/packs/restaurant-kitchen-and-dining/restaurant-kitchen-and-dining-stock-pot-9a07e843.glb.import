@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://csce3acyj0732"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-stock-pot-9a07e843.glb-f8c63c12dfc551c5cce9c3cddd125bac.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-stock-pot-9a07e843.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-stock-pot-9a07e843.glb-f8c63c12dfc551c5cce9c3cddd125bac.scn"]
 
 [params]
 

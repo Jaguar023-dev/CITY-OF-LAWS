@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ccckv0ptsdka7"
-valid=false
+path="res://.godot/imported/voxel-city-districts-playground-slide-bd5c98a7.glb-80731d792975c82c66e12678d9221673.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-playground-slide-bd5c98a7.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-playground-slide-bd5c98a7.glb-80731d792975c82c66e12678d9221673.scn"]
 
 [params]
 

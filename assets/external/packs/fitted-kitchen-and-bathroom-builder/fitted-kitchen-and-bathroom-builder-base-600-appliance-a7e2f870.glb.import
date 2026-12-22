@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://qusir3v5dlxf"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-600-appliance-a7e2f870.glb-ac4fc4122f016c72b8d08ae806df3e1b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-base-600-appliance-a7e2f870.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-600-appliance-a7e2f870.glb-ac4fc4122f016c72b8d08ae806df3e1b.scn"]
 
 [params]
 

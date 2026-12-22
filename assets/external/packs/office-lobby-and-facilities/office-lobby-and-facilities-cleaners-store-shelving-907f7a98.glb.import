@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://caogmrxjn021l"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-cleaners-store-shelving-907f7a98.glb-f27209a701b2aed7120949a35eed7f98.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-cleaners-store-shelving-907f7a98.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-cleaners-store-shelving-907f7a98.glb-f27209a701b2aed7120949a35eed7f98.scn"]
 
 [params]
 

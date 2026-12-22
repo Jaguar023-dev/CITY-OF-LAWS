@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://jti7xojufupn"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-connector-cases-4830d3f5.glb-26f62c7d85d3ddd821588694544e302f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-connector-cases-4830d3f5.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-connector-cases-4830d3f5.glb-26f62c7d85d3ddd821588694544e302f.scn"]
 
 [params]
 

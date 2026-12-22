@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bbaqrflvbrv4p"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-dmr-magazine-e7d9624b.glb-454dc786770f4307d185e7d0c1733254.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-dmr-magazine-e7d9624b.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-dmr-magazine-e7d9624b.glb-454dc786770f4307d185e7d0c1733254.scn"]
 
 [params]
 

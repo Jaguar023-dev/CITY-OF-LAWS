@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b82bg37teceh7"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-tall-600-larder-b9ef44d8.glb-30402c2b020321afba58d1a043be7641.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-tall-600-larder-b9ef44d8.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-tall-600-larder-b9ef44d8.glb-30402c2b020321afba58d1a043be7641.scn"]
 
 [params]
 

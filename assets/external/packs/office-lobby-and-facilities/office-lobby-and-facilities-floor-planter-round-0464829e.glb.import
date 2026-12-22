@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c54kxywgmg477"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-floor-planter-round-0464829e.glb-b2c57fdf0cedfc5d919be9c89e54bb27.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-floor-planter-round-0464829e.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-floor-planter-round-0464829e.glb-b2c57fdf0cedfc5d919be9c89e54bb27.scn"]
 
 [params]
 

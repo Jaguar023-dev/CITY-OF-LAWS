@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://blo5cl4tdjfb6"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-grass-tuft-short-e8744fed.glb-0d7fcd2eb9f8cb091f7eddccf9732dbd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-grass-tuft-short-e8744fed.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-grass-tuft-short-e8744fed.glb-0d7fcd2eb9f8cb091f7eddccf9732dbd.scn"]
 
 [params]
 

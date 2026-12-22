@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dqmj710xft7ii"
-valid=false
+path="res://.godot/imported/voxel-city-districts-traffic-signal-20c5e7c5.glb-e063d5a142db79046b7a56fb87aa3634.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-traffic-signal-20c5e7c5.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-traffic-signal-20c5e7c5.glb-e063d5a142db79046b7a56fb87aa3634.scn"]
 
 [params]
 

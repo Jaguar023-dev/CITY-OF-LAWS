@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ldm18363bda4"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-basin-unit-single-05ff622b.glb-7dce64408af87a6a8b589b3ebd905504.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-basin-unit-single-05ff622b.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-basin-unit-single-05ff622b.glb-7dce64408af87a6a8b589b3ebd905504.scn"]
 
 [params]
 

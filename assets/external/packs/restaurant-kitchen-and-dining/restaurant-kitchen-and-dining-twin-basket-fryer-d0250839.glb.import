@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c1x3tricd4sjw"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-twin-basket-fryer-d0250839.glb-8e188a2166e0beedaab0f81ecb2a382e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-twin-basket-fryer-d0250839.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-twin-basket-fryer-d0250839.glb-8e188a2166e0beedaab0f81ecb2a382e.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://1crmb2hs306u"
-valid=false
+path="res://.godot/imported/four-lane-city-road-12m.glb-6dbf04eabbecde54ec50904e0ce7cfc3.scn"
 
 [deps]
 
 source_file="res://assets/external/roads/four-lane-city-road-12m.glb"
+dest_files=["res://.godot/imported/four-lane-city-road-12m.glb-6dbf04eabbecde54ec50904e0ce7cfc3.scn"]
 
 [params]
 

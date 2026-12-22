@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://id8v2x5kuvdi"
-valid=false
+path="res://.godot/imported/voxel-city-districts-skylight-bank-b1bf15e1.glb-41a8effa114e4b93eec24f67f2359d0b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-skylight-bank-b1bf15e1.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-skylight-bank-b1bf15e1.glb-41a8effa114e4b93eec24f67f2359d0b.scn"]
 
 [params]
 

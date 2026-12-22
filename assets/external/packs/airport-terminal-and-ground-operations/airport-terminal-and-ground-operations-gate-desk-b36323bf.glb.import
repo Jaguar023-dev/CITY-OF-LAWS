@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c0g8xe3amfbc7"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-gate-desk-b36323bf.glb-0120ce4c4145f5e254a6f986843c9e46.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-gate-desk-b36323bf.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-gate-desk-b36323bf.glb-0120ce4c4145f5e254a6f986843c9e46.scn"]
 
 [params]
 

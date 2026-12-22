@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d3br6se8mlsjn"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-moss-patch-345c2369.glb-08d65ce2419d73c2034525fc7b1c8cec.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-moss-patch-345c2369.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-moss-patch-345c2369.glb-08d65ce2419d73c2034525fc7b1c8cec.scn"]
 
 [params]
 

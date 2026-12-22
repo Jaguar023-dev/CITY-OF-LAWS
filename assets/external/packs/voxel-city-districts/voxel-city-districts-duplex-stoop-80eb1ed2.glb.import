@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ddg0oaukvvb4x"
-valid=false
+path="res://.godot/imported/voxel-city-districts-duplex-stoop-80eb1ed2.glb-1e09eadad33a309467144f4aa7bb8476.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-duplex-stoop-80eb1ed2.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-duplex-stoop-80eb1ed2.glb-1e09eadad33a309467144f4aa7bb8476.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://23hhd3lpia2m"
-valid=false
+path="res://.godot/imported/voxel-city-districts-branch-library-79be24d5.glb-0fe34fc0539b5527374fdb6ea0f4da23.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-branch-library-79be24d5.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-branch-library-79be24d5.glb-0fe34fc0539b5527374fdb6ea0f4da23.scn"]
 
 [params]
 

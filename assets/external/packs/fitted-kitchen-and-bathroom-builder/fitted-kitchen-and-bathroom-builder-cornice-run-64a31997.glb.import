@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ct6bk5in5mfey"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-cornice-run-64a31997.glb-beb01956f987677d8d0bd8bdac1dbf64.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-cornice-run-64a31997.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-cornice-run-64a31997.glb-beb01956f987677d8d0bd8bdac1dbf64.scn"]
 
 [params]
 

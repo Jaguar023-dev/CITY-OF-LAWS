@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://blspi8mcpdc6o"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-smoke-grenade-077c9fce.glb-ef9f34c11c9503a455214dc5b6e3256d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-smoke-grenade-077c9fce.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-smoke-grenade-077c9fce.glb-ef9f34c11c9503a455214dc5b6e3256d.scn"]
 
 [params]
 

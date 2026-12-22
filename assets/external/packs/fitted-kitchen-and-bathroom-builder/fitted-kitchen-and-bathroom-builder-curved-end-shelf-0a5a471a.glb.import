@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dae0tdjfhllsd"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-curved-end-shelf-0a5a471a.glb-60a12958c7e0f6d55378ef9e9828ab76.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-curved-end-shelf-0a5a471a.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-curved-end-shelf-0a5a471a.glb-60a12958c7e0f6d55378ef9e9828ab76.scn"]
 
 [params]
 

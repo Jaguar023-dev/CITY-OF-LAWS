@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ds28rryphfd64"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-front-plinth-drawe-fb936988.glb-be449c93ec8776986d5046932e3e7be6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-front-plinth-drawe-fb936988.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-front-plinth-drawe-fb936988.glb-be449c93ec8776986d5046932e3e7be6.scn"]
 
 [params]
 

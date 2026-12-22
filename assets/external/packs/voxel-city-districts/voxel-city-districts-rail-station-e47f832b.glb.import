@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b7ltga2cqqiid"
-valid=false
+path="res://.godot/imported/voxel-city-districts-rail-station-e47f832b.glb-5605b8190441d93d681fc3142fce472f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-rail-station-e47f832b.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-rail-station-e47f832b.glb-5605b8190441d93d681fc3142fce472f.scn"]
 
 [params]
 

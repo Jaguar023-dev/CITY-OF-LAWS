@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ciuo8sek6xwcw"
-valid=false
+path="res://.godot/imported/voxel-city-districts-ticket-machine-e6b944d4.glb-a76c77c23c9ba2ff2a763b9a3a1913c9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-ticket-machine-e6b944d4.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-ticket-machine-e6b944d4.glb-a76c77c23c9ba2ff2a763b9a3a1913c9.scn"]
 
 [params]
 

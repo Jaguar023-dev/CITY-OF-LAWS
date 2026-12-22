@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://eanykvbab6bm"
-valid=false
+path="res://.godot/imported/voxel-city-districts-clothing-rail-927e60fd.glb-f54a389bb25f116be7a63fa120be675b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-clothing-rail-927e60fd.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-clothing-rail-927e60fd.glb-f54a389bb25f116be7a63fa120be675b.scn"]
 
 [params]
 

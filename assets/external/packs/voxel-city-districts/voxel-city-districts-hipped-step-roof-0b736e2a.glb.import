@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://clhvijhni8dwf"
-valid=false
+path="res://.godot/imported/voxel-city-districts-hipped-step-roof-0b736e2a.glb-a28ee127f59d23dd4f742add7479d2fe.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-hipped-step-roof-0b736e2a.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-hipped-step-roof-0b736e2a.glb-a28ee127f59d23dd4f742add7479d2fe.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://x6elfi1cbheb"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-buy-station-be4ae942.glb-e354d305c976c57b5b2caba51596ae4f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-buy-station-be4ae942.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-buy-station-be4ae942.glb-e354d305c976c57b5b2caba51596ae4f.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c7rxmtbhrmvxw"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-enclosure-q-2d5a9583.glb-acddc2fd1470d5e00c7fa22ec57a365c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-shower-enclosure-q-2d5a9583.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-enclosure-q-2d5a9583.glb-acddc2fd1470d5e00c7fa22ec57a365c.scn"]
 
 [params]
 

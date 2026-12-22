@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://btqhoecjdqv04"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-security-lane-cf25b289.glb-cbf4643dee095a476bff6c5fd8db459f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-security-lane-cf25b289.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-security-lane-cf25b289.glb-cbf4643dee095a476bff6c5fd8db459f.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d1gv8v1ijr5vc"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-supply-drop-landed-bcb52e9e.glb-fe508b19a79a80d25d46587f613da84d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-supply-drop-landed-bcb52e9e.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-supply-drop-landed-bcb52e9e.glb-fe508b19a79a80d25d46587f613da84d.scn"]
 
 [params]
 

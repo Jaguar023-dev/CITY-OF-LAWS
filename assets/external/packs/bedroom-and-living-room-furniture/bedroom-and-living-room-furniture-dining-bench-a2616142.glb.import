@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://16blsslh1a43"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-dining-bench-a2616142.glb-2aea19ca48c74e4871566aa0a5ae0bf1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-dining-bench-a2616142.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-dining-bench-a2616142.glb-2aea19ca48c74e4871566aa0a5ae0bf1.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cg3phlxgaptpk"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-gastronorm-pan-half-30ad4dfb.glb-e2b26e89cce59ab690a0d49a4ccadbfe.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-gastronorm-pan-half-30ad4dfb.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-gastronorm-pan-half-30ad4dfb.glb-e2b26e89cce59ab690a0d49a4ccadbfe.scn"]
 
 [params]
 

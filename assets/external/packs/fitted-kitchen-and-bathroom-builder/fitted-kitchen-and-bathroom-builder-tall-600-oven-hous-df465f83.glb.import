@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cqlycogea0483"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-tall-600-oven-hous-df465f83.glb-229a184f7e6ab825aaa1daa9b4e2b668.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-tall-600-oven-hous-df465f83.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-tall-600-oven-hous-df465f83.glb-229a184f7e6ab825aaa1daa9b4e2b668.scn"]
 
 [params]
 

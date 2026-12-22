@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cnjrmvv5x4nrm"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-stair-balustrade-module-c5bfe21d.glb-c59a221fe69c5c5792c58a10e2a792da.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-stair-balustrade-module-c5bfe21d.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-stair-balustrade-module-c5bfe21d.glb-c59a221fe69c5c5792c58a10e2a792da.scn"]
 
 [params]
 

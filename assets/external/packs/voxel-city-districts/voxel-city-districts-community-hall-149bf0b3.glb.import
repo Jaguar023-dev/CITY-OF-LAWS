@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://8g5mnoen3pyo"
-valid=false
+path="res://.godot/imported/voxel-city-districts-community-hall-149bf0b3.glb-044560f6fd0df88be4bcf91db3d5d9a5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-community-hall-149bf0b3.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-community-hall-149bf0b3.glb-044560f6fd0df88be4bcf91db3d5d9a5.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://2hfl04yms4ok"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cottage-gable-roof-24b9d6f6.glb-b31d125cb87c0e9da15248f08c013fe1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-gable-roof-24b9d6f6.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cottage-gable-roof-24b9d6f6.glb-b31d125cb87c0e9da15248f08c013fe1.scn"]
 
 [params]
 

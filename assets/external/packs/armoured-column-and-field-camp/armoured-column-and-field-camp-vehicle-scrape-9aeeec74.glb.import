@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cyuwaac40s8tm"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-vehicle-scrape-9aeeec74.glb-f09b49fc74fb9da24c8db7f9983fd43a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-vehicle-scrape-9aeeec74.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-vehicle-scrape-9aeeec74.glb-f09b49fc74fb9da24c8db7f9983fd43a.scn"]
 
 [params]
 

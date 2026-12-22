@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bdn3xh8vjqy4o"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-single-turboprop-0024e97e.glb-5c198d92659415cb943450298716d629.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-single-turboprop-0024e97e.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-single-turboprop-0024e97e.glb-5c198d92659415cb943450298716d629.scn"]
 
 [params]
 

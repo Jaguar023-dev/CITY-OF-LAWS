@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://clgghvce45orp"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-operator-landing-slide-2236dea3.glb-9c3b73a086761a8034030ccc51ec055d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-operator-landing-slide-2236dea3.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-operator-landing-slide-2236dea3.glb-9c3b73a086761a8034030ccc51ec055d.scn"]
 
 [params]
 

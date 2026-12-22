@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dy2lxt64pjllq"
-valid=false
+path="res://.godot/imported/voxel-city-districts-recessed-door-bay-3d500d2e.glb-b6f391653ad7fe46024fe441c74f1fa9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-recessed-door-bay-3d500d2e.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-recessed-door-bay-3d500d2e.glb-b6f391653ad7fe46024fe441c74f1fa9.scn"]
 
 [params]
 

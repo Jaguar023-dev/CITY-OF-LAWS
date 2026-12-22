@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b4rojblb6coln"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-table-square-4-c6908b6c.glb-fbff31ad03b9a26e787add7868c0489e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-table-square-4-c6908b6c.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-table-square-4-c6908b6c.glb-fbff31ad03b9a26e787add7868c0489e.scn"]
 
 [params]
 

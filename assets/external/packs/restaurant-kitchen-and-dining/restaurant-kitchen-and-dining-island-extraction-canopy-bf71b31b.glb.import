@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dfo3vg4jyt2vh"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-island-extraction-canopy-bf71b31b.glb-9910790f80c8674754b44f5210b67e3a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-island-extraction-canopy-bf71b31b.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-island-extraction-canopy-bf71b31b.glb-9910790f80c8674754b44f5210b67e3a.scn"]
 
 [params]
 

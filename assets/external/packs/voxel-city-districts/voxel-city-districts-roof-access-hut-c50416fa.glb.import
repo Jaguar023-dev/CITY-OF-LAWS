@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://xal4bddo2njj"
-valid=false
+path="res://.godot/imported/voxel-city-districts-roof-access-hut-c50416fa.glb-0a868bf505c243d202ae47accdf9cb57.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-roof-access-hut-c50416fa.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-roof-access-hut-c50416fa.glb-0a868bf505c243d202ae47accdf9cb57.scn"]
 
 [params]
 

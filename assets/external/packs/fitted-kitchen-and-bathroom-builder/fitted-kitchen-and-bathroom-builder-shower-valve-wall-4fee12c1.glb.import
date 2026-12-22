@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://hmwfg0xh7bkh"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-valve-wall-4fee12c1.glb-4def6ca714685b5fdc1c259b891e05a3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-shower-valve-wall-4fee12c1.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-valve-wall-4fee12c1.glb-4def6ca714685b5fdc1c259b891e05a3.scn"]
 
 [params]
 

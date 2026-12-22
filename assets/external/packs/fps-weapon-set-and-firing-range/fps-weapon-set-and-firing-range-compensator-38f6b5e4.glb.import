@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://eu64yseg46is"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-compensator-38f6b5e4.glb-5b3c00ac4533b292a9ec491938948511.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-compensator-38f6b5e4.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-compensator-38f6b5e4.glb-5b3c00ac4533b292a9ec491938948511.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dx2eae6yew6cp"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-stone-garden-stile-71b27c48.glb-d9251c6bebc4b62a79fa332c0e1e1174.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-garden-stile-71b27c48.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-stone-garden-stile-71b27c48.glb-d9251c6bebc4b62a79fa332c0e1e1174.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://exqg3mon75ul"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-tiltrotor-f1b40717.glb-fd305b2dab4694459c36ffbba3b91ee3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tiltrotor-f1b40717.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-tiltrotor-f1b40717.glb-fd305b2dab4694459c36ffbba3b91ee3.scn"]
 
 [params]
 

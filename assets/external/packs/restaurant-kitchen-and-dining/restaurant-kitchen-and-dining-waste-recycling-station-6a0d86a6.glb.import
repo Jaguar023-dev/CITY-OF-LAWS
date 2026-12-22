@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dtf3bgm12mbs5"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-waste-recycling-station-6a0d86a6.glb-c1ac05aff5a307fd5216d17315e54d61.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-waste-recycling-station-6a0d86a6.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-waste-recycling-station-6a0d86a6.glb-c1ac05aff5a307fd5216d17315e54d61.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cefjhsajk68oi"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-bathroom-tall-cabi-2270200d.glb-e52639a0c69233564c4744792f84f1cc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-bathroom-tall-cabi-2270200d.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-bathroom-tall-cabi-2270200d.glb-e52639a0c69233564c4744792f84f1cc.scn"]
 
 [params]
 

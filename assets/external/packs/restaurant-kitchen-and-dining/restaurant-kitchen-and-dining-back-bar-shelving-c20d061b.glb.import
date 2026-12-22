@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://co2677e1p5bs7"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-back-bar-shelving-c20d061b.glb-67e2251c6ea346bfc2ed72372b8a9936.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-back-bar-shelving-c20d061b.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-back-bar-shelving-c20d061b.glb-67e2251c6ea346bfc2ed72372b8a9936.scn"]
 
 [params]
 

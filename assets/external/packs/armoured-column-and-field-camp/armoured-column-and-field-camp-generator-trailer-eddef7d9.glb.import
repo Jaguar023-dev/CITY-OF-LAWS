@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cyt2r4l1266ln"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-generator-trailer-eddef7d9.glb-30a1026c1d4726db78954347eb0a8378.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-generator-trailer-eddef7d9.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-generator-trailer-eddef7d9.glb-30a1026c1d4726db78954347eb0a8378.scn"]
 
 [params]
 

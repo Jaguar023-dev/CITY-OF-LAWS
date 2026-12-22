@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://534f3mkuff3t"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-washstand-6074b541.glb-78e64d4db81919dbbdd46093635c3596.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-washstand-6074b541.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-washstand-6074b541.glb-78e64d4db81919dbbdd46093635c3596.scn"]
 
 [params]
 

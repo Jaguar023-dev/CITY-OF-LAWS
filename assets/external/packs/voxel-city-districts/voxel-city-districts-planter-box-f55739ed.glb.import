@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bk6mhmyfrl86l"
-valid=false
+path="res://.godot/imported/voxel-city-districts-planter-box-f55739ed.glb-92bc64cd88dccce36b927aa811927028.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-planter-box-f55739ed.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-planter-box-f55739ed.glb-92bc64cd88dccce36b927aa811927028.scn"]
 
 [params]
 

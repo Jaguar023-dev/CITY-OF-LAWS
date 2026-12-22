@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c5ctvmoe82bah"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-water-bladder-b5ebc75e.glb-decea9a958d9513b0dace88849120a3a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-water-bladder-b5ebc75e.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-water-bladder-b5ebc75e.glb-decea9a958d9513b0dace88849120a3a.scn"]
 
 [params]
 

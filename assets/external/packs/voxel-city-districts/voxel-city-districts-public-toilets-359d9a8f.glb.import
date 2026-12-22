@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bhrybevwph3c5"
-valid=false
+path="res://.godot/imported/voxel-city-districts-public-toilets-359d9a8f.glb-2f7d9dd1702b0a8425484de009177841.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-public-toilets-359d9a8f.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-public-toilets-359d9a8f.glb-2f7d9dd1702b0a8425484de009177841.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://n2m1yuiwkrpe"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-twin-boom-utility-1ab36e9c.glb-f37068f92d167b0d6b4878f45ba6671a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-boom-utility-1ab36e9c.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-twin-boom-utility-1ab36e9c.glb-f37068f92d167b0d6b4878f45ba6671a.scn"]
 
 [params]
 

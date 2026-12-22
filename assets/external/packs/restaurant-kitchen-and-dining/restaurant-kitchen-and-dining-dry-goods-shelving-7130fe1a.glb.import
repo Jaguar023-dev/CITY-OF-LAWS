@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cjs8ycxbgakxq"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-dry-goods-shelving-7130fe1a.glb-57c82f1e99ccf62b6365fc8587c5d348.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-dry-goods-shelving-7130fe1a.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-dry-goods-shelving-7130fe1a.glb-57c82f1e99ccf62b6365fc8587c5d348.scn"]
 
 [params]
 

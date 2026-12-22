@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c25ch57gorrut"
-valid=false
+path="res://.godot/imported/voxel-city-districts-dumpster-ba9b1ab5.glb-528425d3fc307536476ce64d33d81bb1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-dumpster-ba9b1ab5.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-dumpster-ba9b1ab5.glb-528425d3fc307536476ce64d33d81bb1.scn"]
 
 [params]
 

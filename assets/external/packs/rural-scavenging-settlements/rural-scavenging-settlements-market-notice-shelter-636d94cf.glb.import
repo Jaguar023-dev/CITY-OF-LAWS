@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://qtp8tq6nyl5u"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-market-notice-shelter-636d94cf.glb-488f6769e8c194e832792eb558f3e8e4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-market-notice-shelter-636d94cf.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-market-notice-shelter-636d94cf.glb-488f6769e8c194e832792eb558f3e8e4.scn"]
 
 [params]
 

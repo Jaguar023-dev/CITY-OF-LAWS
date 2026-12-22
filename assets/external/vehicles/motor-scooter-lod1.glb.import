@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ynxau74tp0ir"
-valid=false
+path="res://.godot/imported/motor-scooter-lod1.glb-37cb44d68879f4c025fe6c876fa3d85c.scn"
 
 [deps]
 
 source_file="res://assets/external/vehicles/motor-scooter-lod1.glb"
+dest_files=["res://.godot/imported/motor-scooter-lod1.glb-37cb44d68879f4c025fe6c876fa3d85c.scn"]
 
 [params]
 

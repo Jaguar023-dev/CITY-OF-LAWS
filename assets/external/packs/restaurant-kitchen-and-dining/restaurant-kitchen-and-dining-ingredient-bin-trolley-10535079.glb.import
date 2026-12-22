@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://hflh2if6ppgv"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-ingredient-bin-trolley-10535079.glb-158c6466efb7492ff8e24299d6e3d738.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-ingredient-bin-trolley-10535079.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-ingredient-bin-trolley-10535079.glb-158c6466efb7492ff8e24299d6e3d738.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://kvb452wfa2fx"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-smoke-grenade-fea9f379.glb-2518ad063512fd59a3901181dc5836cf.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-smoke-grenade-fea9f379.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-smoke-grenade-fea9f379.glb-2518ad063512fd59a3901181dc5836cf.scn"]
 
 [params]
 

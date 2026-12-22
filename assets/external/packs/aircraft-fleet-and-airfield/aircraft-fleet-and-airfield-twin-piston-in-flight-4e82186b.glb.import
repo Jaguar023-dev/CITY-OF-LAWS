@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bpp10vaxpj8xo"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-twin-piston-in-flight-4e82186b.glb-21c860229f5b8f39862c7a30fc066f86.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-piston-in-flight-4e82186b.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-twin-piston-in-flight-4e82186b.glb-21c860229f5b8f39862c7a30fc066f86.scn"]
 
 [params]
 

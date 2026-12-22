@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://5mgep7quuafx"
-valid=false
+path="res://.godot/imported/voxel-city-districts-cycle-rack-e3443dda.glb-1aba0f1515e3ce928001dce674dc3519.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-cycle-rack-e3443dda.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-cycle-rack-e3443dda.glb-1aba0f1515e3ce928001dce674dc3519.scn"]
 
 [params]
 

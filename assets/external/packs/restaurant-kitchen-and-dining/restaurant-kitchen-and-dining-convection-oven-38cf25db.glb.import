@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://trkb7m11sfeg"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-convection-oven-38cf25db.glb-c56e6ed66310fdf4ef1e8a67c162188e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-convection-oven-38cf25db.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-convection-oven-38cf25db.glb-c56e6ed66310fdf4ef1e8a67c162188e.scn"]
 
 [params]
 

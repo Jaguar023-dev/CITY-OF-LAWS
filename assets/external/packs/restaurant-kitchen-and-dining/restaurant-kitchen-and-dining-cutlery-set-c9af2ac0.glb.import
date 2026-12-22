@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://53j02bdmr15j"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-cutlery-set-c9af2ac0.glb-fefa2086b3af44eade32b0034e3bb1e6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-cutlery-set-c9af2ac0.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-cutlery-set-c9af2ac0.glb-fefa2086b3af44eade32b0034e3bb1e6.scn"]
 
 [params]
 

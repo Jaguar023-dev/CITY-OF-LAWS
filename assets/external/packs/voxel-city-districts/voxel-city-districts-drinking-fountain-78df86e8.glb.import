@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bgbnetdcllxiw"
-valid=false
+path="res://.godot/imported/voxel-city-districts-drinking-fountain-78df86e8.glb-fb929fb7a818e8b483afd247b43ef352.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-drinking-fountain-78df86e8.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-drinking-fountain-78df86e8.glb-fb929fb7a818e8b483afd247b43ef352.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://6eapsd7qr3ja"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-revetment-f38613f4.glb-0e651ce539575644e142b8c65335ea4a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-revetment-f38613f4.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-revetment-f38613f4.glb-0e651ce539575644e142b8c65335ea4a.scn"]
 
 [params]
 

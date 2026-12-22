@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bhso2gph4eo2q"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-papi-unit-c9e07d67.glb-3239553a879dee23c8370530a066df0b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-papi-unit-c9e07d67.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-papi-unit-c9e07d67.glb-3239553a879dee23c8370530a066df0b.scn"]
 
 [params]
 

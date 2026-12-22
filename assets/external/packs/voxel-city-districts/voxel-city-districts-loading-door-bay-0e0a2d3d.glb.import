@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cgxqwfp1p4yft"
-valid=false
+path="res://.godot/imported/voxel-city-districts-loading-door-bay-0e0a2d3d.glb-0804a41d6ec94185bfff5b9cca449570.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-loading-door-bay-0e0a2d3d.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-loading-door-bay-0e0a2d3d.glb-0804a41d6ec94185bfff5b9cca449570.scn"]
 
 [params]
 

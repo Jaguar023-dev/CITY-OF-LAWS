@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://df3wfrgcnfnc2"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-killstreak-radio-8b66d682.glb-c1d732b6fa3f7413b252abd014779d88.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-killstreak-radio-8b66d682.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-killstreak-radio-8b66d682.glb-c1d732b6fa3f7413b252abd014779d88.scn"]
 
 [params]
 

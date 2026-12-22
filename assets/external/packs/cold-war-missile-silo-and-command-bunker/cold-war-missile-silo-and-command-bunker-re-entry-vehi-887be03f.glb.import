@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://485sm1bykfk5"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-re-entry-vehi-887be03f.glb-5b2039d1cd969d3a41067925fd19e43c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-re-entry-vehi-887be03f.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-re-entry-vehi-887be03f.glb-5b2039d1cd969d3a41067925fd19e43c.scn"]
 
 [params]
 

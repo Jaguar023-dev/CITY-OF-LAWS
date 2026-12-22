@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cqdd5a1ydq74k"
-valid=false
+path="res://.godot/imported/starter-scene.glb-9992afe024387686c6767cd772babed5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-9992afe024387686c6767cd772babed5.scn"]
 
 [params]
 

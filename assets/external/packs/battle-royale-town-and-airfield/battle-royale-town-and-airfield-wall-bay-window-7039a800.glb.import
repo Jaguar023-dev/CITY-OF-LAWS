@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://vdpefuo6rs37"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-wall-bay-window-7039a800.glb-0a1ae969680e85c9b4a69d34458bbb23.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-wall-bay-window-7039a800.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-wall-bay-window-7039a800.glb-0a1ae969680e85c9b4a69d34458bbb23.scn"]
 
 [params]
 

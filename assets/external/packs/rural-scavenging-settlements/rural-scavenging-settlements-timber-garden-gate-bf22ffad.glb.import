@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://btnj5u0gv16ub"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-timber-garden-gate-bf22ffad.glb-712ac9f589c6d5e1ae9559cc1b6570d2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-timber-garden-gate-bf22ffad.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-timber-garden-gate-bf22ffad.glb-712ac9f589c6d5e1ae9559cc1b6570d2.scn"]
 
 [params]
 

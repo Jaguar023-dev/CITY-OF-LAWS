@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b5tkpv7vnxukb"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-tool-roll-a5ca2965.glb-7a6c40da3c7cdb6163057e15349656d3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-tool-roll-a5ca2965.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-tool-roll-a5ca2965.glb-7a6c40da3c7cdb6163057e15349656d3.scn"]
 
 [params]
 

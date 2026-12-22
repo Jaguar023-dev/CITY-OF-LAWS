@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b6uaxoak4q0wy"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-lavatory-servic-64db5c37.glb-4c9586fec31a99edb2723a255f022e86.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-lavatory-servic-64db5c37.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-lavatory-servic-64db5c37.glb-4c9586fec31a99edb2723a255f022e86.scn"]
 
 [params]
 

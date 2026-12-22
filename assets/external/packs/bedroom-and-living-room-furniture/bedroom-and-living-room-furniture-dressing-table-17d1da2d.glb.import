@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dhc5syh5exvxq"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-dressing-table-17d1da2d.glb-d7ea54c31382ccb595b50f1b8c1763c0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-dressing-table-17d1da2d.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-dressing-table-17d1da2d.glb-d7ea54c31382ccb595b50f1b8c1763c0.scn"]
 
 [params]
 

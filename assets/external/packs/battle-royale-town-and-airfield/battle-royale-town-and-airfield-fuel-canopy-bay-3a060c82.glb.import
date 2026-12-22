@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cg1dw55nawo3p"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-fuel-canopy-bay-3a060c82.glb-06c05e88f8185aa24d9ec49696b5c9cc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-fuel-canopy-bay-3a060c82.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-fuel-canopy-bay-3a060c82.glb-06c05e88f8185aa24d9ec49696b5c9cc.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c1buwi4euqh6t"
-valid=false
+path="res://.godot/imported/voxel-city-districts-clock-tower-da941b4f.glb-c8cc499bcab2175b57e66bf13cf93e1b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-clock-tower-da941b4f.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-clock-tower-da941b4f.glb-c8cc499bcab2175b57e66bf13cf93e1b.scn"]
 
 [params]
 

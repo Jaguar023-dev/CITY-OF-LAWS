@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://beyy5p7eqyqlu"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-fuel-bowser-trailer-34d5a8ac.glb-8b575b152ff2b191ccc78a62b78ec497.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-fuel-bowser-trailer-34d5a8ac.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-fuel-bowser-trailer-34d5a8ac.glb-8b575b152ff2b191ccc78a62b78ec497.scn"]
 
 [params]
 

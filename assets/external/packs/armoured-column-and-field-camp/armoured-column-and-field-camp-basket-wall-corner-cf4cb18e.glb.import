@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://waof71yqmr61"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-basket-wall-corner-cf4cb18e.glb-b97f54db872e96ff860b3e9a5255fa70.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-basket-wall-corner-cf4cb18e.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-basket-wall-corner-cf4cb18e.glb-b97f54db872e96ff860b3e9a5255fa70.scn"]
 
 [params]
 

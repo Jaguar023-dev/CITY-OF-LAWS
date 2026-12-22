@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://diyg4cqhjgibc"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-loveseat-small-8c1fc78f.glb-f3a8e0f16e4a1ac3a810e3d52a311aa1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-loveseat-small-8c1fc78f.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-loveseat-small-8c1fc78f.glb-f3a8e0f16e4a1ac3a810e3d52a311aa1.scn"]
 
 [params]
 

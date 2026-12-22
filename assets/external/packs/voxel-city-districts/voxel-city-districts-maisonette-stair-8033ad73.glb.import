@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bx5yochd0aetl"
-valid=false
+path="res://.godot/imported/voxel-city-districts-maisonette-stair-8033ad73.glb-807d1aa95d36c12bea31003995d4939d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-maisonette-stair-8033ad73.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-maisonette-stair-8033ad73.glb-807d1aa95d36c12bea31003995d4939d.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ckcj6bibshpxr"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-workshop-sawhorse-e5e655b5.glb-9c3b8c0f6ede000dc037189d1732e499.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-workshop-sawhorse-e5e655b5.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-workshop-sawhorse-e5e655b5.glb-9c3b8c0f6ede000dc037189d1732e499.scn"]
 
 [params]
 

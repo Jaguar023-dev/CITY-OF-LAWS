@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://1stg5wkjl0yy"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-suv-four-door-79414f02.glb-2d997d92a6bed80728523a69906b3549.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-suv-four-door-79414f02.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-suv-four-door-79414f02.glb-2d997d92a6bed80728523a69906b3549.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bqstvd864qjpt"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb-d5f43daddc5ffacbfa0ae813bbf17888.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb-d5f43daddc5ffacbfa0ae813bbf17888.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://mlx1wjubddh4"
-valid=false
+path="res://.godot/imported/voxel-city-districts-hatchback-8e9ef3ee.glb-5ab117c7cfb58c1d512edc3e9347a94b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-hatchback-8e9ef3ee.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-hatchback-8e9ef3ee.glb-5ab117c7cfb58c1d512edc3e9347a94b.scn"]
 
 [params]
 

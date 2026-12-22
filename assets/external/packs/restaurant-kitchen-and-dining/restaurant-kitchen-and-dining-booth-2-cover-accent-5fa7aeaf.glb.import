@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cgl0c862r6fyy"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-booth-2-cover-accent-5fa7aeaf.glb-1707b0cbc0eae709e272becfa4762bf6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-booth-2-cover-accent-5fa7aeaf.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-booth-2-cover-accent-5fa7aeaf.glb-1707b0cbc0eae709e272becfa4762bf6.scn"]
 
 [params]
 

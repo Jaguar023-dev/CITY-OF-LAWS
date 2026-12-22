@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://lw8jt40s4045"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cellar-vent-hood-3469951b.glb-03f9bacb170f36132718bd5815b1452b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-vent-hood-3469951b.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cellar-vent-hood-3469951b.glb-03f9bacb170f36132718bd5815b1452b.scn"]
 
 [params]
 

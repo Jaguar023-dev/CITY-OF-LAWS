@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cppxlcch0n01b"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-cable-ladder-bend-d74c88a8.glb-c107f3d6ab7d7a9edbd4b52a9cfce937.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-cable-ladder-bend-d74c88a8.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-cable-ladder-bend-d74c88a8.glb-c107f3d6ab7d7a9edbd4b52a9cfce937.scn"]
 
 [params]
 

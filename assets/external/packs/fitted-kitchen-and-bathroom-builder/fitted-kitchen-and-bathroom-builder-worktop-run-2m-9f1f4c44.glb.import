@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dpgg246awu72k"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-run-2m-9f1f4c44.glb-effa56e5c1e6f4cc437de8772947863a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-worktop-run-2m-9f1f4c44.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-run-2m-9f1f4c44.glb-effa56e5c1e6f4cc437de8772947863a.scn"]
 
 [params]
 

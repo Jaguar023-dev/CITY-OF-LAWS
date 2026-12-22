@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bd51aaib36n2w"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-single-bed-timber-bf8bfbfb.glb-5258048354155da74141bd9f08f7221e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-single-bed-timber-bf8bfbfb.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-single-bed-timber-bf8bfbfb.glb-5258048354155da74141bd9f08f7221e.scn"]
 
 [params]
 

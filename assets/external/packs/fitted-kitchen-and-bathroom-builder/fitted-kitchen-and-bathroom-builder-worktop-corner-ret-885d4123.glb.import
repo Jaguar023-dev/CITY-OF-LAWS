@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d3dlmjvumwb07"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-corner-ret-885d4123.glb-67487e4ab518356f1d8271278a6d2612.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-worktop-corner-ret-885d4123.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-corner-ret-885d4123.glb-67487e4ab518356f1d8271278a6d2612.scn"]
 
 [params]
 

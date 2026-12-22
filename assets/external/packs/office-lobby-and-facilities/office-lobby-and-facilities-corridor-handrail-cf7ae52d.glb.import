@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c41uflbdvrgve"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-corridor-handrail-cf7ae52d.glb-42c71a75cd7ec6cd9f6c3f68020414d0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-corridor-handrail-cf7ae52d.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-corridor-handrail-cf7ae52d.glb-42c71a75cd7ec6cd9f6c3f68020414d0.scn"]
 
 [params]
 

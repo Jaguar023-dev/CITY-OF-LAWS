@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bpwcu1d2p8b44"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-water-tank-frame-6ead5144.glb-4f8eb5f440498473bf0de425862aa992.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-water-tank-frame-6ead5144.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-water-tank-frame-6ead5144.glb-4f8eb5f440498473bf0de425862aa992.scn"]
 
 [params]
 

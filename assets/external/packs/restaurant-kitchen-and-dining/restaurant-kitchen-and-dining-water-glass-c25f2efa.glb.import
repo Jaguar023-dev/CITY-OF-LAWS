@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://brscbu4l6pfk0"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-water-glass-c25f2efa.glb-e23f54cafdc68f1a5dd28b1879743250.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-water-glass-c25f2efa.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-water-glass-c25f2efa.glb-e23f54cafdc68f1a5dd28b1879743250.scn"]
 
 [params]
 

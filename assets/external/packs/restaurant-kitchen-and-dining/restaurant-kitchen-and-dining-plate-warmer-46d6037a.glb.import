@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dyo6xph8a0gvj"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-plate-warmer-46d6037a.glb-5fd5d66abf9e4ba956009297eb714f17.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-plate-warmer-46d6037a.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-plate-warmer-46d6037a.glb-5fd5d66abf9e4ba956009297eb714f17.scn"]
 
 [params]
 

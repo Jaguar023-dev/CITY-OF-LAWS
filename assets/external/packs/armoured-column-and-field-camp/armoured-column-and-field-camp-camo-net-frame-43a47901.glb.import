@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dqc1bqb78iqgw"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-camo-net-frame-43a47901.glb-e7e9299e3525306faa9adfb161d32e1e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-camo-net-frame-43a47901.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-camo-net-frame-43a47901.glb-e7e9299e3525306faa9adfb161d32e1e.scn"]
 
 [params]
 

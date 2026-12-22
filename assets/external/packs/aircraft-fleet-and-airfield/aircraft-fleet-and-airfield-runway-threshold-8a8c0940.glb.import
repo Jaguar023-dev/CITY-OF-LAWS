@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dodu2dbj1abvm"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-runway-threshold-8a8c0940.glb-d7a8251f718c9500725d885c8dfc5fd1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-runway-threshold-8a8c0940.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-runway-threshold-8a8c0940.glb-d7a8251f718c9500725d885c8dfc5fd1.scn"]
 
 [params]
 

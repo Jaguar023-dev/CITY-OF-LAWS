@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cravixhrne70r"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-rural-water-trough-a5f61574.glb-2c07dba999d6c3c95593a48c9126b5d3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-rural-water-trough-a5f61574.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-rural-water-trough-a5f61574.glb-2c07dba999d6c3c95593a48c9126b5d3.scn"]
 
 [params]
 

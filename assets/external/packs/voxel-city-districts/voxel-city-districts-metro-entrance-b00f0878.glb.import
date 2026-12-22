@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cvubd4pkdyrn5"
-valid=false
+path="res://.godot/imported/voxel-city-districts-metro-entrance-b00f0878.glb-1d4a05ce2a0ce6edfc397d1cefd71f0b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-metro-entrance-b00f0878.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-metro-entrance-b00f0878.glb-1d4a05ce2a0ce6edfc397d1cefd71f0b.scn"]
 
 [params]
 

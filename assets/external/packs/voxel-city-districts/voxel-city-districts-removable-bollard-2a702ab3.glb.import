@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://48pg3sh426cw"
-valid=false
+path="res://.godot/imported/voxel-city-districts-removable-bollard-2a702ab3.glb-aa0a7a6fe33da8eb1c8050a69971a4e3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-removable-bollard-2a702ab3.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-removable-bollard-2a702ab3.glb-aa0a7a6fe33da8eb1c8050a69971a4e3.scn"]
 
 [params]
 

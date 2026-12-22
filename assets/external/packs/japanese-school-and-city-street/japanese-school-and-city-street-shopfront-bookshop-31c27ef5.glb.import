@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c148u5372psoe"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-shopfront-bookshop-31c27ef5.glb-cd8bf2dcf09a046f55844c616a27a800.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-shopfront-bookshop-31c27ef5.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-shopfront-bookshop-31c27ef5.glb-cd8bf2dcf09a046f55844c616a27a800.scn"]
 
 [params]
 

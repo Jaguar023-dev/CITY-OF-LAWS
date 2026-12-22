@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cl8l8gs16x3h0"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-dining-chair-upholst-7ec33345.glb-3f8a5e23d158852f9fc1796dc3b11966.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-dining-chair-upholst-7ec33345.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-dining-chair-upholst-7ec33345.glb-3f8a5e23d158852f9fc1796dc3b11966.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://k1e1ekooknvy"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-water-dispenser-f53b156e.glb-58a86c0fe4d61edd49e7d81f38b7b3c8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-water-dispenser-f53b156e.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-water-dispenser-f53b156e.glb-58a86c0fe4d61edd49e7d81f38b7b3c8.scn"]
 
 [params]
 

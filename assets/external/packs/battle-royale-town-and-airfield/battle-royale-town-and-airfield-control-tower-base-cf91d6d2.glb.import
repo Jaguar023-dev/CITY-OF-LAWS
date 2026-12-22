@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bwdwwujvnpesf"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-control-tower-base-cf91d6d2.glb-28a879f4d7b6c4b390a54630da7fcd8a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-control-tower-base-cf91d6d2.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-control-tower-base-cf91d6d2.glb-28a879f4d7b6c4b390a54630da7fcd8a.scn"]
 
 [params]
 

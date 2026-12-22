@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c5dkwdjuaudl5"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-gun-line-and-positions-e005e9b7.glb-fbbba4a7d116b3c960bce0bce93bd7a8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-gun-line-and-positions-e005e9b7.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-gun-line-and-positions-e005e9b7.glb-fbbba4a7d116b3c960bce0bce93bd7a8.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dhc71ux06dek8"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-fence-gate-1916a3be.glb-06aa4d4c7b7f0eebc05a83a4dc3dfc0c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-fence-gate-1916a3be.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-fence-gate-1916a3be.glb-06aa4d4c7b7f0eebc05a83a4dc3dfc0c.scn"]
 
 [params]
 

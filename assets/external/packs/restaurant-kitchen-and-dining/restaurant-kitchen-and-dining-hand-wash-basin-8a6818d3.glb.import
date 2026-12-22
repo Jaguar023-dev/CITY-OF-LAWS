@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://t4jtgswrp4ev"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-hand-wash-basin-8a6818d3.glb-3902f6bd0e657df2d593f6ad56c4c04e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-hand-wash-basin-8a6818d3.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-hand-wash-basin-8a6818d3.glb-3902f6bd0e657df2d593f6ad56c4c04e.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ua8phmlwj0rt"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-revolver-ac72e5a4.glb-dc4963b74c33a843275fa38c2e405801.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-revolver-ac72e5a4.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-revolver-ac72e5a4.glb-dc4963b74c33a843275fa38c2e405801.scn"]
 
 [params]
 

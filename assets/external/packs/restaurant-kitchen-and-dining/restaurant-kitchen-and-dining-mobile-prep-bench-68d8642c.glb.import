@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ckpacudu1ag5a"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-mobile-prep-bench-68d8642c.glb-b58357a87310949cae38bbba750a3462.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-mobile-prep-bench-68d8642c.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-mobile-prep-bench-68d8642c.glb-b58357a87310949cae38bbba750a3462.scn"]
 
 [params]
 

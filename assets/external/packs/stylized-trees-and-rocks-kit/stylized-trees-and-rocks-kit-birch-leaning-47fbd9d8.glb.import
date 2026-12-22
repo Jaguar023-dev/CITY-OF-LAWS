@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d06m1o7563t48"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-birch-leaning-47fbd9d8.glb-c61799a69b605635df73fa55e54dd2f5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-birch-leaning-47fbd9d8.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-birch-leaning-47fbd9d8.glb-c61799a69b605635df73fa55e54dd2f5.scn"]
 
 [params]
 

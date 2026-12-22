@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bgiknqreempod"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-daybed-lounger-5b1b610f.glb-258b006b3d0ebf867fdfdc4e462a6234.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-daybed-lounger-5b1b610f.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-daybed-lounger-5b1b610f.glb-258b006b3d0ebf867fdfdc4e462a6234.scn"]
 
 [params]
 

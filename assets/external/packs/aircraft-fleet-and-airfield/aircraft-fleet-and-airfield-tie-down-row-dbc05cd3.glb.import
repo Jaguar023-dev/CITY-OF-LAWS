@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://clkkp4acp5q7g"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-tie-down-row-dbc05cd3.glb-a2b224c6ef6a653b9b17624f08fa4feb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tie-down-row-dbc05cd3.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-tie-down-row-dbc05cd3.glb-a2b224c6ef6a653b9b17624f08fa4feb.scn"]
 
 [params]
 

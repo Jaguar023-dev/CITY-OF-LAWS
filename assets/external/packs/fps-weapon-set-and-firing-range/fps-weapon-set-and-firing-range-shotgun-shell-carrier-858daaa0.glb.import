@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://pdbxuwf85xje"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-shotgun-shell-carrier-858daaa0.glb-26b46f88038d67a28d6e7d2dfdfbbd0b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-shotgun-shell-carrier-858daaa0.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-shotgun-shell-carrier-858daaa0.glb-26b46f88038d67a28d6e7d2dfdfbbd0b.scn"]
 
 [params]
 

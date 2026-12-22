@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bq2411cfr4gn4"
-valid=false
+path="res://.godot/imported/starter-scene.glb-8d07823fbb0d5cfe85783659761e49db.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-8d07823fbb0d5cfe85783659761e49db.scn"]
 
 [params]
 

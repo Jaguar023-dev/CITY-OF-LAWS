@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cj2j6e2p4s685"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-wall-600-open-shel-803ad738.glb-d55879c67d24078c4174633ed1fe7574.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-wall-600-open-shel-803ad738.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-wall-600-open-shel-803ad738.glb-d55879c67d24078c4174633ed1fe7574.scn"]
 
 [params]
 

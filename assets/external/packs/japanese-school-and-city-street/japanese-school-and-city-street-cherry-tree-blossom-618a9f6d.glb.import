@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://br27fh47sctn4"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-cherry-tree-blossom-618a9f6d.glb-3e3aeadd5d9befcf915cb8a8d71cf214.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-cherry-tree-blossom-618a9f6d.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-cherry-tree-blossom-618a9f6d.glb-3e3aeadd5d9befcf915cb8a8d71cf214.scn"]
 
 [params]
 

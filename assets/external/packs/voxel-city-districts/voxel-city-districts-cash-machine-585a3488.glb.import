@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bwyw6l6aieefd"
-valid=false
+path="res://.godot/imported/voxel-city-districts-cash-machine-585a3488.glb-d990d8209f7f32c37cf67e558ba54af0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-cash-machine-585a3488.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-cash-machine-585a3488.glb-d990d8209f7f32c37cf67e558ba54af0.scn"]
 
 [params]
 

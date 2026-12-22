@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://5g4ggjpxrl41"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-helipad-marki-89cd69b2.glb-01ac65aea6587692e0ac3196f8f0e31c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-helipad-marki-89cd69b2.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-helipad-marki-89cd69b2.glb-01ac65aea6587692e0ac3196f8f0e31c.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cd2tc00ipt52h"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-straw-loft-pallet-db94412b.glb-346fcefbbe5ec3852b9f652f0f8abc66.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-straw-loft-pallet-db94412b.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-straw-loft-pallet-db94412b.glb-346fcefbbe5ec3852b9f652f0f8abc66.scn"]
 
 [params]
 

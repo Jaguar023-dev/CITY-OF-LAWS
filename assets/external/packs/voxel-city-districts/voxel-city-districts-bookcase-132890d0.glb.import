@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cl0wr84qpust5"
-valid=false
+path="res://.godot/imported/voxel-city-districts-bookcase-132890d0.glb-a8e4e8c88467d8aaf3a716a53de1d0c0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-bookcase-132890d0.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-bookcase-132890d0.glb-a8e4e8c88467d8aaf3a716a53de1d0c0.scn"]
 
 [params]
 

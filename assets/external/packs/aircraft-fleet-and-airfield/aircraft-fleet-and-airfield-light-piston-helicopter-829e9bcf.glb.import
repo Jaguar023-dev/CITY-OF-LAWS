@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b32mhw034vhyh"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-light-piston-helicopter-829e9bcf.glb-8d1bd1cae80a0f58af579a6fec87abec.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-light-piston-helicopter-829e9bcf.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-light-piston-helicopter-829e9bcf.glb-8d1bd1cae80a0f58af579a6fec87abec.scn"]
 
 [params]
 

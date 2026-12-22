@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cquj14albbxvj"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-upright-fridge-double-op-548910de.glb-659ecd46e79d439cedeba9ab28c7fcf8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-upright-fridge-double-op-548910de.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-upright-fridge-double-op-548910de.glb-659ecd46e79d439cedeba9ab28c7fcf8.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cq33vfmw4dwug"
-valid=false
+path="res://.godot/imported/voxel-city-districts-office-setback-868949ab.glb-1ef4b02a22eb3a337e4768fbbd336723.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-office-setback-868949ab.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-office-setback-868949ab.glb-1ef4b02a22eb3a337e4768fbbd336723.scn"]
 
 [params]
 

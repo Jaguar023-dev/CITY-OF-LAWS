@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://5wmw4pg8unhi"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-basin-wall-hung-00619905.glb-dc14a5b6fb9b6734b769631713c528e2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-basin-wall-hung-00619905.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-basin-wall-hung-00619905.glb-dc14a5b6fb9b6734b769631713c528e2.scn"]
 
 [params]
 

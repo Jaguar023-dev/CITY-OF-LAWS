@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dk2wxvt7yi4dh"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-pasta-cooker-014d4933.glb-7d25822baa0889a9ead902cfa2ea8360.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-pasta-cooker-014d4933.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-pasta-cooker-014d4933.glb-7d25822baa0889a9ead902cfa2ea8360.scn"]
 
 [params]
 

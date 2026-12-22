@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://wx1p4h6kimhg"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-classroom-wall-window-7c9dbfa2.glb-512af32130ac5e21a4ef270943a13b13.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-classroom-wall-window-7c9dbfa2.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-classroom-wall-window-7c9dbfa2.glb-512af32130ac5e21a4ef270943a13b13.scn"]
 
 [params]
 

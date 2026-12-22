@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cv0fvaptbr3kn"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-class-sign-c7556432.glb-3641a57113d6fd436f806f468aaa74a5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-class-sign-c7556432.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-class-sign-c7556432.glb-3641a57113d6fd436f806f468aaa74a5.scn"]
 
 [params]
 

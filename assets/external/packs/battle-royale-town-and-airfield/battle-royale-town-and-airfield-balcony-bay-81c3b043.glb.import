@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dxfhyiuavj84c"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-balcony-bay-81c3b043.glb-a2321d5acde2e39861d9054320b9132d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-balcony-bay-81c3b043.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-balcony-bay-81c3b043.glb-a2321d5acde2e39861d9054320b9132d.scn"]
 
 [params]
 

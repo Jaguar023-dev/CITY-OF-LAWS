@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b5mlu0q3y1pgi"
-valid=false
+path="res://.godot/imported/starter-scene.glb-6d392ad137ee86fb60de5fd0f9ef4e6f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-6d392ad137ee86fb60de5fd0f9ef4e6f.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dck40kevmoti6"
-valid=false
+path="res://.godot/imported/starter-scene.glb-4cebe64858d22af91dfefff32fa99eef.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-4cebe64858d22af91dfefff32fa99eef.scn"]
 
 [params]
 

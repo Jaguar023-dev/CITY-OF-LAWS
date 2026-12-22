@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d1nmqmpy4ver1"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-pebble-cluster-0e3898ef.glb-3d25cb1393079e36074e287809d172c2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-pebble-cluster-0e3898ef.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-pebble-cluster-0e3898ef.glb-3d25cb1393079e36074e287809d172c2.scn"]
 
 [params]
 

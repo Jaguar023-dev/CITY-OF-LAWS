@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c5f1yg7sgiclj"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-floor-gully-grating-588b7970.glb-175c944cc155f38f7349b7e63acb8655.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-floor-gully-grating-588b7970.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-floor-gully-grating-588b7970.glb-175c944cc155f38f7349b7e63acb8655.scn"]
 
 [params]
 

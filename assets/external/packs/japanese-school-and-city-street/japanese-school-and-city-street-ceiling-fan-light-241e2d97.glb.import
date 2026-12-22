@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://jooy48qjq4ci"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-ceiling-fan-light-241e2d97.glb-389e63dbde6671afc2cc58877f496fc2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-ceiling-fan-light-241e2d97.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-ceiling-fan-light-241e2d97.glb-389e63dbde6671afc2cc58877f496fc2.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://nqfr61vaq1bs"
-valid=false
+path="res://.godot/imported/voxel-city-districts-civic-square-scene-0d7fe62d.glb-4ce629e424f49ed3560be18485bc8d3c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-civic-square-scene-0d7fe62d.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-civic-square-scene-0d7fe62d.glb-4ce629e424f49ed3560be18485bc8d3c.scn"]
 
 [params]
 

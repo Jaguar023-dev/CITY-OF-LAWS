@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://7h1ubsto7j4v"
-valid=false
+path="res://.godot/imported/voxel-city-districts-sandpit-8e3faa33.glb-2a7e059b8d5dd9c1d8019df9b9cf4f8a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-sandpit-8e3faa33.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-sandpit-8e3faa33.glb-2a7e059b8d5dd9c1d8019df9b9cf4f8a.scn"]
 
 [params]
 

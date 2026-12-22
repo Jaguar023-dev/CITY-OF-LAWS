@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://psg3yhnltivo"
-valid=false
+path="res://.godot/imported/voxel-city-districts-fire-escape-bay-6b03a188.glb-b490884496f5e42916b7cced90f0f087.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-fire-escape-bay-6b03a188.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-fire-escape-bay-6b03a188.glb-b490884496f5e42916b7cced90f0f087.scn"]
 
 [params]
 

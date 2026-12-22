@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://blnslfosyolob"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-parcel-locker-bank-fd0277a9.glb-378f631b3c018fabd8dbfd4b5cf75415.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-parcel-locker-bank-fd0277a9.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-parcel-locker-bank-fd0277a9.glb-378f631b3c018fabd8dbfd4b5cf75415.scn"]
 
 [params]
 

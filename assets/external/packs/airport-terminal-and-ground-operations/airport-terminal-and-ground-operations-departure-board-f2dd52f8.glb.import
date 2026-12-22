@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://vt5ninq7nu2t"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-departure-board-f2dd52f8.glb-10cc1c2d1872948cfdcd363488698ab1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-departure-board-f2dd52f8.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-departure-board-f2dd52f8.glb-10cc1c2d1872948cfdcd363488698ab1.scn"]
 
 [params]
 

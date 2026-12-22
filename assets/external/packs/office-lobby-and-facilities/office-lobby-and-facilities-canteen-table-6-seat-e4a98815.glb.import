@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ct1npujw71a2w"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-canteen-table-6-seat-e4a98815.glb-3901fbfe6cff651100ac00fe614f3bca.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-canteen-table-6-seat-e4a98815.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-canteen-table-6-seat-e4a98815.glb-3901fbfe6cff651100ac00fe614f3bca.scn"]
 
 [params]
 

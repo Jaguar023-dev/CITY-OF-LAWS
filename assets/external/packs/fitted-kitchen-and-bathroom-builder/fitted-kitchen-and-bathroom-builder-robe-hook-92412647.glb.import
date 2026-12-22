@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bxn451xdjfedt"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-robe-hook-92412647.glb-9f0b76ee2af7f921d34a10635ffeaa9b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-robe-hook-92412647.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-robe-hook-92412647.glb-9f0b76ee2af7f921d34a10635ffeaa9b.scn"]
 
 [params]
 

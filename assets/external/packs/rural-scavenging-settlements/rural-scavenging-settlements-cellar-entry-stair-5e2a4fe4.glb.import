@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dc4ypuajcsp5b"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cellar-entry-stair-5e2a4fe4.glb-7928ad7bfd4487865e241a6bccc7ff7e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-entry-stair-5e2a4fe4.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cellar-entry-stair-5e2a4fe4.glb-7928ad7bfd4487865e241a6bccc7ff7e.scn"]
 
 [params]
 

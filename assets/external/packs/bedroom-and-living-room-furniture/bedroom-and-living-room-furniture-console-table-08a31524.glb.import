@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dev0qgb5el3gq"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-console-table-08a31524.glb-240bef633bd32584044401b14f3a8543.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-console-table-08a31524.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-console-table-08a31524.glb-240bef633bd32584044401b14f3a8543.scn"]
 
 [params]
 

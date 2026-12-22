@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://lv7npcf7cot5"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-bicycle-rack-0d9fe042.glb-6290fa11af0c0c9231700995e62089e8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-bicycle-rack-0d9fe042.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-bicycle-rack-0d9fe042.glb-6290fa11af0c0c9231700995e62089e8.scn"]
 
 [params]
 

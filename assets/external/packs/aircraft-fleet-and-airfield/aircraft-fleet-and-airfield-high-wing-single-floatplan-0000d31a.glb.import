@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://opy0rq8i26y3"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-high-wing-single-floatplan-0000d31a.glb-624e3200a9cffddeb9d4bfa98b3de818.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-high-wing-single-floatplan-0000d31a.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-high-wing-single-floatplan-0000d31a.glb-624e3200a9cffddeb9d4bfa98b3de818.scn"]
 
 [params]
 

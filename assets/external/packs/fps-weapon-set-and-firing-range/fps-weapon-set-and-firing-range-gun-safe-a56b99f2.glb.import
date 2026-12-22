@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bjbawddjpwynf"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-gun-safe-a56b99f2.glb-aa89d824a479a0c364ae6f74b212d3ba.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-gun-safe-a56b99f2.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-gun-safe-a56b99f2.glb-aa89d824a479a0c364ae6f74b212d3ba.scn"]
 
 [params]
 

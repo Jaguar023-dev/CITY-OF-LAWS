@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cl7d5lx5li5gv"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-bar-counter-corner-000a2ba3.glb-6bcce5b1943c3d3a5395652c10b48715.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-bar-counter-corner-000a2ba3.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-bar-counter-corner-000a2ba3.glb-6bcce5b1943c3d3a5395652c10b48715.scn"]
 
 [params]
 

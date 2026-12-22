@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://csakdvtbe0imn"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-pine-sapling-4abac962.glb-81fe66cad6ca51ace9cb3e5bd45fb9bf.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-pine-sapling-4abac962.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-pine-sapling-4abac962.glb-81fe66cad6ca51ace9cb3e5bd45fb9bf.scn"]
 
 [params]
 

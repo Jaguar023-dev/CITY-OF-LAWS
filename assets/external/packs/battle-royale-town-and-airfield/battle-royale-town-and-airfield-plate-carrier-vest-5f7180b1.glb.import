@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dbxbd734kjno2"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-plate-carrier-vest-5f7180b1.glb-334c9efb129744a6cee0ea0d59df9745.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-plate-carrier-vest-5f7180b1.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-plate-carrier-vest-5f7180b1.glb-334c9efb129744a6cee0ea0d59df9745.scn"]
 
 [params]
 

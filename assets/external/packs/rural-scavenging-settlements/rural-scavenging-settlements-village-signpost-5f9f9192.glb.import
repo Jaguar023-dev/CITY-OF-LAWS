@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bfj2o7qbme3p5"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-village-signpost-5f9f9192.glb-2240f0e9de692763580eb705bef359d9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-signpost-5f9f9192.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-village-signpost-5f9f9192.glb-2240f0e9de692763580eb705bef359d9.scn"]
 
 [params]
 

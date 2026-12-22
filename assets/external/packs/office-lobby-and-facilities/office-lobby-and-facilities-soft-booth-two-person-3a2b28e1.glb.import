@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b6g1e8867ni1g"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-soft-booth-two-person-3a2b28e1.glb-54843bc1337b3923f961cb5ddf03c6a8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-soft-booth-two-person-3a2b28e1.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-soft-booth-two-person-3a2b28e1.glb-54843bc1337b3923f961cb5ddf03c6a8.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dn7i1tcha2rwh"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-expediting-bench-1432517e.glb-b9ce453c4a7cc5d1ada6352e67ff8f43.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-expediting-bench-1432517e.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-expediting-bench-1432517e.glb-b9ce453c4a7cc5d1ada6352e67ff8f43.scn"]
 
 [params]
 

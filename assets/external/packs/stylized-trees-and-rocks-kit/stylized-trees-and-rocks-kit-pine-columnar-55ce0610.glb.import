@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dgjovq8vs6s2d"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-pine-columnar-55ce0610.glb-3f410e4186b01b4202b4118cfb9c9994.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-pine-columnar-55ce0610.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-pine-columnar-55ce0610.glb-3f410e4186b01b4202b4118cfb9c9994.scn"]
 
 [params]
 

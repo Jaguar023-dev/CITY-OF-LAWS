@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cm3lohl00coam"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-peninsula-return-ea718b66.glb-6a6f11f2a8da047dabc66132040b3035.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-peninsula-return-ea718b66.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-peninsula-return-ea718b66.glb-6a6f11f2a8da047dabc66132040b3035.scn"]
 
 [params]
 

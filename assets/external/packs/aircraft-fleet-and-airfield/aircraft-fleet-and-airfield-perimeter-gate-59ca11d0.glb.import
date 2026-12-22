@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ot70mgm7fr48"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-perimeter-gate-59ca11d0.glb-7172b99032d028a8812c36ffd78b185e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-perimeter-gate-59ca11d0.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-perimeter-gate-59ca11d0.glb-7172b99032d028a8812c36ffd78b185e.scn"]
 
 [params]
 

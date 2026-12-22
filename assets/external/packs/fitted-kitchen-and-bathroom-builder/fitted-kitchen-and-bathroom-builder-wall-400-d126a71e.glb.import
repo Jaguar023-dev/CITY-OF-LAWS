@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://7ls2anum4mr6"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-wall-400-d126a71e.glb-95bb9ea0d2889822f730ba79029ef3d3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-wall-400-d126a71e.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-wall-400-d126a71e.glb-95bb9ea0d2889822f730ba79029ef3d3.scn"]
 
 [params]
 

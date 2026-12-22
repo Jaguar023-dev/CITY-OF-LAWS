@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://sr8isopo115p"
-valid=false
+path="res://.godot/imported/voxel-city-districts-pedestrian-signal-5f2a8ca0.glb-fed62d9d0723074813cb0833932f2494.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-pedestrian-signal-5f2a8ca0.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-pedestrian-signal-5f2a8ca0.glb-fed62d9d0723074813cb0833932f2494.scn"]
 
 [params]
 

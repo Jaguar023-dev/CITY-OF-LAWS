@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cnu1tunm4n157"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cottage-solid-wall-8a155c58.glb-f04327544fab5c2e1ef57d633a7efd95.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-solid-wall-8a155c58.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cottage-solid-wall-8a155c58.glb-f04327544fab5c2e1ef57d633a7efd95.scn"]
 
 [params]
 

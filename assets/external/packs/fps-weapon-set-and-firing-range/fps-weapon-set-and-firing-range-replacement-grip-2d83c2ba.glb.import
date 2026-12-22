@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://daaugbrlnowx2"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-replacement-grip-2d83c2ba.glb-f3d6dc7b1d5f70504018de190f6d3eb3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-replacement-grip-2d83c2ba.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-replacement-grip-2d83c2ba.glb-f3d6dc7b1d5f70504018de190f6d3eb3.scn"]
 
 [params]
 

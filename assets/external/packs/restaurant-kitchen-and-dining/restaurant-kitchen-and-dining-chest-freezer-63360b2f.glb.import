@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dsjts6k1g2ntu"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-chest-freezer-63360b2f.glb-92016e26cb37610ce4f4479931478565.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-chest-freezer-63360b2f.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-chest-freezer-63360b2f.glb-92016e26cb37610ce4f4479931478565.scn"]
 
 [params]
 

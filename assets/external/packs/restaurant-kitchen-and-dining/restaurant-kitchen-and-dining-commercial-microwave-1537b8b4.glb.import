@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ydeptlv6fd1b"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-commercial-microwave-1537b8b4.glb-b2a97acff48c2c179fe7a103e9c487e1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-commercial-microwave-1537b8b4.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-commercial-microwave-1537b8b4.glb-b2a97acff48c2c179fe7a103e9c487e1.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dstw2v8l4p4e2"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-service-pistol-e6a0f894.glb-7b8c004c846054c279c11d3e9e9933fd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-service-pistol-e6a0f894.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-service-pistol-e6a0f894.glb-7b8c004c846054c279c11d3e9e9933fd.scn"]
 
 [params]
 

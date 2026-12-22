@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cv521votydh84"
-valid=false
+path="res://.godot/imported/voxel-city-districts-climbing-cube-172da8c0.glb-b86fadfb1a2aab6f0fe09579a08a0165.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-climbing-cube-172da8c0.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-climbing-cube-172da8c0.glb-b86fadfb1a2aab6f0fe09579a08a0165.scn"]
 
 [params]
 

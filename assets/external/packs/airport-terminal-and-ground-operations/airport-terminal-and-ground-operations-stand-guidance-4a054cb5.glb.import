@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://gfh22v8wqoji"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-stand-guidance-4a054cb5.glb-5a5433340d79afa5ccebe0ed4fefb78f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-stand-guidance-4a054cb5.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-stand-guidance-4a054cb5.glb-5a5433340d79afa5ccebe0ed4fefb78f.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ckwau07iq4vd7"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-corridor-window-wall-a7fe398b.glb-3f3eba814f76f10ab91b5bcc60ca4100.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-corridor-window-wall-a7fe398b.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-corridor-window-wall-a7fe398b.glb-3f3eba814f76f10ab91b5bcc60ca4100.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://mppdifueqj0"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-bookcase-5-shelf-8af13000.glb-8141a0312e20fd0abdcc8e2ddb4c0604.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-bookcase-5-shelf-8af13000.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-bookcase-5-shelf-8af13000.glb-8141a0312e20fd0abdcc8e2ddb4c0604.scn"]
 
 [params]
 

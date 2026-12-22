@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://qdsjcmkhtx65"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-camp-gate-8eb20a37.glb-de6b0f87e426f7d70956fb6671b511eb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-camp-gate-8eb20a37.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-camp-gate-8eb20a37.glb-de6b0f87e426f7d70956fb6671b511eb.scn"]
 
 [params]
 

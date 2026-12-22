@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://4dk8bcv8h1rq"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-concrete-barrier-c268875f.glb-0fed101f1757fd189de94dd92135eea0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-concrete-barrier-c268875f.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-concrete-barrier-c268875f.glb-0fed101f1757fd189de94dd92135eea0.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b822d1q8st8tt"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-jerry-can-5bdb0bff.glb-cf8672672e9efe9bdbff5d5743d6086f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-jerry-can-5bdb0bff.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-jerry-can-5bdb0bff.glb-cf8672672e9efe9bdbff5d5743d6086f.scn"]
 
 [params]
 

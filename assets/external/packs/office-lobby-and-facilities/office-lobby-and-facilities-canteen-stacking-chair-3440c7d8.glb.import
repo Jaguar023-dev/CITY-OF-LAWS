@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d3uhigcwmpe8j"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-canteen-stacking-chair-3440c7d8.glb-19aa9be834670807934ca87ab6633563.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-canteen-stacking-chair-3440c7d8.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-canteen-stacking-chair-3440c7d8.glb-19aa9be834670807934ca87ab6633563.scn"]
 
 [params]
 

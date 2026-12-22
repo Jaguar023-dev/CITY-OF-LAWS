@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ciw33wnecbjnh"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-bicycle-shelter-e07a150c.glb-341b3e056e983767ed3263123904ad4a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-bicycle-shelter-e07a150c.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-bicycle-shelter-e07a150c.glb-341b3e056e983767ed3263123904ad4a.scn"]
 
 [params]
 

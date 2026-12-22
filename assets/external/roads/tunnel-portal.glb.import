@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cukk4ywbdmldn"
-valid=false
+path="res://.godot/imported/tunnel-portal.glb-af3a153858acf8470673711b47579ac7.scn"
 
 [deps]
 
 source_file="res://assets/external/roads/tunnel-portal.glb"
+dest_files=["res://.godot/imported/tunnel-portal.glb-af3a153858acf8470673711b47579ac7.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c76205734m14h"
-valid=false
+path="res://.godot/imported/starter-scene.glb-1b4af400109a67776fcf131caa55daf2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-1b4af400109a67776fcf131caa55daf2.scn"]
 
 [params]
 

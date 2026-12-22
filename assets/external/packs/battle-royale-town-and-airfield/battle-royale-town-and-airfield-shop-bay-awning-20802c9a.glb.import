@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bonbpo5j5f46f"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-shop-bay-awning-20802c9a.glb-b852ad50efdff8410fd61c42fc9ca671.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-shop-bay-awning-20802c9a.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-shop-bay-awning-20802c9a.glb-b852ad50efdff8410fd61c42fc9ca671.scn"]
 
 [params]
 

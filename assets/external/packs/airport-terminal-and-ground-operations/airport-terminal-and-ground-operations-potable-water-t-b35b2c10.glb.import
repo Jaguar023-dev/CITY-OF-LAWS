@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dmyqy1mynqmvm"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-potable-water-t-b35b2c10.glb-b24885a94796dc96e5341e4087ba1f2d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-potable-water-t-b35b2c10.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-potable-water-t-b35b2c10.glb-b24885a94796dc96e5341e4087ba1f2d.scn"]
 
 [params]
 

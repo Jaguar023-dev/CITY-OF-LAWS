@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cuar13any7d8x"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-traffic-cone-bb9ee65b.glb-9be297935b5ef56bf2dc3a6357981469.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-traffic-cone-bb9ee65b.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-traffic-cone-bb9ee65b.glb-9be297935b5ef56bf2dc3a6357981469.scn"]
 
 [params]
 

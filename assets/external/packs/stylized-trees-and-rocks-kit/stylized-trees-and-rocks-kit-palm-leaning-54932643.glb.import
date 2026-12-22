@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b8h0hrjfw1wph"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-palm-leaning-54932643.glb-404f447da7fb2ad7294e5e0f2a30db60.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-palm-leaning-54932643.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-palm-leaning-54932643.glb-404f447da7fb2ad7294e5e0f2a30db60.scn"]
 
 [params]
 

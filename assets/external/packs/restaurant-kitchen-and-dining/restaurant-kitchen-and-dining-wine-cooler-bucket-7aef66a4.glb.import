@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dqrbmppwqv5cl"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-wine-cooler-bucket-7aef66a4.glb-26a60b3e1441c851a9808adb24e28ac8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-wine-cooler-bucket-7aef66a4.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-wine-cooler-bucket-7aef66a4.glb-26a60b3e1441c851a9808adb24e28ac8.scn"]
 
 [params]
 

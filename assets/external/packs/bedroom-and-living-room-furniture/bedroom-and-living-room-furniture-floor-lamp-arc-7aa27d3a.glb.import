@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cfo2blh53a3hm"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-floor-lamp-arc-7aa27d3a.glb-44db61a65b42cf94f607c1d7923bb06d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-floor-lamp-arc-7aa27d3a.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-floor-lamp-arc-7aa27d3a.glb-44db61a65b42cf94f607c1d7923bb06d.scn"]
 
 [params]
 

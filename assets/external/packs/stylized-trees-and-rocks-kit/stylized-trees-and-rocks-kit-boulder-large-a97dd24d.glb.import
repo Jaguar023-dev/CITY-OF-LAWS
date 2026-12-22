@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bcsdp58ybf62v"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-boulder-large-a97dd24d.glb-3e9edf6a5c033b15d0891906f4f546a3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-boulder-large-a97dd24d.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-boulder-large-a97dd24d.glb-3e9edf6a5c033b15d0891906f4f546a3.scn"]
 
 [params]
 

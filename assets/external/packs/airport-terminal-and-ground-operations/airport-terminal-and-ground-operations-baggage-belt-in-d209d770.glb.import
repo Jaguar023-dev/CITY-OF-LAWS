@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ctmmdw62ni31e"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-baggage-belt-in-d209d770.glb-32c1f20b9fb911e3ac7151fdb02b0c7b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-baggage-belt-in-d209d770.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-baggage-belt-in-d209d770.glb-32c1f20b9fb911e3ac7151fdb02b0c7b.scn"]
 
 [params]
 

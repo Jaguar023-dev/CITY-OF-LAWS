@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bd0elph548d7r"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-four-power-scope-4250b364.glb-5007d20aac4bbb54582018abd5e41b10.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-four-power-scope-4250b364.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-four-power-scope-4250b364.glb-5007d20aac4bbb54582018abd5e41b10.scn"]
 
 [params]
 

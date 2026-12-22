@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://xvsu6cl1xa3h"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-wall-bay-steel-door-7c128dee.glb-eb950b709ca061d8ea6dc2b9571a26b3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-wall-bay-steel-door-7c128dee.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-wall-bay-steel-door-7c128dee.glb-eb950b709ca061d8ea6dc2b9571a26b3.scn"]
 
 [params]
 

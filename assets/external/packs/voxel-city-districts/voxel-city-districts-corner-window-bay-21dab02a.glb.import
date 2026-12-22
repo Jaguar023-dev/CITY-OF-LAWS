@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bjgujgbpo07e3"
-valid=false
+path="res://.godot/imported/voxel-city-districts-corner-window-bay-21dab02a.glb-4746cd4a096e7fd7a6b6698361af064e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-corner-window-bay-21dab02a.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-corner-window-bay-21dab02a.glb-4746cd4a096e7fd7a6b6698361af064e.scn"]
 
 [params]
 

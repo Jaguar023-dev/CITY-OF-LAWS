@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cig5ycyrw7avi"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-dressing-mirror-roun-931215ee.glb-b79bc518af8cb431578be2a1bd02ed70.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-dressing-mirror-roun-931215ee.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-dressing-mirror-roun-931215ee.glb-b79bc518af8cb431578be2a1bd02ed70.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://wf2w1ih6qvga"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-lmg-d458abb4.glb-1c12f56a4c5f9363b60a5c0c33427fdd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-lmg-d458abb4.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-lmg-d458abb4.glb-1c12f56a4c5f9363b60a5c0c33427fdd.scn"]
 
 [params]
 

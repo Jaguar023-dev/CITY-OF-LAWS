@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dyro7jub1co2v"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-surface-site-3d3bac9b.glb-3199e378c182a891ccb20f21d02e7ad0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-surface-site-3d3bac9b.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-surface-site-3d3bac9b.glb-3199e378c182a891ccb20f21d02e7ad0.scn"]
 
 [params]
 

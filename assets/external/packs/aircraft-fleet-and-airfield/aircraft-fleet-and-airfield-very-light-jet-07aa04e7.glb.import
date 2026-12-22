@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cjyaxych1pt5s"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-very-light-jet-07aa04e7.glb-2bb2fbc293b184f7dd5798578bc6dfd9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-very-light-jet-07aa04e7.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-very-light-jet-07aa04e7.glb-2bb2fbc293b184f7dd5798578bc6dfd9.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dpuwgpw713u25"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-stand-turnaroun-1d24d5d4.glb-8503c74a49e3bbe8a4a59d8a187dff7a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-stand-turnaroun-1d24d5d4.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-stand-turnaroun-1d24d5d4.glb-8503c74a49e3bbe8a4a59d8a187dff7a.scn"]
 
 [params]
 

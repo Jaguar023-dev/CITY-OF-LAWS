@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d06xncqjk8p35"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-tall-300-pull-out-dc28e357.glb-62432b466c94441910fa761d68eba9df.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-tall-300-pull-out-dc28e357.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-tall-300-pull-out-dc28e357.glb-62432b466c94441910fa761d68eba9df.scn"]
 
 [params]
 

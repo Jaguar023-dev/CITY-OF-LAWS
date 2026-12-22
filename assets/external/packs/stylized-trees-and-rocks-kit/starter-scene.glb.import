@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c2o1hp2g8f4bx"
-valid=false
+path="res://.godot/imported/starter-scene.glb-e25844b69d0be2efb0bb42643982171c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-e25844b69d0be2efb0bb42643982171c.scn"]
 
 [params]
 

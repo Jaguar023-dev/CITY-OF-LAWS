@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://i08hgscs2kd"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-ceiling-slab-3m-c2569010.glb-905b60e2c20de29a2b1cd5fc1d7ef1d1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-ceiling-slab-3m-c2569010.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-ceiling-slab-3m-c2569010.glb-905b60e2c20de29a2b1cd5fc1d7ef1d1.scn"]
 
 [params]
 

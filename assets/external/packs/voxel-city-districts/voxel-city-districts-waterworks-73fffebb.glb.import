@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://byq8wcne8437g"
-valid=false
+path="res://.godot/imported/voxel-city-districts-waterworks-73fffebb.glb-eeb61eff0fa0ca1172ada2192392aebb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-waterworks-73fffebb.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-waterworks-73fffebb.glb-eeb61eff0fa0ca1172ada2192392aebb.scn"]
 
 [params]
 

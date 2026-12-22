@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://clhda67kfx0c4"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb-0b8f8e0e8730be6d71540840e830c5fb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb-0b8f8e0e8730be6d71540840e830c5fb.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c274vppxut6ga"
-valid=false
+path="res://.godot/imported/voxel-city-districts-ambulance-ac35e1dd.glb-0dd6211140b9ee20e696a2959306ce17.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-ambulance-ac35e1dd.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-ambulance-ac35e1dd.glb-0dd6211140b9ee20e696a2959306ce17.scn"]
 
 [params]
 

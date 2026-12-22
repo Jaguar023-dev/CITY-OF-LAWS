@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cbet7fmd3vybk"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-escalator-module-0baa2274.glb-e158793bc07a44ff3afeda79fec54d79.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-escalator-module-0baa2274.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-escalator-module-0baa2274.glb-e158793bc07a44ff3afeda79fec54d79.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://byupcg74ucfi0"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-loot-assault-rifle-rar-4644cc5d.glb-118e927d46267351ab89ffc1b61dd6c0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-loot-assault-rifle-rar-4644cc5d.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-loot-assault-rifle-rar-4644cc5d.glb-118e927d46267351ab89ffc1b61dd6c0.scn"]
 
 [params]
 

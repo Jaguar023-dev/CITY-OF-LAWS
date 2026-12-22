@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cdolp2tcr14op"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-bicycle-commuter-red-a66398c4.glb-6f9f9eed239efe281946d43315f24573.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-bicycle-commuter-red-a66398c4.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-bicycle-commuter-red-a66398c4.glb-6f9f9eed239efe281946d43315f24573.scn"]
 
 [params]
 

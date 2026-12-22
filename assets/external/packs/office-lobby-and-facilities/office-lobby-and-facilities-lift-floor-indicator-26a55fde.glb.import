@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://pg23j2i5gqrc"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-lift-floor-indicator-26a55fde.glb-3bc14dd6053a0578398cf0a9d18c4320.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lift-floor-indicator-26a55fde.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-lift-floor-indicator-26a55fde.glb-3bc14dd6053a0578398cf0a9d18c4320.scn"]
 
 [params]
 

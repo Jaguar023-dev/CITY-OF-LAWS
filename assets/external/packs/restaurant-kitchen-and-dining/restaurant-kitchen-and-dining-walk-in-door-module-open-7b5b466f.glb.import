@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bquv3cesma2mr"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-walk-in-door-module-open-7b5b466f.glb-bf93549a3cc7d0095406bcef8237603d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-walk-in-door-module-open-7b5b466f.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-walk-in-door-module-open-7b5b466f.glb-bf93549a3cc7d0095406bcef8237603d.scn"]
 
 [params]
 

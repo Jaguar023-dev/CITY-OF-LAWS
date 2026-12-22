@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ra617fxq5m77"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-full-power-ammo-box-a1dcf7e3.glb-4990edaef04c0f3025896b8588485aa3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-full-power-ammo-box-a1dcf7e3.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-full-power-ammo-box-a1dcf7e3.glb-4990edaef04c0f3025896b8588485aa3.scn"]
 
 [params]
 

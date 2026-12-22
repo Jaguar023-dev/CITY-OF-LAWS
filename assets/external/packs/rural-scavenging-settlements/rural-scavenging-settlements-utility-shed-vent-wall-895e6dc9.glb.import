@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://lh831xcgkqun"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-utility-shed-vent-wall-895e6dc9.glb-f0a9653fb024d66a0394eb9ef3a56c95.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-vent-wall-895e6dc9.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-utility-shed-vent-wall-895e6dc9.glb-f0a9653fb024d66a0394eb9ef3a56c95.scn"]
 
 [params]
 

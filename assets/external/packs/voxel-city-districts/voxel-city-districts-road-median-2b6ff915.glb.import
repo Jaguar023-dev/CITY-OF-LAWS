@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://kqohvnd7rbhl"
-valid=false
+path="res://.godot/imported/voxel-city-districts-road-median-2b6ff915.glb-b61e9a73cb75e7d52ffdfdeb94e870ef.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-road-median-2b6ff915.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-road-median-2b6ff915.glb-b61e9a73cb75e7d52ffdfdeb94e870ef.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://duawrj6wp0v2k"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-washroom-wall-module-3485dd11.glb-132f2137262bcebbe8ae80c642d068c5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-washroom-wall-module-3485dd11.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-washroom-wall-module-3485dd11.glb-132f2137262bcebbe8ae80c642d068c5.scn"]
 
 [params]
 

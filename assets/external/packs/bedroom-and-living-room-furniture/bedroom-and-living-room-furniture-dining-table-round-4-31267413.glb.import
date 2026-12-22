@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dit3m7iujfwnc"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-dining-table-round-4-31267413.glb-5c9712b855dcf5b49646788d14372f39.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-dining-table-round-4-31267413.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-dining-table-round-4-31267413.glb-5c9712b855dcf5b49646788d14372f39.scn"]
 
 [params]
 

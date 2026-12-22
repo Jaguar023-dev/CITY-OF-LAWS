@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cq5mxgqkk21d5"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-spotting-scope-33dc7b1b.glb-dc55d5e9674afe6d1b5350a8ca8091f4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-spotting-scope-33dc7b1b.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-spotting-scope-33dc7b1b.glb-dc55d5e9674afe6d1b5350a8ca8091f4.scn"]
 
 [params]
 

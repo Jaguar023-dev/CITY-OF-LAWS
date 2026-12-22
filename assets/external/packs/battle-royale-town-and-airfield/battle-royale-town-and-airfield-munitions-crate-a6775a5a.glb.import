@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://4s03tpm2k2bk"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-munitions-crate-a6775a5a.glb-6d2537aa92d178321335cdabe9c9eae5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-munitions-crate-a6775a5a.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-munitions-crate-a6775a5a.glb-6d2537aa92d178321335cdabe9c9eae5.scn"]
 
 [params]
 

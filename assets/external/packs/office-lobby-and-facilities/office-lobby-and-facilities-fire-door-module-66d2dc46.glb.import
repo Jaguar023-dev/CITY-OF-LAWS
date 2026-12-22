@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c65rhvw1b521a"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-fire-door-module-66d2dc46.glb-ff2dc40b5da93610f2e86fa82a033c72.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-fire-door-module-66d2dc46.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-fire-door-module-66d2dc46.glb-ff2dc40b5da93610f2e86fa82a033c72.scn"]
 
 [params]
 

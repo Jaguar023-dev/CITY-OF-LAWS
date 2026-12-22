@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bnb6hfarctnmj"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-dumpster-dfad923c.glb-9ba9be4f115c09a9d6f2a3d70c6f8b10.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-dumpster-dfad923c.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-dumpster-dfad923c.glb-9ba9be4f115c09a9d6f2a3d70c6f8b10.scn"]
 
 [params]
 

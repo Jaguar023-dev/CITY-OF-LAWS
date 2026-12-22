@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://qak02pw310h6"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-bandage-roll-8abada24.glb-6e41cecbfaed4e909251ecabed92288a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-bandage-roll-8abada24.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-bandage-roll-8abada24.glb-6e41cecbfaed4e909251ecabed92288a.scn"]
 
 [params]
 

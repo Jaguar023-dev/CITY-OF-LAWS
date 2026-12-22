@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cat2aswpomd87"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-oak-ancient-daebddc2.glb-b1dcb233531a4bdcece16e8e9599ab57.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-oak-ancient-daebddc2.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-oak-ancient-daebddc2.glb-b1dcb233531a4bdcece16e8e9599ab57.scn"]
 
 [params]
 

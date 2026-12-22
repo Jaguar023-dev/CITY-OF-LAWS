@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ba73jboaqv8o2"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-loot-marksman-rifle-le-6a6f30fa.glb-47ba4023999a5c6338a5376b930b7293.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-loot-marksman-rifle-le-6a6f30fa.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-loot-marksman-rifle-le-6a6f30fa.glb-47ba4023999a5c6338a5376b930b7293.scn"]
 
 [params]
 

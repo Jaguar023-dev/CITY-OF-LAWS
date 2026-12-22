@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c5qicchms2mr2"
-valid=false
+path="res://.godot/imported/police-station-lod1.glb-51413ea2853a8b84754efb5b849cd19c.scn"
 
 [deps]
 
 source_file="res://assets/external/security/facilities/police-station-lod1.glb"
+dest_files=["res://.godot/imported/police-station-lod1.glb-51413ea2853a8b84754efb5b849cd19c.scn"]
 
 [params]
 

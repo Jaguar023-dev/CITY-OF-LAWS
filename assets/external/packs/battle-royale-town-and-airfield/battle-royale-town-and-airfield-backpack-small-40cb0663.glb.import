@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://8f2an1j1wacb"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-backpack-small-40cb0663.glb-e3efc14b544764f9c3ab58d7a57e6571.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-backpack-small-40cb0663.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-backpack-small-40cb0663.glb-e3efc14b544764f9c3ab58d7a57e6571.scn"]
 
 [params]
 

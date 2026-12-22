@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dgiddsb1wq25n"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-banquette-bench-1400-dar-76a98b16.glb-3fb9debf2bfa623594b35bc7fca76e56.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-banquette-bench-1400-dar-76a98b16.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-banquette-bench-1400-dar-76a98b16.glb-3fb9debf2bfa623594b35bc7fca76e56.scn"]
 
 [params]
 

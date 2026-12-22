@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://6ijon4ato3mq"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-skydiving-jump-plane-e6f728ea.glb-d8624cc697b3a64b1664f35b54061719.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-skydiving-jump-plane-e6f728ea.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-skydiving-jump-plane-e6f728ea.glb-d8624cc697b3a64b1664f35b54061719.scn"]
 
 [params]
 

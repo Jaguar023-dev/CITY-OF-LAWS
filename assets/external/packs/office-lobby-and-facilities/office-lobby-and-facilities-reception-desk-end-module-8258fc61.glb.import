@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c24lslml82xow"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-reception-desk-end-module-8258fc61.glb-af1e2cca6dd9d1d59d8c7d031182efdd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-reception-desk-end-module-8258fc61.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-reception-desk-end-module-8258fc61.glb-af1e2cca6dd9d1d59d8c7d031182efdd.scn"]
 
 [params]
 

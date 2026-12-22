@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b6v4dldw4d1pe"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-steel-popper-7447d855.glb-eb330cf45831a3ed0bec03424ee6ba1e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-steel-popper-7447d855.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-steel-popper-7447d855.glb-eb330cf45831a3ed0bec03424ee6ba1e.scn"]
 
 [params]
 

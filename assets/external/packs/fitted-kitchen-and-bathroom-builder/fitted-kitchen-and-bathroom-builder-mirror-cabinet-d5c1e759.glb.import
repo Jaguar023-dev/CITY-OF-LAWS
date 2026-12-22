@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://wa4qcqdcdoas"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-mirror-cabinet-d5c1e759.glb-050e90417ebfdd3527a44950715c1207.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-mirror-cabinet-d5c1e759.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-mirror-cabinet-d5c1e759.glb-050e90417ebfdd3527a44950715c1207.scn"]
 
 [params]
 

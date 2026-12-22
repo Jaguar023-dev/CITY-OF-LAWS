@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://87egq51yu530"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-slab-flat-87071e8c.glb-1e14cfa2f57adf5388094b9a52fed3fe.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-slab-flat-87071e8c.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-slab-flat-87071e8c.glb-1e14cfa2f57adf5388094b9a52fed3fe.scn"]
 
 [params]
 

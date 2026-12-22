@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c2j6gvobpjlfi"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-bath-double-ended-7dcf9ae2.glb-015a6c712d56f5602847c1ccfde913aa.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-bath-double-ended-7dcf9ae2.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-bath-double-ended-7dcf9ae2.glb-015a6c712d56f5602847c1ccfde913aa.scn"]
 
 [params]
 

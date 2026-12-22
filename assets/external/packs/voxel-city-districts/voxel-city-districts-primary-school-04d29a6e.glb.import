@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bb8c3ndckqgc6"
-valid=false
+path="res://.godot/imported/voxel-city-districts-primary-school-04d29a6e.glb-bd7a1f41c2325d71ee7ffd1e19155433.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-primary-school-04d29a6e.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-primary-school-04d29a6e.glb-bd7a1f41c2325d71ee7ffd1e19155433.scn"]
 
 [params]
 

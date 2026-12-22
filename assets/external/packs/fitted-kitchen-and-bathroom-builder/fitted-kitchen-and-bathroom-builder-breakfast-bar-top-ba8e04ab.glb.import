@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bndwy0hw88f6q"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-breakfast-bar-top-ba8e04ab.glb-a0937918a38731c937a3965a295f73aa.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-breakfast-bar-top-ba8e04ab.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-breakfast-bar-top-ba8e04ab.glb-a0937918a38731c937a3965a295f73aa.scn"]
 
 [params]
 

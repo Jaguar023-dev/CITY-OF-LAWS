@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dujjr14ecrx0a"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-motor-glider-78b2d36c.glb-c8e37aad88782b744af36ada53444dcc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-motor-glider-78b2d36c.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-motor-glider-78b2d36c.glb-c8e37aad88782b744af36ada53444dcc.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d2qutxyqisc1u"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-ups-cabinet-068f2ef6.glb-147d2ae55a29db01c3f35045ad260343.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-ups-cabinet-068f2ef6.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-ups-cabinet-068f2ef6.glb-147d2ae55a29db01c3f35045ad260343.scn"]
 
 [params]
 

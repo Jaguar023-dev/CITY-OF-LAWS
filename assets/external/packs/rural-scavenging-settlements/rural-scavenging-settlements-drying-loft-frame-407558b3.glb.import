@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bu24ol8ibhydj"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-drying-loft-frame-407558b3.glb-0431df898c9f78c4c35a643d415cfa9d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-drying-loft-frame-407558b3.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-drying-loft-frame-407558b3.glb-0431df898c9f78c4c35a643d415cfa9d.scn"]
 
 [params]
 

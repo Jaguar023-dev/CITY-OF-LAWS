@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c654071dhwlre"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-woodshed-open-bay-4e50ebd4.glb-72d7125097fedcbc8295f8a8b5de2194.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-woodshed-open-bay-4e50ebd4.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-woodshed-open-bay-4e50ebd4.glb-72d7125097fedcbc8295f8a8b5de2194.scn"]
 
 [params]
 

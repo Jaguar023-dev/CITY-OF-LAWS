@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bihnfh2pdiv53"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-ballistic-helmet-ecff617d.glb-458fef5a048107b0783f142cd9374b04.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-ballistic-helmet-ecff617d.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-ballistic-helmet-ecff617d.glb-458fef5a048107b0783f142cd9374b04.scn"]
 
 [params]
 

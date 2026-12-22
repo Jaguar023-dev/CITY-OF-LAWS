@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bd2fwei1r8lje"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-birch-mature-7f9524d1.glb-b74950774d610ae4f1e73fcce6ec449e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-birch-mature-7f9524d1.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-birch-mature-7f9524d1.glb-b74950774d610ae4f1e73fcce6ec449e.scn"]
 
 [params]
 

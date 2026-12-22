@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://civmctvyn5mol"
-valid=false
+path="res://.godot/imported/casual-walker-lod1.glb-0161837de7f6eea90d3c855d53eac95f.scn"
 
 [deps]
 
 source_file="res://assets/external/people/casual-walker-lod1.glb"
+dest_files=["res://.godot/imported/casual-walker-lod1.glb-0161837de7f6eea90d3c855d53eac95f.scn"]
 
 [params]
 

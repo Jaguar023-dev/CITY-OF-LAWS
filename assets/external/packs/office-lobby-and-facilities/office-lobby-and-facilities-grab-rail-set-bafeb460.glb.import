@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cqkbrgsnxpc1m"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-grab-rail-set-bafeb460.glb-d8d7adc86b251a377b45539bbc56ccec.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-grab-rail-set-bafeb460.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-grab-rail-set-bafeb460.glb-d8d7adc86b251a377b45539bbc56ccec.scn"]
 
 [params]
 

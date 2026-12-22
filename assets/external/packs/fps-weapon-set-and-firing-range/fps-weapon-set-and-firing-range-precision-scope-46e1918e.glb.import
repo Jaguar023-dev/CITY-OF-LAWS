@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cuqb2ehx2gir4"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-precision-scope-46e1918e.glb-77061144a9d9aebb5aacba2120b7f113.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-precision-scope-46e1918e.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-precision-scope-46e1918e.glb-77061144a9d9aebb5aacba2120b7f113.scn"]
 
 [params]
 

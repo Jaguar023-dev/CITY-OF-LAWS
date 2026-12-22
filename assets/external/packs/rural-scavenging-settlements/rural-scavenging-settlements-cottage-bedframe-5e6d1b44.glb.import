@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://rrlkdn5m4f5v"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cottage-bedframe-5e6d1b44.glb-cd6d06fa58d15d20e4ff2b2076ede1c1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-bedframe-5e6d1b44.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cottage-bedframe-5e6d1b44.glb-cd6d06fa58d15d20e4ff2b2076ede1c1.scn"]
 
 [params]
 

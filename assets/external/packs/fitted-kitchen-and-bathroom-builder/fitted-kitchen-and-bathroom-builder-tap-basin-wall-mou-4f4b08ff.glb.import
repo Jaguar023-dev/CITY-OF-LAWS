@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c55ltjv8u1idj"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-tap-basin-wall-mou-4f4b08ff.glb-dbb7972a0afcabcf91389893e2fb0e40.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-tap-basin-wall-mou-4f4b08ff.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-tap-basin-wall-mou-4f4b08ff.glb-dbb7972a0afcabcf91389893e2fb0e40.scn"]
 
 [params]
 

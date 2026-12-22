@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://5q3s66mt13d6"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8.glb-c9a9f0ab6ef65ec2bba95d6d92856993.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8.glb-c9a9f0ab6ef65ec2bba95d6d92856993.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b7dh7bo6jvo43"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-picket-boundary-15680475.glb-2abd023d931db8d1c461bf09a84e22ee.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-picket-boundary-15680475.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-picket-boundary-15680475.glb-2abd023d931db8d1c461bf09a84e22ee.scn"]
 
 [params]
 

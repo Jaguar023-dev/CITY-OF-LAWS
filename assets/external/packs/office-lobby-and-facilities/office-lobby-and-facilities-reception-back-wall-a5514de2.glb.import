@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://2a2xdqo7r14p"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-reception-back-wall-a5514de2.glb-1451197fcd895c0211dbef08985668aa.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-reception-back-wall-a5514de2.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-reception-back-wall-a5514de2.glb-1451197fcd895c0211dbef08985668aa.scn"]
 
 [params]
 

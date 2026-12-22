@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://vce7hc32ho10"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-first-aid-station-45c261f6.glb-82bb1d4833cc1364e4e38e816d825c7a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-first-aid-station-45c261f6.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-first-aid-station-45c261f6.glb-82bb1d4833cc1364e4e38e816d825c7a.scn"]
 
 [params]
 

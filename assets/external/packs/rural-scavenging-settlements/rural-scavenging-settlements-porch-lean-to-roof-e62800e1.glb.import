@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bqohnb37d5gmn"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-porch-lean-to-roof-e62800e1.glb-fab86d1a532b1fb285e9fb1172b82a19.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-porch-lean-to-roof-e62800e1.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-porch-lean-to-roof-e62800e1.glb-fab86d1a532b1fb285e9fb1172b82a19.scn"]
 
 [params]
 

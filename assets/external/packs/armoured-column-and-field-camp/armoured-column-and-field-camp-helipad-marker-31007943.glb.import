@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://i08dq7rr11ds"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-helipad-marker-31007943.glb-fd0b312aecaf64510967eb8e5e5796aa.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-helipad-marker-31007943.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-helipad-marker-31007943.glb-fd0b312aecaf64510967eb8e5e5796aa.scn"]
 
 [params]
 

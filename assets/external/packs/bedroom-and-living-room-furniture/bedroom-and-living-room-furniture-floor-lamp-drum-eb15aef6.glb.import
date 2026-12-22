@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://8tjpogg882ky"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-floor-lamp-drum-eb15aef6.glb-b99ada2c68c1e8a27ba868cf3809295c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-floor-lamp-drum-eb15aef6.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-floor-lamp-drum-eb15aef6.glb-b99ada2c68c1e8a27ba868cf3809295c.scn"]
 
 [params]
 

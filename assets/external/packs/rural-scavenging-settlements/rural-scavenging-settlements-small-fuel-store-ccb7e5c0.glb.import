@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://k5velhfge7dr"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-small-fuel-store-ccb7e5c0.glb-a0fb744b92d11ed1f9cf57b72e356ddd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-small-fuel-store-ccb7e5c0.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-small-fuel-store-ccb7e5c0.glb-a0fb744b92d11ed1f9cf57b72e356ddd.scn"]
 
 [params]
 

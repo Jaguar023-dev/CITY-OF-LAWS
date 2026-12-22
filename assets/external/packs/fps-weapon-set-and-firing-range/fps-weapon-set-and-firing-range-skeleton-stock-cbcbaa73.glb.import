@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cf1xxp1h4kboj"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-skeleton-stock-cbcbaa73.glb-bb676255e8bc455d2487138241bd6bfa.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-skeleton-stock-cbcbaa73.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-skeleton-stock-cbcbaa73.glb-bb676255e8bc455d2487138241bd6bfa.scn"]
 
 [params]
 

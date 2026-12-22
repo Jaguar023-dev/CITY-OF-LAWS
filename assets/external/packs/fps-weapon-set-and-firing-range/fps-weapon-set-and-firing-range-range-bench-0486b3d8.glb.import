@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bol3f438mjm45"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-range-bench-0486b3d8.glb-6d79813c462425f52ee2c2a786b2e42d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-range-bench-0486b3d8.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-range-bench-0486b3d8.glb-6d79813c462425f52ee2c2a786b2e42d.scn"]
 
 [params]
 

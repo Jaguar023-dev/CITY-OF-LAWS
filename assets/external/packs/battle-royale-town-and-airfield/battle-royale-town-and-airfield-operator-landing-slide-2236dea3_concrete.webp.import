@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://c35lx0bl0ggyw"
+path="res://.godot/imported/battle-royale-town-and-airfield-operator-landing-slide-2236dea3_concrete.webp-8f75359a807fd7bb5c611d893fc124f2.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "1046261435ba163ac0fd3ca7b4851b52"
+}
+
+[deps]
+
+source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-operator-landing-slide-2236dea3_concrete.webp"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-operator-landing-slide-2236dea3_concrete.webp-8f75359a807fd7bb5c611d893fc124f2.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

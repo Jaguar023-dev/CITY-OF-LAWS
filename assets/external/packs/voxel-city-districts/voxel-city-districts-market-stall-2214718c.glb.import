@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bwno82tityoa6"
-valid=false
+path="res://.godot/imported/voxel-city-districts-market-stall-2214718c.glb-5a03b1ae12c3989bfce961d9acd7605e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-market-stall-2214718c.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-market-stall-2214718c.glb-5a03b1ae12c3989bfce961d9acd7605e.scn"]
 
 [params]
 

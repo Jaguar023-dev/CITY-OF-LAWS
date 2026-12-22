@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b37a6l4fjelcv"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-cleaning-kit-38af9e89.glb-9675ca729de951e8bbf2ad6502f4e192.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-cleaning-kit-38af9e89.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-cleaning-kit-38af9e89.glb-9675ca729de951e8bbf2ad6502f4e192.scn"]
 
 [params]
 

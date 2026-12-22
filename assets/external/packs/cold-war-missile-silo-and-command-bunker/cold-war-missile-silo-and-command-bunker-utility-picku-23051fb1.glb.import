@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c7vf2q1ijyb4o"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-utility-picku-23051fb1.glb-4156b96b3baf3597f3377a437fe98b47.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-utility-picku-23051fb1.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-utility-picku-23051fb1.glb-4156b96b3baf3597f3377a437fe98b47.scn"]
 
 [params]
 

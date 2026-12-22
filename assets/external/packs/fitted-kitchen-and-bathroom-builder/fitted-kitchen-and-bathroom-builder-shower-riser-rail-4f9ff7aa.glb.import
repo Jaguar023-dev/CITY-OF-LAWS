@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d0m81301soxnn"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-riser-rail-4f9ff7aa.glb-ede806fb2ee571d9131294f8a34d4a08.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-shower-riser-rail-4f9ff7aa.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-shower-riser-rail-4f9ff7aa.glb-ede806fb2ee571d9131294f8a34d4a08.scn"]
 
 [params]
 

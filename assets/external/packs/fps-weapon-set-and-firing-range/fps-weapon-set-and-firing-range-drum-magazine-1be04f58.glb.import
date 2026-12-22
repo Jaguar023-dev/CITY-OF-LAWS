@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cymko8lfcqu43"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-drum-magazine-1be04f58.glb-8c30902529ede8dcea92e4fb1d09f226.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-drum-magazine-1be04f58.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-drum-magazine-1be04f58.glb-8c30902529ede8dcea92e4fb1d09f226.scn"]
 
 [params]
 

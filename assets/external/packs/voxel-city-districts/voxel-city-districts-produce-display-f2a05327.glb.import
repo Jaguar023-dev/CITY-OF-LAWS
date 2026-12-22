@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cf2qvgg4cqg0t"
-valid=false
+path="res://.godot/imported/voxel-city-districts-produce-display-f2a05327.glb-b3c018f967d89d336f3742666a0ea7a2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-produce-display-f2a05327.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-produce-display-f2a05327.glb-b3c018f967d89d336f3742666a0ea7a2.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://2hjvc4pjf4su"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-ration-crate-7a8b0c5d.glb-9848786e35c85e449c8ff926386f3ea5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-ration-crate-7a8b0c5d.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-ration-crate-7a8b0c5d.glb-9848786e35c85e449c8ff926386f3ea5.scn"]
 
 [params]
 

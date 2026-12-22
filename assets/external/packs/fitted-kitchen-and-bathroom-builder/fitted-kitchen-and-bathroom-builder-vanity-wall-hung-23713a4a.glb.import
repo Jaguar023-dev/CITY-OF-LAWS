@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bryogdhuqw3ld"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-vanity-wall-hung-23713a4a.glb-9fe2a7d085491e17b4a0d25420f817ac.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-vanity-wall-hung-23713a4a.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-vanity-wall-hung-23713a4a.glb-9fe2a7d085491e17b4a0d25420f817ac.scn"]
 
 [params]
 

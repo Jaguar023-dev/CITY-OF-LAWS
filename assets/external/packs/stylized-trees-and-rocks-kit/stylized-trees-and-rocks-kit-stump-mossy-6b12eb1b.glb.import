@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bag18u3mn8umo"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-stump-mossy-6b12eb1b.glb-0ecd7c36d78483cbb4f07dc82760a6d6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-stump-mossy-6b12eb1b.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-stump-mossy-6b12eb1b.glb-0ecd7c36d78483cbb4f07dc82760a6d6.scn"]
 
 [params]
 

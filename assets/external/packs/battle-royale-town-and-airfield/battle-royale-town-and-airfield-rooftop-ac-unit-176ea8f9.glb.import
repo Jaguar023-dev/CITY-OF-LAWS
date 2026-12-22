@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d0fc5jpivu6ws"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-rooftop-ac-unit-176ea8f9.glb-4c88028e2c5c4c7f11d577203b02de2c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-rooftop-ac-unit-176ea8f9.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-rooftop-ac-unit-176ea8f9.glb-4c88028e2c5c4c7f11d577203b02de2c.scn"]
 
 [params]
 

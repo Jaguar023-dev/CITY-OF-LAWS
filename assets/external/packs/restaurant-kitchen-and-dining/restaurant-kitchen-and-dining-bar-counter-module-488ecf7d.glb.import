@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://y5hijplk0t1s"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-bar-counter-module-488ecf7d.glb-238f4c0feedea5966b538f5e2076527f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-bar-counter-module-488ecf7d.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-bar-counter-module-488ecf7d.glb-238f4c0feedea5966b538f5e2076527f.scn"]
 
 [params]
 

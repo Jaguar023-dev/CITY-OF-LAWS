@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bvepagk1bpyod"
-valid=false
+path="res://.godot/imported/voxel-city-districts-split-level-home-688923df.glb-372d4a4239d2f76ac8f766fe42a1afae.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-split-level-home-688923df.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-split-level-home-688923df.glb-372d4a4239d2f76ac8f766fe42a1afae.scn"]
 
 [params]
 

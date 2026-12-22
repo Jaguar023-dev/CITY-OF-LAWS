@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c80xj8t8yjgv7"
-valid=false
+path="res://.godot/imported/pit-crew-mechanic-lod1.glb-8979e2a8ff32ccee0d2f6faf2fe9a2df.scn"
 
 [deps]
 
 source_file="res://assets/external/people/pit-crew-mechanic-lod1.glb"
+dest_files=["res://.godot/imported/pit-crew-mechanic-lod1.glb-8979e2a8ff32ccee0d2f6faf2fe9a2df.scn"]
 
 [params]
 

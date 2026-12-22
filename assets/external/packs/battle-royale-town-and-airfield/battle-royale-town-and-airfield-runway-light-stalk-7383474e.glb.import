@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b7mkgo8g10dfu"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-runway-light-stalk-7383474e.glb-8d4498e97a4782b8ac1a574c7a4e0c2f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-runway-light-stalk-7383474e.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-runway-light-stalk-7383474e.glb-8d4498e97a4782b8ac1a574c7a4e0c2f.scn"]
 
 [params]
 

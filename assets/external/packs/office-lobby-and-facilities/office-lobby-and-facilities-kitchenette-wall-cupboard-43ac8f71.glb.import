@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://g46flrmbjjhs"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-kitchenette-wall-cupboard-43ac8f71.glb-da0fc67184a7b142780042825513c7d8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-kitchenette-wall-cupboard-43ac8f71.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-kitchenette-wall-cupboard-43ac8f71.glb-da0fc67184a7b142780042825513c7d8.scn"]
 
 [params]
 

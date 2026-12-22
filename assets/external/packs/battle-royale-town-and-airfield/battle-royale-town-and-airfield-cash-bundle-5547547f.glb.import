@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://qb8ydrbicc3y"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-cash-bundle-5547547f.glb-cd0523e362fb8aa7f4c4ecb5528daf2c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-cash-bundle-5547547f.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-cash-bundle-5547547f.glb-cd0523e362fb8aa7f4c4ecb5528daf2c.scn"]
 
 [params]
 

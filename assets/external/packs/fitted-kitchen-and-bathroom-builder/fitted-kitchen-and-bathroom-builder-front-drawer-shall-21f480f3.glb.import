@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://jcwo07lpl2eq"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-front-drawer-shall-21f480f3.glb-1e0f0e324b0bdceb9a8678e998889b55.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-front-drawer-shall-21f480f3.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-front-drawer-shall-21f480f3.glb-1e0f0e324b0bdceb9a8678e998889b55.scn"]
 
 [params]
 

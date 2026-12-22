@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://sqipuj2wu4fn"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-tool-chest-dc16b68d.glb-86f0e4e44c1bd607da079367890ee0da.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-tool-chest-dc16b68d.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-tool-chest-dc16b68d.glb-86f0e4e44c1bd607da079367890ee0da.scn"]
 
 [params]
 

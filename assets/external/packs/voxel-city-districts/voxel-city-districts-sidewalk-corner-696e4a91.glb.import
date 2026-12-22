@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cbvrwp54qklym"
-valid=false
+path="res://.godot/imported/voxel-city-districts-sidewalk-corner-696e4a91.glb-2bca4e1fa1ef890b7411f91a0163c0e1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-sidewalk-corner-696e4a91.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-sidewalk-corner-696e4a91.glb-2bca4e1fa1ef890b7411f91a0163c0e1.scn"]
 
 [params]
 

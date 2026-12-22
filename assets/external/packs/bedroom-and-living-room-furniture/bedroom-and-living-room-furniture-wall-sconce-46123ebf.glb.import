@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://x4svqeul4fnm"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-wall-sconce-46123ebf.glb-4a73c09562d17f1552d10b44822ab41b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-wall-sconce-46123ebf.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-wall-sconce-46123ebf.glb-4a73c09562d17f1552d10b44822ab41b.scn"]
 
 [params]
 

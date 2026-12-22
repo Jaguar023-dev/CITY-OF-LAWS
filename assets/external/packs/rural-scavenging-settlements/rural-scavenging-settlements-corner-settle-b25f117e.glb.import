@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://3a1janth7vb4"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-corner-settle-b25f117e.glb-4af8f479be23899801e19fd3be280f2a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-corner-settle-b25f117e.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-corner-settle-b25f117e.glb-4af8f479be23899801e19fd3be280f2a.scn"]
 
 [params]
 

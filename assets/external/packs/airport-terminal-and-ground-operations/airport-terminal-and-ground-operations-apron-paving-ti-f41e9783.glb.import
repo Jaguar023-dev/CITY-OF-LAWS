@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bgum50j30nrg4"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-apron-paving-ti-f41e9783.glb-1328aa156e468baa08f3e2073cc68d82.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-apron-paving-ti-f41e9783.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-apron-paving-ti-f41e9783.glb-1328aa156e468baa08f3e2073cc68d82.scn"]
 
 [params]
 

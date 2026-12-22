@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dnouwrdfe3cpn"
-valid=false
+path="res://.godot/imported/voxel-city-districts-chimney-stack-99717a58.glb-9ce53a32c68ae3ee3ec2ac8aad443245.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-chimney-stack-99717a58.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-chimney-stack-99717a58.glb-9ce53a32c68ae3ee3ec2ac8aad443245.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c0rfgjhvlcl6h"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-taxiway-slab-e6aeb05b.glb-9fa949a7f6685914eb4201c9475b16c8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-taxiway-slab-e6aeb05b.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-taxiway-slab-e6aeb05b.glb-9fa949a7f6685914eb4201c9475b16c8.scn"]
 
 [params]
 

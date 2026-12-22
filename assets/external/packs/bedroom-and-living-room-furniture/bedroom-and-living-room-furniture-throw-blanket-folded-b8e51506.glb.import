@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dha5ken5xp52"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-throw-blanket-folded-b8e51506.glb-b35bdacc756f347c4e8d2bc7a0aaf431.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-throw-blanket-folded-b8e51506.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-throw-blanket-folded-b8e51506.glb-b35bdacc756f347c4e8d2bc7a0aaf431.scn"]
 
 [params]
 

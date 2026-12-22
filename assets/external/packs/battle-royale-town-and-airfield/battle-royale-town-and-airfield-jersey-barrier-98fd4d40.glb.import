@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dduahk43r8q5p"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-jersey-barrier-98fd4d40.glb-5058fee5f3d538c4fc80fa814127a28d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-jersey-barrier-98fd4d40.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-jersey-barrier-98fd4d40.glb-5058fee5f3d538c4fc80fa814127a28d.scn"]
 
 [params]
 

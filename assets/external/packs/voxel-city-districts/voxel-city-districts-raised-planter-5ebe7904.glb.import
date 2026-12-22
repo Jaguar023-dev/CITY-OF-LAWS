@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cgcvwi0xpwax0"
-valid=false
+path="res://.godot/imported/voxel-city-districts-raised-planter-5ebe7904.glb-749463a0b5dfe27bb151667769bdf7ad.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-raised-planter-5ebe7904.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-raised-planter-5ebe7904.glb-749463a0b5dfe27bb151667769bdf7ad.scn"]
 
 [params]
 

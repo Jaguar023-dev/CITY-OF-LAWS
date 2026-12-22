@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b0l7ygqhq3g5o"
-valid=false
+path="res://.godot/imported/voxel-city-districts-stair-window-bay-efefa001.glb-ca120569d3ee953cb4724b1e9de4e890.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-stair-window-bay-efefa001.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-stair-window-bay-efefa001.glb-ca120569d3ee953cb4724b1e9de4e890.scn"]
 
 [params]
 

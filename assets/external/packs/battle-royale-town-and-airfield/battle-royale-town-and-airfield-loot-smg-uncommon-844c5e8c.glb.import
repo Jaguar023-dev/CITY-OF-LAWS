@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cfo6tcyy5uimu"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-loot-smg-uncommon-844c5e8c.glb-f28b2fa86e2c63b7998d4177e38a2c9a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-loot-smg-uncommon-844c5e8c.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-loot-smg-uncommon-844c5e8c.glb-f28b2fa86e2c63b7998d4177e38a2c9a.scn"]
 
 [params]
 

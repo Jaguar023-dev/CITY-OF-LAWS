@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dayfx4id3u5mx"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-washhouse-barrel-roof-98f51ecf.glb-5d080cb4e051997993c69c35e62b5201.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-washhouse-barrel-roof-98f51ecf.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-washhouse-barrel-roof-98f51ecf.glb-5d080cb4e051997993c69c35e62b5201.scn"]
 
 [params]
 

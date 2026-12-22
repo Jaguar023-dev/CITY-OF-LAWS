@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bfanvyuyvlxb3"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-radar-dish-mast-8c1d7c10.glb-8fd943b04b444ce1cf1447e4d2327ed2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-radar-dish-mast-8c1d7c10.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-radar-dish-mast-8c1d7c10.glb-8fd943b04b444ce1cf1447e4d2327ed2.scn"]
 
 [params]
 

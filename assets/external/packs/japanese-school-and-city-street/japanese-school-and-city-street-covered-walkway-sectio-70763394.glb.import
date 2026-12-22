@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b3v3wcru8aaju"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-covered-walkway-sectio-70763394.glb-16bbbd6dd25120f8fdcb3576f933876e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-covered-walkway-sectio-70763394.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-covered-walkway-sectio-70763394.glb-16bbbd6dd25120f8fdcb3576f933876e.scn"]
 
 [params]
 

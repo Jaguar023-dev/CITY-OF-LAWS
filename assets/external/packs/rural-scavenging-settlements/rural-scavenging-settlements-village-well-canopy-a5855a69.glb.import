@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dbqmaek680ph7"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-village-well-canopy-a5855a69.glb-4567b46f4292f6b2bf0b7feb645bbe95.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-well-canopy-a5855a69.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-village-well-canopy-a5855a69.glb-4567b46f4292f6b2bf0b7feb645bbe95.scn"]
 
 [params]
 

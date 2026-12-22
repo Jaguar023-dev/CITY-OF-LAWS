@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cndvbr6aed85r"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-host-stand-385dfdf6.glb-bd507cc40f6f600d43e30a39e7739190.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-host-stand-385dfdf6.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-host-stand-385dfdf6.glb-bd507cc40f6f600d43e30a39e7739190.scn"]
 
 [params]
 

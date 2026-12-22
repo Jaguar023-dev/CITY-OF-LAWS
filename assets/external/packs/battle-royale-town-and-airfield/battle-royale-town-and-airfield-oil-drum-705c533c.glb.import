@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://chr8wpeqwomqi"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-oil-drum-705c533c.glb-d0e2a75736fb6c35cca5288812a5e295.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-oil-drum-705c533c.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-oil-drum-705c533c.glb-d0e2a75736fb6c35cca5288812a5e295.scn"]
 
 [params]
 

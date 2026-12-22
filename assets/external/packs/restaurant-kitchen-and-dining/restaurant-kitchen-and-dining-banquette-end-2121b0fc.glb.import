@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dojf3e2sjcvl5"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-banquette-end-2121b0fc.glb-bc30f04f218303e0bac572fc199ba64d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-banquette-end-2121b0fc.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-banquette-end-2121b0fc.glb-bc30f04f218303e0bac572fc199ba64d.scn"]
 
 [params]
 

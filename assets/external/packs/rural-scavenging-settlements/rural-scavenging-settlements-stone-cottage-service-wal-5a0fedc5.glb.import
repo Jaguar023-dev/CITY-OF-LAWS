@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ddwi5bgpav6pa"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-stone-cottage-service-wal-5a0fedc5.glb-7c22c361717e100f1ee6c4cbc10d4c1e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-cottage-service-wal-5a0fedc5.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-stone-cottage-service-wal-5a0fedc5.glb-7c22c361717e100f1ee6c4cbc10d4c1e.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cga1di4agu85k"
-valid=false
+path="res://.godot/imported/regional-turboprop-lod1.glb-79d23ebb267618fc7e370e1657c52c96.scn"
 
 [deps]
 
 source_file="res://assets/external/vehicles/regional-turboprop-lod1.glb"
+dest_files=["res://.godot/imported/regional-turboprop-lod1.glb-79d23ebb267618fc7e370e1657c52c96.scn"]
 
 [params]
 

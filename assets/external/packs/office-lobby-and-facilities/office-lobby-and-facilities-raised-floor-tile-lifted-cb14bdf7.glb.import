@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b37efimack0i3"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-raised-floor-tile-lifted-cb14bdf7.glb-c68721e394a8545d4279691c7e981c97.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-raised-floor-tile-lifted-cb14bdf7.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-raised-floor-tile-lifted-cb14bdf7.glb-c68721e394a8545d4279691c7e981c97.scn"]
 
 [params]
 

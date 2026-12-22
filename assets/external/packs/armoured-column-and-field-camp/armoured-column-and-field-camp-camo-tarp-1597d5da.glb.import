@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://btg01obkmwx5h"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-camo-tarp-1597d5da.glb-49eed82f758ef17c90eccf6c849f1b17.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-camo-tarp-1597d5da.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-camo-tarp-1597d5da.glb-49eed82f758ef17c90eccf6c849f1b17.scn"]
 
 [params]
 

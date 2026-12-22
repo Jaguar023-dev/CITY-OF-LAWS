@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cuvnygmp6dnf"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-dugout-eb384ef0.glb-303462c7e70622ea40d7ca0427f1f7c3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-dugout-eb384ef0.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-dugout-eb384ef0.glb-303462c7e70622ea40d7ca0427f1f7c3.scn"]
 
 [params]
 

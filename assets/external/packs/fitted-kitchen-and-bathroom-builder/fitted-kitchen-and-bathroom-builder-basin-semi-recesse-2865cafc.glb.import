@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cxaqchxewp4bw"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-basin-semi-recesse-2865cafc.glb-6c11438e54c631548057d516a5046b1d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-basin-semi-recesse-2865cafc.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-basin-semi-recesse-2865cafc.glb-6c11438e54c631548057d516a5046b1d.scn"]
 
 [params]
 

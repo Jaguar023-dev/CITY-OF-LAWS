@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b1oh7sy2uv876"
-valid=false
+path="res://.godot/imported/police-patrol-car-lod1.glb-27e41b523a2440c3dc946d5688aed371.scn"
 
 [deps]
 
 source_file="res://assets/external/security/police/police-patrol-car-lod1.glb"
+dest_files=["res://.godot/imported/police-patrol-car-lod1.glb-27e41b523a2440c3dc946d5688aed371.scn"]
 
 [params]
 

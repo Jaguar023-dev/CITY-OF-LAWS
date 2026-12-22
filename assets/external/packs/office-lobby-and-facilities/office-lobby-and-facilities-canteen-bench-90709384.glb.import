@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cmy5nix1uu8ya"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-canteen-bench-90709384.glb-faa64df72bac9f79aa2b61b9d5eb377e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-canteen-bench-90709384.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-canteen-bench-90709384.glb-faa64df72bac9f79aa2b61b9d5eb377e.scn"]
 
 [params]
 

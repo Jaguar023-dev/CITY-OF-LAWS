@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bebqj1jxc13fp"
-valid=false
+path="res://.godot/imported/voxel-city-districts-bus-shelter-7afe36b9.glb-7091847e8d650f40890bf152d5f88520.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-bus-shelter-7afe36b9.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-bus-shelter-7afe36b9.glb-7091847e8d650f40890bf152d5f88520.scn"]
 
 [params]
 

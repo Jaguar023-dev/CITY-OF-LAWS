@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ceysrl7tvhhj0"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-perimeter-fence-bay-6fc1d8aa.glb-9b79a5a9aae3b5eb5aac396b4b182fd0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-perimeter-fence-bay-6fc1d8aa.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-perimeter-fence-bay-6fc1d8aa.glb-9b79a5a9aae3b5eb5aac396b4b182fd0.scn"]
 
 [params]
 

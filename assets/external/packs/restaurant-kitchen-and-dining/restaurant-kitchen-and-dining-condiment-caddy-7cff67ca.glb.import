@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b5jrymjs1ham5"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-condiment-caddy-7cff67ca.glb-f6d452e6b6d0a2c790fe64a63abb5dec.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-condiment-caddy-7cff67ca.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-condiment-caddy-7cff67ca.glb-f6d452e6b6d0a2c790fe64a63abb5dec.scn"]
 
 [params]
 

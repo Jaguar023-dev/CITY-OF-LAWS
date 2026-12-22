@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cli48xa3ae86k"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-paper-towel-dispenser-378a457c.glb-8141ad5bd7267ff0e8ae1ebcfdf5c407.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-paper-towel-dispenser-378a457c.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-paper-towel-dispenser-378a457c.glb-8141ad5bd7267ff0e8ae1ebcfdf5c407.scn"]
 
 [params]
 

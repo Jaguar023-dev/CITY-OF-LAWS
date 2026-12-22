@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://mas1hgbt4vb4"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-suppressor-8c7615c0.glb-fab999a3d63a8544d7cf516165243c6c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-suppressor-8c7615c0.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-suppressor-8c7615c0.glb-fab999a3d63a8544d7cf516165243c6c.scn"]
 
 [params]
 

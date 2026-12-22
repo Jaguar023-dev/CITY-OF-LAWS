@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b17nlc3iqfoxx"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-cable-ladder-run-f7e7c121.glb-a70db3aa3735d06c36658f84f5a3733d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-cable-ladder-run-f7e7c121.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-cable-ladder-run-f7e7c121.glb-a70db3aa3735d06c36658f84f5a3733d.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://4fpsuabm5gbd"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-bread-basket-237a2bcc.glb-f095b607e7f111d8e2b743c2de7f2cb0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-bread-basket-237a2bcc.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-bread-basket-237a2bcc.glb-f095b607e7f111d8e2b743c2de7f2cb0.scn"]
 
 [params]
 

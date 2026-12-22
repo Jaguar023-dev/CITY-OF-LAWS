@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b4earxse75ay2"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-baby-change-unit-9b900116.glb-528eb0f5b98ae8e4787aec58838f135d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-baby-change-unit-9b900116.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-baby-change-unit-9b900116.glb-528eb0f5b98ae8e4787aec58838f135d.scn"]
 
 [params]
 

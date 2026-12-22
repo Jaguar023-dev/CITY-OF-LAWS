@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cg6s4fgccf6l"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-topiary-cone-f056a7b8.glb-6d9e6bb01c52582bbcd890175800a3f1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-topiary-cone-f056a7b8.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-topiary-cone-f056a7b8.glb-6d9e6bb01c52582bbcd890175800a3f1.scn"]
 
 [params]
 

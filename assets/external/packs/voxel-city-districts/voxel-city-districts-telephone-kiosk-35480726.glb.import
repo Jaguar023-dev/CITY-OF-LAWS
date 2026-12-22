@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bv8cnkftakt0l"
-valid=false
+path="res://.godot/imported/voxel-city-districts-telephone-kiosk-35480726.glb-ed679bc754fcfa446f5b5e31c2c1a13b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-telephone-kiosk-35480726.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-telephone-kiosk-35480726.glb-ed679bc754fcfa446f5b5e31c2c1a13b.scn"]
 
 [params]
 

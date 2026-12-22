@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://caw35rmkukreh"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-service-station-drawers-aff1b1ae.glb-48daf35c8881eb3d292a00a0c042e363.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-service-station-drawers-aff1b1ae.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-service-station-drawers-aff1b1ae.glb-48daf35c8881eb3d292a00a0c042e363.scn"]
 
 [params]
 

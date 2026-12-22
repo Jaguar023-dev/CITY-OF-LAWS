@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bf7rhrw50aus1"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-cargo-truck-canvas-328b1ef5.glb-6096de8fcf1ba4a3e45e0be11693582a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-cargo-truck-canvas-328b1ef5.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-cargo-truck-canvas-328b1ef5.glb-6096de8fcf1ba4a3e45e0be11693582a.scn"]
 
 [params]
 

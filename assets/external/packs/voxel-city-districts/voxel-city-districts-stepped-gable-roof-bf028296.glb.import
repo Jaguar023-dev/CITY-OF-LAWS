@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c35hr8em06vpp"
-valid=false
+path="res://.godot/imported/voxel-city-districts-stepped-gable-roof-bf028296.glb-5f8d4c80e365a60fa4d1b53d2e0cd29b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-stepped-gable-roof-bf028296.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-stepped-gable-roof-bf028296.glb-5f8d4c80e365a60fa4d1b53d2e0cd29b.scn"]
 
 [params]
 

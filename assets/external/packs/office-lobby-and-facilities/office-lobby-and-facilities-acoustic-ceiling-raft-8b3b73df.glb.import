@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c87ma2201f6pj"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-acoustic-ceiling-raft-8b3b73df.glb-5225d4f4952f8ec5d970e12c6b4e306b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-acoustic-ceiling-raft-8b3b73df.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-acoustic-ceiling-raft-8b3b73df.glb-5225d4f4952f8ec5d970e12c6b4e306b.scn"]
 
 [params]
 

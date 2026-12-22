@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cbgmkbw01xibi"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-hangar-end-wall-door-a67c3600.glb-3bcca4cfd037791d0b8a28901cd65298.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-hangar-end-wall-door-a67c3600.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-hangar-end-wall-door-a67c3600.glb-3bcca4cfd037791d0b8a28901cd65298.scn"]
 
 [params]
 

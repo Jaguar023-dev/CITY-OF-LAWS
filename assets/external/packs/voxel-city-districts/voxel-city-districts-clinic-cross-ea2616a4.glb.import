@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dajf5oxyjoyak"
-valid=false
+path="res://.godot/imported/voxel-city-districts-clinic-cross-ea2616a4.glb-fdbb1e58c9bc45808103491d8f6d500a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-clinic-cross-ea2616a4.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-clinic-cross-ea2616a4.glb-fdbb1e58c9bc45808103491d8f6d500a.scn"]
 
 [params]
 

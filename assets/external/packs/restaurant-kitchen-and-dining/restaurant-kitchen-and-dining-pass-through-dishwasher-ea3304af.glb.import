@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bp7bpm6dv4wq6"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-pass-through-dishwasher-ea3304af.glb-821a25365c9a4c8586578e652fd91dad.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-pass-through-dishwasher-ea3304af.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-pass-through-dishwasher-ea3304af.glb-821a25365c9a4c8586578e652fd91dad.scn"]
 
 [params]
 

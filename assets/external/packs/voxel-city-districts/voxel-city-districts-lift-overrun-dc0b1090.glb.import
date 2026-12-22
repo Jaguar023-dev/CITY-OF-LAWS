@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c0bdcxdpqdu3p"
-valid=false
+path="res://.godot/imported/voxel-city-districts-lift-overrun-dc0b1090.glb-cbe7f1f629c151a88f95d1f57a549651.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-lift-overrun-dc0b1090.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-lift-overrun-dc0b1090.glb-cbe7f1f629c151a88f95d1f57a549651.scn"]
 
 [params]
 

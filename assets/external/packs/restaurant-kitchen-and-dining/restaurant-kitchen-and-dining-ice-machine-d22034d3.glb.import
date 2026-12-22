@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b0vt4ywu0frqf"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-ice-machine-d22034d3.glb-c524f19ae9f0340959f8dcc0c33af1ec.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-ice-machine-d22034d3.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-ice-machine-d22034d3.glb-c524f19ae9f0340959f8dcc0c33af1ec.scn"]
 
 [params]
 

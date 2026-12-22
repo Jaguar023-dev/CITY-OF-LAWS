@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cxxcdhsjhmnl7"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-bathroom-shelf-uni-09427a14.glb-fc4ed43cba759b5ca7caf7a75e01f0e2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-bathroom-shelf-uni-09427a14.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-bathroom-shelf-uni-09427a14.glb-fc4ed43cba759b5ca7caf7a75e01f0e2.scn"]
 
 [params]
 

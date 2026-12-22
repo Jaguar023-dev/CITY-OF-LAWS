@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dve2188kfmgmt"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-reloading-press-0c978db4.glb-69d9ca665d4ecf97127e6bc0b0030672.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-reloading-press-0c978db4.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-reloading-press-0c978db4.glb-69d9ca665d4ecf97127e6bc0b0030672.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bugxq3bixopvm"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-searchlight-95382254.glb-19beebd1e917cc6fe7c660c95ade4aac.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-searchlight-95382254.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-searchlight-95382254.glb-19beebd1e917cc6fe7c660c95ade4aac.scn"]
 
 [params]
 

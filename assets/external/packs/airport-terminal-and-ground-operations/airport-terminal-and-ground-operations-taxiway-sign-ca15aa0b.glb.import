@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cek44nq1vjrqv"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-taxiway-sign-ca15aa0b.glb-7663e0737e11de627bb55f310d807e35.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-taxiway-sign-ca15aa0b.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-taxiway-sign-ca15aa0b.glb-7663e0737e11de627bb55f310d807e35.scn"]
 
 [params]
 

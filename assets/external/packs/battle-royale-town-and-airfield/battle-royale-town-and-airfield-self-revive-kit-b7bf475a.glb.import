@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://6fbrns2qn1hd"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-self-revive-kit-b7bf475a.glb-9b436387c492d14ecc1132721080c4b8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-self-revive-kit-b7bf475a.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-self-revive-kit-b7bf475a.glb-9b436387c492d14ecc1132721080c4b8.scn"]
 
 [params]
 

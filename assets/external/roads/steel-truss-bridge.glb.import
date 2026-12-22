@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://0fsmcmk1acw0"
-valid=false
+path="res://.godot/imported/steel-truss-bridge.glb-ec5a6fca6fdc274cb51a0c0806de6a02.scn"
 
 [deps]
 
 source_file="res://assets/external/roads/steel-truss-bridge.glb"
+dest_files=["res://.godot/imported/steel-truss-bridge.glb-ec5a6fca6fdc274cb51a0c0806de6a02.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bx1k0n70jrrgp"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-checkpoint-hut-b8ad14ac.glb-60b564192425071286895d56ea6224f4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-checkpoint-hut-b8ad14ac.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-checkpoint-hut-b8ad14ac.glb-60b564192425071286895d56ea6224f4.scn"]
 
 [params]
 

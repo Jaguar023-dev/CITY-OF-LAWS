@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c44u0wif458pv"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-slab-upright-e019959a.glb-3b863c42b2ec9489a9d75558c95e4cc2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-slab-upright-e019959a.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-slab-upright-e019959a.glb-3b863c42b2ec9489a9d75558c95e4cc2.scn"]
 
 [params]
 

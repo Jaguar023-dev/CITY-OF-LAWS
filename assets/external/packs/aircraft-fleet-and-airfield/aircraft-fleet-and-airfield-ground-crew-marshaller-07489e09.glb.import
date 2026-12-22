@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cs2olv02ulod2"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-ground-crew-marshaller-07489e09.glb-178609378f65f8e9ba27dbeb96483ffd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-ground-crew-marshaller-07489e09.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-ground-crew-marshaller-07489e09.glb-178609378f65f8e9ba27dbeb96483ffd.scn"]
 
 [params]
 

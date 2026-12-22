@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c7uynu2sxps22"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-electric-trainer-1dee1b08.glb-381c0ecf0d57c47399e49f8a21a78c1e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-electric-trainer-1dee1b08.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-electric-trainer-1dee1b08.glb-381c0ecf0d57c47399e49f8a21a78c1e.scn"]
 
 [params]
 

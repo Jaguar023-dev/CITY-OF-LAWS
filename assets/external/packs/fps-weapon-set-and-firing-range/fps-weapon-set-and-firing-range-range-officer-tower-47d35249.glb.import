@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://y4yomwtgx41"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-range-officer-tower-47d35249.glb-077d14464decd93c1cb9fb7d4d0f625a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-range-officer-tower-47d35249.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-range-officer-tower-47d35249.glb-077d14464decd93c1cb9fb7d4d0f625a.scn"]
 
 [params]
 

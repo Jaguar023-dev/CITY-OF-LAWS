@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://1mq2sjmbp7s6"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-holster-d9a29c31.glb-d0551696c14da373a121ca57a4c288f6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-holster-d9a29c31.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-holster-d9a29c31.glb-d0551696c14da373a121ca57a4c288f6.scn"]
 
 [params]
 

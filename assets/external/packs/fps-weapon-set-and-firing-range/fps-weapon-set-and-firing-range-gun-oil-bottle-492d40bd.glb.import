@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://blso56gfdosst"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-gun-oil-bottle-492d40bd.glb-71324dfd8e7389d34f2873d051a38e9c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-gun-oil-bottle-492d40bd.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-gun-oil-bottle-492d40bd.glb-71324dfd8e7389d34f2873d051a38e9c.scn"]
 
 [params]
 

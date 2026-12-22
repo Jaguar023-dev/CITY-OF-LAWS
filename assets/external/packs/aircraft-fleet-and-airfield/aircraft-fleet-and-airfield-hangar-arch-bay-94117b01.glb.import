@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://kdboavrnllb7"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-hangar-arch-bay-94117b01.glb-a3e2222f25eb018b7c7e810c11849aea.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-arch-bay-94117b01.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-hangar-arch-bay-94117b01.glb-a3e2222f25eb018b7c7e810c11849aea.scn"]
 
 [params]
 

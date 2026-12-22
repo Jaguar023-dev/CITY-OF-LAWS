@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dgf5oigpl0inp"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-underbed-storage-box-d7188b47.glb-6402c7e6a5b4f43ffaa17e634c68055a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-underbed-storage-box-d7188b47.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-underbed-storage-box-d7188b47.glb-6402c7e6a5b4f43ffaa17e634c68055a.scn"]
 
 [params]
 

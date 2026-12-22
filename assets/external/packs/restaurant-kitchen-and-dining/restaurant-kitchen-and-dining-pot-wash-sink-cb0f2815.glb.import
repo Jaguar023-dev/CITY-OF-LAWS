@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dcq7l56uqjipx"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-pot-wash-sink-cb0f2815.glb-3fd65f5a9db1aba57d70cc04160b463a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-pot-wash-sink-cb0f2815.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-pot-wash-sink-cb0f2815.glb-3fd65f5a9db1aba57d70cc04160b463a.scn"]
 
 [params]
 

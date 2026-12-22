@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://07i3ovia6r2b"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-wheeled-apc-10bee541.glb-be1faf2840c304406bd76f5829c6cf76.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-wheeled-apc-10bee541.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-wheeled-apc-10bee541.glb-be1faf2840c304406bd76f5829c6cf76.scn"]
 
 [params]
 

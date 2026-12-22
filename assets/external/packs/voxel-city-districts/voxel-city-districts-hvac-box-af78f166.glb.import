@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c6cp5jgr3n5oy"
-valid=false
+path="res://.godot/imported/voxel-city-districts-hvac-box-af78f166.glb-21efb6a4a751ac39a9698215b0e89d89.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-hvac-box-af78f166.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-hvac-box-af78f166.glb-21efb6a4a751ac39a9698215b0e89d89.scn"]
 
 [params]
 

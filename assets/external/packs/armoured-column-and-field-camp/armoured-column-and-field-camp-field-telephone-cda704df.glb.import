@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c4voupm603e4p"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-field-telephone-cda704df.glb-0757b2680a71152e8398be7de4dffb70.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-telephone-cda704df.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-field-telephone-cda704df.glb-0757b2680a71152e8398be7de4dffb70.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ho7id28qww1r"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-satellite-dish-fa3b5973.glb-f6d9bd2903410d4d33b7c55fbdcf764b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-satellite-dish-fa3b5973.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-satellite-dish-fa3b5973.glb-f6d9bd2903410d4d33b7c55fbdcf764b.scn"]
 
 [params]
 

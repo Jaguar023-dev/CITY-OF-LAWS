@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://di4xrh0n37nge"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-wash-down-hose-reel-dce18c00.glb-9394de5141b5f076e390794ca944e1fa.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-wash-down-hose-reel-dce18c00.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-wash-down-hose-reel-dce18c00.glb-9394de5141b5f076e390794ca944e1fa.scn"]
 
 [params]
 

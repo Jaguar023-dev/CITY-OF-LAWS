@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ctcwbvdaia4r1"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-fuel-dump-berm-1c456cc9.glb-bda4bec9ea3460411f8aa5e0cd186525.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-fuel-dump-berm-1c456cc9.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-fuel-dump-berm-1c456cc9.glb-bda4bec9ea3460411f8aa5e0cd186525.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://coegvafo3fbdf"
-valid=false
+path="res://.godot/imported/voxel-city-districts-garden-apartment-8a078871.glb-45c035e775323e17f9c0e63a567057a1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-garden-apartment-8a078871.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-garden-apartment-8a078871.glb-45c035e775323e17f9c0e63a567057a1.scn"]
 
 [params]
 

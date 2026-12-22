@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ijjfyshalwwh"
-valid=false
+path="res://.godot/imported/voxel-city-districts-road-t-junction-4ee6a968.glb-882f232908978625887fd84a9d552e78.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-road-t-junction-4ee6a968.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-road-t-junction-4ee6a968.glb-882f232908978625887fd84a9d552e78.scn"]
 
 [params]
 

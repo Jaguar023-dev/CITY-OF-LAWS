@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c2pdeb6jlmxph"
-valid=false
+path="res://.godot/imported/voxel-city-districts-notice-board-c69ed54f.glb-7e5a47d4a33490162dac65fb214667f9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-notice-board-c69ed54f.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-notice-board-c69ed54f.glb-7e5a47d4a33490162dac65fb214667f9.scn"]
 
 [params]
 

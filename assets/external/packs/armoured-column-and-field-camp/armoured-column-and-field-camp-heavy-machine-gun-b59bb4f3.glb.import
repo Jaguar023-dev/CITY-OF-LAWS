@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bxi3q2f15q2gl"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-heavy-machine-gun-b59bb4f3.glb-9999439b7d66e6c11f7b118b34252651.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-heavy-machine-gun-b59bb4f3.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-heavy-machine-gun-b59bb4f3.glb-9999439b7d66e6c11f7b118b34252651.scn"]
 
 [params]
 

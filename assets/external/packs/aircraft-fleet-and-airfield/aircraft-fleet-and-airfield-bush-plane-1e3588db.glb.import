@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b6nxe0iavdhvh"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-bush-plane-1e3588db.glb-7b34fba9867c10d71bc99aac664c541e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-bush-plane-1e3588db.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-bush-plane-1e3588db.glb-7b34fba9867c10d71bc99aac664c541e.scn"]
 
 [params]
 

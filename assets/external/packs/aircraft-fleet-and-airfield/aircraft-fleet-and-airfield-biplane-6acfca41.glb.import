@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bcjfcxr88nsjt"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-biplane-6acfca41.glb-66a26709c227133d53db8e087b144574.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-biplane-6acfca41.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-biplane-6acfca41.glb-66a26709c227133d53db8e087b144574.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dr4ni6pean20y"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-barn-mansard-roof-34cb3c49.glb-63fe4317f09e5085b05bcfd9e3f32a01.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-barn-mansard-roof-34cb3c49.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-barn-mansard-roof-34cb3c49.glb-63fe4317f09e5085b05bcfd9e3f32a01.scn"]
 
 [params]
 

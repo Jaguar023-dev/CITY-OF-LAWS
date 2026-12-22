@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cu7rnd8q68dnj"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-d-39670331-starter-scene.glb-a1d79c2a05dec362b122a79c741f12e3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-d-39670331-starter-scene.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-d-39670331-starter-scene.glb-a1d79c2a05dec362b122a79c741f12e3.scn"]
 
 [params]
 

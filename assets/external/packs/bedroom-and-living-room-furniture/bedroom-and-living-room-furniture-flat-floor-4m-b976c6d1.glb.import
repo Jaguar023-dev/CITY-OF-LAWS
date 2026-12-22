@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://csrpnqcnyok2i"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-flat-floor-4m-b976c6d1.glb-cfd0ba1a6deadc0376533ea58a17e23c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-flat-floor-4m-b976c6d1.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-flat-floor-4m-b976c6d1.glb-cfd0ba1a6deadc0376533ea58a17e23c.scn"]
 
 [params]
 

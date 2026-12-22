@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bwmll61h71lc4"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-drop-leg-holster-7b47ffe0.glb-6a78117da2c28a9c32d29162202c098d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-drop-leg-holster-7b47ffe0.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-drop-leg-holster-7b47ffe0.glb-6a78117da2c28a9c32d29162202c098d.scn"]
 
 [params]
 

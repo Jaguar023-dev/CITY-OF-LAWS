@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d4avi3wajypaa"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-control-tower-1516b0e8.glb-fa22f46dbc1c9441e7a6fbd7562d1bce.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-control-tower-1516b0e8.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-control-tower-1516b0e8.glb-fa22f46dbc1c9441e7a6fbd7562d1bce.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bf7wilon3yvsh"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-hedge-block-dcfe3855.glb-a0e2c877a9b02a1a612b133709afc07a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-hedge-block-dcfe3855.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-hedge-block-dcfe3855.glb-a0e2c877a9b02a1a612b133709afc07a.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://mi6xvgiv85y7"
-valid=false
+path="res://.godot/imported/voxel-city-districts-glass-atrium-c9d0be45.glb-9f39cf87f539361c7f6cf8bc731ca9be.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-glass-atrium-c9d0be45.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-glass-atrium-c9d0be45.glb-9f39cf87f539361c7f6cf8bc731ca9be.scn"]
 
 [params]
 

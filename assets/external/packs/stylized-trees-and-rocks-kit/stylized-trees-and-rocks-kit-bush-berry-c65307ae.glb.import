@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dj07u3a7l2dah"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-bush-berry-c65307ae.glb-a55c918505d94287ab9168fd7eacc93b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-bush-berry-c65307ae.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-bush-berry-c65307ae.glb-a55c918505d94287ab9168fd7eacc93b.scn"]
 
 [params]
 

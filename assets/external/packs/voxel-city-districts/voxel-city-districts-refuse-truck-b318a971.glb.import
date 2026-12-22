@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c8qt1q8jm3bc7"
-valid=false
+path="res://.godot/imported/voxel-city-districts-refuse-truck-b318a971.glb-621955744025fb7d4aa7b9de8aa93b43.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-refuse-truck-b318a971.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-refuse-truck-b318a971.glb-621955744025fb7d4aa7b9de8aa93b43.scn"]
 
 [params]
 

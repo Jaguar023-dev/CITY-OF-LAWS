@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dp2sebb8wvdr4"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-stainless-jug-188d52b2.glb-12eb49a3a955b750820d3730f28f7ae5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-stainless-jug-188d52b2.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-stainless-jug-188d52b2.glb-12eb49a3a955b750820d3730f28f7ae5.scn"]
 
 [params]
 

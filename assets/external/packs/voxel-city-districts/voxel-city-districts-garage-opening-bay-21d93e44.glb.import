@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cg8tp5twqh3hn"
-valid=false
+path="res://.godot/imported/voxel-city-districts-garage-opening-bay-21d93e44.glb-3598132015a8f0465fe34c6e34f2a3f6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-garage-opening-bay-21d93e44.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-garage-opening-bay-21d93e44.glb-3598132015a8f0465fe34c6e34f2a3f6.scn"]
 
 [params]
 

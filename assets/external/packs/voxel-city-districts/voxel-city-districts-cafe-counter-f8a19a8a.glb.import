@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://diaxtgkxtw2rf"
-valid=false
+path="res://.godot/imported/voxel-city-districts-cafe-counter-f8a19a8a.glb-90376e44650013e0c9a550cc7190f07a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-cafe-counter-f8a19a8a.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-cafe-counter-f8a19a8a.glb-90376e44650013e0c9a550cc7190f07a.scn"]
 
 [params]
 

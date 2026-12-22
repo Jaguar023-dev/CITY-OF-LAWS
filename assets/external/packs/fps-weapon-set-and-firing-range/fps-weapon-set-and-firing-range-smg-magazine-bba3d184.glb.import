@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://44s21s3oo5jj"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-smg-magazine-bba3d184.glb-e3e62e5b12a75a945a0dc37ecdd9c772.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-smg-magazine-bba3d184.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-smg-magazine-bba3d184.glb-e3e62e5b12a75a945a0dc37ecdd9c772.scn"]
 
 [params]
 

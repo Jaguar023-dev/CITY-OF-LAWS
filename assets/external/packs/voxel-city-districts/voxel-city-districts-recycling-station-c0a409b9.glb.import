@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bbbx6md6gej42"
-valid=false
+path="res://.godot/imported/voxel-city-districts-recycling-station-c0a409b9.glb-5bf22786fc8cb802eb6f9740e0c0172f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-recycling-station-c0a409b9.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-recycling-station-c0a409b9.glb-5bf22786fc8cb802eb6f9740e0c0172f.scn"]
 
 [params]
 

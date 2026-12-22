@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://0y0cwywncegs"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-washroom-86555e34.glb-6371d30e75fd53a723deb0558dd5d777.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-washroom-86555e34.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-washroom-86555e34.glb-6371d30e75fd53a723deb0558dd5d777.scn"]
 
 [params]
 

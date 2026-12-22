@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://butexliby2bef"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-village-maintenance-locke-28aa67e9.glb-f710d53a7c9425b2391840042b97904d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-maintenance-locke-28aa67e9.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-village-maintenance-locke-28aa67e9.glb-f710d53a7c9425b2391840042b97904d.scn"]
 
 [params]
 

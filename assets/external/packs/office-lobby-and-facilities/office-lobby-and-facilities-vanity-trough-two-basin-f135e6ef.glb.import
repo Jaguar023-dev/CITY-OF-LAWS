@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://py8abfantggu"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-vanity-trough-two-basin-f135e6ef.glb-d16c58f2dfe9e2c9e39c2754445253b4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-vanity-trough-two-basin-f135e6ef.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-vanity-trough-two-basin-f135e6ef.glb-d16c58f2dfe9e2c9e39c2754445253b4.scn"]
 
 [params]
 

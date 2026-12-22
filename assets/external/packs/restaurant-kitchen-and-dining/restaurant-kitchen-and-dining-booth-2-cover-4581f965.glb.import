@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dsr7411phgb4h"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-booth-2-cover-4581f965.glb-63aa20a966e25bd0d8257285bdacf821.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-booth-2-cover-4581f965.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-booth-2-cover-4581f965.glb-63aa20a966e25bd0d8257285bdacf821.scn"]
 
 [params]
 

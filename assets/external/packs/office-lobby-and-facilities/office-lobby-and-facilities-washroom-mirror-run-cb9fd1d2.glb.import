@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b0qxf0pdieeje"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-washroom-mirror-run-cb9fd1d2.glb-6531a6c99ba9b3b89da4cd004e680e71.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-washroom-mirror-run-cb9fd1d2.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-washroom-mirror-run-cb9fd1d2.glb-6531a6c99ba9b3b89da4cd004e680e71.scn"]
 
 [params]
 

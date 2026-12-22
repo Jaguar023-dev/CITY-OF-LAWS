@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d47pusx8ntnx"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-sanitary-bin-1683f196.glb-dfaa66a0f8f67a586da1dab403fdf00d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-sanitary-bin-1683f196.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-sanitary-bin-1683f196.glb-dfaa66a0f8f67a586da1dab403fdf00d.scn"]
 
 [params]
 

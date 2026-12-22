@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dul3gp8qt3d66"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-utility-shed-entry-wall-1ee2ab81.glb-d6be8fee6099886bcbc2f109874f0496.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-entry-wall-1ee2ab81.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-utility-shed-entry-wall-1ee2ab81.glb-d6be8fee6099886bcbc2f109874f0496.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://biwj6uvaaty88"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-shot-timer-42f01b88.glb-6913ff19129f61d2626ba57aae0dbe40.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-shot-timer-42f01b88.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-shot-timer-42f01b88.glb-6913ff19129f61d2626ba57aae0dbe40.scn"]
 
 [params]
 

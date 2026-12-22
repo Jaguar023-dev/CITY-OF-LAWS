@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bnm4pjqa56hfv"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-container-dolly-603faf7d.glb-7108b0d9bcf677af0ca2571a0a894ca3.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-container-dolly-603faf7d.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-container-dolly-603faf7d.glb-7108b0d9bcf677af0ca2571a0a894ca3.scn"]
 
 [params]
 

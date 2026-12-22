@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bfwv3dryrhydj"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-headboard-timber-dou-620639f9.glb-2ab2c4e6367e19d841b7733f4bd1d3da.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-headboard-timber-dou-620639f9.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-headboard-timber-dou-620639f9.glb-2ab2c4e6367e19d841b7733f4bd1d3da.scn"]
 
 [params]
 

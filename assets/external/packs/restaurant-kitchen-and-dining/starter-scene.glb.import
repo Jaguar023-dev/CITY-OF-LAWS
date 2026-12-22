@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://j546gunampyt"
-valid=false
+path="res://.godot/imported/starter-scene.glb-b62be86e6cc37b823f6363ce2a8f75af.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-b62be86e6cc37b823f6363ce2a8f75af.scn"]
 
 [params]
 

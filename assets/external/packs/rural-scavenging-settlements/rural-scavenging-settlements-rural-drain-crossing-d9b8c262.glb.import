@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dlemstmq7125e"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-rural-drain-crossing-d9b8c262.glb-436347982eb23d99e8a29a4b80ff673c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-rural-drain-crossing-d9b8c262.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-rural-drain-crossing-d9b8c262.glb-436347982eb23d99e8a29a4b80ff673c.scn"]
 
 [params]
 

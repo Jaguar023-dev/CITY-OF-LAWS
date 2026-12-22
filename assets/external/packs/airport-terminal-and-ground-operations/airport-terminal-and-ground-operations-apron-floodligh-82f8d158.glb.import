@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://o80vqi3vbo7u"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-apron-floodligh-82f8d158.glb-9cec651b11242eebec9d591d7e138f65.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-apron-floodligh-82f8d158.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-apron-floodligh-82f8d158.glb-9cec651b11242eebec9d591d7e138f65.scn"]
 
 [params]
 

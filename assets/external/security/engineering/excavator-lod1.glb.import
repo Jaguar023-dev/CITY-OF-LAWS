@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://f0gksiu3s324"
-valid=false
+path="res://.godot/imported/excavator-lod1.glb-652bd9d931fb72cb5d94cd124f2231ba.scn"
 
 [deps]
 
 source_file="res://assets/external/security/engineering/excavator-lod1.glb"
+dest_files=["res://.godot/imported/excavator-lod1.glb-652bd9d931fb72cb5d94cd124f2231ba.scn"]
 
 [params]
 

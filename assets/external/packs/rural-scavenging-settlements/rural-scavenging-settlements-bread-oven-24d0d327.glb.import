@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dql26whoj1nma"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-bread-oven-24d0d327.glb-62cbc44fe78d4433508de16534b4dc82.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-bread-oven-24d0d327.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-bread-oven-24d0d327.glb-62cbc44fe78d4433508de16534b4dc82.scn"]
 
 [params]
 

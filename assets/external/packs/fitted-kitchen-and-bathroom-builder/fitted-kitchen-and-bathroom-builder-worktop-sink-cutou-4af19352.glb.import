@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://chxlb3ckiu7rd"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-sink-cutou-4af19352.glb-f92302fecf0577d42ec02d01deb289f9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-worktop-sink-cutou-4af19352.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-sink-cutou-4af19352.glb-f92302fecf0577d42ec02d01deb289f9.scn"]
 
 [params]
 

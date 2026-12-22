@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bftl6smdoke2a"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-rotating-beacon-mast-0e949eff.glb-fa74cea8a69ee77933a76f04470c73ad.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-rotating-beacon-mast-0e949eff.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-rotating-beacon-mast-0e949eff.glb-fa74cea8a69ee77933a76f04470c73ad.scn"]
 
 [params]
 

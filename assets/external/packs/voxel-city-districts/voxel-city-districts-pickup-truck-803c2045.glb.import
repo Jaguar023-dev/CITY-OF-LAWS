@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://y2rl2pi2rmsa"
-valid=false
+path="res://.godot/imported/voxel-city-districts-pickup-truck-803c2045.glb-3e985865b151a2b1d6a461bc560efbc2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-pickup-truck-803c2045.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-pickup-truck-803c2045.glb-3e985865b151a2b1d6a461bc560efbc2.scn"]
 
 [params]
 

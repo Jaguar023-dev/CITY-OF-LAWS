@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cvounhkiffdb5"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-gate-seating-ro-3acd8edd.glb-6b89b8b358c489cfc24e6eba2b0533fb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-gate-seating-ro-3acd8edd.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-gate-seating-ro-3acd8edd.glb-6b89b8b358c489cfc24e6eba2b0533fb.scn"]
 
 [params]
 

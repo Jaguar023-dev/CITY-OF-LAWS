@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://xpya0nypbsyr"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-corner-sofa-unit-c6974a3b.glb-25ae513b776350af7999560e03f32711.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-corner-sofa-unit-c6974a3b.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-corner-sofa-unit-c6974a3b.glb-25ae513b776350af7999560e03f32711.scn"]
 
 [params]
 

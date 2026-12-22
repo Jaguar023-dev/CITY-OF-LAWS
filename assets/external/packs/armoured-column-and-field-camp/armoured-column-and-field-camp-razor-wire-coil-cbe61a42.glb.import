@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dblu71gm4t02l"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-razor-wire-coil-cbe61a42.glb-7c7a29974977e452553b4c6b4e9a6ddc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-razor-wire-coil-cbe61a42.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-razor-wire-coil-cbe61a42.glb-7c7a29974977e452553b4c6b4e9a6ddc.scn"]
 
 [params]
 

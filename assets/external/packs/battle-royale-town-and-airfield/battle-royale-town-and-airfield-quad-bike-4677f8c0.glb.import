@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://x743o8l43m4h"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-quad-bike-4677f8c0.glb-85bd08972975f6afde50799b20945020.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-quad-bike-4677f8c0.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-quad-bike-4677f8c0.glb-85bd08972975f6afde50799b20945020.scn"]
 
 [params]
 

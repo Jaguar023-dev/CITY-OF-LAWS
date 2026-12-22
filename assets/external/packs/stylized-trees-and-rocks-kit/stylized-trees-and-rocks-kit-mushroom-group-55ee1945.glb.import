@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://w5j0ury67gvi"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-mushroom-group-55ee1945.glb-13bf50143aec4dbd81593c1b47a4e638.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-mushroom-group-55ee1945.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-mushroom-group-55ee1945.glb-13bf50143aec4dbd81593c1b47a4e638.scn"]
 
 [params]
 

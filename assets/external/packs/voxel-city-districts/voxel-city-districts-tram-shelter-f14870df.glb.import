@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bpm7vvreytsgv"
-valid=false
+path="res://.godot/imported/voxel-city-districts-tram-shelter-f14870df.glb-d52132555ea8425041424dca7c5154a8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-tram-shelter-f14870df.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-tram-shelter-f14870df.glb-d52132555ea8425041424dca7c5154a8.scn"]
 
 [params]
 

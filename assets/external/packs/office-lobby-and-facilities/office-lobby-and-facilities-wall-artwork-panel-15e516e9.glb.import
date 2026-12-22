@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://btdntb3fwwsyh"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-wall-artwork-panel-15e516e9.glb-15dc76455edb3863ac24b2d530dcef38.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wall-artwork-panel-15e516e9.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-wall-artwork-panel-15e516e9.glb-15dc76455edb3863ac24b2d530dcef38.scn"]
 
 [params]
 

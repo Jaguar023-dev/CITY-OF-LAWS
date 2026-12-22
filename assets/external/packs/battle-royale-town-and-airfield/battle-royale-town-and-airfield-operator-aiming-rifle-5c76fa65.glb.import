@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c3n61iw0dcv4p"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-operator-aiming-rifle-5c76fa65.glb-12a09e175c1b3ec0deb221553b510b37.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-operator-aiming-rifle-5c76fa65.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-operator-aiming-rifle-5c76fa65.glb-12a09e175c1b3ec0deb221553b510b37.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ssm7hcxa42sx"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-combi-oven-6-grid-open-e66ad78b.glb-03c14e564ec421061eb60526655d2c9c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-combi-oven-6-grid-open-e66ad78b.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-combi-oven-6-grid-open-e66ad78b.glb-03c14e564ec421061eb60526655d2c9c.scn"]
 
 [params]
 

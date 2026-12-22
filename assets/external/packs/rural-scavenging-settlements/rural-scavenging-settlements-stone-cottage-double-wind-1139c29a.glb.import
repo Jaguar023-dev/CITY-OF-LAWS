@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cok5r4afxqjpc"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-stone-cottage-double-wind-1139c29a.glb-3b104cd859621a9934b1483f4d27239e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-cottage-double-wind-1139c29a.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-stone-cottage-double-wind-1139c29a.glb-3b104cd859621a9934b1483f4d27239e.scn"]
 
 [params]
 

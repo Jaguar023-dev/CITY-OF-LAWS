@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ccgika5okgoi3"
-valid=false
+path="res://.godot/imported/voxel-city-districts-arcade-opening-bay-d8c2fec9.glb-b853d5241e38a2093106514272bdff2f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-arcade-opening-bay-d8c2fec9.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-arcade-opening-bay-d8c2fec9.glb-b853d5241e38a2093106514272bdff2f.scn"]
 
 [params]
 

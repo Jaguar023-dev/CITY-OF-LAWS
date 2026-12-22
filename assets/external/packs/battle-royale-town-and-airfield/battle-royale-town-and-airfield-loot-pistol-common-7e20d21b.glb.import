@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dekbl1kuw30eg"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-loot-pistol-common-7e20d21b.glb-c67779355e354f626c98039dc3390a0d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-loot-pistol-common-7e20d21b.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-loot-pistol-common-7e20d21b.glb-c67779355e354f626c98039dc3390a0d.scn"]
 
 [params]
 

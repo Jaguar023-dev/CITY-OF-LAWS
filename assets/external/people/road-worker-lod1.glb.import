@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bwtk5nn6srfwq"
-valid=false
+path="res://.godot/imported/road-worker-lod1.glb-400d1ce009abfd923940963e4b356809.scn"
 
 [deps]
 
 source_file="res://assets/external/people/road-worker-lod1.glb"
+dest_files=["res://.godot/imported/road-worker-lod1.glb-400d1ce009abfd923940963e4b356809.scn"]
 
 [params]
 

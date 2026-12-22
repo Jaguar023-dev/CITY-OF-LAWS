@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cii4mf71ubcjl"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-chaise-lounger-d1487f42.glb-60f1162e7828a374e63209322059ee11.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-chaise-lounger-d1487f42.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-chaise-lounger-d1487f42.glb-60f1162e7828a374e63209322059ee11.scn"]
 
 [params]
 

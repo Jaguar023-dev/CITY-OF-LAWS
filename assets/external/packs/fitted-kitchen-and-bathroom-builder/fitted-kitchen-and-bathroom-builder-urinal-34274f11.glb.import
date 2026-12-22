@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://beus6aigd3rd7"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-urinal-34274f11.glb-e76deff864aee4be3e8cc381d923f30b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-urinal-34274f11.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-urinal-34274f11.glb-e76deff864aee4be3e8cc381d923f30b.scn"]
 
 [params]
 

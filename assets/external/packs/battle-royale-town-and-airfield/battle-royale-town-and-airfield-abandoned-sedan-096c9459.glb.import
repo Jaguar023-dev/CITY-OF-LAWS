@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b1gosdk2e3u8k"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-abandoned-sedan-096c9459.glb-6f94dcfd0f74d17aa65259998d5221f5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-abandoned-sedan-096c9459.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-abandoned-sedan-096c9459.glb-6f94dcfd0f74d17aa65259998d5221f5.scn"]
 
 [params]
 

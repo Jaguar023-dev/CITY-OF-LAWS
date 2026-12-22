@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c8jahf3ejuno8"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-coffee-point-557fed7a.glb-bb9a5cce1ede4fe3ff15ab6e12e5f4cd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-coffee-point-557fed7a.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-coffee-point-557fed7a.glb-bb9a5cce1ede4fe3ff15ab6e12e5f4cd.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://chmc8wqxy7am8"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-utility-helicopter-7a6086ac.glb-0ce15e4bb0e6e45752763d7b0f2f60ed.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-utility-helicopter-7a6086ac.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-utility-helicopter-7a6086ac.glb-0ce15e4bb0e6e45752763d7b0f2f60ed.scn"]
 
 [params]
 

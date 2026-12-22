@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d0wx2ak8m7fsk"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-plate-rack-ea308d85.glb-79c42e8241c071012e39a3ef1cce0415.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-plate-rack-ea308d85.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-plate-rack-ea308d85.glb-79c42e8241c071012e39a3ef1cce0415.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cdrjcpmik6yg0"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-grease-trap-23e397ac.glb-d032047c8da59192d29eae20128811c1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-grease-trap-23e397ac.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-grease-trap-23e397ac.glb-d032047c8da59192d29eae20128811c1.scn"]
 
 [params]
 

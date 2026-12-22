@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dx8ushnfod5d0"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-safety-cone-row-df54a805.glb-7955a227ce5b25b16e6ae731937f65ef.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-safety-cone-row-df54a805.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-safety-cone-row-df54a805.glb-7955a227ce5b25b16e6ae731937f65ef.scn"]
 
 [params]
 

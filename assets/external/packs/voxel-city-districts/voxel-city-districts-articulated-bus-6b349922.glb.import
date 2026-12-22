@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dnaqr0wgvfw5a"
-valid=false
+path="res://.godot/imported/voxel-city-districts-articulated-bus-6b349922.glb-c4144329a636fc6fcdc61e2b76f2f3e1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-articulated-bus-6b349922.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-articulated-bus-6b349922.glb-c4144329a636fc6fcdc61e2b76f2f3e1.scn"]
 
 [params]
 

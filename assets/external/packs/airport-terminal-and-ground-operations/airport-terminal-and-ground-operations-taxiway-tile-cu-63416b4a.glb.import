@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://canhpkul3vw3m"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-taxiway-tile-cu-63416b4a.glb-396855828c02d8d8df45f8eee73e6d1e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-taxiway-tile-cu-63416b4a.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-taxiway-tile-cu-63416b4a.glb-396855828c02d8d8df45f8eee73e6d1e.scn"]
 
 [params]
 

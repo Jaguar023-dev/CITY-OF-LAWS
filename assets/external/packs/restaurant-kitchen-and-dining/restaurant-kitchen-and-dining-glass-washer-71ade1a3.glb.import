@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dnouvdanoysu6"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-glass-washer-71ade1a3.glb-94c3d6002baeddef2c1fdef2110c80cc.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-glass-washer-71ade1a3.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-glass-washer-71ade1a3.glb-94c3d6002baeddef2c1fdef2110c80cc.scn"]
 
 [params]
 

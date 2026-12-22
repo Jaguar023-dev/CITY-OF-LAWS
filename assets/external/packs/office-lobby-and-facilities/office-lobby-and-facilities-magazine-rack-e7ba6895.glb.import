@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ben5ptuu5t083"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-magazine-rack-e7ba6895.glb-c97248aa7ed19b3317c84d5d9e1bdb01.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-magazine-rack-e7ba6895.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-magazine-rack-e7ba6895.glb-c97248aa7ed19b3317c84d5d9e1bdb01.scn"]
 
 [params]
 

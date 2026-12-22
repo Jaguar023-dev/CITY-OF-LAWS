@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://corvc7q6cubwc"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-wall-extraction-canopy-9568f2f5.glb-23cdc224d07f9a4644c9ac537ea6d7b4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-wall-extraction-canopy-9568f2f5.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-wall-extraction-canopy-9568f2f5.glb-23cdc224d07f9a4644c9ac537ea6d7b4.scn"]
 
 [params]
 

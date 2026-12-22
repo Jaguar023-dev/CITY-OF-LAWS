@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d15jfwah1685c"
-valid=false
+path="res://.godot/imported/voxel-city-districts-road-bike-lane-a78309a4.glb-4d632046ccd21642502aa0f0aae9e261.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-road-bike-lane-a78309a4.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-road-bike-lane-a78309a4.glb-4d632046ccd21642502aa0f0aae9e261.scn"]
 
 [params]
 

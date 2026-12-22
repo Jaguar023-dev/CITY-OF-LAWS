@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bt1uatxvio01u"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-coffee-table-round-4ab9023a.glb-157c8c33cbe9731deb513eeba7a2931b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-coffee-table-round-4ab9023a.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-coffee-table-round-4ab9023a.glb-157c8c33cbe9731deb513eeba7a2931b.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://qt5vypctilhk"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-salamander-grill-1e82353f.glb-833db6716f9e95e40d8fab23e6ad8b35.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-salamander-grill-1e82353f.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-salamander-grill-1e82353f.glb-833db6716f9e95e40d8fab23e6ad8b35.scn"]
 
 [params]
 

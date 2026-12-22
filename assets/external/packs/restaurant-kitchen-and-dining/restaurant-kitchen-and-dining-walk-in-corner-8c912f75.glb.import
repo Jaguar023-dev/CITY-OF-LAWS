@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://byoajrqverl8u"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-walk-in-corner-8c912f75.glb-2b9f4a54fedf601a1c1335c5b0e59886.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-walk-in-corner-8c912f75.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-walk-in-corner-8c912f75.glb-2b9f4a54fedf601a1c1335c5b0e59886.scn"]
 
 [params]
 

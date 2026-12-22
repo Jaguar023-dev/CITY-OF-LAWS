@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c1k3guocjvddi"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-oil-drum-22f7b65f.glb-66fabfec52874d83a4ded5a77c42114e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-oil-drum-22f7b65f.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-oil-drum-22f7b65f.glb-66fabfec52874d83a4ded5a77c42114e.scn"]
 
 [params]
 

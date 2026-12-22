@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://e8rqmfnt7l4c"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-bistro-table-outdoor-079cfc4a.glb-3069ae0eed2bd55a4a8be61a1ef51626.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-bistro-table-outdoor-079cfc4a.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-bistro-table-outdoor-079cfc4a.glb-3069ae0eed2bd55a4a8be61a1ef51626.scn"]
 
 [params]
 

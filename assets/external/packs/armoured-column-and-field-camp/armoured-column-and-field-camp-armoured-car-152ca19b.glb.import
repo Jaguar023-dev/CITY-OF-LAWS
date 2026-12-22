@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b8gefhu6r3uyi"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-armoured-car-152ca19b.glb-b6fd8f6254acd9b1a82b33e13340ca7a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-armoured-car-152ca19b.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-armoured-car-152ca19b.glb-b6fd8f6254acd9b1a82b33e13340ca7a.scn"]
 
 [params]
 

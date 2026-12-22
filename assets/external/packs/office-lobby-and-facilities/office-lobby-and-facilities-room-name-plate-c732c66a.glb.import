@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://00wdapy1iljg"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-room-name-plate-c732c66a.glb-308e42ed2361c6aee7a861d734a84854.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-room-name-plate-c732c66a.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-room-name-plate-c732c66a.glb-308e42ed2361c6aee7a861d734a84854.scn"]
 
 [params]
 

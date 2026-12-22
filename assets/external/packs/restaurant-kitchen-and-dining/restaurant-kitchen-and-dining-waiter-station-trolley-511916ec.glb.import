@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c38soc5bf3ocb"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-waiter-station-trolley-511916ec.glb-ea2c280fff4ba0d21373f778c87e6e0f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-waiter-station-trolley-511916ec.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-waiter-station-trolley-511916ec.glb-ea2c280fff4ba0d21373f778c87e6e0f.scn"]
 
 [params]
 

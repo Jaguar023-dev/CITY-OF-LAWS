@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b8e7g4kua170l"
-valid=false
+path="res://.godot/imported/voxel-city-districts-restaurant-terrace-303991e0.glb-2ca2e7645e075fdc8fd34322334051f4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-restaurant-terrace-303991e0.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-restaurant-terrace-303991e0.glb-2ca2e7645e075fdc8fd34322334051f4.scn"]
 
 [params]
 

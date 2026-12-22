@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://wncbfwamodni"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-blast-chiller-2bec0876.glb-fbaec1bfd6c485eb21555d055e8ce35d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-blast-chiller-2bec0876.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-blast-chiller-2bec0876.glb-fbaec1bfd6c485eb21555d055e8ce35d.scn"]
 
 [params]
 

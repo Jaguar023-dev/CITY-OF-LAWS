@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cdilmv2xkyn3y"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-wall-weapon-rack-319c25b3.glb-16951ea48c2bd2a22644b487d850d5cd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-wall-weapon-rack-319c25b3.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-wall-weapon-rack-319c25b3.glb-16951ea48c2bd2a22644b487d850d5cd.scn"]
 
 [params]
 

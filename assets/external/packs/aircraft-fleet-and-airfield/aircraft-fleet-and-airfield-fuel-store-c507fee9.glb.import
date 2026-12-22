@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ddbaww2fahexd"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-fuel-store-c507fee9.glb-5a78ef195f3a75c2e51eae7dcb72c7eb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-store-c507fee9.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-fuel-store-c507fee9.glb-5a78ef195f3a75c2e51eae7dcb72c7eb.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dj2ajuiuvo3w3"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-shoe-locker-bank-6682bca8.glb-1e5954f711cc5e55eb09e059c2b4ae84.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-shoe-locker-bank-6682bca8.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-shoe-locker-bank-6682bca8.glb-1e5954f711cc5e55eb09e059c2b4ae84.scn"]
 
 [params]
 

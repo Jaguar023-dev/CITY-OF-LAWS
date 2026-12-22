@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cuhg4d6wy42l6"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-smokehouse-firebox-299b75b6.glb-5cabeadbeffe44216dce54d8bd30b6ce.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-smokehouse-firebox-299b75b6.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-smokehouse-firebox-299b75b6.glb-5cabeadbeffe44216dce54d8bd30b6ce.scn"]
 
 [params]
 

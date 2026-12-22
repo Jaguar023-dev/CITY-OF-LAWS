@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dj6qb2qsbrw5p"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-light-tank-588bca75.glb-96589ccf4e8e3e9e5726615f14be37a7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-light-tank-588bca75.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-light-tank-588bca75.glb-96589ccf4e8e3e9e5726615f14be37a7.scn"]
 
 [params]
 

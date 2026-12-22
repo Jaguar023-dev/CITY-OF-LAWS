@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://glif3h3rmmit"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-chopping-station-ffb79170.glb-1e6f2e420a6081809fb36429476cec9e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-chopping-station-ffb79170.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-chopping-station-ffb79170.glb-1e6f2e420a6081809fb36429476cec9e.scn"]
 
 [params]
 

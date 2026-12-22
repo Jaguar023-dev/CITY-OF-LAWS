@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cbb1vparmupta"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-splashback-panel-85dd4155.glb-be56b783dd0a56c0c1b08e159a621050.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-splashback-panel-85dd4155.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-splashback-panel-85dd4155.glb-be56b783dd0a56c0c1b08e159a621050.scn"]
 
 [params]
 

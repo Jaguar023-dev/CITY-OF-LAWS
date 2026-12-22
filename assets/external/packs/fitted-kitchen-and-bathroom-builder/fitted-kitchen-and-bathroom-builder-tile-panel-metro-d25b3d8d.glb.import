@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bpmjcr8jogsb5"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-tile-panel-metro-d25b3d8d.glb-d5c50498e9ecc8c3767ff9f8735d47d5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-tile-panel-metro-d25b3d8d.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-tile-panel-metro-d25b3d8d.glb-d5c50498e9ecc8c3767ff9f8735d47d5.scn"]
 
 [params]
 

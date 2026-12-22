@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://0c2ijpwjph7h"
-valid=false
+path="res://.godot/imported/voxel-city-districts-tiered-fountain-1e992162.glb-1fe1e3c258491e0a3825979b7d7086c1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-tiered-fountain-1e992162.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-tiered-fountain-1e992162.glb-1fe1e3c258491e0a3825979b7d7086c1.scn"]
 
 [params]
 

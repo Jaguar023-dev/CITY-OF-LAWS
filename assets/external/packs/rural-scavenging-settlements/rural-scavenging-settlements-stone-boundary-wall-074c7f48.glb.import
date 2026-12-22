@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dvwkihd15gcf7"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-stone-boundary-wall-074c7f48.glb-08695d3ba6052809907dd97aa5f2d640.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-boundary-wall-074c7f48.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-stone-boundary-wall-074c7f48.glb-08695d3ba6052809907dd97aa5f2d640.scn"]
 
 [params]
 

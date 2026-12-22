@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://q3f4b1nsu54x"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-shed-drain-floor-6fc0aa16.glb-0721d696f56c47b6d6eb6d69f7c5b2ef.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-shed-drain-floor-6fc0aa16.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-shed-drain-floor-6fc0aa16.glb-0721d696f56c47b6d6eb6d69f7c5b2ef.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cgd8licldfjou"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-scullery-sink-6cca42ec.glb-e59627eeaaca169da55099fdc5d8be27.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-scullery-sink-6cca42ec.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-scullery-sink-6cca42ec.glb-e59627eeaaca169da55099fdc5d8be27.scn"]
 
 [params]
 

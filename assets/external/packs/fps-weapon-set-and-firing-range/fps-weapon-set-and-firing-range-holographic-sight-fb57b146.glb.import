@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ke6pottvn2h0"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-holographic-sight-fb57b146.glb-f7dabe31f33dde6140bf0c2e744bef1d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-holographic-sight-fb57b146.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-holographic-sight-fb57b146.glb-f7dabe31f33dde6140bf0c2e744bef1d.scn"]
 
 [params]
 

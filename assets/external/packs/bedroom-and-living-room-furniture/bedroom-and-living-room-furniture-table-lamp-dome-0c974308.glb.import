@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://tbca64k8x3uc"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-table-lamp-dome-0c974308.glb-d7efc9a023552cdef80bdf9f65fc9f15.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-table-lamp-dome-0c974308.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-table-lamp-dome-0c974308.glb-d7efc9a023552cdef80bdf9f65fc9f15.scn"]
 
 [params]
 

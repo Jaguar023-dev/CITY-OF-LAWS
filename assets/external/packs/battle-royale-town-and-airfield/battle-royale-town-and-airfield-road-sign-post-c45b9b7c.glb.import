@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ck4npupleyhui"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-road-sign-post-c45b9b7c.glb-e1aad848141dda0e7a3c299865a2e03b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-road-sign-post-c45b9b7c.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-road-sign-post-c45b9b7c.glb-e1aad848141dda0e7a3c299865a2e03b.scn"]
 
 [params]
 

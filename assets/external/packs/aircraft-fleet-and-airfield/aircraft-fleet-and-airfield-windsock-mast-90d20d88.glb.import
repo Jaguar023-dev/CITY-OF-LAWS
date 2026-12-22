@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://kvem23v6sya7"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-windsock-mast-90d20d88.glb-2db2b59eceeeb190f4c0a43c112f2f5e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-windsock-mast-90d20d88.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-windsock-mast-90d20d88.glb-2db2b59eceeeb190f4c0a43c112f2f5e.scn"]
 
 [params]
 

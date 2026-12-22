@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cg3nmpu86afad"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-utility-shed-double-windo-6440ca2a.glb-e72c4a1840bcb0ed605a0a0785bc8e50.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-double-windo-6440ca2a.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-utility-shed-double-windo-6440ca2a.glb-e72c4a1840bcb0ed605a0a0785bc8e50.scn"]
 
 [params]
 

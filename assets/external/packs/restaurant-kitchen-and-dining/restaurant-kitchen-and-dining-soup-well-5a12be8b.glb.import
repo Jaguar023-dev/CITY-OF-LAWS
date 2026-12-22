@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bjqd4lp7lmje8"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-soup-well-5a12be8b.glb-dcfdcbe87b20e4290eb6e90a8717af21.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-soup-well-5a12be8b.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-soup-well-5a12be8b.glb-dcfdcbe87b20e4290eb6e90a8717af21.scn"]
 
 [params]
 

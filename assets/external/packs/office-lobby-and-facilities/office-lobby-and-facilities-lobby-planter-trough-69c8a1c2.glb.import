@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://4qp1lw10g4bs"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-lobby-planter-trough-69c8a1c2.glb-2f885c9d1b786f0ffe57eeb430052e7b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-planter-trough-69c8a1c2.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-lobby-planter-trough-69c8a1c2.glb-2f885c9d1b786f0ffe57eeb430052e7b.scn"]
 
 [params]
 

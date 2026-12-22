@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bvrjawo58lb8g"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-main-battle-tank-c801caf7.glb-b8ebf4571a1dc0ba7c3bdc0d6840ac46.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-main-battle-tank-c801caf7.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-main-battle-tank-c801caf7.glb-b8ebf4571a1dc0ba7c3bdc0d6840ac46.scn"]
 
 [params]
 

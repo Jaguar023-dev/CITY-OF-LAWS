@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://de172455fr6kl"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-armoured-a4ee7b20-starter-scene.glb-56690a32a987dc89ebf0a9b6d1142293.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-armoured-a4ee7b20-starter-scene.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-armoured-a4ee7b20-starter-scene.glb-56690a32a987dc89ebf0a9b6d1142293.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://drqiwairhl5d0"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-flat-wall-door-4m-5507534b.glb-6a5ade1bd6166b4397f84ad2af2874ee.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-flat-wall-door-4m-5507534b.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-flat-wall-door-4m-5507534b.glb-6a5ade1bd6166b4397f84ad2af2874ee.scn"]
 
 [params]
 

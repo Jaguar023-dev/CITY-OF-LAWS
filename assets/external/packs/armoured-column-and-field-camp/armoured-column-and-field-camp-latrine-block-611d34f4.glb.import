@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dpll4tumitwbi"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-latrine-block-611d34f4.glb-648eb73d5fb784c1ac3ae18e880d5dab.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-latrine-block-611d34f4.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-latrine-block-611d34f4.glb-648eb73d5fb784c1ac3ae18e880d5dab.scn"]
 
 [params]
 

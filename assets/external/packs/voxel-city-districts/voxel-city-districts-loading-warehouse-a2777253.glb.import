@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://prxsg81smcif"
-valid=false
+path="res://.godot/imported/voxel-city-districts-loading-warehouse-a2777253.glb-2bf8357ad14ff6ac196d73f8442675d2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-loading-warehouse-a2777253.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-loading-warehouse-a2777253.glb-2bf8357ad14ff6ac196d73f8442675d2.scn"]
 
 [params]
 

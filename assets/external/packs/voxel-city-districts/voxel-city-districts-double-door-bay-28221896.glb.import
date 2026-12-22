@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b4xxep5sl2vtm"
-valid=false
+path="res://.godot/imported/voxel-city-districts-double-door-bay-28221896.glb-c0135a443b3c323b38536c528940b359.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-double-door-bay-28221896.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-double-door-bay-28221896.glb-c0135a443b3c323b38536c528940b359.scn"]
 
 [params]
 

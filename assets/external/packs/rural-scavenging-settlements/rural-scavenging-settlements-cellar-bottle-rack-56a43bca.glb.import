@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dwjm00nkbt04j"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cellar-bottle-rack-56a43bca.glb-6db1cc8fb52857332964199140c6bc78.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-bottle-rack-56a43bca.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cellar-bottle-rack-56a43bca.glb-6db1cc8fb52857332964199140c6bc78.scn"]
 
 [params]
 

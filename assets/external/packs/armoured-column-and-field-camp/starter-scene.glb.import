@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bylwmvu4gee1t"
-valid=false
+path="res://.godot/imported/starter-scene.glb-c67bc8ba7c53207b56b4fff039ab6e83.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-c67bc8ba7c53207b56b4fff039ab6e83.scn"]
 
 [params]
 

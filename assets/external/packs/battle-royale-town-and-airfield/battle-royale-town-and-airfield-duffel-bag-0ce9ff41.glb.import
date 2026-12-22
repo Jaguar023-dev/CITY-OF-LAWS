@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://buw0ippixa5ts"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-duffel-bag-0ce9ff41.glb-8468ec9f4a8d00a394adbe4fa78cbdee.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-duffel-bag-0ce9ff41.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-duffel-bag-0ce9ff41.glb-8468ec9f4a8d00a394adbe4fa78cbdee.scn"]
 
 [params]
 

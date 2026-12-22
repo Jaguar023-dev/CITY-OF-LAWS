@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://myoyqo7lll5j"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-corridor-ceiling-module-c7a96142.glb-9f1148cb6d675c77dd642d87ca743efe.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-corridor-ceiling-module-c7a96142.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-corridor-ceiling-module-c7a96142.glb-9f1148cb6d675c77dd642d87ca743efe.scn"]
 
 [params]
 

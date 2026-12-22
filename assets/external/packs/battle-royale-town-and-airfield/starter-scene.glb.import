@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cuxcefdg0yvp3"
-valid=false
+path="res://.godot/imported/starter-scene.glb-2f3c742ae71b91a7d510411b34331363.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/starter-scene.glb"
+dest_files=["res://.godot/imported/starter-scene.glb-2f3c742ae71b91a7d510411b34331363.scn"]
 
 [params]
 

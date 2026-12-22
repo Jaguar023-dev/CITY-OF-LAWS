@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://di6x5t1t6q3to"
-valid=false
+path="res://.godot/imported/voxel-city-districts-fire-engine-43262943.glb-dd71ee46bd89615280341ae861a44d52.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-fire-engine-43262943.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-fire-engine-43262943.glb-dd71ee46bd89615280341ae861a44d52.scn"]
 
 [params]
 

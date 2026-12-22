@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cms7ff0johxk3"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-sunlit-grov-8de02198-starter-scene.glb-e5b1dcd7ddd4855a50d0b0830854a82d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-sunlit-grov-8de02198-starter-scene.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-sunlit-grov-8de02198-starter-scene.glb-e5b1dcd7ddd4855a50d0b0830854a82d.scn"]
 
 [params]
 

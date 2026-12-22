@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://v5cvlns0v27y"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-radar-trailer-ed1aaf9e.glb-beef418639b04feb541902346fdf8cd1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-radar-trailer-ed1aaf9e.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-radar-trailer-ed1aaf9e.glb-beef418639b04feb541902346fdf8cd1.scn"]
 
 [params]
 

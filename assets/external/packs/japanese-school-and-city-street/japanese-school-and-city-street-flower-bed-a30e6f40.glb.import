@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c53yvgv0rgxgq"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-flower-bed-a30e6f40.glb-6a8b91493b454e3357a90817be79316d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-flower-bed-a30e6f40.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-flower-bed-a30e6f40.glb-6a8b91493b454e3357a90817be79316d.scn"]
 
 [params]
 

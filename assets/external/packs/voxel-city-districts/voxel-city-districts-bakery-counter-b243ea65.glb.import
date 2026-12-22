@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cmy0fqp8dw0bv"
-valid=false
+path="res://.godot/imported/voxel-city-districts-bakery-counter-b243ea65.glb-ad5773d4ca68d58a30722cf3ca82d190.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-bakery-counter-b243ea65.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-bakery-counter-b243ea65.glb-ad5773d4ca68d58a30722cf3ca82d190.scn"]
 
 [params]
 

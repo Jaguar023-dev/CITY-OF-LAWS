@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ckb5dvtlawdp5"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-carver-armchair-e429d918.glb-0e2b03da8fad356c887a2c4ffeac7069.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-carver-armchair-e429d918.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-carver-armchair-e429d918.glb-0e2b03da8fad356c887a2c4ffeac7069.scn"]
 
 [params]
 

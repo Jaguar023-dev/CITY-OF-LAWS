@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dsken63wcgmyq"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-dishwash-and-cold-store-1f61b61b.glb-f8d0930ef518e39f90244ca043a78a34.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-dishwash-and-cold-store-1f61b61b.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-dishwash-and-cold-store-1f61b61b.glb-f8d0930ef518e39f90244ca043a78a34.scn"]
 
 [params]
 

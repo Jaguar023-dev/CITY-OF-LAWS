@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ddx1ib4g1kagx"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-flower-red-07e8b96f.glb-01f34d3cbd4f3c4b45f73545bbb31fe7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-flower-red-07e8b96f.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-flower-red-07e8b96f.glb-01f34d3cbd4f3c4b45f73545bbb31fe7.scn"]
 
 [params]
 

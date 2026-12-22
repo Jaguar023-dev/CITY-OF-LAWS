@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://caafbt707v08o"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-wardrobe-2-door-de288b64.glb-3159ccec1b8cdb70c485fd4f4760e14f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-wardrobe-2-door-de288b64.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-wardrobe-2-door-de288b64.glb-3159ccec1b8cdb70c485fd4f4760e14f.scn"]
 
 [params]
 

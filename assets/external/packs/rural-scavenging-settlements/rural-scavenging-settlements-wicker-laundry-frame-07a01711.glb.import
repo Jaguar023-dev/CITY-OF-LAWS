@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://db26r52aw7fbt"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-wicker-laundry-frame-07a01711.glb-dd272af8d7f107b762f09e85b01aea0d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-wicker-laundry-frame-07a01711.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-wicker-laundry-frame-07a01711.glb-dd272af8d7f107b762f09e85b01aea0d.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bgjq2dsuf8uyk"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-launcher-round-case-b2aca6bb.glb-5e946783a5e77dc40ec6d7b382347528.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-launcher-round-case-b2aca6bb.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-launcher-round-case-b2aca6bb.glb-5e946783a5e77dc40ec6d7b382347528.scn"]
 
 [params]
 

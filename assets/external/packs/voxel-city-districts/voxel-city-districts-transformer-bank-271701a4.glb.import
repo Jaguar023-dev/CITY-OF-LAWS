@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://blrmyh8j4kyld"
-valid=false
+path="res://.godot/imported/voxel-city-districts-transformer-bank-271701a4.glb-614e82e0e1486b5eb53251171473c925.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-transformer-bank-271701a4.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-transformer-bank-271701a4.glb-614e82e0e1486b5eb53251171473c925.scn"]
 
 [params]
 

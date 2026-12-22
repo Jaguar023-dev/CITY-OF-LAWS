@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bvrqjfksuxp4h"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-toilet-roll-dispenser-1f385aa6.glb-342e3907a70a41b41e83ac269632fe67.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-toilet-roll-dispenser-1f385aa6.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-toilet-roll-dispenser-1f385aa6.glb-342e3907a70a41b41e83ac269632fe67.scn"]
 
 [params]
 

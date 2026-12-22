@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cdlmj64ofp0rp"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-plant-air-handling-unit-9b3af360.glb-34e6e01fa18fc7a80ca0895ff2beffbb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-plant-air-handling-unit-9b3af360.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-plant-air-handling-unit-9b3af360.glb-34e6e01fa18fc7a80ca0895ff2beffbb.scn"]
 
 [params]
 

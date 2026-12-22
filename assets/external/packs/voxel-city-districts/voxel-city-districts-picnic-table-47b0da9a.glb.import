@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://by85q6c6wlswk"
-valid=false
+path="res://.godot/imported/voxel-city-districts-picnic-table-47b0da9a.glb-aa14a178d02b5b52b43ff0503c9cfde2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-picnic-table-47b0da9a.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-picnic-table-47b0da9a.glb-aa14a178d02b5b52b43ff0503c9cfde2.scn"]
 
 [params]
 

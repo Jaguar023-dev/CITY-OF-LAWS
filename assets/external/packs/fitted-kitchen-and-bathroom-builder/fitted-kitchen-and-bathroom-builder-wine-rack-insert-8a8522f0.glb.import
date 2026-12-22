@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b2bwpf82kx4ps"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-wine-rack-insert-8a8522f0.glb-a3d02bae8ecb05a9a4b05f810a6c5996.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-wine-rack-insert-8a8522f0.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-wine-rack-insert-8a8522f0.glb-a3d02bae8ecb05a9a4b05f810a6c5996.scn"]
 
 [params]
 

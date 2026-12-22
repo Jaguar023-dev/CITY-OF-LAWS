@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://uenmrj0bxde1"
-valid=false
+path="res://.godot/imported/voxel-city-districts-fridge-cabinet-56fbd21c.glb-77a91be43f36fe614c5ec2f6b752e8af.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-fridge-cabinet-56fbd21c.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-fridge-cabinet-56fbd21c.glb-77a91be43f36fe614c5ec2f6b752e8af.scn"]
 
 [params]
 

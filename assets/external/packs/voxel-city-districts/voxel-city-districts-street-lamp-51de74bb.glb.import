@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c6me65a55gsls"
-valid=false
+path="res://.godot/imported/voxel-city-districts-street-lamp-51de74bb.glb-72d56c8cd05a684fb895dc3c2c5d5f50.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-street-lamp-51de74bb.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-street-lamp-51de74bb.glb-72d56c8cd05a684fb895dc3c2c5d5f50.scn"]
 
 [params]
 

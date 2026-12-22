@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bfjpj3muad8ws"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-candle-holder-c0294da5.glb-1ae786bdff39f1b933b9929373f848ef.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-candle-holder-c0294da5.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-candle-holder-c0294da5.glb-1ae786bdff39f1b933b9929373f848ef.scn"]
 
 [params]
 

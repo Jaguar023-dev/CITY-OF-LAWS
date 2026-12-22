@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dbeabqxhv8hef"
-valid=false
+path="res://.godot/imported/voxel-city-districts-road-dead-end-4aecbc7f.glb-95c9f8bdf0c0ef972e34d3eba1296e2d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-road-dead-end-4aecbc7f.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-road-dead-end-4aecbc7f.glb-95c9f8bdf0c0ef972e34d3eba1296e2d.scn"]
 
 [params]
 

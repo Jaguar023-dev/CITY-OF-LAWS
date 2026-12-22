@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://hqo2w6xu5msh"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-fuel-bowser-f9e4337c.glb-c47d921e477522a783185e0f12c8e2e2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-fuel-bowser-f9e4337c.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-fuel-bowser-f9e4337c.glb-c47d921e477522a783185e0f12c8e2e2.scn"]
 
 [params]
 

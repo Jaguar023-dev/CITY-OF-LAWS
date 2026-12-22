@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c0jf0fkusyq1m"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-hanging-banner-frame-e8dd0293.glb-c1eb6d7051992677c1f8d89b8705d3c9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-hanging-banner-frame-e8dd0293.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-hanging-banner-frame-e8dd0293.glb-c1eb6d7051992677c1f8d89b8705d3c9.scn"]
 
 [params]
 

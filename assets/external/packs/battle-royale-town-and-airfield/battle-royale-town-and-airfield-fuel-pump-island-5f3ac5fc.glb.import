@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bwl5icaqx42oq"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-fuel-pump-island-5f3ac5fc.glb-9cad78efad37b6a5ea7ddca28abec578.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-fuel-pump-island-5f3ac5fc.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-fuel-pump-island-5f3ac5fc.glb-9cad78efad37b6a5ea7ddca28abec578.scn"]
 
 [params]
 

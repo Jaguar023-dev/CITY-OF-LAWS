@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://mpt11vj3y14p"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-hold-short-sign-e9ffc43b.glb-88258281154d7fcedd6ba31a23c1fc95.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hold-short-sign-e9ffc43b.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-hold-short-sign-e9ffc43b.glb-88258281154d7fcedd6ba31a23c1fc95.scn"]
 
 [params]
 

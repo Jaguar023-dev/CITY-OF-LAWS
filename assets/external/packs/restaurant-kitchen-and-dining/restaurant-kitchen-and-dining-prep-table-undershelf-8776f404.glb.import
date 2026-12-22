@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bt7b4oawwihm2"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-prep-table-undershelf-8776f404.glb-ba4378fa91f6bcd5a9bdc8d7866556f6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-prep-table-undershelf-8776f404.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-prep-table-undershelf-8776f404.glb-ba4378fa91f6bcd5a9bdc8d7866556f6.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cenqcne46x0d0"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-whisk-and-ladle-set-1e4682c1.glb-eb12361eb72b90128d8a126547fc65c4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-whisk-and-ladle-set-1e4682c1.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-whisk-and-ladle-set-1e4682c1.glb-eb12361eb72b90128d8a126547fc65c4.scn"]
 
 [params]
 

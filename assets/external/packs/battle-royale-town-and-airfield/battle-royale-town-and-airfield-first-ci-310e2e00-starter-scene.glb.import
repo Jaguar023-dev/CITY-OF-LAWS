@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c78u6qhpq2j26"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-first-ci-310e2e00-starter-scene.glb-93fbbe06f8468516115138935c5753a6.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-first-ci-310e2e00-starter-scene.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-first-ci-310e2e00-starter-scene.glb-93fbbe06f8468516115138935c5753a6.scn"]
 
 [params]
 

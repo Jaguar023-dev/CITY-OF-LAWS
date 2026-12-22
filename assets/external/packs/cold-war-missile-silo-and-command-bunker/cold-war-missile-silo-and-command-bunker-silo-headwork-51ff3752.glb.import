@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://che5uq4mcr5s0"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-silo-headwork-51ff3752.glb-59399f0a9195d47a652ae51d01e8d412.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-silo-headwork-51ff3752.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-silo-headwork-51ff3752.glb-59399f0a9195d47a652ae51d01e8d412.scn"]
 
 [params]
 

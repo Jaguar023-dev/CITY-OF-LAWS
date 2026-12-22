@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://daf50i3gd46rx"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-pelmet-run-501417a3.glb-70f2add29bdee87cbd409f6e89abbf68.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-pelmet-run-501417a3.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-pelmet-run-501417a3.glb-70f2add29bdee87cbd409f6e89abbf68.scn"]
 
 [params]
 

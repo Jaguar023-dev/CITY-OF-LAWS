@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://yispjodkmqbm"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-brass-bucket-c1eb6edc.glb-79210109adfc13def12c8464516ee808.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-brass-bucket-c1eb6edc.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-brass-bucket-c1eb6edc.glb-79210109adfc13def12c8464516ee808.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://craekqwbg2koi"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-flower-white-patch-9ead5ba8.glb-ac9faa1e62ef7ae7554d5527a8941f68.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-flower-white-patch-9ead5ba8.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-flower-white-patch-9ead5ba8.glb-ac9faa1e62ef7ae7554d5527a8941f68.scn"]
 
 [params]
 

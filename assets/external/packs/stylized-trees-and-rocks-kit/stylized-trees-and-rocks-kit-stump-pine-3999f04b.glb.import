@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cyd5mrsxojah"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-stump-pine-3999f04b.glb-408279ffcdedb970fbd31367b8d76fd0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-stump-pine-3999f04b.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-stump-pine-3999f04b.glb-408279ffcdedb970fbd31367b8d76fd0.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ujugwbp7uyb"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-mortar-pit-5e648204.glb-ba4e02c7203c27537d092daef70d27f7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-mortar-pit-5e648204.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-mortar-pit-5e648204.glb-ba4e02c7203c27537d092daef70d27f7.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cvdrno0hc5qlf"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-equipment-belt-77b76825.glb-5f235653f45806f654ace8957546983f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-equipment-belt-77b76825.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-equipment-belt-77b76825.glb-5f235653f45806f654ace8957546983f.scn"]
 
 [params]
 

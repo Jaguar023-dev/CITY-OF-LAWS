@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cyvdh48sdtwnk"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-construction-and-service-fb25b6a3.glb-ccf5f06492bd2adde9c491e406d849c0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-construction-and-service-fb25b6a3.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-construction-and-service-fb25b6a3.glb-ccf5f06492bd2adde9c491e406d849c0.scn"]
 
 [params]
 

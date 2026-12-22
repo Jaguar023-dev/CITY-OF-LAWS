@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c5wwiqark4aun"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-taxiway-turn-1c2f82a3.glb-d3bb36912a0459638a2e8c4e377b5982.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-taxiway-turn-1c2f82a3.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-taxiway-turn-1c2f82a3.glb-d3bb36912a0459638a2e8c4e377b5982.scn"]
 
 [params]
 

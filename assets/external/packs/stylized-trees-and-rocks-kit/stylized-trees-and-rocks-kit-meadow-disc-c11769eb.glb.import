@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cxigq2i0xxawk"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-meadow-disc-c11769eb.glb-3b3846a0211a5506ca139395d48e79ff.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-meadow-disc-c11769eb.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-meadow-disc-c11769eb.glb-3b3846a0211a5506ca139395d48e79ff.scn"]
 
 [params]
 

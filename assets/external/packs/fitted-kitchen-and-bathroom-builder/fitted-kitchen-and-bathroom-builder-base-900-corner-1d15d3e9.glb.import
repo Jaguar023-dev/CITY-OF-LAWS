@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c2hmynaa5c2m1"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-900-corner-1d15d3e9.glb-da73c7865d9013e67872d50b7e304c52.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-base-900-corner-1d15d3e9.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-900-corner-1d15d3e9.glb-da73c7865d9013e67872d50b7e304c52.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d1w34g6behwkw"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-cherry-tree-bare-b1e462cf.glb-8dcbf97284ff7b32a637cf623fd4ab24.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-cherry-tree-bare-b1e462cf.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-cherry-tree-bare-b1e462cf.glb-8dcbf97284ff7b32a637cf623fd4ab24.scn"]
 
 [params]
 

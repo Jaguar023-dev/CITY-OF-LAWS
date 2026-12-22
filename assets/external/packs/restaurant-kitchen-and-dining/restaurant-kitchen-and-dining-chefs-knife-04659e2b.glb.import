@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://y2ynid7k5glb"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-chefs-knife-04659e2b.glb-1cf970b3f3f7b4bac7810eb9e8b6a63c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-chefs-knife-04659e2b.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-chefs-knife-04659e2b.glb-1cf970b3f3f7b4bac7810eb9e8b6a63c.scn"]
 
 [params]
 

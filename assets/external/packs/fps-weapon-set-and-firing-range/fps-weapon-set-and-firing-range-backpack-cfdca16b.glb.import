@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dvedtdu3102fr"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-backpack-cfdca16b.glb-ec5a359a9cec0d9b35df4e322a1facbf.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-backpack-cfdca16b.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-backpack-cfdca16b.glb-ec5a359a9cec0d9b35df4e322a1facbf.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://mk1x4t14jvk"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-telescopic-stock-da88bb89.glb-dffc332ead986921a6d259f25449d43e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-telescopic-stock-da88bb89.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-telescopic-stock-da88bb89.glb-dffc332ead986921a6d259f25449d43e.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b75pt0sxng35s"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-stair-flight-1600-6f05ec6e.glb-6337eae3f7eb18a9d5582976b104ab6d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-stair-flight-1600-6f05ec6e.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-stair-flight-1600-6f05ec6e.glb-6337eae3f7eb18a9d5582976b104ab6d.scn"]
 
 [params]
 

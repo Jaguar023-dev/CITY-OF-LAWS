@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://chv04sxjv7i3b"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-loft-access-floor-609ee71d.glb-80556ca33668d329529034eaa15768d5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-loft-access-floor-609ee71d.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-loft-access-floor-609ee71d.glb-80556ca33668d329529034eaa15768d5.scn"]
 
 [params]
 

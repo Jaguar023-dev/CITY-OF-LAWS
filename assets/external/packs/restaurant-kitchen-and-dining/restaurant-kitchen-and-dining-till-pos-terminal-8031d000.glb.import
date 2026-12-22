@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://qr7lmo0w8146"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-till-pos-terminal-8031d000.glb-bb8afbce26c9a5cd7b44c3b0c966c165.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-till-pos-terminal-8031d000.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-till-pos-terminal-8031d000.glb-bb8afbce26c9a5cd7b44c3b0c966c165.scn"]
 
 [params]
 

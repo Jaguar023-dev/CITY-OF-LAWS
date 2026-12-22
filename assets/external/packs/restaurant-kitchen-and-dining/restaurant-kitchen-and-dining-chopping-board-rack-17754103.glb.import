@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://rtbh04opjq43"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-chopping-board-rack-17754103.glb-1ad75f76845d6242688334bf3814c1b0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-chopping-board-rack-17754103.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-chopping-board-rack-17754103.glb-1ad75f76845d6242688334bf3814c1b0.scn"]
 
 [params]
 

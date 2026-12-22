@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bskjp1bygtwma"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-moving-target-track-6b1982a4.glb-aadc6418abb9e0a508183c35dce346ac.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-moving-target-track-6b1982a4.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-moving-target-track-6b1982a4.glb-aadc6418abb9e0a508183c35dce346ac.scn"]
 
 [params]
 

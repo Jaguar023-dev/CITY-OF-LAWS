@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cvk4e7ckejqaj"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-saucepan-430f0419.glb-bd3b6c598187aba85c99b898ea25f3b9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-saucepan-430f0419.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-saucepan-430f0419.glb-bd3b6c598187aba85c99b898ea25f3b9.scn"]
 
 [params]
 

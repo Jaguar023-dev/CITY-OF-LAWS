@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://br7sm3f27rwqf"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-gunsmith-attachment-as-0ecfd1ef.glb-495bcbe0d8a525d2e895be62c0a738e8.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-gunsmith-attachment-as-0ecfd1ef.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-gunsmith-attachment-as-0ecfd1ef.glb-495bcbe0d8a525d2e895be62c0a738e8.scn"]
 
 [params]
 

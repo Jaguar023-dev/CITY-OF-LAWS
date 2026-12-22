@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c3hi1npnkprjt"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-deputy-chair-1541353f.glb-1fa0b62fd32d1edc2ac2fad6e1989887.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-deputy-chair-1541353f.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-deputy-chair-1541353f.glb-1fa0b62fd32d1edc2ac2fad6e1989887.scn"]
 
 [params]
 

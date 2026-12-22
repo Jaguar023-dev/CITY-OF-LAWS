@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ba4hh41fwgre5"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-kitchen-timer-34804a11.glb-ca94161b8586fbd6a9cbdc65157ef36f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-kitchen-timer-34804a11.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-kitchen-timer-34804a11.glb-ca94161b8586fbd6a9cbdc65157ef36f.scn"]
 
 [params]
 

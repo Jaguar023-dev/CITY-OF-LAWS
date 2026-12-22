@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bkr2n6w374ibx"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-shopfront-shutter-730e18d0.glb-86fdb55537066e53b5087218f3f91990.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-shopfront-shutter-730e18d0.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-shopfront-shutter-730e18d0.glb-86fdb55537066e53b5087218f3f91990.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://deayck5xx45ua"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-wall-bay-concrete-f5090f88.glb-8d2513bdc9b682049a653e8cfbabf9a0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-wall-bay-concrete-f5090f88.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-wall-bay-concrete-f5090f88.glb-8d2513bdc9b682049a653e8cfbabf9a0.scn"]
 
 [params]
 

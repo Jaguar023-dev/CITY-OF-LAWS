@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://coh6qn3ko2dg3"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-radio-set-e2dd3ccc.glb-57804fa72bac1ce13de34213aaf719fa.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-radio-set-e2dd3ccc.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-radio-set-e2dd3ccc.glb-57804fa72bac1ce13de34213aaf719fa.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cw1macjxo76t0"
-valid=false
+path="res://.godot/imported/voxel-city-districts-display-mannequin-60b94bf2.glb-bf07da0cefe58a3c56d10e695e5df288.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-display-mannequin-60b94bf2.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-display-mannequin-60b94bf2.glb-bf07da0cefe58a3c56d10e695e5df288.scn"]
 
 [params]
 

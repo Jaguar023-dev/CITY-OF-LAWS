@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b73f743equpiq"
-valid=false
+path="res://.godot/imported/voxel-city-districts-monument-plinth-59d2028c.glb-995963d726c0efb6e65352b50e055d05.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-monument-plinth-59d2028c.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-monument-plinth-59d2028c.glb-995963d726c0efb6e65352b50e055d05.scn"]
 
 [params]
 

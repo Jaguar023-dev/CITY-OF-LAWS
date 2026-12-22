@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b8m12gifp8yg4"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-firewood-bay-120163f3.glb-82d2b16a72498ad16dbcf8549125c5a0.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-firewood-bay-120163f3.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-firewood-bay-120163f3.glb-82d2b16a72498ad16dbcf8549125c5a0.scn"]
 
 [params]
 

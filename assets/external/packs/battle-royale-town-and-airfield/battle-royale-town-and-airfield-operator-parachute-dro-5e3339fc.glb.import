@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://kvsqqen5hrdr"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-operator-parachute-dro-5e3339fc.glb-e66c4bcfe4a6b12a17cb61b9cab93abe.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-operator-parachute-dro-5e3339fc.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-operator-parachute-dro-5e3339fc.glb-e66c4bcfe4a6b12a17cb61b9cab93abe.scn"]
 
 [params]
 

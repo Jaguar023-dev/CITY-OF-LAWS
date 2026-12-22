@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d8qedabva46v"
-valid=false
+path="res://.godot/imported/voxel-city-districts-box-truck-0d96e775.glb-72526822f90b99d8d747c714ad0fca68.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-box-truck-0d96e775.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-box-truck-0d96e775.glb-72526822f90b99d8d747c714ad0fca68.scn"]
 
 [params]
 

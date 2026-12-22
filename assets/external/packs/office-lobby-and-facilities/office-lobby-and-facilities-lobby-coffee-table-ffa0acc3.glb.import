@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://wef2w3lm7phe"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-lobby-coffee-table-ffa0acc3.glb-d81ddb6844ad8d99c728a9b8fe59cbfb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-coffee-table-ffa0acc3.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-lobby-coffee-table-ffa0acc3.glb-d81ddb6844ad8d99c728a9b8fe59cbfb.scn"]
 
 [params]
 

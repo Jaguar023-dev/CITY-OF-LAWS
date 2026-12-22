@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bavrsiejwejx"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-900-carousel-c97f4b18.glb-e03fc1cb85a19074d2512b7e87a649ec.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-base-900-carousel-c97f4b18.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-base-900-carousel-c97f4b18.glb-e03fc1cb85a19074d2512b7e87a649ec.scn"]
 
 [params]
 

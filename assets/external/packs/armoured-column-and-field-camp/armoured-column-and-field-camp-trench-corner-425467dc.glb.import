@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bl56rnmi131se"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-trench-corner-425467dc.glb-2e9d4070731a70665ec68c3c66dffb20.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-trench-corner-425467dc.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-trench-corner-425467dc.glb-2e9d4070731a70665ec68c3c66dffb20.scn"]
 
 [params]
 

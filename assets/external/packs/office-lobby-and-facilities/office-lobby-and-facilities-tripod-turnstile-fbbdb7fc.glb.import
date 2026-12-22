@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://coh4b2ep2pwfe"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-tripod-turnstile-fbbdb7fc.glb-2428233b5e82221d594393734bf26e79.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-tripod-turnstile-fbbdb7fc.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-tripod-turnstile-fbbdb7fc.glb-2428233b5e82221d594393734bf26e79.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://vq5wg3w0kada"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-outdoor-wash-rack-02bb1f13.glb-642de6ed74294db795326a50c8d29041.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-outdoor-wash-rack-02bb1f13.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-outdoor-wash-rack-02bb1f13.glb-642de6ed74294db795326a50c8d29041.scn"]
 
 [params]
 

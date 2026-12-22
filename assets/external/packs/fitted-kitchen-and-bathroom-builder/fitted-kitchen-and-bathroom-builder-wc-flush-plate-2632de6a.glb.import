@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dqpf2mgsvbgf2"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-wc-flush-plate-2632de6a.glb-c853cfcd58e4274189f1c17b3127be02.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-wc-flush-plate-2632de6a.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-wc-flush-plate-2632de6a.glb-c853cfcd58e4274189f1c17b3127be02.scn"]
 
 [params]
 

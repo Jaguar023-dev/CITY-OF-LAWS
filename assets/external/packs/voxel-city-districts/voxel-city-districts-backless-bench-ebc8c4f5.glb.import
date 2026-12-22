@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dgbifge6ugyg8"
-valid=false
+path="res://.godot/imported/voxel-city-districts-backless-bench-ebc8c4f5.glb-06888807cc1d3a893d5a175319ad6ebb.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-backless-bench-ebc8c4f5.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-backless-bench-ebc8c4f5.glb-06888807cc1d3a893d5a175319ad6ebb.scn"]
 
 [params]
 

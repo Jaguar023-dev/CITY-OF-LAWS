@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://lwp8snbqmp8g"
-valid=false
+path="res://.godot/imported/stylized-trees-and-rocks-kit-boulder-mossy-c374f016.glb-f0d653df38a0dc91ae81767f951932bd.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-boulder-mossy-c374f016.glb"
+dest_files=["res://.godot/imported/stylized-trees-and-rocks-kit-boulder-mossy-c374f016.glb-f0d653df38a0dc91ae81767f951932bd.scn"]
 
 [params]
 

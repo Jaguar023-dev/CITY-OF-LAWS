@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://laj71jectmvo"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-water-carafe-ac4fcf27.glb-c32465605b785b0f2162c1cd57b81457.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-water-carafe-ac4fcf27.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-water-carafe-ac4fcf27.glb-c32465605b785b0f2162c1cd57b81457.scn"]
 
 [params]
 

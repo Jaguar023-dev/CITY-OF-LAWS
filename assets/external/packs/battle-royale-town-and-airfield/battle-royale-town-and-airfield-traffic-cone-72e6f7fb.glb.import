@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cs7k6yvvysntx"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-traffic-cone-72e6f7fb.glb-2a1a50dbaabf567ebb3c4ec67bc7f66c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-traffic-cone-72e6f7fb.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-traffic-cone-72e6f7fb.glb-2a1a50dbaabf567ebb3c4ec67bc7f66c.scn"]
 
 [params]
 

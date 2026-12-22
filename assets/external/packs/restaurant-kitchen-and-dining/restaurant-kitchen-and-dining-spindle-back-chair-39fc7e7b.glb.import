@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dh1ruwvflbkfm"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-spindle-back-chair-39fc7e7b.glb-496c6b13fdc147198ef649e2042ae844.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-spindle-back-chair-39fc7e7b.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-spindle-back-chair-39fc7e7b.glb-496c6b13fdc147198ef649e2042ae844.scn"]
 
 [params]
 

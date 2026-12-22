@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cpymyl1t4of27"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-grease-filter-bank-356a2e5e.glb-b403668d3a0173c1af54883c0cdd7e72.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-grease-filter-bank-356a2e5e.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-grease-filter-bank-356a2e5e.glb-b403668d3a0173c1af54883c0cdd7e72.scn"]
 
 [params]
 

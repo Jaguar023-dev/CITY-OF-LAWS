@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b3j5nhb3l74ws"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-check-in-desk-ba7d92dc.glb-d7d4f9843b795a725da7fb9c812136ee.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-check-in-desk-ba7d92dc.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-check-in-desk-ba7d92dc.glb-d7d4f9843b795a725da7fb9c812136ee.scn"]
 
 [params]
 

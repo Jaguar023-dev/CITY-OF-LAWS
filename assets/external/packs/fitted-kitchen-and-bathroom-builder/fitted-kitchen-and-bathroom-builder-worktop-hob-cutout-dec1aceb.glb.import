@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://1peky5gx1dse"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-hob-cutout-dec1aceb.glb-fed01b2f53ba3f8fe015964b20744385.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-worktop-hob-cutout-dec1aceb.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-worktop-hob-cutout-dec1aceb.glb-fed01b2f53ba3f8fe015964b20744385.scn"]
 
 [params]
 

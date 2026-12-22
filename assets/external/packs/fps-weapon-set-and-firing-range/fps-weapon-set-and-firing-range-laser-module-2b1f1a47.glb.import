@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://4m8urmrwwpvh"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-laser-module-2b1f1a47.glb-cf4c4b43a3f5abda69467e5a127b9742.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-laser-module-2b1f1a47.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-laser-module-2b1f1a47.glb-cf4c4b43a3f5abda69467e5a127b9742.scn"]
 
 [params]
 

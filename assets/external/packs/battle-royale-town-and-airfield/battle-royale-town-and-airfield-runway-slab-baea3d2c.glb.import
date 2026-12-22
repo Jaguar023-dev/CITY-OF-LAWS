@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c80x13qjw8i46"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-runway-slab-baea3d2c.glb-34186fc2fbd4da87764facc3c9ed9622.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-runway-slab-baea3d2c.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-runway-slab-baea3d2c.glb-34186fc2fbd4da87764facc3c9ed9622.scn"]
 
 [params]
 

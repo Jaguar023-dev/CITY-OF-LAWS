@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ddsquk4on5ty0"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-backstop-net-frame-1035d378.glb-93c7d3326c115adf4d3b36785b4feab1.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-backstop-net-frame-1035d378.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-backstop-net-frame-1035d378.glb-93c7d3326c115adf4d3b36785b4feab1.scn"]
 
 [params]
 

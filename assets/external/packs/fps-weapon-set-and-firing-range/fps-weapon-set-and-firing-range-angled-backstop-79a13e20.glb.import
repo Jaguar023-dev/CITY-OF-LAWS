@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d1h6qc4us6v7y"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-angled-backstop-79a13e20.glb-7878d65950bca96512cd43885a13d68f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-angled-backstop-79a13e20.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-angled-backstop-79a13e20.glb-7878d65950bca96512cd43885a13d68f.scn"]
 
 [params]
 

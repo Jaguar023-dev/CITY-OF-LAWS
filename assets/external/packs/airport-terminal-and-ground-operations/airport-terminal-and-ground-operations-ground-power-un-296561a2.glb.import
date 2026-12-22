@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://btdfmkeli6gkx"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-ground-power-un-296561a2.glb-7252869e8a065a71dbdca3ba293e4967.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-ground-power-un-296561a2.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-ground-power-un-296561a2.glb-7252869e8a065a71dbdca3ba293e4967.scn"]
 
 [params]
 

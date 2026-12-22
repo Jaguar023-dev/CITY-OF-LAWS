@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d10en0f6owk27"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-furnis-0989213f-starter-scene.glb-deffeb73049cbf803e53903a28744e5f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-furnis-0989213f-starter-scene.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-furnis-0989213f-starter-scene.glb-deffeb73049cbf803e53903a28744e5f.scn"]
 
 [params]
 

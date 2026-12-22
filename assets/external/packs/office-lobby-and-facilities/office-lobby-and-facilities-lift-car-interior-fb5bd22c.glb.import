@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d3703r3kkvrlw"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-lift-car-interior-fb5bd22c.glb-0a8a7200260a4dd7051877f09334e86c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lift-car-interior-fb5bd22c.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-lift-car-interior-fb5bd22c.glb-0a8a7200260a4dd7051877f09334e86c.scn"]
 
 [params]
 

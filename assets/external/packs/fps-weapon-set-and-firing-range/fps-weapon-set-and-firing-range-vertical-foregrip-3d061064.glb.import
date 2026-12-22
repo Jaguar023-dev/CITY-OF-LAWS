@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cvabi2ekidiq7"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-vertical-foregrip-3d061064.glb-f1055b0f444d7cfc5ca14fad5613a7e9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-vertical-foregrip-3d061064.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-vertical-foregrip-3d061064.glb-f1055b0f444d7cfc5ca14fad5613a7e9.scn"]
 
 [params]
 

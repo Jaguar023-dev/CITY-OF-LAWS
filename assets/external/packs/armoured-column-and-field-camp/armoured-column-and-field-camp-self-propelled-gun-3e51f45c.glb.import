@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cdhqlqmik2a43"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-self-propelled-gun-3e51f45c.glb-5012afafeda2dad603ee3d7905a54a6c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-self-propelled-gun-3e51f45c.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-self-propelled-gun-3e51f45c.glb-5012afafeda2dad603ee3d7905a54a6c.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bp81twau2x51m"
-valid=false
+path="res://.godot/imported/airport-control-tower.glb-a25db4203d4dbf1798737496c36a60bd.scn"
 
 [deps]
 
 source_file="res://assets/external/buildings/airport-control-tower.glb"
+dest_files=["res://.godot/imported/airport-control-tower.glb-a25db4203d4dbf1798737496c36a60bd.scn"]
 
 [params]
 

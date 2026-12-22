@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d0cwrb56rs18a"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-hand-dryer-cf77206f.glb-0394860089ba59d69cbbc86c317c7109.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-hand-dryer-cf77206f.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-hand-dryer-cf77206f.glb-0394860089ba59d69cbbc86c317c7109.scn"]
 
 [params]
 

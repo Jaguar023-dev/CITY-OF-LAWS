@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bcdg76haf5l6h"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-floor-menu-stand-cc8a363a.glb-cd3b29b1a64ebd97e1a59de4961cb16f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-floor-menu-stand-cc8a363a.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-floor-menu-stand-cc8a363a.glb-cd3b29b1a64ebd97e1a59de4961cb16f.scn"]
 
 [params]
 

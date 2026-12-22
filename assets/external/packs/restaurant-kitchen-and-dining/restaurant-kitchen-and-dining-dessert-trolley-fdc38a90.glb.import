@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://y46mokfhbsxq"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-dessert-trolley-fdc38a90.glb-a3269ecc3508b114954a5dfd83516de5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-dessert-trolley-fdc38a90.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-dessert-trolley-fdc38a90.glb-a3269ecc3508b114954a5dfd83516de5.scn"]
 
 [params]
 

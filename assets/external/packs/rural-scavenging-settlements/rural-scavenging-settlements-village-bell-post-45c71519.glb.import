@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bkqiqrkxb5hq2"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-village-bell-post-45c71519.glb-8e062efa0eaa1953612a8edf508b6c4d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-bell-post-45c71519.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-village-bell-post-45c71519.glb-8e062efa0eaa1953612a8edf508b6c4d.scn"]
 
 [params]
 

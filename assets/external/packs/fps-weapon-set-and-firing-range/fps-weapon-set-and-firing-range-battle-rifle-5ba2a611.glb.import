@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b7eshyf0v7gt0"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-battle-rifle-5ba2a611.glb-262fb1f1337dbf6ad0c5c7ab422155bf.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-battle-rifle-5ba2a611.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-battle-rifle-5ba2a611.glb-262fb1f1337dbf6ad0c5c7ab422155bf.scn"]
 
 [params]
 

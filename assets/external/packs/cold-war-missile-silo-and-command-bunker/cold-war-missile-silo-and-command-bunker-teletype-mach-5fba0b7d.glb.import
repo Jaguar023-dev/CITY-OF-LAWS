@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bxiwr6lkog2b"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-teletype-mach-5fba0b7d.glb-905808a42e4ff2b9b90907c38c436a97.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-teletype-mach-5fba0b7d.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-teletype-mach-5fba0b7d.glb-905808a42e4ff2b9b90907c38c436a97.scn"]
 
 [params]
 

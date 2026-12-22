@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dvckegmwesg2g"
-valid=false
+path="res://.godot/imported/voxel-city-districts-reception-desk-57c2d4fe.glb-668cf3764e53b4587b07d707469b7793.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-reception-desk-57c2d4fe.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-reception-desk-57c2d4fe.glb-668cf3764e53b4587b07d707469b7793.scn"]
 
 [params]
 

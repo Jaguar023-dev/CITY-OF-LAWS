@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://tgspp2hg7a7u"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-hangar-frontage-e5cd7337.glb-48507007e2461c4ccf226e578c63385b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-hangar-frontage-e5cd7337.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-hangar-frontage-e5cd7337.glb-48507007e2461c4ccf226e578c63385b.scn"]
 
 [params]
 

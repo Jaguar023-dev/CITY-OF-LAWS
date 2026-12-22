@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d2pdcdo0iq5uv"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-meat-slicer-d87e4931.glb-0a5f46a51b8dd686b7daa8d64c86b3ac.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-meat-slicer-d87e4931.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-meat-slicer-d87e4931.glb-0a5f46a51b8dd686b7daa8d64c86b3ac.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cy3e4a7i0lgor"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-desk-writing-2f6be817.glb-edbd26ffaf65a8adbeb22508cd3f5b56.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-desk-writing-2f6be817.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-desk-writing-2f6be817.glb-edbd26ffaf65a8adbeb22508cd3f5b56.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dryo2imexaia6"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-control-tower-cab-0900d125.glb-5408f37af340f659789017a29fd52b7d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-control-tower-cab-0900d125.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-control-tower-cab-0900d125.glb-5408f37af340f659789017a29fd52b7d.scn"]
 
 [params]
 

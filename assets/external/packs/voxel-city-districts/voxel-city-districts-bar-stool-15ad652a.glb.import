@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://da37palccpur1"
-valid=false
+path="res://.godot/imported/voxel-city-districts-bar-stool-15ad652a.glb-9d5eda344d3f375d703fdca7781b4a9d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-bar-stool-15ad652a.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-bar-stool-15ad652a.glb-9d5eda344d3f375d703fdca7781b4a9d.scn"]
 
 [params]
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bkbfmdmmmyk68"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-mobile-hot-cupboard-0ccd3fc5.glb-e9397cde59d1099ebf0c3c2be83fa433.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-mobile-hot-cupboard-0ccd3fc5.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-mobile-hot-cupboard-0ccd3fc5.glb-e9397cde59d1099ebf0c3c2be83fa433.scn"]
 
 [params]
 

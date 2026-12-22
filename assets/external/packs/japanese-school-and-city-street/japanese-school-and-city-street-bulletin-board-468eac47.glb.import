@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bi6go2lm4oytg"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-bulletin-board-468eac47.glb-ce36c1dedc218e967d319cde7fc24ad9.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-bulletin-board-468eac47.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-bulletin-board-468eac47.glb-ce36c1dedc218e967d319cde7fc24ad9.scn"]
 
 [params]
 

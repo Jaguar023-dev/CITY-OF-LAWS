@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b5s52x61ditbm"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-tap-bath-filler-ec3b11ab.glb-c3609ba7f805035b151a9be53c4c45fe.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-tap-bath-filler-ec3b11ab.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-tap-bath-filler-ec3b11ab.glb-c3609ba7f805035b151a9be53c4c45fe.scn"]
 
 [params]
 

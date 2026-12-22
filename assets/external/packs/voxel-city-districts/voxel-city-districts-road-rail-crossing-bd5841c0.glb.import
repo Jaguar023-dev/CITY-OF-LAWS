@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d3clotxggggmx"
-valid=false
+path="res://.godot/imported/voxel-city-districts-road-rail-crossing-bd5841c0.glb-7d467dd2cc0b7a8517ffba201f16af45.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-road-rail-crossing-bd5841c0.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-road-rail-crossing-bd5841c0.glb-7d467dd2cc0b7a8517ffba201f16af45.scn"]
 
 [params]
 

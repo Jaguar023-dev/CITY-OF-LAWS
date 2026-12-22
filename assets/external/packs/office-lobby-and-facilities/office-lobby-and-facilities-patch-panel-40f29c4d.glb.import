@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cugotka2x43k"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-patch-panel-40f29c4d.glb-955cda65921ff8d71c63dffc64cfbf0a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-patch-panel-40f29c4d.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-patch-panel-40f29c4d.glb-955cda65921ff8d71c63dffc64cfbf0a.scn"]
 
 [params]
 

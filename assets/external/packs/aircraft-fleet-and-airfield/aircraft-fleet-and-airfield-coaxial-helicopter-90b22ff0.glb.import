@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cefrj7ibr0xf"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-coaxial-helicopter-90b22ff0.glb-feffcbb884a07ab6b6fe48ae545ca354.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-coaxial-helicopter-90b22ff0.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-coaxial-helicopter-90b22ff0.glb-feffcbb884a07ab6b6fe48ae545ca354.scn"]
 
 [params]
 

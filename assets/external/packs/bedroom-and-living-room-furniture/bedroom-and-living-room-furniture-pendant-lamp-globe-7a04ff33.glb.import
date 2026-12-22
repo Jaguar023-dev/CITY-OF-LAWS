@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cdoimhm5a8hy2"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-pendant-lamp-globe-7a04ff33.glb-da673e72c18361972ca00214ead95ed5.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-pendant-lamp-globe-7a04ff33.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-pendant-lamp-globe-7a04ff33.glb-da673e72c18361972ca00214ead95ed5.scn"]
 
 [params]
 

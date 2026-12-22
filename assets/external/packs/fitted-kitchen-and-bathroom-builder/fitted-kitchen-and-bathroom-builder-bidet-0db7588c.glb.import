@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dogsrh3sx6b0j"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-bidet-0db7588c.glb-4f65cd7ed19b64cc1d7dee7c283d6b48.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-bidet-0db7588c.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-bidet-0db7588c.glb-4f65cd7ed19b64cc1d7dee7c283d6b48.scn"]
 
 [params]
 

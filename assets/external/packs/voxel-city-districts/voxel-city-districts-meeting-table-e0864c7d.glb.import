@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ckll10itj1tr4"
-valid=false
+path="res://.godot/imported/voxel-city-districts-meeting-table-e0864c7d.glb-708022ab790b95f071e4cf89072585ac.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-meeting-table-e0864c7d.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-meeting-table-e0864c7d.glb-708022ab790b95f071e4cf89072585ac.scn"]
 
 [params]
 

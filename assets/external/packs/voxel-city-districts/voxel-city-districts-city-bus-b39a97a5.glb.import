@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cese0b7s02mjd"
-valid=false
+path="res://.godot/imported/voxel-city-districts-city-bus-b39a97a5.glb-ffc35ad5cdef0089a983fd406cf8f0ef.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-city-bus-b39a97a5.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-city-bus-b39a97a5.glb-ffc35ad5cdef0089a983fd406cf8f0ef.scn"]
 
 [params]
 

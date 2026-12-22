@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bf1kggl067raw"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-illuminated-exit-box-f52617fa.glb-7758bd0eeb4607dc6a17fa47acda8a87.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-illuminated-exit-box-f52617fa.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-illuminated-exit-box-f52617fa.glb-7758bd0eeb4607dc6a17fa47acda8a87.scn"]
 
 [params]
 

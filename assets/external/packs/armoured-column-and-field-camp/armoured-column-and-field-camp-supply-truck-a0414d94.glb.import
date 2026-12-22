@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cx3og0oduprjc"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-supply-truck-a0414d94.glb-865e90f7bb7d220f98ff871f02be7dc2.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-truck-a0414d94.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-supply-truck-a0414d94.glb-865e90f7bb7d220f98ff871f02be7dc2.scn"]
 
 [params]
 

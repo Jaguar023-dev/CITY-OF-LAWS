@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c1ekmsfawrwof"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-dishwash-tabling-dirty-5035f32c.glb-b062377d0e33a1d421a72d1eb50ce578.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-dishwash-tabling-dirty-5035f32c.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-dishwash-tabling-dirty-5035f32c.glb-b062377d0e33a1d421a72d1eb50ce578.scn"]
 
 [params]
 

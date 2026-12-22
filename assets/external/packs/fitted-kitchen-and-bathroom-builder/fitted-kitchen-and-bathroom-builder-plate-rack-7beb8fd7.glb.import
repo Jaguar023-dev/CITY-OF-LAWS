@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b6i8sgdbsbc1d"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-plate-rack-7beb8fd7.glb-8676aeccd9a97c0218e97d0877c2336c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-plate-rack-7beb8fd7.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-plate-rack-7beb8fd7.glb-8676aeccd9a97c0218e97d0877c2336c.scn"]
 
 [params]
 

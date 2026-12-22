@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bi77hp2o6ksy2"
-valid=false
+path="res://.godot/imported/cold-war-missile-silo-and-command-bunker-shock-isolato-e2fee732.glb-00c9265610bfee9a87fe1d5a1e71369d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-shock-isolato-e2fee732.glb"
+dest_files=["res://.godot/imported/cold-war-missile-silo-and-command-bunker-shock-isolato-e2fee732.glb-00c9265610bfee9a87fe1d5a1e71369d.scn"]
 
 [params]
 

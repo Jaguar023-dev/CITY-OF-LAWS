@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://buo38hdhu8ms3"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-grass-strip-bdde0205.glb-89ae05df91e4a3e4652e6f0117c8c168.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-grass-strip-bdde0205.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-grass-strip-bdde0205.glb-89ae05df91e4a3e4652e6f0117c8c168.scn"]
 
 [params]
 

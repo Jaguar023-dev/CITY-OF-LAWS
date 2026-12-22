@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://gv77dhqbfrmw"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-barricade-wall-34c33bcd.glb-786c8e51d9ea464d55db8f879e5fff38.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-barricade-wall-34c33bcd.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-barricade-wall-34c33bcd.glb-786c8e51d9ea464d55db8f879e5fff38.scn"]
 
 [params]
 

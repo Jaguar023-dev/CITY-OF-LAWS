@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://wpb64w36222p"
-valid=false
+path="res://.godot/imported/armoured-column-and-field-camp-rangefinder-425ed101.glb-a9432324a3685fff3f1ff233dc286e0a.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-rangefinder-425ed101.glb"
+dest_files=["res://.godot/imported/armoured-column-and-field-camp-rangefinder-425ed101.glb-a9432324a3685fff3f1ff233dc286e0a.scn"]
 
 [params]
 

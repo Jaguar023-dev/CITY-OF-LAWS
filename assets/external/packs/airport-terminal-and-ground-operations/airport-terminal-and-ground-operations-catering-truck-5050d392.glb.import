@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bnno3tqlx32hk"
-valid=false
+path="res://.godot/imported/airport-terminal-and-ground-operations-catering-truck-5050d392.glb-701449f260b0ed73a10d4446e72af569.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-catering-truck-5050d392.glb"
+dest_files=["res://.godot/imported/airport-terminal-and-ground-operations-catering-truck-5050d392.glb-701449f260b0ed73a10d4446e72af569.scn"]
 
 [params]
 

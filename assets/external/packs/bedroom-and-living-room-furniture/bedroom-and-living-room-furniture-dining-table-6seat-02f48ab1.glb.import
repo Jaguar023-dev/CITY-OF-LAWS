@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cmb5muhhsf7y1"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-dining-table-6seat-02f48ab1.glb-4b290ebbfb7608ccccbf6c8b94eb0720.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-dining-table-6seat-02f48ab1.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-dining-table-6seat-02f48ab1.glb-4b290ebbfb7608ccccbf6c8b94eb0720.scn"]
 
 [params]
 

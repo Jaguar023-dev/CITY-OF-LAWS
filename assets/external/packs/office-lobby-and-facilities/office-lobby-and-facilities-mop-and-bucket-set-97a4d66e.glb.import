@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dponkncamjwk0"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-mop-and-bucket-set-97a4d66e.glb-c1bb89690227f0005dd3ceb45bc18f9b.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-mop-and-bucket-set-97a4d66e.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-mop-and-bucket-set-97a4d66e.glb-c1bb89690227f0005dd3ceb45bc18f9b.scn"]
 
 [params]
 

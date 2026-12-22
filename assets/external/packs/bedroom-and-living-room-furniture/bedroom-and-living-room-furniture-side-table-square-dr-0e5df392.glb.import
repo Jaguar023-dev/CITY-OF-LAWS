@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dkp8rlce01tty"
-valid=false
+path="res://.godot/imported/bedroom-and-living-room-furniture-side-table-square-dr-0e5df392.glb-9f1fe6cf78503625c4e8e08988c22f4f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-side-table-square-dr-0e5df392.glb"
+dest_files=["res://.godot/imported/bedroom-and-living-room-furniture-side-table-square-dr-0e5df392.glb-9f1fe6cf78503625c4e8e08988c22f4f.scn"]
 
 [params]
 

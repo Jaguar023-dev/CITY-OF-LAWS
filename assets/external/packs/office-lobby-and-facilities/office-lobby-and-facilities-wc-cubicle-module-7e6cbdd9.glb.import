@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cfa3yk2k784q1"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-wc-cubicle-module-7e6cbdd9.glb-2b2dccdb7c4c1e81b9f3916e9f6550ff.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wc-cubicle-module-7e6cbdd9.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-wc-cubicle-module-7e6cbdd9.glb-2b2dccdb7c4c1e81b9f3916e9f6550ff.scn"]
 
 [params]
 

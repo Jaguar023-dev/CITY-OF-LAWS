@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bo0e5qvea30xn"
-valid=false
+path="res://.godot/imported/office-lobby-and-facilities-stair-landing-module-e4b58821.glb-489ba01114c88c451045000911782570.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-stair-landing-module-e4b58821.glb"
+dest_files=["res://.godot/imported/office-lobby-and-facilities-stair-landing-module-e4b58821.glb-489ba01114c88c451045000911782570.scn"]
 
 [params]
 

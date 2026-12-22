@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://8ob2ryajsbxu"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb-b84a383def72a9a9857e4ea9c2478465.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb-b84a383def72a9a9857e4ea9c2478465.scn"]
 
 [params]
 

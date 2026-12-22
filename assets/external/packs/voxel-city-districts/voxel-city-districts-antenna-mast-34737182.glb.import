@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dc1x3qfl5i2w7"
-valid=false
+path="res://.godot/imported/voxel-city-districts-antenna-mast-34737182.glb-64c6656557296a5f720ecb879d106a7e.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/voxel-city-districts/voxel-city-districts-antenna-mast-34737182.glb"
+dest_files=["res://.godot/imported/voxel-city-districts-antenna-mast-34737182.glb-64c6656557296a5f720ecb879d106a7e.scn"]
 
 [params]
 

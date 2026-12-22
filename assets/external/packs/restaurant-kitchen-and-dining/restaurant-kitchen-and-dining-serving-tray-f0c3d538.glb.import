@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cwu288r6d1xb8"
-valid=false
+path="res://.godot/imported/restaurant-kitchen-and-dining-serving-tray-f0c3d538.glb-316d216381648b6a191218210373f621.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-serving-tray-f0c3d538.glb"
+dest_files=["res://.godot/imported/restaurant-kitchen-and-dining-serving-tray-f0c3d538.glb-316d216381648b6a191218210373f621.scn"]
 
 [params]
 

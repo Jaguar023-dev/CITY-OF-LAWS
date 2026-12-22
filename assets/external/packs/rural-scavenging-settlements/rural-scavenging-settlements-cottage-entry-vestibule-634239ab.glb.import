@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dvmxswkqvsji1"
-valid=false
+path="res://.godot/imported/rural-scavenging-settlements-cottage-entry-vestibule-634239ab.glb-648bab5914c593dd17339afce6831d2f.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-entry-vestibule-634239ab.glb"
+dest_files=["res://.godot/imported/rural-scavenging-settlements-cottage-entry-vestibule-634239ab.glb-648bab5914c593dd17339afce6831d2f.scn"]
 
 [params]
 

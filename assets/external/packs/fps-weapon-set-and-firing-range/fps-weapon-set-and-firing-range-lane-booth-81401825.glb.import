@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c8fg60pw8lpqy"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-lane-booth-81401825.glb-29d21f0ec0b2d97de9da2fec718405bf.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-lane-booth-81401825.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-lane-booth-81401825.glb-29d21f0ec0b2d97de9da2fec718405bf.scn"]
 
 [params]
 

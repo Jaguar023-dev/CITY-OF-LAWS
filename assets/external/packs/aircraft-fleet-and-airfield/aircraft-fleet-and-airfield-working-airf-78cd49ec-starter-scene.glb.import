@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cnw50wl5mlvtu"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-working-airf-78cd49ec-starter-scene.glb-38052196e8d05faff61e592bdb110a35.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-working-airf-78cd49ec-starter-scene.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-working-airf-78cd49ec-starter-scene.glb-38052196e8d05faff61e592bdb110a35.scn"]
 
 [params]
 

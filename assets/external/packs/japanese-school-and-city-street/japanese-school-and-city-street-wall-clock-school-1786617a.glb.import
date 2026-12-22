@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://clicv01n4nvc6"
-valid=false
+path="res://.godot/imported/japanese-school-and-city-street-wall-clock-school-1786617a.glb-b2c5b60da8b25c6115162ac8a30dd813.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-wall-clock-school-1786617a.glb"
+dest_files=["res://.godot/imported/japanese-school-and-city-street-wall-clock-school-1786617a.glb-b2c5b60da8b25c6115162ac8a30dd813.scn"]
 
 [params]
 

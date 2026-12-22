@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://devn30vhheyw6"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-red-dot-sight-4fa59203.glb-c6223577b4e4f548ce0bf64f23be2a95.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-red-dot-sight-4fa59203.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-red-dot-sight-4fa59203.glb-c6223577b4e4f548ce0bf64f23be2a95.scn"]
 
 [params]
 

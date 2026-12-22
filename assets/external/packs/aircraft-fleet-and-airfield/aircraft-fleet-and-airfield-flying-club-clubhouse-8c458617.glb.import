@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ci608oldxc1ig"
-valid=false
+path="res://.godot/imported/aircraft-fleet-and-airfield-flying-club-clubhouse-8c458617.glb-645f29d2049e35bdfda1027daa5bab8d.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-flying-club-clubhouse-8c458617.glb"
+dest_files=["res://.godot/imported/aircraft-fleet-and-airfield-flying-club-clubhouse-8c458617.glb-645f29d2049e35bdfda1027daa5bab8d.scn"]
 
 [params]
 

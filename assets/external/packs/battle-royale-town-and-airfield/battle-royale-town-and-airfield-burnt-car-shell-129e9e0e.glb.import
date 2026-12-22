@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b2rdf135rlrdj"
-valid=false
+path="res://.godot/imported/battle-royale-town-and-airfield-burnt-car-shell-129e9e0e.glb-0abcf752f1c053eae191bec674f7ac64.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-burnt-car-shell-129e9e0e.glb"
+dest_files=["res://.godot/imported/battle-royale-town-and-airfield-burnt-car-shell-129e9e0e.glb-0abcf752f1c053eae191bec674f7ac64.scn"]
 
 [params]
 

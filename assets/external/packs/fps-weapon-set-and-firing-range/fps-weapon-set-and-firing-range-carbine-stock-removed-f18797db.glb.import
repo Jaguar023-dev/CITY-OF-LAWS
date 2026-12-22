@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://drtblb0in1ykw"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-carbine-stock-removed-f18797db.glb-4bfa9915b678e7cf1d70d2443cbc41d4.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-carbine-stock-removed-f18797db.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-carbine-stock-removed-f18797db.glb-4bfa9915b678e7cf1d70d2443cbc41d4.scn"]
 
 [params]
 

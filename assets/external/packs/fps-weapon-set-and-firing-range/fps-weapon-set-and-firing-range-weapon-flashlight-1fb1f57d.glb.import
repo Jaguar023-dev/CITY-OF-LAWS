@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bpadnemou2hd0"
-valid=false
+path="res://.godot/imported/fps-weapon-set-and-firing-range-weapon-flashlight-1fb1f57d.glb-6ff80f8142f031c125f9a0c0f4b3fd78.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fps-weapon-set-and-firing-range/fps-weapon-set-and-firing-range-weapon-flashlight-1fb1f57d.glb"
+dest_files=["res://.godot/imported/fps-weapon-set-and-firing-range-weapon-flashlight-1fb1f57d.glb-6ff80f8142f031c125f9a0c0f4b3fd78.scn"]
 
 [params]
 

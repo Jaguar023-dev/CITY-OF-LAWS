@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c103gavboegdi"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-island-breakfast-b-06cd323b.glb-de4b2d4d279059bc7e9f482bda625c5c.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-island-breakfast-b-06cd323b.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-island-breakfast-b-06cd323b.glb-de4b2d4d279059bc7e9f482bda625c5c.scn"]
 
 [params]
 

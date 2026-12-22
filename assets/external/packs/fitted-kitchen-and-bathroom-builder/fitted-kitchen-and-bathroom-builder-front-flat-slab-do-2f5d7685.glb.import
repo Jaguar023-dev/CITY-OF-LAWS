@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c58nmu447s0pa"
-valid=false
+path="res://.godot/imported/fitted-kitchen-and-bathroom-builder-front-flat-slab-do-2f5d7685.glb-d4b2aa2ea2baa1613b05c315c92be1b7.scn"
 
 [deps]
 
 source_file="res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-front-flat-slab-do-2f5d7685.glb"
+dest_files=["res://.godot/imported/fitted-kitchen-and-bathroom-builder-front-flat-slab-do-2f5d7685.glb-d4b2aa2ea2baa1613b05c315c92be1b7.scn"]
 
 [params]
 
