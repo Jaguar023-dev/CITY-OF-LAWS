@@ -210,6 +210,29 @@ jobs:
           echo "Specialist police fleet and public safety facilities downloaded and validated."
           find assets/external/security -type f -iname '*.glb' -printf '%p %k KB\n'
 
+      - name: Download military engineering, national flag installations and expanded rural/city assets
+        run: |
+          set -euxo pipefail
+          mkdir -p assets/external/security/engineering assets/external/security/facilities assets/external/national assets/external/people assets/external/buildings assets/external/roads assets/external/packs
+          # CC0 engineering fleet, mobile LOD1 for the tracked machines.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/bulldozer/v1/lod1.glb --output assets/external/security/engineering/bulldozer-lod1.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/excavator/v1/lod1.glb --output assets/external/security/engineering/excavator-lod1.glb
+          # CC0 real-scale construction plant.
+          curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/wheel-loader-da80dfd2/download --output assets/external/security/engineering/wheel-loader.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/crawler-bulldozer-with-blade-and-ripper-18bb044a/download --output assets/external/security/engineering/crawler-bulldozer.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/crawler-excavator-20-t-aab6919f/download --output assets/external/security/engineering/crawler-excavator-20t.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/mini-excavator-1-7-t-69b4079c/download --output assets/external/security/engineering/mini-excavator.glb
+          # CC0 flagpole assemblies. Generic flags are source meshes only; the KENIYAA artwork is applied separately.
+          curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/flag-pole-with-generic-flag-030eb8a0/download --output assets/external/national/flag-pole-generic-innerscene.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://grab3d.com/dl/flag-pole/flag-pole.glb --output assets/external/national/flag-pole-grab3d.glb
+          # The extended downloader retains complete CC0 model packs and per-model licence metadata.
+          python3 tools/assets/download_extended_assets.py
+          for asset in assets/external/security/engineering/*.glb assets/external/national/*.glb; do
+            test -s "$asset"
+            head -c 4 "$asset" | grep -q 'glTF'
+          done
+          echo "Military engineering, flagpole source models, rural settlements and modular city/school collections downloaded."
+
       - name: Generate Jaguar GLB character
         run: |
           set -euxo pipefail
