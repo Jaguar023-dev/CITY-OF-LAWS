@@ -47,3 +47,12 @@ This project is proprietary. Third-party asset files remain under their own lice
 - **Realistic Modern Car** by Mint, GLB with embedded PBR textures, 19,326 triangles, CC0 1.0 Universal. Source: https://mint.gg/free-3d-models/realistic-modern-car
 - Used as the detailed sedan/hatchback traffic model; the existing Vinish CC BY 4.0 fleet remains for taxis, police, buses, vans, trucks and other vehicle classes.
 - Direct GLB is downloaded in CI from Mint's public asset CDN and committed into this repository.
+
+
+## Modular city road section (Tevy)
+
+- **Four-Lane City Road Section** by Tevy, pinned v1 LOD0 GLB; 16 × 12 m, 68 triangles, approximately 663 KB. Includes worn asphalt, centre/dashed/edge lane markings, concrete gutters and iron drainage grates. LOD1 and LOD2 are also available from the source.
+- Licence: Creative Commons CC0 1.0 Universal; free for commercial use.
+- Source and pinned download: https://tevy.dev/models/four-lane-city-road-12-m
+- Direct GLB: https://tevy.dev/models/four-lane-city-road-12-m/v1/lod0.glb
+- CI downloads this asset into `assets/external/roads/four-lane-city-road-12m.glb`; Godot's headless editor import step processes the GLB. The asset is bundled locally and has no runtime network dependency.
