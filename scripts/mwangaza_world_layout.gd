@@ -60,7 +60,13 @@ const DISTRICTS := [
         {"path":"res://assets/external/security/facilities/police-station-lod1.glb","name":"Mwangaza Police Headquarters","position":Vector3(-68,0,-68),"height":15.0},
         {"path":"res://assets/external/security/facilities/fire-station-lod1.glb","name":"Mwangaza Fire and Rescue Station","position":Vector3(68,0,68),"height":14.0}
     ],"props":[]},
-    {"id":"military_defence","name":"Military & Defence District","grid":Vector2i(0,0),"kind":"core_existing","ground":Color(0.34,0.36,0.31),"landmark":"Republic of KENIYAA Defence Command","buildings":[],"props":[]},
+    {"id":"military_defence","name":"Military & Defence District","grid":Vector2i(1,2),"kind":"military","ground":Color(0.34,0.36,0.31),"landmark":"Republic of KENIYAA Defence Forces Campus","buildings":[
+        {"path":"res://assets/external/security/military/army-base.glb","name":"KENIYAA Defence Forces Headquarters","position":Vector3(-55,0,-55),"height":16.0},
+        {"path":"res://assets/external/security/military/military-barracks-building.glb","name":"Defence Forces Barracks","position":Vector3(55,0,55),"height":13.0}
+    ],"props":[
+        {"path":"res://assets/external/security/facilities/military-guard-tower-lod1.glb","name":"Defence Campus Guard Tower","position":Vector3(85,0,-82),"scale":1.0},
+        {"path":"res://assets/external/security/military/armored-personnel-carrier.glb","name":"Defence Campus Armoured Carrier","position":Vector3(0,0,70),"scale":0.85}
+    ]},
     {"id":"airport_aviation","name":"Airport & Aviation District","grid":Vector2i(2,-1),"kind":"airport","ground":Color(0.38,0.40,0.35),"landmark":"Mwangaza International Airport","buildings":[
         {"path":"res://assets/external/buildings/airport-terminal-innerscene.glb","name":"Mwangaza International Airport Terminal","position":Vector3(-68,0,68),"height":17.0},
         {"path":"res://assets/external/buildings/airport-control-tower.glb","name":"Airport Air Traffic Control Tower","position":Vector3(68,0,68),"height":22.0},
@@ -88,7 +94,7 @@ const DISTRICTS := [
         {"path":"res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-oak-mature-658d06b2.glb","name":"Park Shade Tree","position":Vector3(-72,0,72),"scale":1.4},
         {"path":"res://assets/external/packs/voxel-city-districts/voxel-city-districts-backless-bench-ebc8c4f5.glb","name":"Park Bench","position":Vector3(72,0,-72),"scale":1.3}
     ]},
-    {"id":"sports_entertainment","name":"Sports & Entertainment District","grid":Vector2i(1,2),"kind":"sports","ground":Color(0.30,0.39,0.31),"landmark":"Mwangaza Sports and Events Park","buildings":[
+    {"id":"sports_entertainment","name":"Sports & Entertainment District","grid":Vector2i(0,2),"kind":"sports","ground":Color(0.30,0.39,0.31),"landmark":"Mwangaza Sports and Events Park","buildings":[
         {"path":"res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-gymnasium-shell-5e112e46.glb","name":"Mwangaza Indoor Sports Arena","position":Vector3(-68,0,-68),"height":17.0}
     ],"props":[
         {"path":"res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-running-track-edge-2432639a.glb","name":"Athletics Track Section A","position":Vector3(68,0,68),"scale":1.4},
@@ -150,7 +156,7 @@ const CORE_CONNECTORS := [
     {"id":"core_north_connector","from":Vector3(0,0,-80),"to":Vector3(0,0,-160),"width":14.0},
     {"id":"core_south_connector","from":Vector3(0,0,80),"to":Vector3(0,0,160),"width":14.0}
 ]
-const RESERVED_EXPANSION_CELLS := [Vector2i(-2,-2), Vector2i(2,-2), Vector2i(-2,-1), Vector2i(-2,2), Vector2i(0,2)]
+const RESERVED_EXPANSION_CELLS := [Vector2i(-2,-2), Vector2i(2,-2), Vector2i(-2,-1), Vector2i(-2,2)]
 
 static func get_districts() -> Array[Dictionary]:
     var result: Array[Dictionary] = []

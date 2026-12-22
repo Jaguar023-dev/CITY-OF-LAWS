@@ -15,6 +15,8 @@ func _ready() -> void:
     _build_local_roads()
     _build_district_assets()
     _build_landscape_features()
+    if district_data.get("kind", "") == "military":
+        _build_secure_compound()
     _build_district_sign()
 
 func _build_ground_patch() -> void:
@@ -296,6 +298,44 @@ func _build_drainage_ditch() -> void:
     add_child(channel)
     for side in [-1.0,1.0]:
         _road_visual(Vector3(0.0,0.09,-94.0 + side * 3.0), Vector3(260.0,0.18,0.6), Color(0.38,0.39,0.32))
+
+func _build_secure_compound() -> void:
+    # Perimeter walls and a controlled front gate make the defence campus read
+    # as a distinct secured district without expensive mesh collision.
+    var wall_color := Color(0.35,0.38,0.34)
+    _solid_wall(Vector3(-100.0,1.6,0.0), Vector3(0.8,3.2,200.0), wall_color)
+    _solid_wall(Vector3(100.0,1.6,0.0), Vector3(0.8,3.2,200.0), wall_color)
+    _solid_wall(Vector3(0.0,1.6,-100.0), Vector3(200.0,3.2,0.8), wall_color)
+    _solid_wall(Vector3(-60.0,1.6,100.0), Vector3(80.0,3.2,0.8), wall_color)
+    _solid_wall(Vector3(60.0,1.6,100.0), Vector3(80.0,3.2,0.8), wall_color)
+    _solid_wall(Vector3(0.0,1.0,100.0), Vector3(28.0,2.0,1.2), Color(0.18,0.22,0.20))
+    var gate_sign := Label3D.new()
+    gate_sign.name = "DefenceCampusGateSign"
+    gate_sign.text = "REPUBLIC OF KENIYAA • DEFENCE FORCES"
+    gate_sign.position = Vector3(0.0,5.0,94.0)
+    gate_sign.font_size = 25
+    gate_sign.pixel_size = 0.006
+    gate_sign.modulate = Color(0.96,0.91,0.75)
+    gate_sign.outline_size = 5
+    gate_sign.outline_modulate = Color(0.05,0.06,0.05)
+    add_child(gate_sign)
+
+func _solid_wall(local_position: Vector3, dimensions: Vector3, color: Color) -> void:
+    var body := StaticBody3D.new()
+    body.name = "DefenceCampusPerimeterCollision"
+    body.position = local_position
+    var mesh := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh.mesh = box
+    mesh.material_override = _material(color)
+    body.add_child(mesh)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    body.add_child(collision)
+    add_child(body)
 
 func _build_district_sign() -> void:
     var sign := Label3D.new()

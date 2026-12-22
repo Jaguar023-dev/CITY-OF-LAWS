@@ -30,8 +30,8 @@ func _run_tests() -> void:
         district_ids[district_id] = true
         var grid: Vector2i = district["grid"]
         var cell_key := str(grid)
-        if used_cells.has(cell_key) and grid != Vector2i.ZERO:
-            _fail("Two outer districts occupy the same grid cell: " + cell_key)
+        if used_cells.has(cell_key):
+            _fail("Two districts occupy the same grid cell: " + cell_key)
             return
         used_cells[cell_key] = true
         for category in ["buildings","props"]:
@@ -52,6 +52,12 @@ func _run_tests() -> void:
         return
     if Layout.get_district_at(Vector3(-640.0,0.0,320.0)).get("id","") != "rural_settlements_agriculture":
         _fail("Rural district coordinate lookup is incorrect.")
+        return
+    if Layout.get_district_at(Vector3(320.0,0.0,640.0)).get("id","") != "military_defence":
+        _fail("Military district coordinate lookup is incorrect.")
+        return
+    if Layout.get_district_at(Vector3(0.0,0.0,640.0)).get("id","") != "sports_entertainment":
+        _fail("Sports district coordinate lookup is incorrect.")
         return
 
     var packed := load("res://scenes/main.tscn") as PackedScene
