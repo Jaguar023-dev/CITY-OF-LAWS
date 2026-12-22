@@ -52,14 +52,16 @@ The GitHub Actions workflow imports and launches the Godot project, generates Ja
 
 Copyright © 2026 Jaguar023-dev. All Rights Reserved. No licence is granted to copy, modify, distribute, or commercially exploit this code without the copyright holder's written permission.
 
-
 ## Mwangaza City asset integration
 
 The Mwangaza-first production pass now prepares to bundle eight free rigged human characters from Vinish.Dev (CC BY 4.0) and a residential GLB from Mint (CC0 1.0). Asset sources and licence terms are recorded in `assets/external/ASSET_SOURCES.md`. The validation workflow downloads these source assets during development builds and commits them into the project; the released Android game remains fully offline.
 
 Selected residential plots can use the imported textured house model. Ambient residents use imported rigged GLB characters and their Idle/Walk clips when the asset pack is available, with the existing procedural character retained only as a fallback. This is an integration milestone, not a claim that all Mwangaza architecture or characters are complete.
 
-
 ## Mwangaza traffic asset upgrade
 
 The traffic pipeline now fetches twelve free Vinish.Dev vehicle GLBs (CC BY 4.0), retains the source credits, bundles the models in the private repository during CI, and instances matching sedan, taxi, police, hatchback, SUV, pickup, van, truck and bus models in traffic. Their four separate wheel nodes are animated while vehicles move. All downloaded models are included in the Android export; gameplay does not fetch assets from the internet.
+
+## Mwangaza City free asset collection
+
+The curated first collection of free downloadable buildings, vehicles, human characters, street props, road materials, animations and ambience is documented in [CITY_ASSET_COLLECTION_01.md](assets/external/CITY_ASSET_COLLECTION_01.md). It records source links, formats, licence terms, Godot 4 compatibility notes and an integration priority order. Candidates in that manifest are not all imported or runtime-tested yet.
