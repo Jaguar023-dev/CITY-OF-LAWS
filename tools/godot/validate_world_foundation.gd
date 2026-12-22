@@ -139,7 +139,9 @@ func _run_tests() -> void:
             _fail("District %s could not instantiate assets: %s" % [district_id, str(failures)])
             return
         var successes: Array = district_chunk.get("instantiated_asset_paths")
-        var expected_count := district.get("buildings",[]).size() + district.get("props",[]).size()
+        var building_entries: Array = district.get("buildings", [])
+        var prop_entries: Array = district.get("props", [])
+        var expected_count: int = building_entries.size() + prop_entries.size()
         if successes.size() != expected_count:
             _fail("District %s instantiated %d of %d expected assets." % [district_id, successes.size(), expected_count])
             return
@@ -147,7 +149,7 @@ func _run_tests() -> void:
         for child in district_chunk.get_children():
             if child is StaticBody3D:
                 collider_count += 1
-        var expected_building_colliders := district.get("buildings",[]).size()
+        var expected_building_colliders: int = building_entries.size()
         if collider_count < expected_building_colliders + 2:
             _fail("District %s is missing building or road collision bodies." % district_id)
             return
