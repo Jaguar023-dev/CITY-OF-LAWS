@@ -1,0 +1,68 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/external/people/business-man.glb" id="1"]
+[ext_resource type="PackedScene" path="res://assets/external/people/business-woman.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-man.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-woman.glb" id="4"]
+[ext_resource type="PackedScene" path="res://assets/external/people/construction-worker.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/external/people/doctor.glb" id="6"]
+[ext_resource type="PackedScene" path="res://assets/external/people/pit-crew-mechanic-lod0.glb" id="7"]
+[ext_resource type="PackedScene" path="res://assets/external/people/pit-crew-mechanic-lod1.glb" id="8"]
+[ext_resource type="PackedScene" path="res://assets/external/people/pit-crew-mechanic-lod2.glb" id="9"]
+[ext_resource type="PackedScene" path="res://assets/external/people/road-worker-lod0.glb" id="10"]
+[ext_resource type="PackedScene" path="res://assets/external/people/road-worker-lod1.glb" id="11"]
+[ext_resource type="PackedScene" path="res://assets/external/people/road-worker-lod2.glb" id="12"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-walker-lod0.glb" id="13"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-walker-lod1.glb" id="14"]
+[ext_resource type="PackedScene" path="res://assets/external/people/casual-walker-lod2.glb" id="15"]
+[ext_resource type="PackedScene" path="res://assets/external/people/runner-woman.glb" id="16"]
+
+[node name="ReadyMadePersonnelSupplement" type="Node3D"]
+
+[node name="BusinessMan" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0, 0)
+
+[node name="BusinessWoman" parent="." instance=ExtResource("2")]
+position = Vector3(4, 0, 0)
+
+[node name="CasualMan" parent="." instance=ExtResource("3")]
+position = Vector3(8, 0, 0)
+
+[node name="CasualWoman" parent="." instance=ExtResource("4")]
+position = Vector3(12, 0, 0)
+
+[node name="ConstructionWorker" parent="." instance=ExtResource("5")]
+position = Vector3(0, 0, 4)
+
+[node name="Doctor" parent="." instance=ExtResource("6")]
+position = Vector3(4, 0, 4)
+
+[node name="MechanicLOD0" parent="." instance=ExtResource("7")]
+position = Vector3(8, 0, 4)
+
+[node name="MechanicLOD1" parent="." instance=ExtResource("8")]
+position = Vector3(12, 0, 4)
+
+[node name="MechanicLOD2" parent="." instance=ExtResource("9")]
+position = Vector3(0, 0, 8)
+
+[node name="RoadWorkerLOD0" parent="." instance=ExtResource("10")]
+position = Vector3(4, 0, 8)
+
+[node name="RoadWorkerLOD1" parent="." instance=ExtResource("11")]
+position = Vector3(8, 0, 8)
+
+[node name="RoadWorkerLOD2" parent="." instance=ExtResource("12")]
+position = Vector3(12, 0, 8)
+
+[node name="CasualWalkerLOD0" parent="." instance=ExtResource("13")]
+position = Vector3(0, 0, 12)
+
+[node name="CasualWalkerLOD1" parent="." instance=ExtResource("14")]
+position = Vector3(4, 0, 12)
+
+[node name="CasualWalkerLOD2" parent="." instance=ExtResource("15")]
+position = Vector3(8, 0, 12)
+
+[node name="RunnerWoman" parent="." instance=ExtResource("16")]
+position = Vector3(12, 0, 12)
