@@ -1,0 +1,75 @@
+{
+  "title": "Ready-made KENIYAA Security Personnel Candidates",
+  "purpose": "Editor-only catalog reusing existing ready-made models; not gameplay integration.",
+  "models": [
+    {
+      "name": "KENIYAAArmySoldierBase",
+      "path": "res://assets/external/people/soldier.glb",
+      "importSidecar": "res://assets/external/people/soldier.glb.import"
+    },
+    {
+      "name": "KENIYAAArmySpecialForcesBase",
+      "path": "res://assets/external/security/military/special-forces-soldier.glb",
+      "importSidecar": "res://assets/external/security/military/special-forces-soldier.glb.import"
+    },
+    {
+      "name": "KENIYAAPoliceRiotOfficerBase",
+      "path": "res://assets/external/security/police/riot-police-officer.glb",
+      "importSidecar": "res://assets/external/security/police/riot-police-officer.glb.import"
+    },
+    {
+      "name": "KENIYAAPoliceTacticalOfficerBase",
+      "path": "res://assets/external/security/police/swat-police-officer.glb",
+      "importSidecar": "res://assets/external/security/police/swat-police-officer.glb.import"
+    }
+  ],
+  "textures": [
+    {
+      "name": "ArmyUniformCamoTexture",
+      "path": "res://assets/external/people/soldier_camo.jpg"
+    },
+    {
+      "name": "ArmyUniformCargoTexture",
+      "path": "res://assets/external/people/soldier_cargo.jpg"
+    },
+    {
+      "name": "ArmyUniformFaceTexture",
+      "path": "res://assets/external/people/soldier_face_sd.jpg"
+    },
+    {
+      "name": "PoliceTacticalDiffuse",
+      "path": "res://assets/external/security/police/swat-police-officer_diffuse.jpg"
+    },
+    {
+      "name": "PoliceTacticalNormal",
+      "path": "res://assets/external/security/police/swat-police-officer_normal.jpg"
+    },
+    {
+      "name": "PoliceTacticalORM",
+      "path": "res://assets/external/security/police/swat-police-officer_orm.jpg"
+    },
+    {
+      "name": "RiotPoliceDiffuse",
+      "path": "res://assets/external/security/police/riot-police-officer_diffuse.jpg"
+    },
+    {
+      "name": "RiotPoliceNormal",
+      "path": "res://assets/external/security/police/riot-police-officer_normal.jpg"
+    },
+    {
+      "name": "RiotPoliceORM",
+      "path": "res://assets/external/security/police/riot-police-officer_orm.jpg"
+    }
+  ],
+  "verification": {
+    "modelCount": 4,
+    "allModelSourcesAndImportSidecarsPresent": true,
+    "missing": []
+  },
+  "limitations": [
+    "Existing generic models are not exact KENIYAA uniform reproductions.",
+    "Reference insignia and wording have not been verified on the meshes or textures.",
+    "Rig and animation compatibility is not yet verified.",
+    "Catalog is not gameplay integration."
+  ]
+}
