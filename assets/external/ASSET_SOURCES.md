@@ -144,3 +144,17 @@ All downloaded assets are bundled locally for offline use. Download/import succe
 - **Army Cargo Truck** by Mint: CC0 static GLB, 19,680 triangles, embedded textures. Source: https://mint.gg/free-3d-models/army-cargo-truck. CI path: `assets/external/security/military/army-cargo-truck.glb`.
 
 The workflow downloads and validates these models as binary glTF files and keeps them local for offline play. CC0 assets need no attribution; Vinish.Dev models require CC BY 4.0 credit. The Mint vehicles are static meshes, so wheels, doors, rotors, turrets, collisions, vehicle handling, occupants and LODs still need to be added or implemented. Downloading an asset does not mean it is already placed in the game world.
+
+
+## Specialist police fleet and public safety facilities
+
+- **Police Patrol Car** by Tevy: CC0 1.0, three LODs, 56,738 triangles at LOD0 and 5,517 at LOD2; named wheels, steering, doors, bonnet and boot. Pinned downloads: `https://tevy.dev/models/police-car/v1/lod0.glb`, `https://tevy.dev/models/police-car/v1/lod1.glb`. Sources: https://tevy.dev/models/police-car. Stored in `assets/external/security/police/`.
+- **Police Motorcycle** by Mint: CC0 1.0, static GLB with embedded textures, 19,644 triangles. Source: https://mint.gg/free-3d-models/police-motorcycle. Stored as `assets/external/security/police/police-motorcycle.glb`.
+- **Police SUV with generic livery** by Innerscene: CC0 1.0, textured GLB at real-world scale (about 5.16 × 2.35 × 2.07 m). Source: https://www.innerscene.com/tools/library/3d-parts/police-suv-with-generic-livery-76e4ca9b. Stored as `assets/external/security/police/police-suv.glb`.
+- **Police Station** by Tevy: CC0 1.0, three LODs; 15,576 triangles at LOD0 and 716 at LOD2. Includes a fenced yard, secure garage/sally port, sliding gate and roller shutters. Exterior model; interior gameplay rooms still need to be built. Source: https://tevy.dev/models/police-station. Stored as `assets/external/security/facilities/police-station-lod1.glb`.
+- **Military Guard Tower** by Tevy: CC0 1.0, three LODs; includes separate searchlight and barrier boom parts. Source: https://tevy.dev/models/military-guard-tower. Stored as `assets/external/security/facilities/military-guard-tower-lod1.glb`.
+- **Fire Station** by Tevy: CC0 1.0, three LODs and three bay doors. Included for the wider public emergency-services district. Source: https://tevy.dev/models/fire-station. Stored as `assets/external/security/facilities/fire-station-lod1.glb`.
+
+All the above are downloaded by CI into local project folders and checked for the GLB file signature. The police car has separate moving-part nodes and multiple LODs; the police motorcycle and SUV are static source meshes. The station and guard tower are exterior/structure assets, not finished enterable interiors. They still require collision setup, interaction triggers, fictional Republic of KENIYAA branding, and placement in streamed world districts.
+
+**Still not sourced as complete, verified free assets:** a purpose-built presidential stretch limousine/motorcade pack, military barracks and command HQ with enterable interiors, military engineering plant, and a full specialist police equipment set. The generic executive SUV is not a limousine. Do not substitute paid assets or claim these gaps are filled.
