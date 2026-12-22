@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+<defs>
+ <clipPath id="cloth"><rect width="1800" height="1200"/></clipPath>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#075064"/><stop offset="1" stop-color="#003c4b"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#16733e"/><stop offset="1" stop-color="#07502c"/></linearGradient>
+ <linearGradient id="orange" x2="1" y2="0"><stop stop-color="#d86a08"/><stop offset="1" stop-color="#f08a16"/></linearGradient>
+</defs>
+<g clip-path="url(#cloth)">
+ <rect width="1800" height="1200" fill="url(#green)"/>
+ <path d="M0 0H1800L1800 115 0 1035Z" fill="url(#blue)"/>
+ <path d="M0 940L1650 0H1800V175L0 1200Z" fill="#f4f0e5"/>
+ <path d="M0 1000L1710 0H1800V110L0 1100Z" fill="url(#orange)"/>
+ <path d="M0 0H165V1200H0Z" fill="#062f35"/>
+ <g fill="none" stroke="#e78a19" stroke-width="22">
+  <path d="M20 40L140 120 20 200 140 280 20 360 140 440 20 520 140 600 20 680 140 760 20 840 140 920 20 1000 140 1080 20 1160"/>
+ </g>
+ <g fill="none" stroke="#f3eee1" stroke-width="10">
+  <path d="M12 0L150 92M12 240L150 332M12 480L150 572M12 720L150 812M12 960L150 1052"/>
+ </g>
+ <g transform="translate(590 375)">
+  <circle r="230" fill="#064653" stroke="#e8a52b" stroke-width="18"/>
+  <circle cx="-52" cy="-55" r="105" fill="#e98a16"/>
+  <path d="M-215 45Q-110 -30 -10 55Q70 5 205 72V205H-215Z" fill="#075333"/>
+  <path d="M-18 98L92 -75 175 98Z" fill="#d9e4df"/>
+  <path d="M80 85L170 -10 222 90Z" fill="#e7ece8"/>
+  <path d="M-20 205L55 95 92 95 25 205Z" fill="#f3eee4"/>
+  <path d="M-145 180L-5 105 15 118-90 205Z" fill="#e88916"/>
+  <path d="M-190 18Q-125 -35 -35 5Q-105 -5 -145 35Z" fill="#062f27"/>
+  <path d="M-150 5Q-105 -62 -40 -44M-150 5L-185 60M-150 5L-92 60M-150 5L-150 75" fill="none" stroke="#062f27" stroke-width="12" stroke-linecap="round"/>
+  <g fill="none" stroke="#f4f0e5" stroke-width="9" stroke-linecap="round">
+   <path d="M100 -155q28 -28 55 0M150 -180q25 -22 48 2M185 -140q20 -18 38 2"/>
+  </g>
+ </g>
+ <g fill="#f5f1e7" font-family="DejaVu Sans,Arial,sans-serif" text-anchor="middle">
+  <text x="1080" y="800" font-size="66" letter-spacing="18">REPUBLIC</text>
+  <text x="1080" y="980" font-size="142" font-weight="700" letter-spacing="2">of KENIYAA</text>
+ </g>
+ <path d="M780 830H940M1230 830H1410" stroke="#e98a16" stroke-width="12"/>
+</g>
+</svg>
