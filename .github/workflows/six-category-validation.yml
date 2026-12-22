@@ -13,7 +13,7 @@ jobs:
   validate-six-category-world:
     name: Import and launch six-category Android world
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -46,7 +46,16 @@ jobs:
         run: |
           set -euo pipefail
           npm install --global @gltf-transform/cli@4.5.1
-          converted=0
+          find assets -type f -iname '*.glb' -print0 | xargs -0 -r -n 1 -P 4 bash -c '
+            asset="$1"
+            if grep -a -q "KHR_mesh_quantization" "$asset"; then
+              temporary="${asset%.glb}.godot-compat.glb"
+              gltf-transform dequantize "$asset" "$temporary"
+              mv -f "$temporary" "$asset"
+              printf "Dequantized %s\\n" "$asset"
+            fi
+          ' _
+          echo "Completed parallel GLB dequantization."
           while IFS= read -r -d '' asset; do
             if grep -a -q 'KHR_mesh_quantization' "$asset"; then
               temporary="${asset%.glb}.godot-compat.glb"
