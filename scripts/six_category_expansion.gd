@@ -141,6 +141,26 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
         _box(room, "BriefingDisplay", Vector3(0, 2.1, -d * 0.5 + 0.4), Vector3(w * 0.58, 1.3, 0.08), Color(0.12, 0.23, 0.26))
         for i in range(6):
             _box(room, "BriefingSeat", Vector3(-w * 0.34 + float(i) * 1.35, 0.5, 2.0), Vector3(0.65, 1.0, 0.65), Color(0.22, 0.27, 0.23))
+    elif kind == "SCHOOL":
+        _box(room, "TeacherDesk", Vector3(0, 0.85, -d * 0.28), Vector3(2.0, 0.16, 0.9), desk_color)
+        _box(room, "ClassroomBlackboard", Vector3(0, 2.0, -d * 0.5 + 0.4), Vector3(w * 0.55, 1.15, 0.08), Color(0.08, 0.22, 0.16))
+        for row in range(3):
+            for col in range(3):
+                _box(room, "StudentDesk", Vector3(-w * 0.30 + float(col) * 2.5, 0.72, -0.2 + float(row) * 1.45), Vector3(1.25, 0.14, 0.7), Color(0.34, 0.24, 0.14))
+                _box(room, "StudentSeat", Vector3(-w * 0.30 + float(col) * 2.5, 0.4, 0.45 + float(row) * 1.45), Vector3(0.55, 0.55, 0.55), Color(0.22, 0.27, 0.24))
+    elif kind == "CLINIC":
+        for x in [-w * 0.27, w * 0.27]:
+            _box(room, "ClinicExaminationBed", Vector3(x, 0.62, 0), Vector3(2.8, 0.25, 1.0), Color(0.80, 0.82, 0.78))
+            _box(room, "ClinicPrivacyScreen", Vector3(x, 1.45, -1.2), Vector3(0.12, 1.7, 2.2), Color(0.68, 0.76, 0.72))
+        _box(room, "ClinicReceptionCounter", Vector3(0, 0.8, d * 0.22), Vector3(w * 0.45, 1.4, 0.65), desk_color)
+        _box(room, "ClinicMedicineCabinet", Vector3(0, 1.25, -d * 0.5 + 0.55), Vector3(1.4, 2.4, 0.65), Color(0.80, 0.83, 0.78))
+    elif kind == "MARKET":
+        for row in range(2):
+            for col in range(3):
+                var sx := -w * 0.30 + float(col) * w * 0.28
+                var sz := -d * 0.22 + float(row) * 2.6
+                _box(room, "MarketCounter", Vector3(sx, 0.72, sz), Vector3(2.4, 1.25, 1.25), Color(0.43, 0.25, 0.13))
+                _box(room, "ProduceCrates", Vector3(sx, 1.42, sz), Vector3(1.8, 0.25, 0.9), Color(0.29, 0.43, 0.16))
     else:
         for i in range(4):
             _box(room, "StorageRack", Vector3(-w * 0.32 + float(i) * 1.8, 1.1, -1.5), Vector3(1.3, 2.2, 0.45), Color(0.26, 0.32, 0.27))
