@@ -316,7 +316,7 @@ jobs:
         run: |
           set -euxo pipefail
           "$GODOT_BIN" --headless --editor --import --path . --quit 2>&1 | tee /tmp/godot-import.log
-          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/godot-import.log; then
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|Error importing" /tmp/godot-import.log; then
             exit 1
           fi
 
@@ -324,7 +324,7 @@ jobs:
         run: |
           set -euxo pipefail
           "$GODOT_BIN" --headless --path . --quit-after 120 2>&1 | tee /tmp/godot-launch.log
-          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/godot-launch.log; then
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:" /tmp/godot-launch.log; then
             exit 1
           fi
 
