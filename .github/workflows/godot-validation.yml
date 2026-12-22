@@ -38,7 +38,7 @@ jobs:
       - name: Download free third-party city assets
         run: |
           set -euxo pipefail
-          mkdir -p assets/external/people assets/external/buildings assets/external/vehicles assets/audio
+          mkdir -p assets/external/people assets/external/buildings assets/external/vehicles assets/external/roads assets/audio
           curl --fail --location --retry 3 --retry-delay 2 https://models.vinish.dev/people/people.zip --output "$RUNNER_TEMP/vinish-people.zip"
           mkdir -p "$RUNNER_TEMP/vinish-people"
           unzip -q "$RUNNER_TEMP/vinish-people.zip" -d "$RUNNER_TEMP/vinish-people"
@@ -64,6 +64,9 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/98be8e5dbb7f27c0bd4a03982d93c1a660a00a6c6c6f500614614b17ffa1fa31 --output assets/external/buildings/corner-grocery-store.glb
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/0fe1779dd8df90abec4b2b977eedac1b5ead7e1f534f1a907913e7fe9bd14bf9 --output assets/external/buildings/supermarket-building.glb
           for asset in hospital-building modern-office-skyscraper apartment-tower-block small-apartment-building corner-grocery-store supermarket-building; do test -s "assets/external/buildings/$asset.glb"; done
+          # CC0 modular four-lane road section with worn asphalt, lane markings and drainage grates.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/four-lane-city-road-12-m/v1/lod0.glb --output assets/external/roads/four-lane-city-road-12m.glb
+          test -s assets/external/roads/four-lane-city-road-12m.glb
           # CC0 detailed road sedan; keep Vinish fleet models for specialist vehicle types.
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922 --output assets/external/vehicles/realistic-modern-car.glb
           test -s assets/external/vehicles/realistic-modern-car.glb
@@ -229,7 +232,7 @@ jobs:
           set -euxo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters/jaguar.glb assets/external/people assets/external/buildings assets/external/vehicles assets/audio
+          git add assets/characters/jaguar.glb assets/external/people assets/external/buildings assets/external/vehicles assets/external/roads assets/audio
           if git diff --cached --quiet; then
             echo "Jaguar model is already current."
           else
