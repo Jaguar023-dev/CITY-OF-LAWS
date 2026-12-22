@@ -269,7 +269,28 @@ func _build_vehicle() -> void:
                 _box(body_root, "BusPassengerWindow", Vector3(side * 1.13, 1.65, window_z), Vector3(0.035, 0.72, 0.82), glass)
 
 func _build_external_vehicle() -> bool:
+    # Prefer the dedicated CC0 police vehicle when the security asset workflow
+    # has committed it. Keep the regular vehicle library as a safe fallback.
+    if vehicle_kind.to_lower() == "police":
+        var police_path := "res://assets/external/security/police/police-patrol-car-lod1.glb"
+        if ResourceLoader.exists(police_path):
+            var police_scene := load(police_path) as PackedScene
+            if police_scene != null:
+                var police_model := police_scene.instantiate() as Node3D
+                if police_model != null:
+                    body_root = Node3D.new()
+                    body_root.name = "DedicatedPolicePatrolVehicle"
+                    add_child(body_root)
+                    body_root.add_child(police_model)
+                    _fit_vehicle_model(police_model)
+                    _collect_wheels(police_model)
+                    _add_police_lightbar()
+                    using_external_model = true
+                    return true
+
     var folder := "res://assets/external/vehicles"
+    if not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(folder)):
+        return false
     var files := DirAccess.get_files_at(folder)
     if files.is_empty():
         return false
@@ -345,6 +366,37 @@ func _build_external_vehicle() -> bool:
     using_external_model = true
     return true
 
+
+func _add_police_lightbar() -> void:
+    if body_root == null:
+        return
+    var housing := MeshInstance3D.new()
+    housing.name = "PoliceLightbarHousing"
+    var housing_mesh := BoxMesh.new()
+    housing_mesh.size = Vector3(1.05, 0.12, 0.24)
+    housing.mesh = housing_mesh
+    housing.position = Vector3(0.0, 1.62, 0.05)
+    var dark := StandardMaterial3D.new()
+    dark.albedo_color = Color(0.035, 0.045, 0.055)
+    dark.roughness = 0.38
+    housing.material_override = dark
+    body_root.add_child(housing)
+
+    for side in [-1.0, 1.0]:
+        var lamp := MeshInstance3D.new()
+        lamp.name = "PoliceBeaconRed" if side < 0.0 else "PoliceBeaconBlue"
+        var lamp_mesh := BoxMesh.new()
+        lamp_mesh.size = Vector3(0.42, 0.13, 0.20)
+        lamp.mesh = lamp_mesh
+        lamp.position = Vector3(side * 0.27, 1.73, 0.05)
+        var material := StandardMaterial3D.new()
+        material.albedo_color = Color(0.95, 0.025, 0.015) if side < 0.0 else Color(0.025, 0.16, 0.98)
+        material.emission_enabled = true
+        material.emission = material.albedo_color
+        material.emission_energy_multiplier = 1.4
+        material.roughness = 0.22
+        lamp.material_override = material
+        body_root.add_child(lamp)
 
 func _fit_vehicle_model(model: Node3D) -> void:
     var bounds := AABB()
