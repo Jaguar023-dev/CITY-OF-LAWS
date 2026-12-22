@@ -191,7 +191,7 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
     else:
         for i in range(4):
             _box(room, "StorageRack", Vector3(-w * 0.32 + float(i) * 1.8, 1.1, -1.5), Vector3(1.3, 2.2, 0.45), Color(0.26, 0.32, 0.27))
-            _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-filing-cabine-61f2d009.glb", room, "SecureDocumentCabinet", Vector3(w * 0.32, 0, d * 0.15), 0.5)
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-filing-cabine-61f2d009.glb", room, "SecureDocumentCabinet", Vector3(w * 0.32, 0, d * 0.15), 0.5)
     var inside := interior_origin + Vector3(0, 1.0, d * 0.5 - 1.4)
     var outside := exterior_origin + Vector3(0, 1.0, dimensions.z * 0.5 + 1.8)
     _door(title, exterior_origin + Vector3(0, 1.0, dimensions.z * 0.5 + 0.1), outside, inside, false)
