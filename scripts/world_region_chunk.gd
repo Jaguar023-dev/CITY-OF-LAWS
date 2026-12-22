@@ -302,13 +302,13 @@ func _build_drainage_ditch() -> void:
     var channel := MeshInstance3D.new()
     channel.name = "DrainageCorridor"
     var plane := PlaneMesh.new()
-    plane.size = Vector2(260.0,5.0)
+    plane.size = Vector2(90.0,5.0)
     channel.mesh = plane
-    channel.position = Vector3(0.0,0.018,-94.0)
+    channel.position = Vector3(0.0,0.018,-120.0)
     channel.material_override = _material(Color(0.12,0.25,0.27))
     add_child(channel)
     for side in [-1.0,1.0]:
-        _road_visual(Vector3(0.0,0.09,-94.0 + side * 3.0), Vector3(260.0,0.18,0.6), Color(0.38,0.39,0.32))
+        _road_visual(Vector3(0.0,0.09,-120.0 + side * 3.0), Vector3(90.0,0.18,0.6), Color(0.38,0.39,0.32))
 
 func _build_secure_compound() -> void:
     # Perimeter walls and a controlled front gate make the defence campus read
