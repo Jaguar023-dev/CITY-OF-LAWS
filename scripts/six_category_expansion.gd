@@ -103,9 +103,13 @@ func _build_military_compound() -> void:
     # Dedicated support buildings inside the same compound.
     _box(compound, "VehicleWorkshop", Vector3(-7, 2.1, 12), Vector3(12, 4.2, 7), Color(0.48, 0.52, 0.48), true)
     _box(compound, "StoresAndArmouryExterior", Vector3(7, 2.0, -9), Vector3(9, 4, 7), Color(0.45, 0.49, 0.43), true)
+    _box(compound, "MilitaryAdministrationWing", Vector3(11, 2.0, -7), Vector3(10, 4, 7), Color(0.61, 0.63, 0.56), true)
+    _box(compound, "OperationsBriefingWing", Vector3(-8, 2.0, 10), Vector3(12, 4, 8), Color(0.57, 0.60, 0.53), true)
     _label(compound, "ENGINEERING WORKSHOP", Vector3(-7, 4.5, 8.2), 20)
     _label(compound, "SECURE STORES", Vector3(7, 4.3, -12.8), 20)
+    _label(compound, "ADMINISTRATION", Vector3(11, 4.3, -10.8), 18)
     _build_enterable_room("Military Stores and Equipment Room", Vector3(410, 0, 0), Vector3(78, 0, 43) + Vector3(7, 0, -13), Vector3(9, 4, 7), "STORES")
+    _build_enterable_room("Military Administration Office", Vector3(590, 0, 0), Vector3(78, 0, 43) + Vector3(11, 0, -10.8), Vector3(10, 4, 7), "OFFICE")
 
 func _build_enterable_room(title: String, interior_origin: Vector3, exterior_origin: Vector3, dimensions: Vector3, kind: String) -> void:
     var room := Node3D.new()
@@ -162,6 +166,19 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
                 var sz := -d * 0.22 + float(row) * 2.6
                 _box(room, "MarketCounter", Vector3(sx, 0.72, sz), Vector3(2.4, 1.25, 1.25), Color(0.43, 0.25, 0.13))
                 _box(room, "ProduceCrates", Vector3(sx, 1.42, sz), Vector3(1.8, 0.25, 0.9), Color(0.29, 0.43, 0.16))
+    elif kind == "OFFICE":
+        _box(room, "AdminDesk", Vector3(0, 0.85, -1.0), Vector3(3.2, 0.16, 1.1), desk_color)
+        _box(room, "OfficeFilingCabinet", Vector3(-w * 0.34, 1.1, -d * 0.25), Vector3(0.9, 2.2, 0.7), Color(0.27, 0.32, 0.30))
+        _box(room, "OfficeMeetingTable", Vector3(0, 0.82, 2.0), Vector3(w * 0.45, 0.16, 1.1), desk_color)
+    elif kind == "TERMINAL":
+        _box(room, "TerminalTicketCounter", Vector3(0, 0.9, -d * 0.28), Vector3(w * 0.55, 1.5, 0.8), desk_color)
+        for i in range(5):
+            _box(room, "TerminalWaitingSeat", Vector3(-w * 0.34 + float(i) * 2.0, 0.48, 1.7), Vector3(1.2, 0.55, 0.65), Color(0.22, 0.31, 0.34))
+        _box(room, "DepartureInformationBoard", Vector3(0, 2.1, -d * 0.5 + 0.4), Vector3(w * 0.52, 1.0, 0.08), Color(0.10, 0.20, 0.22))
+    elif kind == "HOME":
+        _box(room, "HomesteadBed", Vector3(-1.2, 0.52, -1.0), Vector3(2.4, 0.3, 1.4), Color(0.53, 0.42, 0.31))
+        _box(room, "HomesteadTable", Vector3(1.4, 0.78, 1.0), Vector3(1.5, 0.15, 0.9), desk_color)
+        _box(room, "HomesteadStorageChest", Vector3(1.8, 0.45, -1.7), Vector3(1.2, 0.8, 0.8), Color(0.31, 0.21, 0.12))
     else:
         for i in range(4):
             _box(room, "StorageRack", Vector3(-w * 0.32 + float(i) * 1.8, 1.1, -1.5), Vector3(1.3, 2.2, 0.45), Color(0.26, 0.32, 0.27))
@@ -213,8 +230,11 @@ func _build_engineering_yard() -> void:
     ]
     for item in equipment:
         _place_asset(ENGINEERING_DIR + str(item[0]), yard, str(item[0]).get_basename(), item[1], float(item[2]))
-    _place_asset(MILITARY_DIR + "army-cargo-truck.glb", yard, "EngineeringSupportTruck", Vector3(-15, 0, 6), 1.2)
+    var support_truck := _place_asset(MILITARY_DIR + "army-cargo-truck.glb", yard, "EngineeringSupportTruck", Vector3(-15, 0, 6), 1.2)
     _place_asset(MILITARY_DIR + "cargo-truck-6x6.glb", yard, "HeavyRecoverySupportTruck", Vector3(0, 0, 10), 1.0)
+    _place_asset(VOXEL_DIR + "voxel-city-districts-flatbed-truck-8029d7e2.glb", yard, "EngineeringFlatbedTransport", Vector3(15, 0, -8), 1.4)
+    if support_truck != null:
+        _make_flag(Vector3(0, 3.0, 0), "OfficialEngineeringVehicleFlag", 0.55, support_truck)
     _label(yard, "DEFENCE ENGINEERING • PLANT & RECOVERY", Vector3(0, 3.2, -10), 22)
     _box(yard, "ServiceBay", Vector3(-18, 2, -10), Vector3(7, 4, 6), Color(0.48, 0.51, 0.46), true)
     _label(yard, "FLEET SERVICE BAY", Vector3(-18, 4.3, -13.2), 18)
@@ -285,13 +305,14 @@ func _install_national_flags() -> void:
     _make_flag(Vector3(78, 4.0, 69), "EngineeringYardFlag")
     _make_flag(Vector3(0, 7.0, -14), "CentralGovernmentFlag")
     # Official support vehicle flag: a compact pole fixed to the engineering truck bay.
-    _make_flag(Vector3(63, 3.0, 72), "OfficialEngineeringVehicleFlag", 0.55)
+    
 
-func _make_flag(pos: Vector3, flag_name: String, size_scale := 1.0) -> void:
+func _make_flag(pos: Vector3, flag_name: String, size_scale := 1.0, parent: Node3D = null) -> void:
     var assembly := Node3D.new()
     assembly.name = flag_name
     assembly.position = pos
-    add_child(assembly)
+    var flag_parent: Node3D = self if parent == null else parent
+    flag_parent.add_child(assembly)
     _box(assembly, "Flagpole", Vector3(0, 2.0 * size_scale, 0), Vector3(0.09, 4.0 * size_scale, 0.09), Color(0.72, 0.74, 0.73))
     var cloth := Node3D.new()
     cloth.name = "AnimatedNationalFlag"
