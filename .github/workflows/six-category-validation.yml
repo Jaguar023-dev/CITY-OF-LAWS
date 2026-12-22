@@ -31,6 +31,16 @@ jobs:
           echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
           "$GODOT_BIN" --version
 
+      - name: Download the final CC0 recovery and livestock assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/external/security/recovery assets/external/rural/animals
+          curl --fail --location --retry 3 https://tevy.dev/models/tow-truck/v1/lod1.glb -o assets/external/security/recovery/tow-truck-lod1.glb
+          curl --fail --location --retry 3 https://cdn.mint.gg/owned-artifacts/1cd9be8dabb2e34210019893d0eed558ece8a2dc4ac88009dac70d080b67d280 -o assets/external/rural/animals/nubian-goat.glb
+          curl --fail --location --retry 3 https://cdn.mint.gg/owned-artifacts/7bb6ac39d3e3faa586c098049f726c9bb68d7b20c6752b9408778dbd246dd9c9 -o assets/external/rural/animals/belted-galloway-cow.glb
+          curl --fail --location --retry 3 https://cdn.mint.gg/owned-artifacts/4b70685d7395397a9a9a4c813f28b95c7a01769929e6bf21a43057bb02ed8004 -o assets/external/rural/animals/farm-chicken.glb
+
       - name: Verify all six-category source assets are retained
         shell: bash
         run: |
