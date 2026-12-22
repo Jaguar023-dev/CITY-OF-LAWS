@@ -156,7 +156,7 @@ jobs:
       - name: Download specialist police and government facilities
         run: |
           set -euxo pipefail
-          mkdir -p assets/external/security/police assets/external/security/government assets/external/security/facilities
+          mkdir -p assets/external/security/police assets/external/security/police/equipment assets/external/security/government assets/external/security/facilities
           # CC0 police fleet: LOD1 for mobile, plus the named-parts LOD0 master for upgrades.
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/police-car/v1/lod1.glb --output assets/external/security/police/police-patrol-car-lod1.glb
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/police-car/v1/lod0.glb --output assets/external/security/police/police-patrol-car-lod0.glb
@@ -172,7 +172,17 @@ jobs:
           # CC0 army base and barracks models; static scene assets, scale uniformly in Godot.
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/5f02fad23da9a08aafac517a9e27bd0447ea29a899b680cd87ff51871915b1cb --output assets/external/security/military/army-base.glb
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/7d6d8e33ec78453625aecf18bef16af2a0da368ae78bebe361971dd13188e6a4 --output assets/external/security/military/military-barracks-building.glb
+          # CC0 executive motorcade limousine and specialist police/military personnel props.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/61a51f42e22f51820acef127271282bcd295fbcbd3689bc7573c9518f05360df --output assets/external/security/government/black-stretch-limousine.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/2b48e7a26f2fd90542a1c007d9a2e4749cd6029af47c6495d68caa8bee3fc79b --output assets/external/security/police/swat-police-officer.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/41b52e58755129fbdca97386132fab48618429c8fe219d4c3b684b2ad207af28 --output assets/external/security/police/riot-police-officer.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a655edc950f1e715736ffbf5da59f19cee674db9dfa0450bee8d8267f20b8c91 --output assets/external/security/military/special-forces-soldier.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.3dassets.dev/assets/27562/v1/model.glb --output assets/external/security/police/equipment/riot-shield.glb
           for asset in assets/external/security/police/*.glb assets/external/security/facilities/*.glb; do
+            test -s "$asset"
+            head -c 4 "$asset" | grep -q 'glTF'
+          done
+          for asset in assets/external/security/government/*.glb assets/external/security/military/*.glb assets/external/security/police/equipment/*.glb; do
             test -s "$asset"
             head -c 4 "$asset" | grep -q 'glTF'
           done
