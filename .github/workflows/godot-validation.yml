@@ -72,6 +72,21 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/8feb146ce71f240ed78e40e955f34efd4588ef67b0590e3e942bc2c181f8d794 --output assets/external/roads/street-food-kiosk.glb
           test -s assets/external/roads/bus-stop-shelter.glb
           test -s assets/external/roads/street-food-kiosk.glb
+          # CC0 transport infrastructure: elevated expressway, ramp, highway overpass and airport components.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/elevated-expressway-straight/v1/lod0.glb --output assets/external/roads/elevated-expressway-straight.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/elevated-expressway-ramp/v1/lod0.glb --output assets/external/roads/elevated-expressway-ramp.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/concrete-overpass/v1/lod0.glb --output assets/external/roads/highway-overpass.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.3dassets.dev/assets/28212/v1/model.glb --output assets/external/roads/airport-taxiway-slab.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/control-tower/v2/lod0.glb --output assets/external/buildings/airport-control-tower.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/aircraft-hangar/v2/lod0.glb --output assets/external/buildings/aircraft-hangar.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/regional-turboprop/v1/lod1.glb --output assets/external/vehicles/regional-turboprop-lod1.glb
+          test -s assets/external/roads/elevated-expressway-straight.glb
+          test -s assets/external/roads/elevated-expressway-ramp.glb
+          test -s assets/external/roads/highway-overpass.glb
+          test -s assets/external/roads/airport-taxiway-slab.glb
+          test -s assets/external/buildings/airport-control-tower.glb
+          test -s assets/external/buildings/aircraft-hangar.glb
+          test -s assets/external/vehicles/regional-turboprop-lod1.glb
           # CC0 detailed road sedan; keep Vinish fleet models for specialist vehicle types.
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922 --output assets/external/vehicles/realistic-modern-car.glb
           test -s assets/external/vehicles/realistic-modern-car.glb
