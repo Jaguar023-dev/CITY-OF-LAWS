@@ -65,6 +65,10 @@ jobs:
             assets/external/packs/voxel-city-districts/voxel-city-districts-clinic-cross-ea2616a4.glb
             assets/external/packs/voxel-city-districts/voxel-city-districts-arcade-market-80e7a9d7.glb
             assets/external/vehicles/city-bus-01.glb
+            assets/external/security/recovery/tow-truck-lod1.glb
+            assets/external/rural/animals/nubian-goat.glb
+            assets/external/rural/animals/belted-galloway-cow.glb
+            assets/external/rural/animals/farm-chicken.glb
           )
           for path in "${required[@]}"; do
             test -s "$path" || { echo "Missing required asset: $path"; exit 1; }
