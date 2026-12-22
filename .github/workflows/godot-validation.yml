@@ -128,6 +128,31 @@ jobs:
           done
           echo "Extended offline libraries downloaded and validated."
 
+      - name: Download government, police and military asset collection
+        run: |
+          set -euxo pipefail
+          mkdir -p assets/external/security/police assets/external/security/military assets/external/security/government
+          # Original Vinish.Dev military vehicles: tank, 8x8 carrier, 4x4 patrol vehicle and 6x6 cargo truck.
+          curl --fail --location --retry 3 --retry-delay 2 https://models.vinish.dev/military/military.zip --output "$RUNNER_TEMP/vinish-military.zip"
+          mkdir -p "$RUNNER_TEMP/vinish-military"
+          unzip -q "$RUNNER_TEMP/vinish-military.zip" -d "$RUNNER_TEMP/vinish-military"
+          find "$RUNNER_TEMP/vinish-military" -type f -iname '*.glb' -exec cp {} assets/external/security/military/ \;
+          find "$RUNNER_TEMP/vinish-military" -type f -iname 'CREDITS.txt' -exec cp {} assets/external/security/military/CREDITS.txt \;
+          test "$(find assets/external/security/military -maxdepth 1 -iname '*.glb' | wc -l)" -ge 4
+          # Mint CC0 security and government fleet models, all static GLBs with embedded textures.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/851058eeb3363ef9cc5883c82ea2a49f4caffcbac7a8bea0c8b4598f59dc0c51 --output assets/external/security/police/swat-armored-truck.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/62f8efed89461b538b2b5b2d9343de7fe55a382ecb182c8783883408e3fec59a --output assets/external/security/government/armored-black-suv.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/7c9d2c020b7f296f7f940d1275014ce11980bf81a0d3f629d2fa4fcee1ae31d8 --output assets/external/security/military/armored-personnel-carrier.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/7d93783403d53dda13e60567acf60b0746208279a5a0034decf51af086f1a7f2 --output assets/external/security/police/armored-security-van.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/ab46f59da7114e0cbc342c99e2d51cbf8cc1506e30a6e2f1365d4b3686e328ca --output assets/external/security/military/army-cargo-truck.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/b94bb3b4200241644a0073de5cd8fd0904c1b8fb9abed831a8a2b1207fbad2e5 --output assets/external/security/police/police-patrol-helicopter.glb
+          for asset in assets/external/security/police/*.glb assets/external/security/military/*.glb assets/external/security/government/*.glb; do
+            test -s "$asset"
+            head -c 4 "$asset" | grep -q 'glTF'
+          done
+          echo "Government, police and military GLBs downloaded and validated."
+          find assets/external/security -type f -iname '*.glb' -printf '%p %k KB\n'
+
       - name: Generate Jaguar GLB character
         run: |
           set -euxo pipefail
