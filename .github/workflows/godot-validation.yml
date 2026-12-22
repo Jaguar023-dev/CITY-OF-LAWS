@@ -314,6 +314,12 @@ jobs:
           echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
           echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64" >> "$GITHUB_ENV"
 
+      - name: Install virtual display and software OpenGL runtime
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+
       - name: Import resources and parse project
         run: |
           set -euxo pipefail
@@ -325,15 +331,15 @@ jobs:
       - name: Launch main scene
         run: |
           set -euxo pipefail
-          "$GODOT_BIN" --headless --path . --quit-after 120 2>&1 | tee /tmp/godot-launch.log
-          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable" /tmp/godot-launch.log; then
+          timeout 60s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --quit-after 120 2>&1 | tee /tmp/godot-launch.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable|ERROR: Parameter "m" is null|Condition "!is_inside_tree\(\)" is true|Playback can only happen when a node is inside scene tree' /tmp/godot-launch.log; then
             exit 1
           fi
 
       - name: Validate Mwangaza world layout and district streaming
         run: |
           set -euxo pipefail
-          "$GODOT_BIN" --headless --path . --script tools/godot/validate_world_foundation.gd 2>&1 | tee /tmp/world-foundation.log
+          timeout 120s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --script tools/godot/validate_world_foundation.gd 2>&1 | tee /tmp/world-foundation.log
           if grep -E 'SCRIPT ERROR|Parse Error|WORLD FOUNDATION TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|Condition "!is_inside_tree\(\)" is true|Playback can only happen when a node is inside scene tree' /tmp/world-foundation.log; then
             exit 1
           fi
