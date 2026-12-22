@@ -1,0 +1,111 @@
+{
+  "title": "Ready-made Personnel Supplement",
+  "purpose": "Editor-only references to existing ready-made personnel models.",
+  "models": [
+    {
+      "name": "BusinessMan",
+      "path": "res://assets/external/people/business-man.glb",
+      "importSidecar": "res://assets/external/people/business-man.glb.import",
+      "role": "administrative personnel candidate"
+    },
+    {
+      "name": "BusinessWoman",
+      "path": "res://assets/external/people/business-woman.glb",
+      "importSidecar": "res://assets/external/people/business-woman.glb.import",
+      "role": "administrative personnel candidate"
+    },
+    {
+      "name": "CasualMan",
+      "path": "res://assets/external/people/casual-man.glb",
+      "importSidecar": "res://assets/external/people/casual-man.glb.import",
+      "role": "general personnel candidate"
+    },
+    {
+      "name": "CasualWoman",
+      "path": "res://assets/external/people/casual-woman.glb",
+      "importSidecar": "res://assets/external/people/casual-woman.glb.import",
+      "role": "general personnel candidate"
+    },
+    {
+      "name": "ConstructionWorker",
+      "path": "res://assets/external/people/construction-worker.glb",
+      "importSidecar": "res://assets/external/people/construction-worker.glb.import",
+      "role": "base maintenance and engineering staff candidate"
+    },
+    {
+      "name": "Doctor",
+      "path": "res://assets/external/people/doctor.glb",
+      "importSidecar": "res://assets/external/people/doctor.glb.import",
+      "role": "medical staff candidate"
+    },
+    {
+      "name": "MechanicLOD0",
+      "path": "res://assets/external/people/pit-crew-mechanic-lod0.glb",
+      "importSidecar": "res://assets/external/people/pit-crew-mechanic-lod0.glb.import",
+      "role": "vehicle maintenance staff high-detail model"
+    },
+    {
+      "name": "MechanicLOD1",
+      "path": "res://assets/external/people/pit-crew-mechanic-lod1.glb",
+      "importSidecar": "res://assets/external/people/pit-crew-mechanic-lod1.glb.import",
+      "role": "vehicle maintenance staff medium-detail model"
+    },
+    {
+      "name": "MechanicLOD2",
+      "path": "res://assets/external/people/pit-crew-mechanic-lod2.glb",
+      "importSidecar": "res://assets/external/people/pit-crew-mechanic-lod2.glb.import",
+      "role": "vehicle maintenance staff low-detail model"
+    },
+    {
+      "name": "RoadWorkerLOD0",
+      "path": "res://assets/external/people/road-worker-lod0.glb",
+      "importSidecar": "res://assets/external/people/road-worker-lod0.glb.import",
+      "role": "facilities staff high-detail model"
+    },
+    {
+      "name": "RoadWorkerLOD1",
+      "path": "res://assets/external/people/road-worker-lod1.glb",
+      "importSidecar": "res://assets/external/people/road-worker-lod1.glb.import",
+      "role": "facilities staff medium-detail model"
+    },
+    {
+      "name": "RoadWorkerLOD2",
+      "path": "res://assets/external/people/road-worker-lod2.glb",
+      "importSidecar": "res://assets/external/people/road-worker-lod2.glb.import",
+      "role": "facilities staff low-detail model"
+    },
+    {
+      "name": "CasualWalkerLOD0",
+      "path": "res://assets/external/people/casual-walker-lod0.glb",
+      "importSidecar": "res://assets/external/people/casual-walker-lod0.glb.import",
+      "role": "general personnel high-detail model"
+    },
+    {
+      "name": "CasualWalkerLOD1",
+      "path": "res://assets/external/people/casual-walker-lod1.glb",
+      "importSidecar": "res://assets/external/people/casual-walker-lod1.glb.import",
+      "role": "general personnel medium-detail model"
+    },
+    {
+      "name": "CasualWalkerLOD2",
+      "path": "res://assets/external/people/casual-walker-lod2.glb",
+      "importSidecar": "res://assets/external/people/casual-walker-lod2.glb.import",
+      "role": "general personnel low-detail model"
+    },
+    {
+      "name": "RunnerWoman",
+      "path": "res://assets/external/people/runner-woman.glb",
+      "importSidecar": "res://assets/external/people/runner-woman.glb.import",
+      "role": "fitness and civilian personnel candidate"
+    }
+  ],
+  "verification": {
+    "glbCount": 16,
+    "matchingImportSidecarsPresent": true
+  },
+  "limitations": [
+    "No gameplay spawning or placement is performed.",
+    "No skeleton compatibility or animation clip validation is asserted.",
+    "Generic models do not reproduce KENIYAA uniform insignia."
+  ]
+}
