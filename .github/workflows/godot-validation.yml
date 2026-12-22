@@ -67,6 +67,11 @@ jobs:
           # CC0 modular four-lane road section with worn asphalt, lane markings and drainage grates.
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/four-lane-city-road-12-m/v1/lod0.glb --output assets/external/roads/four-lane-city-road-12m.glb
           test -s assets/external/roads/four-lane-city-road-12m.glb
+          # CC0 realistic bus shelter and street-food kiosk for Mwangaza transit/market areas.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/135ca8f584c8edbf710d5bb8fcd0940e06cf64cc5926019d4fe48b31e63e1e63 --output assets/external/roads/bus-stop-shelter.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/8feb146ce71f240ed78e40e955f34efd4588ef67b0590e3e942bc2c181f8d794 --output assets/external/roads/street-food-kiosk.glb
+          test -s assets/external/roads/bus-stop-shelter.glb
+          test -s assets/external/roads/street-food-kiosk.glb
           # CC0 detailed road sedan; keep Vinish fleet models for specialist vehicle types.
           curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922 --output assets/external/vehicles/realistic-modern-car.glb
           test -s assets/external/vehicles/realistic-modern-car.glb
