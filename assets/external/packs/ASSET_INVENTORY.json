@@ -6382,5 +6382,3829 @@
     "url": "https://cdn.3dassets.dev/assets/23739/v1/model.glb",
     "license": "CC0 1.0 Universal",
     "triangles": 15614
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Solid Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-solid-wall-8a155c58.glb",
+    "url": "https://cdn.3dassets.dev/assets/26441/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1500
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Entry Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-entry-wall-18333a1e.glb",
+    "url": "https://cdn.3dassets.dev/assets/26445/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1776
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Window Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-window-wall-037fb35c.glb",
+    "url": "https://cdn.3dassets.dev/assets/26443/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2148
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Double Window Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-double-window-wal-928806ef.glb",
+    "url": "https://cdn.3dassets.dev/assets/26442/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2436
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Vent Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-vent-wall-b611b7e8.glb",
+    "url": "https://cdn.3dassets.dev/assets/26453/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1908
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Service Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-service-wall-16229e42.glb",
+    "url": "https://cdn.3dassets.dev/assets/26456/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2388
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Stone Cottage Solid Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-cottage-solid-wall-28930006.glb",
+    "url": "https://cdn.3dassets.dev/assets/26454/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 6360
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Stone Cottage Entry Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-cottage-entry-wall-8ebae043.glb",
+    "url": "https://cdn.3dassets.dev/assets/26457/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 5424
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Stone Cottage Window Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-cottage-window-wall-4eb27df5.glb",
+    "url": "https://cdn.3dassets.dev/assets/26466/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 5808
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Stone Cottage Double Window Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-cottage-double-wind-1139c29a.glb",
+    "url": "https://cdn.3dassets.dev/assets/26468/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 6960
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Stone Cottage Vent Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-cottage-vent-wall-46102541.glb",
+    "url": "https://cdn.3dassets.dev/assets/26469/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 6900
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Stone Cottage Service Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-cottage-service-wal-5a0fedc5.glb",
+    "url": "https://cdn.3dassets.dev/assets/26467/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 5376
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Utility Shed Solid Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-solid-wall-8a27bb78.glb",
+    "url": "https://cdn.3dassets.dev/assets/26477/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1500
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Utility Shed Entry Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-entry-wall-1ee2ab81.glb",
+    "url": "https://cdn.3dassets.dev/assets/26481/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1776
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Utility Shed Window Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-window-wall-01be4b06.glb",
+    "url": "https://cdn.3dassets.dev/assets/26480/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2148
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Utility Shed Double Window Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-double-windo-6440ca2a.glb",
+    "url": "https://cdn.3dassets.dev/assets/26479/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2436
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Utility Shed Vent Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-vent-wall-895e6dc9.glb",
+    "url": "https://cdn.3dassets.dev/assets/26487/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1908
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Utility Shed Service Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-shed-service-wall-36123725.glb",
+    "url": "https://cdn.3dassets.dev/assets/26489/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2388
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Gable Roof (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-gable-roof-24b9d6f6.glb",
+    "url": "https://cdn.3dassets.dev/assets/26488/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 320
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Porch Lean To Roof (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-porch-lean-to-roof-e62800e1.glb",
+    "url": "https://cdn.3dassets.dev/assets/26490/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 252
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cross Gable Valley (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cross-gable-valley-92ad5359.glb",
+    "url": "https://cdn.3dassets.dev/assets/26495/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 408
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Hipped Cottage Roof (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-hipped-cottage-roof-8d71efba.glb",
+    "url": "https://cdn.3dassets.dev/assets/26497/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 312
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Barn Mansard Roof (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-barn-mansard-roof-34cb3c49.glb",
+    "url": "https://cdn.3dassets.dev/assets/26496/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 360
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Washhouse Barrel Roof (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-washhouse-barrel-roof-98f51ecf.glb",
+    "url": "https://cdn.3dassets.dev/assets/26498/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 648
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Footing (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-footing-c6b3b0bb.glb",
+    "url": "https://cdn.3dassets.dev/assets/26503/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1404
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cellar Floor (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-floor-82a237b7.glb",
+    "url": "https://cdn.3dassets.dev/assets/26504/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 540
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Porch Platform (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-porch-platform-94d26f37.glb",
+    "url": "https://cdn.3dassets.dev/assets/26505/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1452
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cellar Access Floor (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-access-floor-d583965d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26506/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2160
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Shed Drain Floor (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-shed-drain-floor-6fc0aa16.glb",
+    "url": "https://cdn.3dassets.dev/assets/26511/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1068
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Loft Access Floor (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-loft-access-floor-609ee71d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26512/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1296
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Porch Frame (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-porch-frame-0b332a93.glb",
+    "url": "https://cdn.3dassets.dev/assets/26513/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1116
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Entry Vestibule (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-entry-vestibule-634239ab.glb",
+    "url": "https://cdn.3dassets.dev/assets/26514/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3812
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Woodshed Open Bay (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-woodshed-open-bay-4e50ebd4.glb",
+    "url": "https://cdn.3dassets.dev/assets/26520/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1752
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Outhouse Shell (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-outhouse-shell-2df4d849.glb",
+    "url": "https://cdn.3dassets.dev/assets/26519/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3480
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Washhouse Shell (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-washhouse-shell-fc544348.glb",
+    "url": "https://cdn.3dassets.dev/assets/26521/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3476
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Village Well Canopy (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-well-canopy-a5855a69.glb",
+    "url": "https://cdn.3dassets.dev/assets/26522/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1176
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Bus Stop Timber Shelter (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-bus-stop-timber-shelter-51267faf.glb",
+    "url": "https://cdn.3dassets.dev/assets/26527/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1800
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Market Notice Shelter (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-market-notice-shelter-636d94cf.glb",
+    "url": "https://cdn.3dassets.dev/assets/26528/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1820
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cellar Entry Stair (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-entry-stair-5e2a4fe4.glb",
+    "url": "https://cdn.3dassets.dev/assets/26529/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 204
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Loft Access Ladder (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-loft-access-ladder-0b8b65d3.glb",
+    "url": "https://cdn.3dassets.dev/assets/26530/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 320
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Farmhouse Hearth (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-farmhouse-hearth-6e679e4d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26536/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 508
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Smokehouse Firebox (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-smokehouse-firebox-299b75b6.glb",
+    "url": "https://cdn.3dassets.dev/assets/26535/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 532
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Rain Barrel Platform (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-rain-barrel-platform-177f8a34.glb",
+    "url": "https://cdn.3dassets.dev/assets/26538/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1404
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Rural Water Trough (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-rural-water-trough-a5f61574.glb",
+    "url": "https://cdn.3dassets.dev/assets/26537/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 152
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Hand Pump Well Head (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-hand-pump-well-head-3d244b64.glb",
+    "url": "https://cdn.3dassets.dev/assets/26543/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 252
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Laundry Boiler (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-laundry-boiler-91e5a5df.glb",
+    "url": "https://cdn.3dassets.dev/assets/26544/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 204
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Door (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-door-82dc2e65.glb",
+    "url": "https://cdn.3dassets.dev/assets/26545/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 916
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cellar Door (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-door-7154b901.glb",
+    "url": "https://cdn.3dassets.dev/assets/26546/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 928
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Shed Double Leaf (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-shed-double-leaf-0c327c13.glb",
+    "url": "https://cdn.3dassets.dev/assets/26551/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1144
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Shutter (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-shutter-99b03d3c.glb",
+    "url": "https://cdn.3dassets.dev/assets/26553/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 268
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Larder Screen Door (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-larder-screen-door-dc5874db.glb",
+    "url": "https://cdn.3dassets.dev/assets/26552/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 344
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cellar Trapdoor (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-trapdoor-b43ba5ef.glb",
+    "url": "https://cdn.3dassets.dev/assets/26554/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Pantry Open Cabinet (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-pantry-open-cabinet-76b29a50.glb",
+    "url": "https://cdn.3dassets.dev/assets/26559/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 144
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Wall Plate Rack (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-wall-plate-rack-409f25d2.glb",
+    "url": "https://cdn.3dassets.dev/assets/26560/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 264
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Boot Room Pegs (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-boot-room-pegs-fefe1d68.glb",
+    "url": "https://cdn.3dassets.dev/assets/26561/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 172
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Mudroom Bench (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-mudroom-bench-788ce31b.glb",
+    "url": "https://cdn.3dassets.dev/assets/26562/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Scullery Sink (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-scullery-sink-6cca42ec.glb",
+    "url": "https://cdn.3dassets.dev/assets/26568/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 408
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Washstand (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-washstand-6074b541.glb",
+    "url": "https://cdn.3dassets.dev/assets/26567/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 408
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Cupboard (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-cupboard-478c1e55.glb",
+    "url": "https://cdn.3dassets.dev/assets/26569/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 176
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cellar Bottle Rack (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-bottle-rack-56a43bca.glb",
+    "url": "https://cdn.3dassets.dev/assets/26570/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 264
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Root Cellar Bin (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-root-cellar-bin-07ad7b25.glb",
+    "url": "https://cdn.3dassets.dev/assets/26575/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Hanging Meat Rail (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-hanging-meat-rail-9f1cc69e.glb",
+    "url": "https://cdn.3dassets.dev/assets/26576/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 492
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Wicker Laundry Frame (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-wicker-laundry-frame-07a01711.glb",
+    "url": "https://cdn.3dassets.dev/assets/26578/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 348
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Kitchen Dresser (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-kitchen-dresser-9b0b189a.glb",
+    "url": "https://cdn.3dassets.dev/assets/26577/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 156
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Corner Settle (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-corner-settle-b25f117e.glb",
+    "url": "https://cdn.3dassets.dev/assets/26583/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cottage Bedframe (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cottage-bedframe-5e6d1b44.glb",
+    "url": "https://cdn.3dassets.dev/assets/26584/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Straw Loft Pallet (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-straw-loft-pallet-db94412b.glb",
+    "url": "https://cdn.3dassets.dev/assets/26585/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Workshop Sawhorse (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-workshop-sawhorse-e5e655b5.glb",
+    "url": "https://cdn.3dassets.dev/assets/26586/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 228
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Village Postbox Frame (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-postbox-frame-4f69c4ba.glb",
+    "url": "https://cdn.3dassets.dev/assets/26591/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 200
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Village Signpost (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-signpost-5f9f9192.glb",
+    "url": "https://cdn.3dassets.dev/assets/26592/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 88
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Village Bell Post (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-bell-post-45c71519.glb",
+    "url": "https://cdn.3dassets.dev/assets/26594/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 372
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Village Notice Board (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-notice-board-8d9e4391.glb",
+    "url": "https://cdn.3dassets.dev/assets/26593/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 288
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Village Bulletin Roof (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-bulletin-roof-8e6a8a4d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26599/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 320
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Stone Garden Stile (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-garden-stile-71b27c48.glb",
+    "url": "https://cdn.3dassets.dev/assets/26600/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 464
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Timber Garden Gate (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-timber-garden-gate-bf22ffad.glb",
+    "url": "https://cdn.3dassets.dev/assets/26601/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1036
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Picket Boundary (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-picket-boundary-15680475.glb",
+    "url": "https://cdn.3dassets.dev/assets/26602/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 744
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Stone Boundary Wall (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-stone-boundary-wall-074c7f48.glb",
+    "url": "https://cdn.3dassets.dev/assets/26609/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 580
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Rural Drain Crossing (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-rural-drain-crossing-d9b8c262.glb",
+    "url": "https://cdn.3dassets.dev/assets/26610/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 420
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Utility Meter Cabinet (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-utility-meter-cabinet-1abb63af.glb",
+    "url": "https://cdn.3dassets.dev/assets/26608/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 176
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cellar Vent Hood (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-vent-hood-3469951b.glb",
+    "url": "https://cdn.3dassets.dev/assets/26607/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Window Flower Box Empty (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-window-flower-box-empty-b9ceb39c.glb",
+    "url": "https://cdn.3dassets.dev/assets/26614/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Bread Oven (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-bread-oven-24d0d327.glb",
+    "url": "https://cdn.3dassets.dev/assets/26616/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 532
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Outdoor Wash Rack (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-outdoor-wash-rack-02bb1f13.glb",
+    "url": "https://cdn.3dassets.dev/assets/26615/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 320
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Firewood Bay (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-firewood-bay-120163f3.glb",
+    "url": "https://cdn.3dassets.dev/assets/26617/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1080
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Village Maintenance Locker (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-village-maintenance-locke-28aa67e9.glb",
+    "url": "https://cdn.3dassets.dev/assets/26620/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 244
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Small Fuel Store (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-small-fuel-store-ccb7e5c0.glb",
+    "url": "https://cdn.3dassets.dev/assets/26618/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3288
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Drying Loft Frame (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-drying-loft-frame-407558b3.glb",
+    "url": "https://cdn.3dassets.dev/assets/26619/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 864
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Cellar Shelving Corner (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-cellar-shelving-corner-de61da22.glb",
+    "url": "https://cdn.3dassets.dev/assets/26621/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 156
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Assembled Survivor Site (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-assembled-s-b7a9381b-starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/26622/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 13728
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Construction and Service Corner (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-construction-and-service-fb25b6a3.glb",
+    "url": "https://cdn.3dassets.dev/assets/26623/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 13292
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Air Intake Stack (Underground Bunker and Survivor Hideout)",
+    "file": "assets/external/packs/rural-scavenging-settlements/bunker-shelter-construction-air-intake-stack-5abd544e.glb",
+    "url": "https://cdn.3dassets.dev/assets/23314/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "rural-scavenging-settlements",
+    "title": "Assembled Survivor Site (Rural Scavenging Settlements)",
+    "file": "assets/external/packs/rural-scavenging-settlements/starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/26622/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 13728
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Courtyard Rowhouse (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-courtyard-rowhouse-e4903721.glb",
+    "url": "https://cdn.3dassets.dev/assets/24761/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 264
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Stepped Townhouse (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-stepped-townhouse-6d6c521c.glb",
+    "url": "https://cdn.3dassets.dev/assets/24764/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 972
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Porch Bungalow (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-porch-bungalow-fc156ce6.glb",
+    "url": "https://cdn.3dassets.dev/assets/24767/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 516
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Split Level Home (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-split-level-home-688923df.glb",
+    "url": "https://cdn.3dassets.dev/assets/24766/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 636
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Duplex Stoop (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-duplex-stoop-80eb1ed2.glb",
+    "url": "https://cdn.3dassets.dev/assets/24763/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 984
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Garden Apartment (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-garden-apartment-8a078871.glb",
+    "url": "https://cdn.3dassets.dev/assets/24765/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1812
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Balcony Walkup (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-balcony-walkup-f4b4e721.glb",
+    "url": "https://cdn.3dassets.dev/assets/24762/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1524
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Corner Tenement (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-corner-tenement-ef3c746e.glb",
+    "url": "https://cdn.3dassets.dev/assets/24760/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2400
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Terraced Penthouse (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-terraced-penthouse-782c6097.glb",
+    "url": "https://cdn.3dassets.dev/assets/24768/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1884
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Sawtooth Lofts (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-sawtooth-lofts-7efeb129.glb",
+    "url": "https://cdn.3dassets.dev/assets/24769/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1260
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Garage House (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-garage-house-6fa7e8ae.glb",
+    "url": "https://cdn.3dassets.dev/assets/24770/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 924
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Maisonette Stair (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-maisonette-stair-8033ad73.glb",
+    "url": "https://cdn.3dassets.dev/assets/24772/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 768
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Arcade Market (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-arcade-market-80e7a9d7.glb",
+    "url": "https://cdn.3dassets.dev/assets/24771/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 168
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Corner Cafe (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-corner-cafe-6d4c7f91.glb",
+    "url": "https://cdn.3dassets.dev/assets/24773/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1068
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Cinema Marquee (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-cinema-marquee-07f6f978.glb",
+    "url": "https://cdn.3dassets.dev/assets/24774/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1344
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Department Store (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-department-store-689218b7.glb",
+    "url": "https://cdn.3dassets.dev/assets/24775/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2016
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Office Setback (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-office-setback-868949ab.glb",
+    "url": "https://cdn.3dassets.dev/assets/24776/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2436
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Glass Atrium (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-glass-atrium-c9d0be45.glb",
+    "url": "https://cdn.3dassets.dev/assets/24777/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 240
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Workshop Shed (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-workshop-shed-08af1523.glb",
+    "url": "https://cdn.3dassets.dev/assets/24778/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 636
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Loading Warehouse (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-loading-warehouse-a2777253.glb",
+    "url": "https://cdn.3dassets.dev/assets/24779/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1392
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Hotel Canopy (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-hotel-canopy-f40fc7a4.glb",
+    "url": "https://cdn.3dassets.dev/assets/24781/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2172
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Supermarket (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-supermarket-cefefb2f.glb",
+    "url": "https://cdn.3dassets.dev/assets/24780/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 888
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Petrol Canopy (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-petrol-canopy-88dce296.glb",
+    "url": "https://cdn.3dassets.dev/assets/24782/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Restaurant Terrace (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-restaurant-terrace-303991e0.glb",
+    "url": "https://cdn.3dassets.dev/assets/24783/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1128
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Town Hall (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-town-hall-e194a395.glb",
+    "url": "https://cdn.3dassets.dev/assets/24784/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1884
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Branch Library (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-branch-library-79be24d5.glb",
+    "url": "https://cdn.3dassets.dev/assets/24785/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 684
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Fire Station (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-fire-station-03f60ac8.glb",
+    "url": "https://cdn.3dassets.dev/assets/24786/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1488
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Clinic Cross (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-clinic-cross-ea2616a4.glb",
+    "url": "https://cdn.3dassets.dev/assets/24789/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1320
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Primary School (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-primary-school-04d29a6e.glb",
+    "url": "https://cdn.3dassets.dev/assets/24787/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1212
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Rail Station (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-rail-station-e47f832b.glb",
+    "url": "https://cdn.3dassets.dev/assets/24788/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1272
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Bus Depot (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-bus-depot-40257331.glb",
+    "url": "https://cdn.3dassets.dev/assets/24790/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 216
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Community Hall (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-community-hall-149bf0b3.glb",
+    "url": "https://cdn.3dassets.dev/assets/24791/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 540
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Waterworks (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-waterworks-73fffebb.glb",
+    "url": "https://cdn.3dassets.dev/assets/24792/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 948
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Police Station (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-police-station-87f79c42.glb",
+    "url": "https://cdn.3dassets.dev/assets/24793/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 924
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Museum Portico (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-museum-portico-3b12bc0b.glb",
+    "url": "https://cdn.3dassets.dev/assets/24794/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1272
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Clock Tower (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-clock-tower-da941b4f.glb",
+    "url": "https://cdn.3dassets.dev/assets/24795/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1260
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Solid Brick Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-solid-brick-bay-dbc1e846.glb",
+    "url": "https://cdn.3dassets.dev/assets/24796/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 36
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Single Window Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-single-window-bay-b6ba7bb1.glb",
+    "url": "https://cdn.3dassets.dev/assets/24797/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 72
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Paired Window Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-paired-window-bay-f3179b4e.glb",
+    "url": "https://cdn.3dassets.dev/assets/24798/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Picture Window Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-picture-window-bay-f2fa0fda.glb",
+    "url": "https://cdn.3dassets.dev/assets/24799/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 72
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Recessed Door Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-recessed-door-bay-3d500d2e.glb",
+    "url": "https://cdn.3dassets.dev/assets/24800/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Double Door Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-double-door-bay-28221896.glb",
+    "url": "https://cdn.3dassets.dev/assets/24801/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Shopfront Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-shopfront-bay-ff38db6b.glb",
+    "url": "https://cdn.3dassets.dev/assets/24802/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Roller Shutter Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-roller-shutter-bay-6aee5b37.glb",
+    "url": "https://cdn.3dassets.dev/assets/24803/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 144
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Garage Opening Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-garage-opening-bay-21d93e44.glb",
+    "url": "https://cdn.3dassets.dev/assets/24806/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Arcade Opening Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-arcade-opening-bay-d8c2fec9.glb",
+    "url": "https://cdn.3dassets.dev/assets/24804/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 72
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Balcony Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-balcony-bay-4ff2aeb1.glb",
+    "url": "https://cdn.3dassets.dev/assets/24805/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 132
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Fire Escape Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-fire-escape-bay-6b03a188.glb",
+    "url": "https://cdn.3dassets.dev/assets/24807/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 192
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Corner Window Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-corner-window-bay-21dab02a.glb",
+    "url": "https://cdn.3dassets.dev/assets/24808/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Stair Window Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-stair-window-bay-efefa001.glb",
+    "url": "https://cdn.3dassets.dev/assets/24809/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 144
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Ventilation Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-ventilation-bay-82107690.glb",
+    "url": "https://cdn.3dassets.dev/assets/24810/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Loading Door Bay (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-loading-door-bay-0e0a2d3d.glb",
+    "url": "https://cdn.3dassets.dev/assets/24811/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Straight (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-straight-c38fc583.glb",
+    "url": "https://cdn.3dassets.dev/assets/24812/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Crossroads (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-crossroads-2b177cfe.glb",
+    "url": "https://cdn.3dassets.dev/assets/24813/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 12
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road T Junction (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-t-junction-4ee6a968.glb",
+    "url": "https://cdn.3dassets.dev/assets/24814/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 24
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Corner (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-corner-9999806c.glb",
+    "url": "https://cdn.3dassets.dev/assets/24815/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 36
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Dead End (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-dead-end-4aecbc7f.glb",
+    "url": "https://cdn.3dassets.dev/assets/24816/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Zebra (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-zebra-086574bd.glb",
+    "url": "https://cdn.3dassets.dev/assets/24817/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Bus Stop (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-bus-stop-7bad5731.glb",
+    "url": "https://cdn.3dassets.dev/assets/24818/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 120
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Bike Lane (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-bike-lane-a78309a4.glb",
+    "url": "https://cdn.3dassets.dev/assets/24819/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Parking (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-parking-aed0e6c0.glb",
+    "url": "https://cdn.3dassets.dev/assets/24820/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 132
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Speed Table (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-speed-table-ba2bc6d9.glb",
+    "url": "https://cdn.3dassets.dev/assets/24821/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 168
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Rail Crossing (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-rail-crossing-bd5841c0.glb",
+    "url": "https://cdn.3dassets.dev/assets/24822/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 288
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Median (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-median-2b6ff915.glb",
+    "url": "https://cdn.3dassets.dev/assets/24823/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Sidewalk Straight (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-sidewalk-straight-a8b57ac7.glb",
+    "url": "https://cdn.3dassets.dev/assets/24824/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 120
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Sidewalk Corner (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-sidewalk-corner-696e4a91.glb",
+    "url": "https://cdn.3dassets.dev/assets/24825/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 132
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Sidewalk Stepped Access (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-sidewalk-stepped-access-fb3ee3d9.glb",
+    "url": "https://cdn.3dassets.dev/assets/24826/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 168
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Pedestrian Plaza (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-pedestrian-plaza-b8225e6a.glb",
+    "url": "https://cdn.3dassets.dev/assets/24828/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 168
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Bus Shelter (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-bus-shelter-7afe36b9.glb",
+    "url": "https://cdn.3dassets.dev/assets/24827/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Tram Shelter (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-tram-shelter-f14870df.glb",
+    "url": "https://cdn.3dassets.dev/assets/24829/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 132
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Metro Entrance (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-metro-entrance-b00f0878.glb",
+    "url": "https://cdn.3dassets.dev/assets/24830/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 144
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Taxi Rank Sign (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-taxi-rank-sign-400701b1.glb",
+    "url": "https://cdn.3dassets.dev/assets/24831/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Ticket Machine (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-ticket-machine-e6b944d4.glb",
+    "url": "https://cdn.3dassets.dev/assets/24832/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 36
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Departure Board (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-departure-board-9f6c899c.glb",
+    "url": "https://cdn.3dassets.dev/assets/24833/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 72
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Street Lamp (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-street-lamp-51de74bb.glb",
+    "url": "https://cdn.3dassets.dev/assets/24834/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Double Street Lamp (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-double-street-lamp-82a45ad3.glb",
+    "url": "https://cdn.3dassets.dev/assets/24835/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 72
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Traffic Signal (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-traffic-signal-20c5e7c5.glb",
+    "url": "https://cdn.3dassets.dev/assets/24836/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Pedestrian Signal (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-pedestrian-signal-5f2a8ca0.glb",
+    "url": "https://cdn.3dassets.dev/assets/24837/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Bollard (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-bollard-4e19587e.glb",
+    "url": "https://cdn.3dassets.dev/assets/24838/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 24
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Removable Bollard (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-removable-bollard-2a702ab3.glb",
+    "url": "https://cdn.3dassets.dev/assets/24839/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 36
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Fire Hydrant (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-fire-hydrant-04ac7d3a.glb",
+    "url": "https://cdn.3dassets.dev/assets/24840/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Post Box (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-post-box-cdc441b9.glb",
+    "url": "https://cdn.3dassets.dev/assets/24841/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 36
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Parcel Lockers (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-parcel-lockers-7284f287.glb",
+    "url": "https://cdn.3dassets.dev/assets/24842/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 228
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Telephone Kiosk (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-telephone-kiosk-35480726.glb",
+    "url": "https://cdn.3dassets.dev/assets/24843/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 120
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Electrical Cabinet (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-electrical-cabinet-ab8d60d3.glb",
+    "url": "https://cdn.3dassets.dev/assets/24844/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 132
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Transformer Bank (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-transformer-bank-271701a4.glb",
+    "url": "https://cdn.3dassets.dev/assets/24845/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 192
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Recycling Station (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-recycling-station-c0a409b9.glb",
+    "url": "https://cdn.3dassets.dev/assets/24846/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Dumpster (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-dumpster-ba9b1ab5.glb",
+    "url": "https://cdn.3dassets.dev/assets/24847/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Street Bin (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-street-bin-173b4017.glb",
+    "url": "https://cdn.3dassets.dev/assets/24848/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Road Barrier (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-road-barrier-5990e1d7.glb",
+    "url": "https://cdn.3dassets.dev/assets/24849/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Construction Hoarding (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-construction-hoarding-3fd9e550.glb",
+    "url": "https://cdn.3dassets.dev/assets/24850/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Utility Trench (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-utility-trench-8385ae2e.glb",
+    "url": "https://cdn.3dassets.dev/assets/24851/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Slat Bench (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-slat-bench-a2204c4c.glb",
+    "url": "https://cdn.3dassets.dev/assets/24852/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Backless Bench (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-backless-bench-ebc8c4f5.glb",
+    "url": "https://cdn.3dassets.dev/assets/24853/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Picnic Table (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-picnic-table-47b0da9a.glb",
+    "url": "https://cdn.3dassets.dev/assets/24854/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 132
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Chess Table (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-chess-table-36bc9f7d.glb",
+    "url": "https://cdn.3dassets.dev/assets/24855/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 456
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Drinking Fountain (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-drinking-fountain-78df86e8.glb",
+    "url": "https://cdn.3dassets.dev/assets/24856/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Tiered Fountain (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-tiered-fountain-1e992162.glb",
+    "url": "https://cdn.3dassets.dev/assets/24857/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Monument Plinth (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-monument-plinth-59d2028c.glb",
+    "url": "https://cdn.3dassets.dev/assets/24859/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Abstract Sculpture (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-abstract-sculpture-eae2dbd2.glb",
+    "url": "https://cdn.3dassets.dev/assets/24858/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Notice Board (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-notice-board-c69ed54f.glb",
+    "url": "https://cdn.3dassets.dev/assets/24860/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Map Kiosk (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-map-kiosk-02789644.glb",
+    "url": "https://cdn.3dassets.dev/assets/24861/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Cycle Rack (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-cycle-rack-e3443dda.glb",
+    "url": "https://cdn.3dassets.dev/assets/24862/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 180
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Planter Box (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-planter-box-f55739ed.glb",
+    "url": "https://cdn.3dassets.dev/assets/24863/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 24
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Raised Planter (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-raised-planter-5ebe7904.glb",
+    "url": "https://cdn.3dassets.dev/assets/24864/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 24
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Tree Grille (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-tree-grille-a202b972.glb",
+    "url": "https://cdn.3dassets.dev/assets/24865/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 72
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Playground Slide (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-playground-slide-bd5c98a7.glb",
+    "url": "https://cdn.3dassets.dev/assets/24866/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1032
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Swing Frame (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-swing-frame-f90946a6.glb",
+    "url": "https://cdn.3dassets.dev/assets/24867/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Climbing Cube (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-climbing-cube-172da8c0.glb",
+    "url": "https://cdn.3dassets.dev/assets/24868/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 300
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Sandpit (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-sandpit-8e3faa33.glb",
+    "url": "https://cdn.3dassets.dev/assets/24869/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Bandstand (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-bandstand-4d55a966.glb",
+    "url": "https://cdn.3dassets.dev/assets/24870/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 144
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Public Toilets (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-public-toilets-359d9a8f.glb",
+    "url": "https://cdn.3dassets.dev/assets/24871/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Bakery Counter (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-bakery-counter-b243ea65.glb",
+    "url": "https://cdn.3dassets.dev/assets/24872/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Cafe Counter (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-cafe-counter-f8a19a8a.glb",
+    "url": "https://cdn.3dassets.dev/assets/24873/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Checkout Counter (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-checkout-counter-39dabafe.glb",
+    "url": "https://cdn.3dassets.dev/assets/24874/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Market Stall (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-market-stall-2214718c.glb",
+    "url": "https://cdn.3dassets.dev/assets/24875/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Produce Display (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-produce-display-f2a05327.glb",
+    "url": "https://cdn.3dassets.dev/assets/24876/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 144
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Shop Shelf (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-shop-shelf-5ef239c1.glb",
+    "url": "https://cdn.3dassets.dev/assets/24877/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Bookcase (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-bookcase-132890d0.glb",
+    "url": "https://cdn.3dassets.dev/assets/24878/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 372
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Clothing Rail (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-clothing-rail-927e60fd.glb",
+    "url": "https://cdn.3dassets.dev/assets/24879/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 132
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Display Mannequin (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-display-mannequin-60b94bf2.glb",
+    "url": "https://cdn.3dassets.dev/assets/24880/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 72
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Fridge Cabinet (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-fridge-cabinet-56fbd21c.glb",
+    "url": "https://cdn.3dassets.dev/assets/24881/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 72
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Freezer Chest (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-freezer-chest-76ab7482.glb",
+    "url": "https://cdn.3dassets.dev/assets/24882/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 36
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Vending Machine (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-vending-machine-cd45ca05.glb",
+    "url": "https://cdn.3dassets.dev/assets/24883/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 144
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Cash Machine (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-cash-machine-585a3488.glb",
+    "url": "https://cdn.3dassets.dev/assets/24884/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Cafe Table (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-cafe-table-4b34729e.glb",
+    "url": "https://cdn.3dassets.dev/assets/24885/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 36
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Booth Seat (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-booth-seat-b35affc9.glb",
+    "url": "https://cdn.3dassets.dev/assets/24887/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 36
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Bar Stool (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-bar-stool-15ad652a.glb",
+    "url": "https://cdn.3dassets.dev/assets/24886/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 72
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Office Desk (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-office-desk-3ef25a62.glb",
+    "url": "https://cdn.3dassets.dev/assets/24888/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Reception Desk (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-reception-desk-57c2d4fe.glb",
+    "url": "https://cdn.3dassets.dev/assets/24889/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Filing Cabinet (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-filing-cabinet-b68b035b.glb",
+    "url": "https://cdn.3dassets.dev/assets/24890/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Meeting Table (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-meeting-table-e0864c7d.glb",
+    "url": "https://cdn.3dassets.dev/assets/24891/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 36
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Sofa (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-sofa-cbdd406d.glb",
+    "url": "https://cdn.3dassets.dev/assets/24892/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Armchair (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-armchair-c7eef6e9.glb",
+    "url": "https://cdn.3dassets.dev/assets/24893/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Bunk Bed (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-bunk-bed-00cd725f.glb",
+    "url": "https://cdn.3dassets.dev/assets/24894/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 264
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Single Bed (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-single-bed-2f3f87b4.glb",
+    "url": "https://cdn.3dassets.dev/assets/24895/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Hatchback (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-hatchback-8e9ef3ee.glb",
+    "url": "https://cdn.3dassets.dev/assets/24896/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 168
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Sedan (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-sedan-88cfb518.glb",
+    "url": "https://cdn.3dassets.dev/assets/24897/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 192
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Estate Car (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-estate-car-cf3c49a4.glb",
+    "url": "https://cdn.3dassets.dev/assets/24898/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 192
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Pickup Truck (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-pickup-truck-803c2045.glb",
+    "url": "https://cdn.3dassets.dev/assets/24899/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 168
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Delivery Van (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-delivery-van-ae82e7f0.glb",
+    "url": "https://cdn.3dassets.dev/assets/24900/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 132
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Box Truck (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-box-truck-0d96e775.glb",
+    "url": "https://cdn.3dassets.dev/assets/24901/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 180
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Flatbed Truck (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-flatbed-truck-8029d7e2.glb",
+    "url": "https://cdn.3dassets.dev/assets/24903/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 216
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Refuse Truck (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-refuse-truck-b318a971.glb",
+    "url": "https://cdn.3dassets.dev/assets/24902/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 168
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Fire Engine (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-fire-engine-43262943.glb",
+    "url": "https://cdn.3dassets.dev/assets/24904/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 360
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Ambulance (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-ambulance-ac35e1dd.glb",
+    "url": "https://cdn.3dassets.dev/assets/24905/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 204
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "City Bus (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-city-bus-b39a97a5.glb",
+    "url": "https://cdn.3dassets.dev/assets/24906/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 300
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Articulated Bus (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-articulated-bus-6b349922.glb",
+    "url": "https://cdn.3dassets.dev/assets/24907/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 468
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Tram (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-tram-a479fd42.glb",
+    "url": "https://cdn.3dassets.dev/assets/24908/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 396
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Street Sweeper (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-street-sweeper-a25bcf88.glb",
+    "url": "https://cdn.3dassets.dev/assets/24909/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 192
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Forklift (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-forklift-34e353bf.glb",
+    "url": "https://cdn.3dassets.dev/assets/24910/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 240
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Cargo Bike (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-cargo-bike-776479b3.glb",
+    "url": "https://cdn.3dassets.dev/assets/24911/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Flat Parapet Roof (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-flat-parapet-roof-c0779863.glb",
+    "url": "https://cdn.3dassets.dev/assets/24912/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Stepped Gable Roof (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-stepped-gable-roof-bf028296.glb",
+    "url": "https://cdn.3dassets.dev/assets/24913/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Sawtooth Roof (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-sawtooth-roof-e6d20484.glb",
+    "url": "https://cdn.3dassets.dev/assets/24914/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 144
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Hipped Step Roof (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-hipped-step-roof-0b736e2a.glb",
+    "url": "https://cdn.3dassets.dev/assets/24915/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Roof Terrace (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-roof-terrace-9fa257e2.glb",
+    "url": "https://cdn.3dassets.dev/assets/24916/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Skylight Bank (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-skylight-bank-b1bf15e1.glb",
+    "url": "https://cdn.3dassets.dev/assets/24917/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Water Tank (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-water-tank-b3c273a1.glb",
+    "url": "https://cdn.3dassets.dev/assets/24918/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 108
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Hvac Box (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-hvac-box-af78f166.glb",
+    "url": "https://cdn.3dassets.dev/assets/24919/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Twin Fan Hvac (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-twin-fan-hvac-04225ea7.glb",
+    "url": "https://cdn.3dassets.dev/assets/24920/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 132
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Chimney Stack (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-chimney-stack-99717a58.glb",
+    "url": "https://cdn.3dassets.dev/assets/24921/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 48
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Solar Panel Array (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-solar-panel-array-2c70a47e.glb",
+    "url": "https://cdn.3dassets.dev/assets/24922/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 204
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Antenna Mast (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-antenna-mast-34737182.glb",
+    "url": "https://cdn.3dassets.dev/assets/24923/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Roof Access Hut (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-roof-access-hut-c50416fa.glb",
+    "url": "https://cdn.3dassets.dev/assets/24924/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Exhaust Bank (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-exhaust-bank-d72ee10c.glb",
+    "url": "https://cdn.3dassets.dev/assets/24925/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 84
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Roof Garden Bed (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-roof-garden-bed-aea5220e.glb",
+    "url": "https://cdn.3dassets.dev/assets/24926/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 60
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Lift Overrun (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-lift-overrun-dc0b1090.glb",
+    "url": "https://cdn.3dassets.dev/assets/24927/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 96
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Residential Street (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-residential-street-8c4fce98-starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/24928/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 9336
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Commercial Corner (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-commercial-corner-scene-9ef3ee8f.glb",
+    "url": "https://cdn.3dassets.dev/assets/24929/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 10536
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Civic Square (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/voxel-city-districts-civic-square-scene-0d7fe62d.glb",
+    "url": "https://cdn.3dassets.dev/assets/24930/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 9756
+  },
+  {
+    "pack": "voxel-city-districts",
+    "title": "Residential Street (Voxel City Districts)",
+    "file": "assets/external/packs/voxel-city-districts/starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/24928/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 9336
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Classroom Wall Section, Plain (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-classroom-wall-plain-92ba8303.glb",
+    "url": "https://cdn.3dassets.dev/assets/30047/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 320
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Classroom Window Wall Section (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-classroom-wall-window-7c9dbfa2.glb",
+    "url": "https://cdn.3dassets.dev/assets/30048/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1536
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Classroom Wall Section, Sliding Door (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-classroom-wall-sliding-60b1e5ab.glb",
+    "url": "https://cdn.3dassets.dev/assets/30049/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1472
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Corridor Window Wall Section (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-corridor-window-wall-a7fe398b.glb",
+    "url": "https://cdn.3dassets.dev/assets/30050/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 832
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Floor Slab Module, 3 m (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-floor-slab-3m-816e7423.glb",
+    "url": "https://cdn.3dassets.dev/assets/30051/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1024
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Ceiling Slab Module with Light, 3 m (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-ceiling-slab-3m-c2569010.glb",
+    "url": "https://cdn.3dassets.dev/assets/30052/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 256
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Ceiling Slab Module, Blank (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-ceiling-slab-3m-blank-cc45ac02.glb",
+    "url": "https://cdn.3dassets.dev/assets/30054/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 128
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Stair Flight, 1.6 m Rise (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-stair-flight-1600-6f05ec6e.glb",
+    "url": "https://cdn.3dassets.dev/assets/30055/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2112
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Shopfront Bay, Ramen Shop (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-shopfront-ramen-shop-46c3c4ba.glb",
+    "url": "https://cdn.3dassets.dev/assets/30056/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2236
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Shopfront Bay, Laundrette (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-shopfront-laundrette-e94ebbb4.glb",
+    "url": "https://cdn.3dassets.dev/assets/30057/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2944
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Shopfront Bay, Bookshop (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-shopfront-bookshop-31c27ef5.glb",
+    "url": "https://cdn.3dassets.dev/assets/30058/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3328
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Shopfront Bay, Closed Shutter (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-shopfront-shutter-730e18d0.glb",
+    "url": "https://cdn.3dassets.dev/assets/30060/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3280
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Upper Floor Wall Section with Balcony (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-upper-floor-wall-balco-deff4269.glb",
+    "url": "https://cdn.3dassets.dev/assets/30059/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2112
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Upper Floor Wall Section, Plain (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-upper-floor-wall-plain-c2150d30.glb",
+    "url": "https://cdn.3dassets.dev/assets/30061/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1344
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Roof Section, Tiled (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-roof-section-tiled-f637d7ef.glb",
+    "url": "https://cdn.3dassets.dev/assets/30062/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1088
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Roof Section, Standing Seam Metal (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-roof-section-metal-2c3e9cf4.glb",
+    "url": "https://cdn.3dassets.dev/assets/30063/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 960
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Street Road Section (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-street-road-section-d126bf32.glb",
+    "url": "https://cdn.3dassets.dev/assets/30065/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 512
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Street Road Section with Gully (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-street-road-drain-sect-571c8fed.glb",
+    "url": "https://cdn.3dassets.dev/assets/30064/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 768
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Perimeter Fence Section (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-perimeter-fence-sectio-80edf243.glb",
+    "url": "https://cdn.3dassets.dev/assets/30068/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 768
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "School Gate (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-school-gate-81022cc1.glb",
+    "url": "https://cdn.3dassets.dev/assets/30066/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2048
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "School Gymnasium Shell (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-gymnasium-shell-5e112e46.glb",
+    "url": "https://cdn.3dassets.dev/assets/30067/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 6592
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Covered Walkway Section (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-covered-walkway-sectio-70763394.glb",
+    "url": "https://cdn.3dassets.dev/assets/30069/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 768
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Incinerator Shed (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-incinerator-shed-293ad5d8.glb",
+    "url": "https://cdn.3dassets.dev/assets/30070/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 992
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Bicycle Shelter with Racks (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-bicycle-shelter-e07a150c.glb",
+    "url": "https://cdn.3dassets.dev/assets/30071/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2176
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Bicycle Rack (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-bicycle-rack-0d9fe042.glb",
+    "url": "https://cdn.3dassets.dev/assets/30072/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 640
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Commuter Bicycle (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-bicycle-commuter-d3ed9187.glb",
+    "url": "https://cdn.3dassets.dev/assets/30073/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1440
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Commuter Bicycle, Red (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-bicycle-commuter-red-a66398c4.glb",
+    "url": "https://cdn.3dassets.dev/assets/30074/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1440
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Running Track Edge Section (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-running-track-edge-2432639a.glb",
+    "url": "https://cdn.3dassets.dev/assets/30075/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 256
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Backstop Net Frame (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-backstop-net-frame-1035d378.glb",
+    "url": "https://cdn.3dassets.dev/assets/30076/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1112
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Flower Bed (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-flower-bed-a30e6f40.glb",
+    "url": "https://cdn.3dassets.dev/assets/30077/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 6424
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Drinking Water Fountain (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-water-fountain-41607d12.glb",
+    "url": "https://cdn.3dassets.dev/assets/30078/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 852
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Drinks Vending Machine (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-vending-machine-e6d81bc5.glb",
+    "url": "https://cdn.3dassets.dev/assets/30080/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1732
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Cherry Tree in Blossom (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-cherry-tree-blossom-618a9f6d.glb",
+    "url": "https://cdn.3dassets.dev/assets/30082/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2294
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Cherry Tree, Bare (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-cherry-tree-bare-b1e462cf.glb",
+    "url": "https://cdn.3dassets.dev/assets/30079/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 494
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Student Desk (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-student-desk-9e5d008a.glb",
+    "url": "https://cdn.3dassets.dev/assets/30081/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 780
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Student Chair (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-student-chair-826ccbf4.glb",
+    "url": "https://cdn.3dassets.dev/assets/30083/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 580
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Teacher's Desk (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-teachers-desk-f401cf27.glb",
+    "url": "https://cdn.3dassets.dev/assets/30084/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 736
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Lectern (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-lectern-f8b909de.glb",
+    "url": "https://cdn.3dassets.dev/assets/30085/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 416
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Blackboard with Chalk Tray (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-blackboard-with-chalk-fc405c1d.glb",
+    "url": "https://cdn.3dassets.dev/assets/30086/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 672
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "School Wall Clock (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-wall-clock-school-1786617a.glb",
+    "url": "https://cdn.3dassets.dev/assets/30087/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1200
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Cleaning Locker (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-cleaning-locker-66eb1ddc.glb",
+    "url": "https://cdn.3dassets.dev/assets/30088/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 768
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Shoe Locker Bank (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-shoe-locker-bank-6682bca8.glb",
+    "url": "https://cdn.3dassets.dev/assets/30089/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2176
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Bulletin Board (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-bulletin-board-468eac47.glb",
+    "url": "https://cdn.3dassets.dev/assets/30090/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 832
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Ceiling Fan Light (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-ceiling-fan-light-241e2d97.glb",
+    "url": "https://cdn.3dassets.dev/assets/30091/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 840
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "Classroom Sign (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-class-sign-c7556432.glb",
+    "url": "https://cdn.3dassets.dev/assets/30092/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 216
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "School Gate and Street (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-school-g-b3013a62-starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/30098/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 56088
+  },
+  {
+    "pack": "japanese-school-and-city-street",
+    "title": "School Gate and Street (Japanese School and City Street)",
+    "file": "assets/external/packs/japanese-school-and-city-street/starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/30098/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 56088
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Curved reception desk (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-reception-desk-curved-83bd6cd6.glb",
+    "url": "https://cdn.3dassets.dev/assets/26133/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2408
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Reception desk module, 1.2 m (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-reception-desk-module-910ee715.glb",
+    "url": "https://cdn.3dassets.dev/assets/26134/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 656
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Reception desk end module (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-reception-desk-end-module-8258fc61.glb",
+    "url": "https://cdn.3dassets.dev/assets/26135/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 776
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Reception back wall with blank sign panel (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-reception-back-wall-a5514de2.glb",
+    "url": "https://cdn.3dassets.dev/assets/26136/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 704
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Visitor sofa, two seat (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-visitor-sofa-two-seat-9976a780.glb",
+    "url": "https://cdn.3dassets.dev/assets/26142/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3552
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Visitor sofa, three seat (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-visitor-sofa-three-seat-0919a142.glb",
+    "url": "https://cdn.3dassets.dev/assets/26141/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 4664
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Lobby armchair (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-armchair-b7009456.glb",
+    "url": "https://cdn.3dassets.dev/assets/26144/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2488
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Lobby coffee table (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-coffee-table-ffa0acc3.glb",
+    "url": "https://cdn.3dassets.dev/assets/26143/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 688
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Lobby side table (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-side-table-d0cb6576.glb",
+    "url": "https://cdn.3dassets.dev/assets/26149/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 620
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Magazine rack (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-magazine-rack-e7ba6895.glb",
+    "url": "https://cdn.3dassets.dev/assets/26148/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 760
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Visitor sign-in kiosk (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-visitor-sign-in-kiosk-2321b7e6.glb",
+    "url": "https://cdn.3dassets.dev/assets/26150/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 520
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Security speedgate pair (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-security-speedgate-pair-47e9073d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26147/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1376
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Security speedgate pair, barriers open (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-security-speedgate-pair-op-01114785.glb",
+    "url": "https://cdn.3dassets.dev/assets/26151/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1376
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Tripod turnstile (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-tripod-turnstile-fbbdb7fc.glb",
+    "url": "https://cdn.3dassets.dev/assets/26153/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 864
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Lobby planter trough (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-planter-trough-69c8a1c2.glb",
+    "url": "https://cdn.3dassets.dev/assets/26154/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 864
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Entrance matwell and threshold (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-entrance-mat-threshold-a4acc20c.glb",
+    "url": "https://cdn.3dassets.dev/assets/26152/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1536
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Retractable belt queue post (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-queue-post-belt-3388b708.glb",
+    "url": "https://cdn.3dassets.dev/assets/26155/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 412
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Visitor cubby unit (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-visitor-cubby-unit-e0aa7c92.glb",
+    "url": "https://cdn.3dassets.dev/assets/26156/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 704
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Lift landing door module, closed (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lift-door-module-22cb3894.glb",
+    "url": "https://cdn.3dassets.dev/assets/26157/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1408
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Lift landing door module, open (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lift-door-module-open-c1c32fbd.glb",
+    "url": "https://cdn.3dassets.dev/assets/26158/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1768
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Lift car interior (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lift-car-interior-fb5bd22c.glb",
+    "url": "https://cdn.3dassets.dev/assets/26159/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2416
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Lift call panel (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lift-call-panel-3c1ca44c.glb",
+    "url": "https://cdn.3dassets.dev/assets/26160/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 566
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Lift floor indicator (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lift-floor-indicator-26a55fde.glb",
+    "url": "https://cdn.3dassets.dev/assets/26161/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 192
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Escalator module (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-escalator-module-0baa2274.glb",
+    "url": "https://cdn.3dassets.dev/assets/26162/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3656
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Stair flight module (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-stair-flight-module-fd752f39.glb",
+    "url": "https://cdn.3dassets.dev/assets/26164/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2352
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Stair landing module (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-stair-landing-module-e4b58821.glb",
+    "url": "https://cdn.3dassets.dev/assets/26163/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 504
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Stair balustrade module, 1.2 m (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-stair-balustrade-module-c5bfe21d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26166/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 432
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Corridor wall module, 1.2 m (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-corridor-wall-module-e7d49ee5.glb",
+    "url": "https://cdn.3dassets.dev/assets/26165/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 480
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Corridor doorway module (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-corridor-doorway-module-58780878.glb",
+    "url": "https://cdn.3dassets.dev/assets/26169/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1024
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Corridor door module with leaf (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-corridor-door-module-8c6ef60d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26167/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1464
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Fire door module (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-fire-door-module-66d2dc46.glb",
+    "url": "https://cdn.3dassets.dev/assets/26168/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1808
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Corridor ceiling module with lighting (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-corridor-ceiling-module-c7a96142.glb",
+    "url": "https://cdn.3dassets.dev/assets/26170/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 648
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Corridor ceiling module with air grille (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-corridor-ceiling-module-pl-c003c228.glb",
+    "url": "https://cdn.3dassets.dev/assets/26171/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 864
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Wall-mounted corridor handrail (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-corridor-handrail-cf7ae52d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26172/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 768
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "WC cubicle module, 900 mm (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wc-cubicle-module-7e6cbdd9.glb",
+    "url": "https://cdn.3dassets.dev/assets/26173/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1244
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "WC cubicle module, door open (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wc-cubicle-module-open-823c4d95.glb",
+    "url": "https://cdn.3dassets.dev/assets/26174/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1244
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Accessible WC cubicle module (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wc-cubicle-accessible-ec78cf34.glb",
+    "url": "https://cdn.3dassets.dev/assets/26175/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1468
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Tiled washroom wall module, 1 m (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-washroom-wall-module-3485dd11.glb",
+    "url": "https://cdn.3dassets.dev/assets/26178/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2848
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Washroom wall corner (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-washroom-wall-corner-bb94024e.glb",
+    "url": "https://cdn.3dassets.dev/assets/26177/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1856
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Wall-hung urinal (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-urinal-wall-hung-55b44807.glb",
+    "url": "https://cdn.3dassets.dev/assets/26176/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 724
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Urinal divider panel (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-urinal-divider-2508176c.glb",
+    "url": "https://cdn.3dassets.dev/assets/26179/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 452
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Wall-hung WC pan (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wc-pan-wall-hung-b712d1b2.glb",
+    "url": "https://cdn.3dassets.dev/assets/26182/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1136
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Vanity trough with two basins (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-vanity-trough-two-basin-f135e6ef.glb",
+    "url": "https://cdn.3dassets.dev/assets/26180/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1736
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Single basin vanity unit (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-basin-unit-single-05ff622b.glb",
+    "url": "https://cdn.3dassets.dev/assets/26181/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 980
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Washroom mirror run (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-washroom-mirror-run-cb9fd1d2.glb",
+    "url": "https://cdn.3dassets.dev/assets/26183/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 256
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Wall hand dryer (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-hand-dryer-cf77206f.glb",
+    "url": "https://cdn.3dassets.dev/assets/26184/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 712
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Paper towel dispenser (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-paper-towel-dispenser-378a457c.glb",
+    "url": "https://cdn.3dassets.dev/assets/26186/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 488
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Soap dispenser (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-soap-dispenser-d2ab4367.glb",
+    "url": "https://cdn.3dassets.dev/assets/26185/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 438
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Pedal sanitary bin (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-sanitary-bin-1683f196.glb",
+    "url": "https://cdn.3dassets.dev/assets/26188/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 440
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Baby change unit (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-baby-change-unit-9b900116.glb",
+    "url": "https://cdn.3dassets.dev/assets/26187/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 504
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Grab rail set (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-grab-rail-set-bafeb460.glb",
+    "url": "https://cdn.3dassets.dev/assets/26189/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 444
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Twin toilet roll dispenser (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-toilet-roll-dispenser-1f385aa6.glb",
+    "url": "https://cdn.3dassets.dev/assets/26190/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 952
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "42U server rack, open frame (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-server-rack-42u-open-d5236c23.glb",
+    "url": "https://cdn.3dassets.dev/assets/26191/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 5800
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "42U server rack with mesh doors (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-server-rack-42u-doors-02e5b888.glb",
+    "url": "https://cdn.3dassets.dev/assets/26193/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 7544
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Rack shelf and console unit (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-server-rack-shelf-unit-ba984925.glb",
+    "url": "https://cdn.3dassets.dev/assets/26192/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2330
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Wall-mount comms cabinet (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-comms-cabinet-wall-f206fb32.glb",
+    "url": "https://cdn.3dassets.dev/assets/26194/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2920
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Patch panel, 24 port (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-patch-panel-40f29c4d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26195/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1520
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Floor power distribution unit (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-floor-pdu-6e62ee4e.glb",
+    "url": "https://cdn.3dassets.dev/assets/26196/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1954
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "In-row cooling unit (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-in-row-cooling-unit-b833df74.glb",
+    "url": "https://cdn.3dassets.dev/assets/26197/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2968
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "UPS cabinet (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-ups-cabinet-068f2ef6.glb",
+    "url": "https://cdn.3dassets.dev/assets/26198/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1536
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Cable ladder run, 1.2 m (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-cable-ladder-run-f7e7c121.glb",
+    "url": "https://cdn.3dassets.dev/assets/26202/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 960
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Cable ladder bend (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-cable-ladder-bend-d74c88a8.glb",
+    "url": "https://cdn.3dassets.dev/assets/26205/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1896
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Raised access floor tile (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-raised-floor-tile-27c148c3.glb",
+    "url": "https://cdn.3dassets.dev/assets/26204/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1120
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Raised access floor tile, lifted (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-raised-floor-tile-lifted-cb14bdf7.glb",
+    "url": "https://cdn.3dassets.dev/assets/26206/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1344
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Plant room air handling unit (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-plant-air-handling-unit-9b3af360.glb",
+    "url": "https://cdn.3dassets.dev/assets/26211/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2618
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Staff kitchenette run (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-kitchenette-run-cc9021b8.glb",
+    "url": "https://cdn.3dassets.dev/assets/26212/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2680
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Kitchenette wall cupboard, 600 mm (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-kitchenette-wall-cupboard-43ac8f71.glb",
+    "url": "https://cdn.3dassets.dev/assets/26213/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 768
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Tea point island (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-tea-point-island-c5f0206a.glb",
+    "url": "https://cdn.3dassets.dev/assets/26214/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1976
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Bottled water dispenser (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-water-dispenser-f53b156e.glb",
+    "url": "https://cdn.3dassets.dev/assets/26218/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 912
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Snack vending machine (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-vending-machine-snack-1311deb7.glb",
+    "url": "https://cdn.3dassets.dev/assets/26219/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2192
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Drinks vending machine (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-vending-machine-drink-a914f649.glb",
+    "url": "https://cdn.3dassets.dev/assets/26220/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1600
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Canteen table, six seat (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-canteen-table-6-seat-e4a98815.glb",
+    "url": "https://cdn.3dassets.dev/assets/26222/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 816
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Canteen bench (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-canteen-bench-90709384.glb",
+    "url": "https://cdn.3dassets.dev/assets/26229/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1116
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Canteen stacking chair (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-canteen-stacking-chair-3440c7d8.glb",
+    "url": "https://cdn.3dassets.dev/assets/26231/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1022
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Servery counter module, 600 mm (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-servery-counter-module-3719c935.glb",
+    "url": "https://cdn.3dassets.dev/assets/26232/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 576
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Servery counter end module (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-servery-counter-end-61091f8d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26234/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 696
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Heated servery cabinet (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-hot-cabinet-b699a484.glb",
+    "url": "https://cdn.3dassets.dev/assets/26239/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1168
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Bean-to-cup coffee point (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-coffee-point-557fed7a.glb",
+    "url": "https://cdn.3dassets.dev/assets/26244/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1080
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Breakout high table (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-breakout-high-table-7bfeac6b.glb",
+    "url": "https://cdn.3dassets.dev/assets/26242/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 792
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Soft booth, two person (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-soft-booth-two-person-3a2b28e1.glb",
+    "url": "https://cdn.3dassets.dev/assets/26246/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3328
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Staff locker bank, six door (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-staff-locker-bank-aaf13317.glb",
+    "url": "https://cdn.3dassets.dev/assets/26251/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2840
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Staff locker bank, one door open (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-staff-locker-bank-open-207d0929.glb",
+    "url": "https://cdn.3dassets.dev/assets/26256/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2904
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Cleaner's store shelving bay (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-cleaners-store-shelving-907f7a98.glb",
+    "url": "https://cdn.3dassets.dev/assets/26254/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2424
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Janitorial trolley (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-janitorial-trolley-c9198992.glb",
+    "url": "https://cdn.3dassets.dev/assets/26257/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3016
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Mop and wringer bucket set (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-mop-and-bucket-set-97a4d66e.glb",
+    "url": "https://cdn.3dassets.dev/assets/26263/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2072
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Walk-behind floor scrubber (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-floor-scrubber-c87ccd4d.glb",
+    "url": "https://cdn.3dassets.dev/assets/26265/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1074
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Waste and recycling bank, three stream (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-waste-recycling-bank-e69535a2.glb",
+    "url": "https://cdn.3dassets.dev/assets/26267/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 928
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Office waste bin (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-office-waste-bin-4f708eb2.glb",
+    "url": "https://cdn.3dassets.dev/assets/26268/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 556
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Confidential waste console (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-confidential-waste-bin-40a689f4.glb",
+    "url": "https://cdn.3dassets.dev/assets/26275/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 628
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Post room sorting rack (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-post-room-sorting-rack-dd1bfb09.glb",
+    "url": "https://cdn.3dassets.dev/assets/26276/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1152
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Parcel locker bank (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-parcel-locker-bank-fd0277a9.glb",
+    "url": "https://cdn.3dassets.dev/assets/26279/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2664
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Print room bench (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-print-room-bench-bf32bf00.glb",
+    "url": "https://cdn.3dassets.dev/assets/26280/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1456
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Large-format printer (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-large-format-printer-abcb3755.glb",
+    "url": "https://cdn.3dassets.dev/assets/26288/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1322
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Fire extinguisher point (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-fire-extinguisher-point-462a4c9a.glb",
+    "url": "https://cdn.3dassets.dev/assets/26287/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 944
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "First aid station (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-first-aid-station-45c261f6.glb",
+    "url": "https://cdn.3dassets.dev/assets/26291/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 812
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Defibrillator cabinet (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-defibrillator-cabinet-0e389a44.glb",
+    "url": "https://cdn.3dassets.dev/assets/26290/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 848
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Freestanding directory totem (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-directory-totem-74feb7dd.glb",
+    "url": "https://cdn.3dassets.dev/assets/26299/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 520
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Wall wayfinding panel (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wall-wayfinding-panel-cababa65.glb",
+    "url": "https://cdn.3dassets.dev/assets/26300/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 646
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Room name plate (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-room-name-plate-c732c66a.glb",
+    "url": "https://cdn.3dassets.dev/assets/26301/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 372
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Floor number sign (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-floor-number-sign-79afcd1a.glb",
+    "url": "https://cdn.3dassets.dev/assets/26303/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 624
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Hanging banner frame (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-hanging-banner-frame-e8dd0293.glb",
+    "url": "https://cdn.3dassets.dev/assets/26310/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1112
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Wall clock (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wall-clock-58c75f34.glb",
+    "url": "https://cdn.3dassets.dev/assets/26312/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1448
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Wall artwork panel (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-wall-artwork-panel-15e516e9.glb",
+    "url": "https://cdn.3dassets.dev/assets/26314/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 544
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Acoustic ceiling raft (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-acoustic-ceiling-raft-8b3b73df.glb",
+    "url": "https://cdn.3dassets.dev/assets/26313/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1072
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Floor-standing planter (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-floor-planter-round-0464829e.glb",
+    "url": "https://cdn.3dassets.dev/assets/26322/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 970
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Umbrella stand (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-umbrella-stand-80bd15ef.glb",
+    "url": "https://cdn.3dassets.dev/assets/26324/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2096
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Suspended exit light box (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-illuminated-exit-box-f52617fa.glb",
+    "url": "https://cdn.3dassets.dev/assets/26325/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 380
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Office Lobby (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-office-lobby-a6a9c028-starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/26326/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 32204
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Office Washroom (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-washroom-86555e34.glb",
+    "url": "https://cdn.3dassets.dev/assets/26334/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 23018
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Comms and Server Room (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-comms-room-cf8b9842.glb",
+    "url": "https://cdn.3dassets.dev/assets/26336/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 31422
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Facility Connector Cases (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-connector-cases-4830d3f5.glb",
+    "url": "https://cdn.3dassets.dev/assets/26337/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 28072
+  },
+  {
+    "pack": "office-lobby-and-facilities",
+    "title": "Office Lobby (Office Lobby and Building Facilities)",
+    "file": "assets/external/packs/office-lobby-and-facilities/starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/26326/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 32204
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Launch tube cutaway section (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-launch-tube-c-0679194c.glb",
+    "url": "https://cdn.3dassets.dev/assets/15648/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 6868
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Silo headworks collar (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-silo-headwork-51ff3752.glb",
+    "url": "https://cdn.3dassets.dev/assets/15654/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1244
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Sliding silo blast door (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-silo-blast-do-05555343.glb",
+    "url": "https://cdn.3dassets.dev/assets/15649/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1748
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Silo work platform ring (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-silo-work-pla-90175756.glb",
+    "url": "https://cdn.3dassets.dev/assets/15650/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1888
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Silo work platform ring, leaves retracted (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-silo-work-pla-bdba5754.glb",
+    "url": "https://cdn.3dassets.dev/assets/15655/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1888
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Period first stage motor (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-missile-first-64884dfa.glb",
+    "url": "https://cdn.3dassets.dev/assets/15653/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1900
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Period second stage motor (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-missile-secon-d54ab27c.glb",
+    "url": "https://cdn.3dassets.dev/assets/15651/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1576
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Re-entry vehicle shroud (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-re-entry-vehi-887be03f.glb",
+    "url": "https://cdn.3dassets.dev/assets/15652/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1656
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Silo umbilical mast (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-umbilical-mas-0695df4d.glb",
+    "url": "https://cdn.3dassets.dev/assets/15658/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1732
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Silo exhaust duct headworks (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-silo-exhaust-eaff7835.glb",
+    "url": "https://cdn.3dassets.dev/assets/15656/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1332
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Personnel access shaft cutaway (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-personnel-acc-427647f4.glb",
+    "url": "https://cdn.3dassets.dev/assets/15660/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2532
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Launch control capsule cutaway (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-launch-contro-2bf9d78d.glb",
+    "url": "https://cdn.3dassets.dev/assets/15663/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 6768
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Launch console bank (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-launch-consol-da733e77.glb",
+    "url": "https://cdn.3dassets.dev/assets/15657/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2452
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Commander chair on floor rails (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-commander-cha-3b5c2575.glb",
+    "url": "https://cdn.3dassets.dev/assets/15662/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1328
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Deputy chair on floor rails (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-deputy-chair-1541353f.glb",
+    "url": "https://cdn.3dassets.dev/assets/15659/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1420
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Capsule shock isolator strut (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-shock-isolato-e2fee732.glb",
+    "url": "https://cdn.3dassets.dev/assets/15661/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1694
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Capsule blast door with locking wheel (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-capsule-blast-e2a7913e.glb",
+    "url": "https://cdn.3dassets.dev/assets/15667/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1124
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Two-lock authenticator safe (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-code-authenti-8f0abaf2.glb",
+    "url": "https://cdn.3dassets.dev/assets/15664/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 400
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Communications equipment rack (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-communication-c7172f36.glb",
+    "url": "https://cdn.3dassets.dev/assets/15666/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1232
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Capsule air handling unit (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-capsule-air-h-21a600c2.glb",
+    "url": "https://cdn.3dassets.dev/assets/15665/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1060
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Crew bunk alcove (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-bunk-alcove-a0ad5dce.glb",
+    "url": "https://cdn.3dassets.dev/assets/15669/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1588
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Perimeter security fence run (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-cd8e8eff.glb",
+    "url": "https://cdn.3dassets.dev/assets/15668/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 984
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Perimeter fence corner bay (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-25992505.glb",
+    "url": "https://cdn.3dassets.dev/assets/15671/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1048
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Perimeter fence end bay (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-3aac4c43.glb",
+    "url": "https://cdn.3dassets.dev/assets/15670/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 668
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Perimeter gate with sentry post (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-gat-b683838a.glb",
+    "url": "https://cdn.3dassets.dev/assets/15673/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1640
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Parabolic tracking dish (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-parabolic-rad-00f7da73.glb",
+    "url": "https://cdn.3dassets.dev/assets/15672/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1946
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Tropospheric scatter billboard antenna (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-tropospheric-b1745743.glb",
+    "url": "https://cdn.3dassets.dev/assets/15674/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1084
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Whip antenna array (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-whip-antenna-4f7307c5.glb",
+    "url": "https://cdn.3dassets.dev/assets/15676/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1372
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Site generator house (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-site-generato-233c10a8.glb",
+    "url": "https://cdn.3dassets.dev/assets/15675/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 916
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Buried fuel tank cap (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-buried-fuel-t-0e650f24.glb",
+    "url": "https://cdn.3dassets.dev/assets/15678/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1656
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Site water tower (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-site-water-to-51b1c353.glb",
+    "url": "https://cdn.3dassets.dev/assets/15677/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 4112
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Hardened entry portal (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-hardened-entr-24be965c.glb",
+    "url": "https://cdn.3dassets.dev/assets/15679/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 728
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Helipad marking slab (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-helipad-marki-89cd69b2.glb",
+    "url": "https://cdn.3dassets.dev/assets/15680/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1516
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Transporter erector with tractor unit (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-transporter-e-3a510a99.glb",
+    "url": "https://cdn.3dassets.dev/assets/15681/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 8760
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Security patrol saloon (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-security-patr-f302884c.glb",
+    "url": "https://cdn.3dassets.dev/assets/15682/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3252
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Crew van (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-crew-van-8c03db5c.glb",
+    "url": "https://cdn.3dassets.dev/assets/15685/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 3040
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Utility pickup with service body (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-utility-picku-23051fb1.glb",
+    "url": "https://cdn.3dassets.dev/assets/15684/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2796
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Rotary field telephone (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-field-telepho-72088957.glb",
+    "url": "https://cdn.3dassets.dev/assets/15683/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1116
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Teleprinter on a stand (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-teletype-mach-5fba0b7d.glb",
+    "url": "https://cdn.3dassets.dev/assets/15686/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1696
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Four-drawer filing cabinet (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-filing-cabine-61f2d009.glb",
+    "url": "https://cdn.3dassets.dev/assets/15687/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 244
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Filing cabinet with a drawer out (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-filing-cabine-7f691433.glb",
+    "url": "https://cdn.3dassets.dev/assets/15697/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 352
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Dosimeter charger and pens (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-dosimeter-and-a45d3e19.glb",
+    "url": "https://cdn.3dassets.dev/assets/15699/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 870
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Gas mask with haversack (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-gas-mask-and-a013ebf7.glb",
+    "url": "https://cdn.3dassets.dev/assets/15696/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1552
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Ration tin stack (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-ration-tin-st-05b0b951.glb",
+    "url": "https://cdn.3dassets.dev/assets/15698/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 2712
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Wall map board with abstract markings (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-wall-map-boar-b6bce47c.glb",
+    "url": "https://cdn.3dassets.dev/assets/15701/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 682
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Wall klaxon (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-wall-klaxon-dea8c9ce.glb",
+    "url": "https://cdn.3dassets.dev/assets/15700/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 1144
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Fire extinguisher on a bracket (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-fire-extingui-a800b2f3.glb",
+    "url": "https://cdn.3dassets.dev/assets/15702/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 978
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Site tool chest (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-tool-chest-dc16b68d.glb",
+    "url": "https://cdn.3dassets.dev/assets/15703/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 870
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Clipboard with log sheets (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-clipboard-and-d6bed08e.glb",
+    "url": "https://cdn.3dassets.dev/assets/15713/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 184
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Folding crew cot (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-folding-cot-14cc0a5f.glb",
+    "url": "https://cdn.3dassets.dev/assets/15712/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 860
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Silo Cutaway with Missile in the Tube (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-ffd2f8c0-starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/15714/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 22560
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Launch Control Capsule Interior (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-launch-contro-e3abd4d8.glb",
+    "url": "https://cdn.3dassets.dev/assets/15715/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 32302
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Fenced Surface Site (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-surface-site-3d3bac9b.glb",
+    "url": "https://cdn.3dassets.dev/assets/15716/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 43238
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Connector Cases (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-connector-cas-02313992.glb",
+    "url": "https://cdn.3dassets.dev/assets/15717/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 12452
+  },
+  {
+    "pack": "cold-war-missile-silo-and-command-bunker",
+    "title": "Silo Cutaway with Missile in the Tube (Cold War Missile Silo and Command Bunker)",
+    "file": "assets/external/packs/cold-war-missile-silo-and-command-bunker/starter-scene.glb",
+    "url": "https://cdn.3dassets.dev/assets/15714/v1/model.glb",
+    "license": "CC0 1.0 Universal",
+    "triangles": 22560
   }
 ]
