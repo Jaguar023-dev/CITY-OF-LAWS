@@ -111,7 +111,7 @@ jobs:
         run: |
           set -euo pipefail
           "$GODOT_BIN" --headless --editor --path . --import 2>&1 | tee /tmp/godot-import.log
-          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:" /tmp/godot-import.log; then
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable" /tmp/godot-import.log; then
             exit 1
           fi
           "$GODOT_BIN" --headless --editor --path . --quit 2>&1 | tee /tmp/godot-parse.log
@@ -124,6 +124,6 @@ jobs:
         run: |
           set -euo pipefail
           timeout 45s "$GODOT_BIN" --headless --path . --quit-after 8 2>&1 | tee /tmp/godot-launch.log
-          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:" /tmp/godot-launch.log; then
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable" /tmp/godot-launch.log; then
             exit 1
           fi
