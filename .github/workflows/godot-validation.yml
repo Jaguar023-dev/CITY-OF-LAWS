@@ -331,8 +331,8 @@ jobs:
       - name: Launch main scene
         run: |
           set -euxo pipefail
-          timeout 60s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --quit-after 120 2>&1 | tee /tmp/godot-launch.log
-          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable|ERROR: Parameter "m" is null|Condition "!is_inside_tree\(\)" is true|Playback can only happen when a node is inside scene tree' /tmp/godot-launch.log; then
+          timeout 60s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --audio-driver Dummy --quit-after 120 2>&1 | tee /tmp/godot-launch.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable|ERROR: Parameter "m" is null|Condition "!is_inside_tree\(\)" is true|Playback can only happen when a node is inside scene tree|ERR_CANT_OPEN|ERROR: Condition "status < 0" is true' /tmp/godot-launch.log; then
             exit 1
           fi
 
@@ -340,7 +340,7 @@ jobs:
         run: |
           set -euxo pipefail
           timeout 120s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --script tools/godot/validate_world_foundation.gd 2>&1 | tee /tmp/world-foundation.log
-          if grep -E 'SCRIPT ERROR|Parse Error|WORLD FOUNDATION TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|Condition "!is_inside_tree\(\)" is true|Playback can only happen when a node is inside scene tree' /tmp/world-foundation.log; then
+          if grep -E 'SCRIPT ERROR|Parse Error|WORLD FOUNDATION TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|Condition "!is_inside_tree\(\)" is true|Playback can only happen when a node is inside scene tree|ERR_CANT_OPEN|ERROR: Condition "status < 0" is true' /tmp/world-foundation.log; then
             exit 1
           fi
 

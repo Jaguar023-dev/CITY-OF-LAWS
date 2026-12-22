@@ -129,7 +129,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          timeout 60s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --quit-after 8 2>&1 | tee /tmp/godot-launch.log
-          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable|ERROR: Parameter "m" is null|Condition "!is_inside_tree\(\)" is true|Playback can only happen when a node is inside scene tree' /tmp/godot-launch.log; then
+          timeout 60s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --audio-driver Dummy --quit-after 8 2>&1 | tee /tmp/godot-launch.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable|ERROR: Parameter "m" is null|Condition "!is_inside_tree\(\)" is true|Playback can only happen when a node is inside scene tree|ERR_CANT_OPEN|ERROR: Condition "status < 0" is true' /tmp/godot-launch.log; then
             exit 1
           fi
