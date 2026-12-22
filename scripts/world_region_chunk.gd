@@ -243,17 +243,17 @@ func _build_river_corridor() -> void:
     var water := MeshInstance3D.new()
     water.name = "MwangazaRiverGreenbelt"
     var plane := PlaneMesh.new()
-    plane.size = Vector2(270.0, 13.0)
+    plane.size = Vector2(90.0, 13.0)
     water.mesh = plane
-    water.position = Vector3(0.0,0.025,96.0)
+    water.position = Vector3(0.0,0.025,70.0)
     var material := StandardMaterial3D.new()
     material.albedo_color = Color(0.10,0.31,0.39,0.86)
     material.roughness = 0.22
     material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     water.material_override = material
     add_child(water)
-    _road_visual(Vector3(0.0,0.08,87.5), Vector3(270.0,0.14,1.2), Color(0.36,0.39,0.31))
-    _road_visual(Vector3(0.0,0.08,104.5), Vector3(270.0,0.14,1.2), Color(0.36,0.39,0.31))
+    _road_visual(Vector3(0.0,0.08,61.5), Vector3(90.0,0.14,1.2), Color(0.36,0.39,0.31))
+    _road_visual(Vector3(0.0,0.08,78.5), Vector3(90.0,0.14,1.2), Color(0.36,0.39,0.31))
 
 func _build_park_greenery() -> void:
     var tree_material := _material(Color(0.19,0.31,0.18))
@@ -281,20 +281,20 @@ func _build_rolling_ground() -> void:
     for index in range(2):
         var hill := StaticBody3D.new()
         hill.name = "LowRollingTerrain"
-        hill.position = Vector3(-95.0 + float(index) * 190.0, -7.0, 80.0)
+        hill.position = Vector3(-42.0 + float(index) * 84.0, -4.0, 72.0)
         var visual := MeshInstance3D.new()
         var sphere_mesh := SphereMesh.new()
         sphere_mesh.radius = 1.0
         sphere_mesh.height = 2.0
         visual.mesh = sphere_mesh
-        visual.scale = Vector3(48.0,15.0,42.0)
+        visual.scale = Vector3(24.0,8.0,22.0)
         visual.material_override = _material(Color(0.34,0.40,0.28))
         hill.add_child(visual)
         var collision := CollisionShape3D.new()
         var sphere := SphereShape3D.new()
         sphere.radius = 1.0
         collision.shape = sphere
-        collision.scale = Vector3(48.0,15.0,42.0)
+        collision.scale = Vector3(24.0,8.0,22.0)
         hill.add_child(collision)
         add_child(hill)
 
