@@ -108,6 +108,7 @@ func _run_tests() -> void:
     var space: PhysicsDirectSpaceState3D = world.get_world_3d().direct_space_state
     var road_query := PhysicsRayQueryParameters3D.create(Vector3(0.0, 5.0, 5.0), Vector3(0.0, -2.0, 5.0))
     road_query.collision_mask = 1
+    road_query.exclude = [player.get_rid()]
     var road_hit: Dictionary = space.intersect_ray(road_query)
     if road_hit.is_empty() or not (road_hit.get("collider") is StaticBody3D):
         _fail("The central road has no live physics surface.")
