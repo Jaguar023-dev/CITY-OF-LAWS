@@ -177,11 +177,28 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
         return
     var bounds := AABB()
     var found := false
+    var mesh_nodes: Array[MeshInstance3D] = []
+    if model_root is MeshInstance3D:
+        mesh_nodes.append(model_root as MeshInstance3D)
     for child in model_root.find_children("*", "MeshInstance3D", true, false):
-        var mesh_instance := child as MeshInstance3D
+        mesh_nodes.append(child as MeshInstance3D)
+    for mesh_instance in mesh_nodes:
+        # Some imported glTF scenes contain empty MeshInstance3D nodes; ignore them.
+        if mesh_instance.mesh == null:
+            continue
         var mesh_bounds := mesh_instance.get_aabb()
+        # Build the child-to-root transform from local transforms. to_global()
+        # is invalid before this instantiated model has entered the scene tree.
+        var transform_to_root := Transform3D()
+        if mesh_instance != model_root:
+            transform_to_root = mesh_instance.transform
+            var ancestor: Node = mesh_instance.get_parent()
+            while ancestor != null and ancestor != model_root:
+                if ancestor is Node3D:
+                    transform_to_root = (ancestor as Node3D).transform * transform_to_root
+                ancestor = ancestor.get_parent()
         for corner_index in range(8):
-            var point := model_root.to_local(mesh_instance.to_global(mesh_bounds.get_endpoint(corner_index)))
+            var point: Vector3 = transform_to_root * mesh_bounds.get_endpoint(corner_index)
             if not found:
                 bounds = AABB(point, Vector3.ZERO)
                 found = true
