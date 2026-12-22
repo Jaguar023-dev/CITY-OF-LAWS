@@ -80,6 +80,38 @@ func _run_tests() -> void:
     if int(streamer.call("get_loaded_chunk_count")) < 5:
         _fail("Nearby districts were not streamed around the starting player.")
         return
+
+    # Exercise the live physics world, not just the presence of collision nodes.
+    var space := world.get_world_3d().direct_space_state
+    var road_query := PhysicsRayQueryParameters3D.create(Vector3(0.0, 5.0, 5.0), Vector3(0.0, -2.0, 5.0))
+    road_query.collision_mask = 1
+    var road_hit := space.intersect_ray(road_query)
+    if road_hit.is_empty() or not (road_hit.get("collider") is StaticBody3D):
+        _fail("The central road has no live physics surface.")
+        return
+    player.velocity = Vector3.ZERO
+    player.global_position = Vector3(0.0, 1.2, 5.0)
+    for physics_step in range(12):
+        await physics_frame
+    if not player.is_on_floor() or player.global_position.y < 0.75 or player.global_position.y > 1.35:
+        _fail("Player failed to settle on the road/ground collider; y=%s floor=%s" % [str(player.global_position.y), str(player.is_on_floor())])
+        return
+
+    var boundary_query := PhysicsRayQueryParameters3D.create(Vector3(780.0, 12.0, 0.0), Vector3(815.0, 12.0, 0.0))
+    boundary_query.collision_mask = 1
+    var boundary_hit := space.intersect_ray(boundary_query)
+    if boundary_hit.is_empty() or str((boundary_hit.get("collider") as Node).name) != "WorldBoundaryEastWest":
+        _fail("The east/west world boundary is not physically enforced.")
+        return
+
+    var traffic := world.get_node_or_null("CityTraffic")
+    if traffic == null or traffic.get_child_count() < 20:
+        _fail("Expected the live city traffic fleet to be present.")
+        return
+    for vehicle in traffic.get_children():
+        if not (vehicle is CharacterBody3D) or vehicle.get_node_or_null("VehicleCollision") == null:
+            _fail("A traffic vehicle is missing its physics body or collision shape.")
+            return
     if referenced_assets.size() < 30:
         _fail("Expected a substantial imported asset set; found %d references." % referenced_assets.size())
         return
