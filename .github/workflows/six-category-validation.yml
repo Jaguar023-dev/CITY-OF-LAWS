@@ -58,15 +58,6 @@ jobs:
           echo "Completed parallel GLB dequantization."
           while IFS= read -r -d '' asset; do
             if grep -a -q 'KHR_mesh_quantization' "$asset"; then
-              temporary="${asset%.glb}.godot-compat.glb"
-              gltf-transform dequantize "$asset" "$temporary"
-              mv "$temporary" "$asset"
-              converted=$((converted + 1))
-            fi
-          done < <(find assets -type f -iname '*.glb' -print0)
-          echo "Dequantized $converted GLB assets."
-          while IFS= read -r -d '' asset; do
-            if grep -a -q 'KHR_mesh_quantization' "$asset"; then
               echo "Unsupported quantization remains in $asset"
               exit 1
             fi
