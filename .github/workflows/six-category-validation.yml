@@ -5,6 +5,12 @@ on:
     branches:
       - Repo
   workflow_dispatch:
+    inputs:
+      refresh_assets:
+        description: "Refresh free asset files and compatibility conversion only when needed"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,6 +42,7 @@ jobs:
           "$GODOT_BIN" --version
 
       - name: Download the final CC0 recovery and livestock assets
+        if: github.event_name == 'workflow_dispatch' && inputs.refresh_assets == true
         shell: bash
         run: |
           set -euo pipefail
@@ -46,6 +53,7 @@ jobs:
           curl --fail --location --retry 3 https://cdn.mint.gg/owned-artifacts/4b70685d7395397a9a9a4c813f28b95c7a01769929e6bf21a43057bb02ed8004 -o assets/external/rural/animals/farm-chicken.glb
 
       - name: Dequantize third-party GLBs for Godot compatibility
+        if: github.event_name == 'workflow_dispatch' && inputs.refresh_assets == true
         shell: bash
         run: |
           set -euo pipefail
