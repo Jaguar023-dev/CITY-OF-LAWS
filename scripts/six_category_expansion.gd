@@ -20,6 +20,7 @@ var elapsed := 0.0
 func _ready() -> void:
     name = "SixCategoryWorldExpansion"
     _build_military_compound()
+    _build_military_support_areas()
     _build_engineering_yard()
     _build_rural_settlement()
     _build_civic_infrastructure()
@@ -94,9 +95,12 @@ func _build_military_compound() -> void:
     compound.position = Vector3(78.0, 0.0, 43.0)
     add_child(compound)
     _box(compound, "CommandCompoundApron", Vector3(0, -0.12, 0), Vector3(42, 0.22, 34), Color(0.28, 0.31, 0.27), true)
+    # Keep the south entrance open for the vehicle gate.
     for side in [-1.0, 1.0]:
         _box(compound, "PerimeterWall", Vector3(side * 20.0, 1.5, 0), Vector3(0.6, 3.0, 34), Color(0.38, 0.40, 0.34), true)
-        _box(compound, "PerimeterWall", Vector3(0, 1.5, side * 16.5), Vector3(40, 3.0, 0.6), Color(0.38, 0.40, 0.34), true)
+    _box(compound, "PerimeterWallSouthWest", Vector3(-12.0, 1.5, 16.5), Vector3(16.0, 3.0, 0.6), Color(0.38, 0.40, 0.34), true)
+    _box(compound, "PerimeterWallSouthEast", Vector3(12.0, 1.5, 16.5), Vector3(16.0, 3.0, 0.6), Color(0.38, 0.40, 0.34), true)
+    _box(compound, "PerimeterWallNorth", Vector3(0, 1.5, -16.5), Vector3(40, 3.0, 0.6), Color(0.38, 0.40, 0.34), true)
     _place_asset(MILITARY_DIR + "army-base.glb", compound, "RepublicOfKENIYAAArmyBaseBuilding", Vector3(-8, 0, -7), 1.0)
     _place_asset(MILITARY_DIR + "military-barracks-building.glb", compound, "RepublicOfKENIYAABarracksBuilding", Vector3(11, 0, 7), 1.0)
     _box(compound, "CommandHQCollisionFootprint", Vector3(-8, 3.0, -7), Vector3(17, 6, 11), Color(0.64, 0.65, 0.58, 0.0), true)
@@ -139,6 +143,65 @@ func _build_military_compound() -> void:
     _label(compound, "ADMINISTRATION", Vector3(11, 4.3, -10.8), 18)
     _build_enterable_room("Military Stores and Equipment Room", Vector3(410, 0, 0), Vector3(78, 0, 43) + Vector3(7, 0, -9), Vector3(9, 4, 7), "STORES")
     _build_enterable_room("Military Administration Office", Vector3(590, 0, 0), Vector3(78, 0, 43) + Vector3(11, 0, -7), Vector3(10, 4, 7), "OFFICE")
+
+func _build_military_support_areas() -> void:
+    var motor_pool := Node3D.new()
+    motor_pool.name = "DefenceVehicleMotorPoolAndParking"
+    motor_pool.position = Vector3(38.0, 0.0, 43.0)
+    add_child(motor_pool)
+    _box(motor_pool, "MotorPoolHardstand", Vector3(0, -0.10, 0), Vector3(34, 0.20, 24), Color(0.31, 0.33, 0.31), true)
+    for row in range(2):
+        for bay in range(5):
+            _box(motor_pool, "ParkingBayLine", Vector3(-13.0 + float(bay) * 6.5, 0.015, -7.0 + float(row) * 13.0), Vector3(0.12, 0.025, 10.0), Color(0.88, 0.82, 0.57))
+    _place_asset(MILITARY_DIR + "army-cargo-truck.glb", motor_pool, "MotorPoolArmyCargoTruck", Vector3(-11, 0, -6), 0.82)
+    _place_asset(MILITARY_DIR + "cargo-truck-6x6.glb", motor_pool, "MotorPoolSixBySixTruck", Vector3(-4, 0, -6), 0.78)
+    _place_asset(MILITARY_DIR + "apc-8x8.glb", motor_pool, "MotorPoolEightWheelAPC", Vector3(4, 0, -6), 0.72)
+    _place_asset(MILITARY_DIR + "mrap-4x4.glb", motor_pool, "MotorPoolProtectedPatrolVehicle", Vector3(11, 0, -6), 0.78)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb", motor_pool, "MotorPoolRecoveryVehicle", Vector3(-7, 0, 6), 0.8)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-supply-truck-a0414d94.glb", motor_pool, "MotorPoolSupplyTruck", Vector3(5, 0, 6), 0.8)
+    _label(motor_pool, "DEFENCE MOTOR POOL • VEHICLE PARKING", Vector3(0, 3.2, -10.5), 20)
+
+    var parade := Node3D.new()
+    parade.name = "DefenceParadeAndAssemblyGround"
+    parade.position = Vector3(78.0, 0.0, 10.0)
+    add_child(parade)
+    _box(parade, "ParadeGroundApron", Vector3(0, -0.10, 0), Vector3(42, 0.20, 24), Color(0.40, 0.42, 0.38), true)
+    _box(parade, "ParadeGroundCentreLine", Vector3(0, 0.02, 0), Vector3(0.16, 0.025, 20), Color(0.91, 0.88, 0.75))
+    for i in range(9):
+        _box(parade, "AssemblyPositionMarker", Vector3(-16.0 + float(i) * 4.0, 0.025, 6.0), Vector3(1.2, 0.025, 0.12), Color(0.91, 0.88, 0.75))
+    _make_flag(Vector3(0, 0.0, -9.0), "DefenceParadeNationalFlag", 1.0, parade)
+    _label(parade, "REPUBLIC OF KENIYAA • PARADE & ASSEMBLY GROUND", Vector3(0, 3.2, -11.0), 19)
+
+    var logistics := Node3D.new()
+    logistics.name = "DefenceLogisticsAndLoadingArea"
+    logistics.position = Vector3(112.0, 0.0, 43.0)
+    add_child(logistics)
+    _box(logistics, "LogisticsLoadingApron", Vector3(0, -0.10, 0), Vector3(30, 0.20, 22), Color(0.34, 0.35, 0.32), true)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-storage-container-8310d6ee.glb", logistics, "LogisticsStoresA", Vector3(-10, 0, -6), 0.85)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-storage-container-8310d6ee.glb", logistics, "LogisticsStoresB", Vector3(-2, 0, -6), 0.85)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-supply-truck-a0414d94.glb", logistics, "LoadingSupplyTruck", Vector3(8, 0, 5), 0.82)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-ration-crate-7a8b0c5d.glb", logistics, "LoadingRationPallet", Vector3(-10, 0, 5), 0.8)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-water-bladder-b5ebc75e.glb", logistics, "LogisticsWaterReserve", Vector3(5, 0, -7), 0.75)
+    _label(logistics, "QUARTERMASTER • LOGISTICS & LOADING", Vector3(0, 3.0, -9.5), 18)
+
+    var welfare := Node3D.new()
+    welfare.name = "DefenceStaffWelfareAndAccommodation"
+    welfare.position = Vector3(78.0, 0.0, 82.0)
+    add_child(welfare)
+    _box(welfare, "WelfareCourtyard", Vector3(0, -0.10, 0), Vector3(34, 0.20, 22), Color(0.37, 0.39, 0.34), true)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-squad-tent-347ece68.glb", welfare, "AccommodationTentAlpha", Vector3(-11, 0, -5), 1.0)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-squad-tent-347ece68.glb", welfare, "AccommodationTentBravo", Vector3(-2, 0, -5), 1.0)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-squad-tent-347ece68.glb", welfare, "AccommodationTentCharlie", Vector3(7, 0, -5), 1.0)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-mess-tent-ce387997.glb", welfare, "WelfareDiningAndMessTent", Vector3(-10, 0, 6), 0.9)
+    _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-latrine-block-611d34f4.glb", welfare, "WelfareWashroomBlock", Vector3(9, 0, 6), 0.9)
+    _box(welfare, "RecreationShelter", Vector3(0, 2.0, 7), Vector3(8, 0.18, 4), Color(0.43, 0.36, 0.25))
+    _box(welfare, "RecreationBench", Vector3(0, 0.55, 7), Vector3(5, 0.5, 0.6), Color(0.24, 0.28, 0.23))
+    _label(welfare, "SERVICE PERSONNEL WELFARE & ACCOMMODATION", Vector3(0, 3.0, -9.5), 18)
+
+    for post_x in [-18.0, 18.0]:
+        _place_asset(MILITARY_PACK_DIR + "armoured-column-and-field-camp-checkpoint-hut-b8ad14ac.glb", motor_pool, "MotorPoolGuardPost", Vector3(post_x, 0, 10), 0.7)
+    for fence_x in range(-3, 4):
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-perimeter-fen-25992505.glb", parade, "ParadePerimeterFence_%02d" % (fence_x + 3), Vector3(float(fence_x) * 5.5, 0, -11.5), 0.65)
 
 func _build_enterable_room(title: String, interior_origin: Vector3, exterior_origin: Vector3, dimensions: Vector3, kind: String) -> void:
     var room := Node3D.new()
@@ -437,7 +500,14 @@ func _spawn_expansion_citizens() -> void:
         ["Tatu", "Road worker", Vector3(80, 0, 68), Vector3(80, 0, 68), Vector3(78, 0, 66)],
         ["Omari", "Mechanic", Vector3(83, 0, 69), Vector3(83, 0, 69), Vector3(78, 0, 66)],
         ["Defence Officer", "Military guard", Vector3(74, 0, 40), Vector3(74, 0, 40), Vector3(78, 0, 43)],
-        ["Service Member", "Military", Vector3(88, 0, 48), Vector3(88, 0, 48), Vector3(78, 0, 43)]
+        ["Service Member", "Military", Vector3(88, 0, 48), Vector3(88, 0, 48), Vector3(78, 0, 43)],
+        ["Commander Njoroge", "Military commander", Vector3(86, 0, 38), Vector3(70, 0, 36), Vector3(78, 0, 43)],
+        ["Officer Wanjiku", "Military officer", Vector3(82, 0, 39), Vector3(75, 0, 40), Vector3(78, 0, 43)],
+        ["Guard Otieno", "Military guard", Vector3(72, 0, 47), Vector3(72, 0, 47), Vector3(78, 0, 43)],
+        ["Guard Mwangi", "Military guard", Vector3(95, 0, 42), Vector3(95, 0, 42), Vector3(78, 0, 43)],
+        ["Quartermaster Asha", "Military administrator", Vector3(89, 0, 39), Vector3(89, 0, 39), Vector3(78, 0, 43)],
+        ["Mechanic Kiptoo", "Military mechanic", Vector3(31, 0, 43), Vector3(31, 0, 43), Vector3(38, 0, 43)],
+        ["Sergeant Barasa", "Military soldier", Vector3(91, 0, 49), Vector3(91, 0, 49), Vector3(78, 0, 43)]
     ]
     for row in residents:
         var actor := CharacterBody3D.new()
