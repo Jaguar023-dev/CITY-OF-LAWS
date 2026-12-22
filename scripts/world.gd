@@ -1,6 +1,7 @@
 extends Node3D
 class_name CityWorld
 
+const WorldLayout = preload("res://scripts/mwangaza_world_layout.gd")
 const BLOCK_SPACING: float = 18.0
 const ROAD_WIDTH: float = 8.0
 
@@ -72,6 +73,7 @@ func _ready() -> void:
         external_barracks_scene = barracks_resource
     _build_ground()
     _build_roads()
+    _build_core_connectors()
     _build_city_blocks()
     _build_landmarks()
     _build_security_landmarks()
@@ -171,44 +173,57 @@ func _spawn_ambient_population() -> void:
         add_child(citizen)
 
 func _build_ground() -> void:
-    # One inexpensive continuous ground collider supports the 1.6 km streamed city.
+    # One inexpensive continuous ground collider supports the streamed city.
+    var world_size: Vector2 = WorldLayout.WORLD_BOUNDS.size
     var ground := StaticBody3D.new()
     ground.name = "Ground"
     add_child(ground)
     var mesh := MeshInstance3D.new()
     var plane := PlaneMesh.new()
-    plane.size = Vector2(1600.0, 1600.0)
+    plane.size = world_size
     mesh.mesh = plane
     mesh.material_override = _material(Color(0.16, 0.23, 0.18))
     ground.add_child(mesh)
     var collision := CollisionShape3D.new()
     var shape := BoxShape3D.new()
-    shape.size = Vector3(1600.0, 0.4, 1600.0)
+    shape.size = Vector3(world_size.x, 0.4, world_size.y)
     collision.shape = shape
     collision.position.y = -0.2
     ground.add_child(collision)
 
-    # Invisible perimeter walls prevent the player leaving the authored world bounds.
+    # Invisible perimeter walls use the exact master world bounds.
     for side in [-1.0, 1.0]:
         var east_west_wall := StaticBody3D.new()
         east_west_wall.name = "WorldBoundaryEastWest"
-        east_west_wall.position = Vector3(side * 795.0, 35.0, 0.0)
+        east_west_wall.position = Vector3(side * (WorldLayout.WORLD_MAX.x - 5.0), 35.0, 0.0)
         var ew_shape := CollisionShape3D.new()
         var ew_box := BoxShape3D.new()
-        ew_box.size = Vector3(10.0, 70.0, 1600.0)
+        ew_box.size = Vector3(10.0, 70.0, world_size.y)
         ew_shape.shape = ew_box
         east_west_wall.add_child(ew_shape)
         add_child(east_west_wall)
 
         var north_south_wall := StaticBody3D.new()
         north_south_wall.name = "WorldBoundaryNorthSouth"
-        north_south_wall.position = Vector3(0.0, 35.0, side * 795.0)
+        north_south_wall.position = Vector3(0.0, 35.0, side * (WorldLayout.WORLD_MAX.y - 5.0))
         var ns_shape := CollisionShape3D.new()
         var ns_box := BoxShape3D.new()
-        ns_box.size = Vector3(1600.0, 70.0, 10.0)
+        ns_box.size = Vector3(world_size.x, 70.0, 10.0)
         ns_shape.shape = ns_box
         north_south_wall.add_child(ns_shape)
         add_child(north_south_wall)
+
+func _build_core_connectors() -> void:
+    # Bridge the original 320 m city core to the streamed district grid.
+    for connector in WorldLayout.get_core_connectors():
+        var from: Vector3 = connector["from"]
+        var to: Vector3 = connector["to"]
+        var direction := to - from
+        var width := float(connector.get("width", 14.0))
+        var dimensions := Vector3(width,0.16,direction.length())
+        if absf(direction.x) > absf(direction.z):
+            dimensions = Vector3(direction.length(),0.16,width)
+        _road((from + to) * 0.5 + Vector3(0.0,0.055,0.0), dimensions, Color(0.065,0.075,0.082))
 
 func _build_roads() -> void:
     for i in range(-3, 4):

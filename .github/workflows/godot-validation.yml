@@ -330,6 +330,14 @@ jobs:
             exit 1
           fi
 
+      - name: Validate Mwangaza world layout and district streaming
+        run: |
+          set -euxo pipefail
+          "$GODOT_BIN" --headless --path . --script tools/godot/validate_world_foundation.gd 2>&1 | tee /tmp/world-foundation.log
+          if grep -E "SCRIPT ERROR|Parse Error|WORLD FOUNDATION TEST FAILED|ERROR: Failed loading resource" /tmp/world-foundation.log; then
+            exit 1
+          fi
+
       - name: Install Java 17
         uses: actions/setup-java@v4
         with:

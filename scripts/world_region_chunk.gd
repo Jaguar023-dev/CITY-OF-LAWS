@@ -31,19 +31,59 @@ func _build_ground_patch() -> void:
     add_child(ground)
 
 func _build_local_roads() -> void:
-    var road_width := 14.0
+    var road_width := Layout.PRIMARY_ROAD_WIDTH
     if district_data.get("kind", "") in ["rural", "outskirts", "informal"]:
         road_width = 10.0
     _road(Vector3(0.0,0.055,0.0), Vector3(road_width,0.16,Layout.CHUNK_SIZE), Color(0.075,0.085,0.092))
     _road(Vector3(0.0,0.055,0.0), Vector3(Layout.CHUNK_SIZE,0.16,road_width), Color(0.075,0.085,0.092))
+    for offset in Layout.LOCAL_STREET_OFFSETS:
+        _road(Vector3(offset,0.045,0.0), Vector3(Layout.LOCAL_ROAD_WIDTH,0.14,Layout.CHUNK_SIZE), Color(0.095,0.105,0.108))
+        _road(Vector3(0.0,0.045,offset), Vector3(Layout.CHUNK_SIZE,0.14,Layout.LOCAL_ROAD_WIDTH), Color(0.095,0.105,0.108))
     for side in [-1.0, 1.0]:
         _road_visual(Vector3(side * (road_width * 0.5 + 2.0),0.07,0.0), Vector3(2.6,0.12,Layout.CHUNK_SIZE), Color(0.42,0.42,0.38))
         _road_visual(Vector3(0.0,0.07,side * (road_width * 0.5 + 2.0)), Vector3(Layout.CHUNK_SIZE,0.12,2.6), Color(0.42,0.42,0.38))
+    # Corridor segments come from the same master registry used by the future map.
+    _build_major_corridors()
     # Continuous dashed centre markings; each segment ends inside the next chunk's join.
     for segment in range(10):
         var offset := -144.0 + float(segment) * 32.0
         _road_visual(Vector3(0.0,0.145,offset), Vector3(0.18,0.025,4.8), Color(0.86,0.78,0.54))
         _road_visual(Vector3(offset,0.145,0.0), Vector3(4.8,0.025,0.18), Color(0.86,0.78,0.54))
+
+func _build_major_corridors() -> void:
+    var half := Layout.CHUNK_SIZE * 0.5
+    var min_x := global_position.x - half
+    var max_x := global_position.x + half
+    var min_z := global_position.z - half
+    var max_z := global_position.z + half
+    for corridor in Layout.get_road_corridors():
+        var from: Vector3 = corridor["from"]
+        var to: Vector3 = corridor["to"]
+        var width := float(corridor.get("width", Layout.LOCAL_ROAD_WIDTH))
+        if is_equal_approx(from.x, to.x):
+            var corridor_x := from.x
+            if corridor_x < min_x - 0.001 or corridor_x > max_x + 0.001:
+                continue
+            var start_z := maxf(min_z, minf(from.z, to.z))
+            var end_z := minf(max_z, maxf(from.z, to.z))
+            if end_z - start_z <= 1.0:
+                continue
+            var local_x := corridor_x - global_position.x
+            if absf(local_x) < 0.01:
+                continue
+            _road(Vector3(local_x,0.055,(start_z + end_z) * 0.5 - global_position.z), Vector3(width,0.16,end_z - start_z), Color(0.065,0.075,0.082))
+        elif is_equal_approx(from.z, to.z):
+            var corridor_z := from.z
+            if corridor_z < min_z - 0.001 or corridor_z > max_z + 0.001:
+                continue
+            var start_x := maxf(min_x, minf(from.x, to.x))
+            var end_x := minf(max_x, maxf(from.x, to.x))
+            if end_x - start_x <= 1.0:
+                continue
+            var local_z := corridor_z - global_position.z
+            if absf(local_z) < 0.01:
+                continue
+            _road(Vector3((start_x + end_x) * 0.5 - global_position.x,0.055,local_z), Vector3(end_x - start_x,0.16,width), Color(0.065,0.075,0.082))
 
 func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     var body := StaticBody3D.new()

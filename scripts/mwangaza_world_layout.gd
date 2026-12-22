@@ -141,7 +141,16 @@ const ROAD_CORRIDORS := [
     {"id":"rural_access","name":"Rural and Agricultural Connector","class":"secondary","from":Vector3(-800,0,320),"to":Vector3(-480,0,320),"width":10.0}
 ]
 
-const RESERVED_EXPANSION_CELLS := [Vector2i(-2,-2), Vector2i(-1,-2), Vector2i(0,2), Vector2i(-2,2), Vector2i(2,-2)]
+const PRIMARY_ROAD_WIDTH: float = 16.0
+const LOCAL_ROAD_WIDTH: float = 8.0
+const LOCAL_STREET_OFFSETS: Array[float] = [-105.0, 105.0]
+const CORE_CONNECTORS := [
+    {"id":"core_east_connector","from":Vector3(80,0,0),"to":Vector3(160,0,0),"width":14.0},
+    {"id":"core_west_connector","from":Vector3(-80,0,0),"to":Vector3(-160,0,0),"width":14.0},
+    {"id":"core_north_connector","from":Vector3(0,0,-80),"to":Vector3(0,0,-160),"width":14.0},
+    {"id":"core_south_connector","from":Vector3(0,0,80),"to":Vector3(0,0,160),"width":14.0}
+]
+const RESERVED_EXPANSION_CELLS := [Vector2i(-2,-2), Vector2i(2,-2), Vector2i(-2,-1), Vector2i(-2,2), Vector2i(0,2)]
 
 static func get_districts() -> Array[Dictionary]:
     var result: Array[Dictionary] = []
@@ -167,6 +176,12 @@ static func get_road_corridors() -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     for corridor in ROAD_CORRIDORS:
         result.append(corridor.duplicate(true))
+    return result
+
+static func get_core_connectors() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for connector in CORE_CONNECTORS:
+        result.append(connector.duplicate(true))
     return result
 
 static func get_world_bounds() -> Rect2:
