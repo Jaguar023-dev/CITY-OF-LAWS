@@ -1,0 +1,299 @@
+{
+  "title": "CITY OF LAWS — Military Facilities Asset Library",
+  "purpose": "Editor-only asset reference collection. This scene is not referenced by the game world or any gameplay scene.",
+  "source_folders": [
+    "assets/external/security/military/",
+    "assets/external/packs/armoured-column-and-field-camp/",
+    "assets/external/packs/cold-war-missile-silo-and-command-bunker/",
+    "assets/external/packs/office-lobby-and-facilities/",
+    "assets/external/people/"
+  ],
+  "groups": [
+    {
+      "name": "Military Buildings and Vehicles",
+      "assets": [
+        {
+          "name": "ArmyBase",
+          "path": "res://assets/external/security/military/army-base.glb",
+          "import_sidecar": "res://assets/external/security/military/army-base.glb.import"
+        },
+        {
+          "name": "BarracksBuilding",
+          "path": "res://assets/external/security/military/military-barracks-building.glb",
+          "import_sidecar": "res://assets/external/security/military/military-barracks-building.glb.import"
+        },
+        {
+          "name": "APC8x8",
+          "path": "res://assets/external/security/military/apc-8x8.glb",
+          "import_sidecar": "res://assets/external/security/military/apc-8x8.glb.import"
+        },
+        {
+          "name": "ArmoredPersonnelCarrier",
+          "path": "res://assets/external/security/military/armored-personnel-carrier.glb",
+          "import_sidecar": "res://assets/external/security/military/armored-personnel-carrier.glb.import"
+        },
+        {
+          "name": "ArmyCargoTruck",
+          "path": "res://assets/external/security/military/army-cargo-truck.glb",
+          "import_sidecar": "res://assets/external/security/military/army-cargo-truck.glb.import"
+        },
+        {
+          "name": "CargoTruck6x6",
+          "path": "res://assets/external/security/military/cargo-truck-6x6.glb",
+          "import_sidecar": "res://assets/external/security/military/cargo-truck-6x6.glb.import"
+        },
+        {
+          "name": "MRAP4x4",
+          "path": "res://assets/external/security/military/mrap-4x4.glb",
+          "import_sidecar": "res://assets/external/security/military/mrap-4x4.glb.import"
+        },
+        {
+          "name": "BattleTank",
+          "path": "res://assets/external/security/military/battle-tank.glb",
+          "import_sidecar": "res://assets/external/security/military/battle-tank.glb.import"
+        },
+        {
+          "name": "CommandVehicle",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-command-vehicle-8dff6e86.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-command-vehicle-8dff6e86.glb.import"
+        },
+        {
+          "name": "RecoveryVehicle",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb.import"
+        },
+        {
+          "name": "SupplyTruck",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-truck-a0414d94.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-truck-a0414d94.glb.import"
+        },
+        {
+          "name": "FuelTanker",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-fuel-tanker-3c9eb52e.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-fuel-tanker-3c9eb52e.glb.import"
+        }
+      ]
+    },
+    {
+      "name": "Compound Security and Grounds",
+      "assets": [
+        {
+          "name": "CampGate",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-camp-gate-8eb20a37.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-camp-gate-8eb20a37.glb.import"
+        },
+        {
+          "name": "CheckpointHut",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-checkpoint-hut-b8ad14ac.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-checkpoint-hut-b8ad14ac.glb.import"
+        },
+        {
+          "name": "GuardTower",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-guard-tower-0840fcb9.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-guard-tower-0840fcb9.glb.import"
+        },
+        {
+          "name": "Floodlight",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-floodlight-86ab1674.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-floodlight-86ab1674.glb.import"
+        },
+        {
+          "name": "PerimeterFenceA",
+          "path": "res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-25992505.glb",
+          "import_sidecar": "res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-25992505.glb.import"
+        },
+        {
+          "name": "PerimeterFenceB",
+          "path": "res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-3aac4c43.glb",
+          "import_sidecar": "res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-fen-3aac4c43.glb.import"
+        },
+        {
+          "name": "PerimeterGate",
+          "path": "res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-gat-b683838a.glb",
+          "import_sidecar": "res://assets/external/packs/cold-war-missile-silo-and-command-bunker/cold-war-missile-silo-and-command-bunker-perimeter-gat-b683838a.glb.import"
+        },
+        {
+          "name": "ObservationPost",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-observation-post-55d09c6a.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-observation-post-55d09c6a.glb.import"
+        },
+        {
+          "name": "FlagPole",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-flag-pole-2e8e6a45.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-flag-pole-2e8e6a45.glb.import"
+        },
+        {
+          "name": "ConcreteBarrier",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-concrete-barrier-c268875f.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-concrete-barrier-c268875f.glb.import"
+        }
+      ]
+    },
+    {
+      "name": "Logistics and Welfare",
+      "assets": [
+        {
+          "name": "FieldOffice",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-office-ecddf835.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-office-ecddf835.glb.import"
+        },
+        {
+          "name": "MessTent",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-mess-tent-ce387997.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-mess-tent-ce387997.glb.import"
+        },
+        {
+          "name": "FieldKitchen",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-kitchen-f714a640.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-kitchen-f714a640.glb.import"
+        },
+        {
+          "name": "LatrineBlock",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-latrine-block-611d34f4.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-latrine-block-611d34f4.glb.import"
+        },
+        {
+          "name": "SquadTent",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-squad-tent-347ece68.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-squad-tent-347ece68.glb.import"
+        },
+        {
+          "name": "StorageContainer",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-storage-container-8310d6ee.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-storage-container-8310d6ee.glb.import"
+        },
+        {
+          "name": "SupplyPoint",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-point-3ade4565.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-point-3ade4565.glb.import"
+        },
+        {
+          "name": "RationCrate",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-ration-crate-7a8b0c5d.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-ration-crate-7a8b0c5d.glb.import"
+        },
+        {
+          "name": "WaterBladder",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-water-bladder-b5ebc75e.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-water-bladder-b5ebc75e.glb.import"
+        },
+        {
+          "name": "GeneratorTrailer",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-generator-trailer-eddef7d9.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-generator-trailer-eddef7d9.glb.import"
+        },
+        {
+          "name": "FoldingCot",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-folding-cot-2d5f9b27.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-folding-cot-2d5f9b27.glb.import"
+        },
+        {
+          "name": "FieldAmbulance",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-ambulance-e6493b21.glb",
+          "import_sidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-field-ambulance-e6493b21.glb.import"
+        }
+      ]
+    },
+    {
+      "name": "Military Personnel and Civilian Support Models",
+      "assets": [
+        {
+          "name": "Soldier",
+          "path": "res://assets/external/people/soldier.glb",
+          "import_sidecar": "res://assets/external/people/soldier.glb.import"
+        },
+        {
+          "name": "SpecialForcesSoldier",
+          "path": "res://assets/external/security/military/special-forces-soldier.glb",
+          "import_sidecar": "res://assets/external/security/military/special-forces-soldier.glb.import"
+        },
+        {
+          "name": "CasualMan",
+          "path": "res://assets/external/people/casual-man.glb",
+          "import_sidecar": "res://assets/external/people/casual-man.glb.import"
+        },
+        {
+          "name": "CasualWoman",
+          "path": "res://assets/external/people/casual-woman.glb",
+          "import_sidecar": "res://assets/external/people/casual-woman.glb.import"
+        },
+        {
+          "name": "BusinessMan",
+          "path": "res://assets/external/people/business-man.glb",
+          "import_sidecar": "res://assets/external/people/business-man.glb.import"
+        },
+        {
+          "name": "BusinessWoman",
+          "path": "res://assets/external/people/business-woman.glb",
+          "import_sidecar": "res://assets/external/people/business-woman.glb.import"
+        },
+        {
+          "name": "ConstructionWorker",
+          "path": "res://assets/external/people/construction-worker.glb",
+          "import_sidecar": "res://assets/external/people/construction-worker.glb.import"
+        },
+        {
+          "name": "Doctor",
+          "path": "res://assets/external/people/doctor.glb",
+          "import_sidecar": "res://assets/external/people/doctor.glb.import"
+        },
+        {
+          "name": "PitCrewMechanicLOD0",
+          "path": "res://assets/external/people/pit-crew-mechanic-lod0.glb",
+          "import_sidecar": "res://assets/external/people/pit-crew-mechanic-lod0.glb.import"
+        },
+        {
+          "name": "PitCrewMechanicLOD1",
+          "path": "res://assets/external/people/pit-crew-mechanic-lod1.glb",
+          "import_sidecar": "res://assets/external/people/pit-crew-mechanic-lod1.glb.import"
+        },
+        {
+          "name": "PitCrewMechanicLOD2",
+          "path": "res://assets/external/people/pit-crew-mechanic-lod2.glb",
+          "import_sidecar": "res://assets/external/people/pit-crew-mechanic-lod2.glb.import"
+        },
+        {
+          "name": "CasualWalkerLOD0",
+          "path": "res://assets/external/people/casual-walker-lod0.glb",
+          "import_sidecar": "res://assets/external/people/casual-walker-lod0.glb.import"
+        },
+        {
+          "name": "CasualWalkerLOD1",
+          "path": "res://assets/external/people/casual-walker-lod1.glb",
+          "import_sidecar": "res://assets/external/people/casual-walker-lod1.glb.import"
+        },
+        {
+          "name": "CasualWalkerLOD2",
+          "path": "res://assets/external/people/casual-walker-lod2.glb",
+          "import_sidecar": "res://assets/external/people/casual-walker-lod2.glb.import"
+        },
+        {
+          "name": "RoadWorkerLOD0",
+          "path": "res://assets/external/people/road-worker-lod0.glb",
+          "import_sidecar": "res://assets/external/people/road-worker-lod0.glb.import"
+        },
+        {
+          "name": "RoadWorkerLOD1",
+          "path": "res://assets/external/people/road-worker-lod1.glb",
+          "import_sidecar": "res://assets/external/people/road-worker-lod1.glb.import"
+        },
+        {
+          "name": "RoadWorkerLOD2",
+          "path": "res://assets/external/people/road-worker-lod2.glb",
+          "import_sidecar": "res://assets/external/people/road-worker-lod2.glb.import"
+        },
+        {
+          "name": "RunnerWoman",
+          "path": "res://assets/external/people/runner-woman.glb",
+          "import_sidecar": "res://assets/external/people/runner-woman.glb.import"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Existing source GLBs and their .import sidecars are retained in their original folders; this catalog does not duplicate binary assets.",
+    "Personnel models are generic source models. Do not label them as KENIYAA-specific uniforms or insignia until dedicated uniform assets/textures are authored or sourced.",
+    "LOD0/LOD1/LOD2 variants are listed where present for Android asset selection.",
+    "Review the CREDITS.txt files in source folders for attribution and license details before redistribution."
+  ]
+}
