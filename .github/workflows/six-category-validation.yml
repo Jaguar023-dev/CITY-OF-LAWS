@@ -41,6 +41,28 @@ jobs:
           curl --fail --location --retry 3 https://cdn.mint.gg/owned-artifacts/7bb6ac39d3e3faa586c098049f726c9bb68d7b20c6752b9408778dbd246dd9c9 -o assets/external/rural/animals/belted-galloway-cow.glb
           curl --fail --location --retry 3 https://cdn.mint.gg/owned-artifacts/4b70685d7395397a9a9a4c813f28b95c7a01769929e6bf21a43057bb02ed8004 -o assets/external/rural/animals/farm-chicken.glb
 
+      - name: Dequantize third-party GLBs for Godot compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global @gltf-transform/cli@4.5.1
+          converted=0
+          while IFS= read -r -d '' asset; do
+            if grep -a -q 'KHR_mesh_quantization' "$asset"; then
+              temporary="${asset%.glb}.godot-compat.glb"
+              gltf-transform dequantize "$asset" "$temporary"
+              mv "$temporary" "$asset"
+              converted=$((converted + 1))
+            fi
+          done < <(find assets -type f -iname '*.glb' -print0)
+          echo "Dequantized $converted GLB assets."
+          while IFS= read -r -d '' asset; do
+            if grep -a -q 'KHR_mesh_quantization' "$asset"; then
+              echo "Unsupported quantization remains in $asset"
+              exit 1
+            fi
+          done < <(find assets -type f -iname '*.glb' -print0)
+
       - name: Verify all six-category source assets are retained
         shell: bash
         run: |
@@ -88,11 +110,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          "$GODOT_BIN" --headless --editor --path . --import
-          "$GODOT_BIN" --headless --editor --path . --quit
+          "$GODOT_BIN" --headless --editor --path . --import 2>&1 | tee /tmp/godot-import.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:" /tmp/godot-import.log; then
+            exit 1
+          fi
+          "$GODOT_BIN" --headless --editor --path . --quit 2>&1 | tee /tmp/godot-parse.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/godot-parse.log; then
+            exit 1
+          fi
 
       - name: Launch main scene in headless runtime
         shell: bash
         run: |
           set -euo pipefail
-          timeout 45s "$GODOT_BIN" --headless --path . --quit-after 8
+          timeout 45s "$GODOT_BIN" --headless --path . --quit-after 8 2>&1 | tee /tmp/godot-launch.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:" /tmp/godot-launch.log; then
+            exit 1
+          fi
