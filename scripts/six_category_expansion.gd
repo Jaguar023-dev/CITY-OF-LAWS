@@ -20,6 +20,7 @@ func _ready() -> void:
     _build_rural_settlement()
     _build_civic_infrastructure()
     _install_national_flags()
+    _spawn_expansion_citizens()
 
 func _process(delta: float) -> void:
     elapsed += delta
@@ -258,6 +259,7 @@ func _build_rural_settlement() -> void:
     _build_enterable_room("Kijiji Primary School", Vector3(440, 0, 0), village.global_position + Vector3(-33, 0, -29), Vector3(12, 4.4, 8), "SCHOOL")
     _build_enterable_room("Kijiji Community Clinic", Vector3(470, 0, 0), village.global_position + Vector3(34, 0, 16), Vector3(11, 4, 8), "CLINIC")
     _build_enterable_room("Kijiji Market Cooperative", Vector3(500, 0, 0), village.global_position + Vector3(3, 0, 8.5), Vector3(18, 3.5, 8), "MARKET")
+    _build_enterable_room("Kijiji Family Homestead", Vector3(530, 0, 0), village.global_position + Vector3(-25, 0, -15), Vector3(7, 3.2, 6), "HOME")
 
 func _build_civic_infrastructure() -> void:
     var district := Node3D.new()
@@ -272,6 +274,7 @@ func _build_civic_infrastructure() -> void:
     _place_asset(VOXEL_DIR + "voxel-city-districts-clinic-cross-ea2616a4.glb", district, "CivicClinicLandmark", Vector3(-20, 0, -8), 1.8)
     _place_asset(VOXEL_DIR + "voxel-city-districts-primary-school-04d29a6e.glb", district, "CivicPrimarySchool", Vector3(-20, 0, 8), 1.8)
     _label(district, "MWANGAZA PUBLIC TRANSPORT & MARKET DISTRICT", Vector3(0, 3.4, -13), 20)
+    _build_enterable_room("Mwangaza Bus Terminal Concourse", Vector3(560, 0, 0), district.global_position + Vector3(-12, 0, -5), Vector3(15, 4, 9), "TERMINAL")
     # Connect the existing urban grid to the rural settlement and civic extension.
     _box(self, "NorthRuralConnectorRoad", Vector3(101, 0.03, 8), Vector3(65, 0.12, 8), Color(0.075, 0.085, 0.095), true)
     _box(self, "WestCivicConnectorRoad", Vector3(-82, 0.03, 81), Vector3(8, 0.12, 48), Color(0.075, 0.085, 0.095), true)
@@ -311,3 +314,33 @@ func _make_flag(pos: Vector3, flag_name: String, size_scale := 1.0) -> void:
     emblem.material_override = _material(Color(0.90, 0.86, 0.70))
     cloth.add_child(emblem)
     flag_nodes.append(cloth)
+
+func _spawn_expansion_citizens() -> void:
+    var citizen_script: Script = load("res://scripts/ambient_citizen.gd")
+    if citizen_script == null:
+        push_error("Six-category civilian population could not load ambient citizen controller.")
+        return
+    var residents := [
+        ["Kendi", "Teacher", Vector3(85, 0, -17), Vector3(85, 0, -17), Vector3(100, 0, 0)],
+        ["Musa", "Student", Vector3(91, 0, -19), Vector3(85, 0, -17), Vector3(100, 0, 0)],
+        ["Achieng", "Doctor", Vector3(152, 0, 28), Vector3(152, 0, 28), Vector3(130, 0, 8)],
+        ["Baraka", "Trader", Vector3(121, 0, 19), Vector3(121, 0, 19), Vector3(118, 0, 8)],
+        ["Naliaka", "Market vendor", Vector3(118, 0, 13), Vector3(121, 0, 19), Vector3(118, 0, 8)],
+        ["Kamau", "Driver", Vector3(111, 0, 7), Vector3(38, 0, 22), Vector3(118, 0, 8)],
+        ["Tatu", "Road worker", Vector3(80, 0, 68), Vector3(80, 0, 68), Vector3(78, 0, 66)],
+        ["Omari", "Mechanic", Vector3(83, 0, 69), Vector3(83, 0, 69), Vector3(78, 0, 66)],
+        ["Defence Officer", "Military guard", Vector3(74, 0, 40), Vector3(74, 0, 40), Vector3(78, 0, 43)],
+        ["Service Member", "Military", Vector3(88, 0, 48), Vector3(88, 0, 48), Vector3(78, 0, 43)]
+    ]
+    for row in residents:
+        var actor := CharacterBody3D.new()
+        actor.set_script(citizen_script)
+        actor.set("citizen_name", str(row[0]))
+        actor.set("occupation", str(row[1]))
+        actor.set("home_position", row[2])
+        actor.set("work_position", row[3])
+        actor.set("leisure_position", row[4])
+        actor.set("skin_color", Color(0.31, 0.18, 0.12))
+        actor.set("clothing_color", Color(0.25, 0.34, 0.22) if str(row[1]).to_lower().contains("military") or str(row[1]).to_lower().contains("guard") else Color(0.48, 0.30, 0.18))
+        actor.position = row[2]
+        add_child(actor)
