@@ -37,8 +37,13 @@ func _ready() -> void:
     name = "Citizen_" + citizen_name.replace(" ", "")
     destination = work_position
     _build_visual()
-    if not visible:
+    if body_visual == null:
+        # A missing imported GLB must disable this citizen cleanly without
+        # leaving an invisible collider or running conversation code.
+        collision_layer = 0
+        collision_mask = 0
         set_process(false)
+        set_physics_process(false)
         return
     _build_speech_bubble()
     voice_player = AudioStreamPlayer3D.new()
@@ -248,13 +253,20 @@ func _update_conversation(delta: float) -> bool:
     if conversation_partner == null or not is_instance_valid(conversation_partner):
         conversation_partner = null
         conversation_timer = 0.0
-        speech_bubble.visible = false
+        if speech_bubble != null and is_instance_valid(speech_bubble):
+            speech_bubble.visible = false
         return false
     if global_position.distance_to(conversation_partner.global_position) > 5.0:
         conversation_partner.conversation_partner = null
-        conversation_partner.speech_bubble.visible = false
+        if conversation_partner.speech_bubble != null and is_instance_valid(conversation_partner.speech_bubble):
+            conversation_partner.speech_bubble.visible = false
         conversation_partner = null
-        speech_bubble.visible = false
+        if speech_bubble != null and is_instance_valid(speech_bubble):
+            speech_bubble.visible = false
+        return false
+    if speech_bubble == null or not is_instance_valid(speech_bubble):
+        conversation_partner.conversation_partner = null
+        conversation_partner = null
         return false
     conversation_timer -= delta
     speech_phase += delta
