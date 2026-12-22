@@ -176,6 +176,27 @@ jobs:
           echo "Specialist police fleet and public safety facilities downloaded and validated."
           find assets/external/security -type f -iname '*.glb' -printf '%p %k KB\n'
 
+      - name: Download specialist police and government facilities
+        run: |
+          set -euxo pipefail
+          mkdir -p assets/external/security/police assets/external/security/government assets/external/security/facilities
+          # CC0 police patrol car: mobile LOD1 plus LOD0 master with named moving parts.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/police-car/v1/lod1.glb --output assets/external/security/police/police-patrol-car-lod1.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/police-car/v1/lod0.glb --output assets/external/security/police/police-patrol-car-lod0.glb
+          # CC0 police motorcycle and police SUV.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/dd5fc61093c14c087dccc2a208710760d5057a4dd4f992a02e0e6ed99a92a879 --output assets/external/security/police/police-motorcycle.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/police-suv-with-generic-livery-76e4ca9b/download --output assets/external/security/police/police-suv.glb
+          # CC0 police station, military guard tower and fire station; mobile LOD1 meshes.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/police-station/v1/lod1.glb --output assets/external/security/facilities/police-station-lod1.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/military-guard-tower/v1/lod1.glb --output assets/external/security/facilities/military-guard-tower-lod1.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/fire-station/v1/lod1.glb --output assets/external/security/facilities/fire-station-lod1.glb
+          for asset in assets/external/security/police/*.glb assets/external/security/facilities/*.glb; do
+            test -s "$asset"
+            head -c 4 "$asset" | grep -q 'glTF'
+          done
+          echo "Specialist police fleet and public safety facilities downloaded and validated."
+          find assets/external/security -type f -iname '*.glb' -printf '%p %k KB\n'
+
       - name: Generate Jaguar GLB character
         run: |
           set -euxo pipefail
