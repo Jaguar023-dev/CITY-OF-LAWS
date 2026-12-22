@@ -161,7 +161,7 @@ func _run_tests() -> void:
         _fail("Airport chunk lacks road/building collision bodies.")
         return
 
-    var terminal_query := PhysicsRayQueryParameters3D.create(Vector3(572.0, 80.0, -388.0), Vector3(572.0, -1.0, -388.0))
+    var terminal_query := PhysicsRayQueryParameters3D.create(Vector3(572.0, 80.0, -252.0), Vector3(572.0, -1.0, -252.0))
     terminal_query.collision_mask = 1
     var terminal_hit: Dictionary = space.intersect_ray(terminal_query)
     if terminal_hit.is_empty() or not (terminal_hit.get("collider") is StaticBody3D):
