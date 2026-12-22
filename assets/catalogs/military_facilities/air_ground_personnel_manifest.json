@@ -1,0 +1,369 @@
+{
+  "title": "CITY OF LAWS — Military Air, Ground and Personnel Asset Library",
+  "purpose": "Editor-only asset inspection collection. Does not alter or spawn content in the playable world.",
+  "groups": [
+    {
+      "name": "Military Helicopters",
+      "assets": [
+        {
+          "name": "HeavyLiftHelicopter",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-heavy-lift-helicopter-b2f9f0bb.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-heavy-lift-helicopter-b2f9f0bb.glb.import"
+        },
+        {
+          "name": "TandemRotorHelicopter",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tandem-rotor-helicopter-21c8a5f4.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tandem-rotor-helicopter-21c8a5f4.glb.import"
+        },
+        {
+          "name": "MediumTwinHelicopter",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-medium-twin-helicopter-2fc3750d.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-medium-twin-helicopter-2fc3750d.glb.import"
+        },
+        {
+          "name": "LightTurbineHelicopter",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-light-turbine-helicopter-d4734be7.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-light-turbine-helicopter-d4734be7.glb.import"
+        },
+        {
+          "name": "CoaxialHelicopter",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-coaxial-helicopter-90b22ff0.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-coaxial-helicopter-90b22ff0.glb.import"
+        },
+        {
+          "name": "UtilityHelicopter",
+          "path": "res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-utility-helicopter-7a6086ac.glb",
+          "importSidecar": "res://assets/external/packs/battle-royale-town-and-airfield/battle-royale-town-and-airfield-utility-helicopter-7a6086ac.glb.import"
+        },
+        {
+          "name": "PolicePatrolHelicopter",
+          "path": "res://assets/external/security/police/police-patrol-helicopter.glb",
+          "importSidecar": "res://assets/external/security/police/police-patrol-helicopter.glb.import"
+        }
+      ]
+    },
+    {
+      "name": "Military Transport and Patrol Aircraft",
+      "assets": [
+        {
+          "name": "UtilityTransportAircraft",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-utility-transport-92771a0b.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-utility-transport-92771a0b.glb.import"
+        },
+        {
+          "name": "FreighterConversion",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-freighter-conversion-6c986288.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-freighter-conversion-6c986288.glb.import"
+        },
+        {
+          "name": "TwinBoomUtilityAircraft",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-boom-utility-1ab36e9c.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-boom-utility-1ab36e9c.glb.import"
+        },
+        {
+          "name": "RegionalTurboprop",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-regional-turboprop-357cfb0a.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-regional-turboprop-357cfb0a.glb.import"
+        },
+        {
+          "name": "SingleTurboprop",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-single-turboprop-0024e97e.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-single-turboprop-0024e97e.glb.import"
+        },
+        {
+          "name": "TwinTurbopropSurvey",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-turboprop-survey-32d32e92.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-twin-turboprop-survey-32d32e92.glb.import"
+        },
+        {
+          "name": "SurveillanceDrone",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-surveillance-drone-79504ea8.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-surveillance-drone-79504ea8.glb.import"
+        },
+        {
+          "name": "QuadcopterDrone",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-quadcopter-drone-bf85eb66.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-quadcopter-drone-bf85eb66.glb.import"
+        }
+      ]
+    },
+    {
+      "name": "Fighter and Trainer Candidates",
+      "assets": [
+        {
+          "name": "JetTrainer",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-jet-trainer-e5ce1a6e.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-jet-trainer-e5ce1a6e.glb.import"
+        },
+        {
+          "name": "RadialWarbirdFighter",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-radial-warbird-fighter-95c4cb8f.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-radial-warbird-fighter-95c4cb8f.glb.import"
+        },
+        {
+          "name": "TwoSeatTrainer",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb.import"
+        }
+      ]
+    },
+    {
+      "name": "Hangars and Airfield",
+      "assets": [
+        {
+          "name": "AircraftHangar",
+          "path": "res://assets/external/buildings/aircraft-hangar.glb",
+          "importSidecar": "res://assets/external/buildings/aircraft-hangar.glb.import"
+        },
+        {
+          "name": "THangarRow",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-t-hangar-row-35698132.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-t-hangar-row-35698132.glb.import"
+        },
+        {
+          "name": "HangarArchBay",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-arch-bay-94117b01.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-arch-bay-94117b01.glb.import"
+        },
+        {
+          "name": "HangarDoorWall",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-door-wall-fab08899.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-door-wall-fab08899.glb.import"
+        },
+        {
+          "name": "HangarRearWall",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-rear-wall-7b387fe9.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-hangar-rear-wall-7b387fe9.glb.import"
+        },
+        {
+          "name": "ControlTower",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-control-tower-1516b0e8.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-control-tower-1516b0e8.glb.import"
+        },
+        {
+          "name": "Helipad",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-helipad-ca0cfeb1.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-helipad-ca0cfeb1.glb.import"
+        },
+        {
+          "name": "RunwaySlab",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-runway-slab-aebd24e0.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-runway-slab-aebd24e0.glb.import"
+        },
+        {
+          "name": "TaxiwaySlab",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-taxiway-slab-555a6916.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-taxiway-slab-555a6916.glb.import"
+        },
+        {
+          "name": "ApronHardstand",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-apron-hardstand-65982515.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-apron-hardstand-65982515.glb.import"
+        },
+        {
+          "name": "RadarDish",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-radar-dish-fc40e440.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-radar-dish-fc40e440.glb.import"
+        },
+        {
+          "name": "PerimeterFence",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-perimeter-fence-bay-6fc1d8aa.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-perimeter-fence-bay-6fc1d8aa.glb.import"
+        },
+        {
+          "name": "PerimeterGate",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-perimeter-gate-59ca11d0.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-perimeter-gate-59ca11d0.glb.import"
+        }
+      ]
+    },
+    {
+      "name": "Aircraft Ground-Service Equipment",
+      "assets": [
+        {
+          "name": "AircraftTug",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-aircraft-tug-2c52813e.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-aircraft-tug-2c52813e.glb.import"
+        },
+        {
+          "name": "FuelBowser",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-bowser-c6655fc8.glb.import"
+        },
+        {
+          "name": "GroundPowerCart",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-ground-power-cart-69186e50.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-ground-power-cart-69186e50.glb.import"
+        },
+        {
+          "name": "GroundCrewMarshaller",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-ground-crew-marshaller-07489e09.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-ground-crew-marshaller-07489e09.glb.import"
+        },
+        {
+          "name": "ToolTrolley",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tool-trolley-8fcb30a6.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-tool-trolley-8fcb30a6.glb.import"
+        },
+        {
+          "name": "FuelDrumPallet",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-drum-pallet-8abe06a7.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-drum-pallet-8abe06a7.glb.import"
+        },
+        {
+          "name": "FuelStore",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-store-c507fee9.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-fuel-store-c507fee9.glb.import"
+        },
+        {
+          "name": "WheelChocks",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-wheel-chocks-f50926d1.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-wheel-chocks-f50926d1.glb.import"
+        },
+        {
+          "name": "WindsockMast",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-windsock-mast-90d20d88.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-windsock-mast-90d20d88.glb.import"
+        },
+        {
+          "name": "SafetyCone",
+          "path": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-safety-cone-88633514.glb",
+          "importSidecar": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-safety-cone-88633514.glb.import"
+        }
+      ]
+    },
+    {
+      "name": "Military Ground Vehicles and Variants",
+      "assets": [
+        {
+          "name": "APC8x8",
+          "path": "res://assets/external/security/military/apc-8x8.glb",
+          "importSidecar": "res://assets/external/security/military/apc-8x8.glb.import"
+        },
+        {
+          "name": "ArmouredPersonnelCarrier",
+          "path": "res://assets/external/security/military/armored-personnel-carrier.glb",
+          "importSidecar": "res://assets/external/security/military/armored-personnel-carrier.glb.import"
+        },
+        {
+          "name": "MRAP4x4",
+          "path": "res://assets/external/security/military/mrap-4x4.glb",
+          "importSidecar": "res://assets/external/security/military/mrap-4x4.glb.import"
+        },
+        {
+          "name": "BattleTank",
+          "path": "res://assets/external/security/military/battle-tank.glb",
+          "importSidecar": "res://assets/external/security/military/battle-tank.glb.import"
+        },
+        {
+          "name": "ArmyCargoTruck",
+          "path": "res://assets/external/security/military/army-cargo-truck.glb",
+          "importSidecar": "res://assets/external/security/military/army-cargo-truck.glb.import"
+        },
+        {
+          "name": "CargoTruck6x6",
+          "path": "res://assets/external/security/military/cargo-truck-6x6.glb",
+          "importSidecar": "res://assets/external/security/military/cargo-truck-6x6.glb.import"
+        },
+        {
+          "name": "FieldLightTank",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-light-tank-588bca75.glb",
+          "importSidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-light-tank-588bca75.glb.import"
+        },
+        {
+          "name": "FieldMainBattleTank",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-main-battle-tank-c801caf7.glb",
+          "importSidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-main-battle-tank-c801caf7.glb.import"
+        },
+        {
+          "name": "TrackedAPC",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-tracked-apc-e2a9da27.glb",
+          "importSidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-tracked-apc-e2a9da27.glb.import"
+        },
+        {
+          "name": "WheeledAPC",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-wheeled-apc-10bee541.glb",
+          "importSidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-wheeled-apc-10bee541.glb.import"
+        },
+        {
+          "name": "ArmouredCar",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-armoured-car-152ca19b.glb",
+          "importSidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-armoured-car-152ca19b.glb.import"
+        },
+        {
+          "name": "CommandVehicle",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-command-vehicle-8dff6e86.glb",
+          "importSidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-command-vehicle-8dff6e86.glb.import"
+        },
+        {
+          "name": "RecoveryVehicle",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb",
+          "importSidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-recovery-vehicle-e6e1a9db.glb.import"
+        },
+        {
+          "name": "SupplyTruck",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-truck-a0414d94.glb",
+          "importSidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-supply-truck-a0414d94.glb.import"
+        },
+        {
+          "name": "FuelTanker",
+          "path": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-fuel-tanker-3c9eb52e.glb",
+          "importSidecar": "res://assets/external/packs/armoured-column-and-field-camp/armoured-column-and-field-camp-fuel-tanker-3c9eb52e.glb.import"
+        }
+      ]
+    },
+    {
+      "name": "Personnel Base Models",
+      "assets": [
+        {
+          "name": "Soldier",
+          "path": "res://assets/external/people/soldier.glb",
+          "importSidecar": "res://assets/external/people/soldier.glb.import"
+        },
+        {
+          "name": "SpecialForcesSoldier",
+          "path": "res://assets/external/security/military/special-forces-soldier.glb",
+          "importSidecar": "res://assets/external/security/military/special-forces-soldier.glb.import"
+        },
+        {
+          "name": "ConstructionWorker",
+          "path": "res://assets/external/people/construction-worker.glb",
+          "importSidecar": "res://assets/external/people/construction-worker.glb.import"
+        },
+        {
+          "name": "MechanicLOD0",
+          "path": "res://assets/external/people/pit-crew-mechanic-lod0.glb",
+          "importSidecar": "res://assets/external/people/pit-crew-mechanic-lod0.glb.import"
+        },
+        {
+          "name": "MechanicLOD1",
+          "path": "res://assets/external/people/pit-crew-mechanic-lod1.glb",
+          "importSidecar": "res://assets/external/people/pit-crew-mechanic-lod1.glb.import"
+        },
+        {
+          "name": "MechanicLOD2",
+          "path": "res://assets/external/people/pit-crew-mechanic-lod2.glb",
+          "importSidecar": "res://assets/external/people/pit-crew-mechanic-lod2.glb.import"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "referencedGlbCount": 62,
+    "sourceAndImportSidecarsExist": true,
+    "missing": []
+  },
+  "knownGaps": [
+    "No verified modern fighter aircraft GLB in the current repository. The radial warbird is a vintage propeller fighter, and the jet trainer is not a dedicated combat fighter.",
+    "No verified military-specific air-to-air or maritime patrol aircraft; utility and survey aircraft are candidate platforms only.",
+    "The supplied KENIYAA Army uniform concept image is a 2D reference, not a rigged 3D model. Dedicated Army and Police GLB meshes, PBR textures, insignia meshes, humanoid skeletons and animation clips are still outstanding.",
+    "Some personnel models are generic base models and must not be labelled as finished KENIYAA uniforms."
+  ],
+  "androidNotes": [
+    "Prefer the existing LOD variants for character models where available.",
+    "Review mesh complexity, texture resolution, material count and collision meshes before runtime use."
+  ],
+  "licenseNotes": [
+    "Retain the existing source credits and license files in each source asset folder. Verify each pack's license before redistribution."
+  ]
+}
