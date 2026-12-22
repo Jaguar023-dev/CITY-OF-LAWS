@@ -297,7 +297,7 @@ func _build_civic_infrastructure() -> void:
     _build_enterable_room("Mwangaza Bus Terminal Concourse", Vector3(560, 0, 0), district.global_position + Vector3(-12, 0, -5), Vector3(15, 4, 9), "TERMINAL")
     # Connect the existing urban grid to the rural settlement and civic extension.
     _box(self, "NorthRuralConnectorRoad", Vector3(101, 0.03, 8), Vector3(65, 0.12, 8), Color(0.075, 0.085, 0.095), true)
-    _box(self, "WestCivicConnectorRoad", Vector3(-82, 0.03, 81), Vector3(8, 0.12, 48), Color(0.075, 0.085, 0.095), true)
+    _box(self, "WestCivicConnectorRoad", Vector3(-82, 0.03, 82), Vector3(55, 0.12, 8), Color(0.075, 0.085, 0.095), true)
 
 func _install_national_flags() -> void:
     _make_flag(Vector3(78, 8.2, 30), "DefenceCommandNationalFlag")
