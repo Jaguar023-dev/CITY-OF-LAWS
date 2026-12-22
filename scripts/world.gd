@@ -515,7 +515,8 @@ func _build_tree(position: Vector3) -> void:
 
 func _build_landmarks() -> void:
     _labelled_building("MWANGAZA CENTRAL", Vector3(9.0, 0.0, -9.0), Vector3(13.0, 30.0, 13.0), Color(0.48, 0.52, 0.57))
-    _labelled_building("CITY POLICE STATION", Vector3(27.0, 0.0, 27.0), Vector3(12.0, 9.0, 10.0), Color(0.16, 0.25, 0.34))
+    if external_police_station_scene == null:
+        _labelled_building("CITY POLICE STATION", Vector3(27.0, 0.0, 27.0), Vector3(12.0, 9.0, 10.0), Color(0.16, 0.25, 0.34))
     _labelled_building("BUS TERMINAL", Vector3(-27.0, 0.0, 27.0), Vector3(16.0, 7.0, 12.0), Color(0.52, 0.38, 0.2))
     _labelled_building("MWANGAZA MARKET", Vector3(-27.0, 0.0, 9.0), Vector3(13.0, 7.0, 12.0), Color(0.48, 0.34, 0.20))
     _labelled_building("MWANGAZA CLINIC", Vector3(-9.0, 0.0, 45.0), Vector3(12.0, 9.0, 12.0), Color(0.72, 0.73, 0.68))
