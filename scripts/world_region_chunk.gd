@@ -4,6 +4,8 @@ class_name WorldRegionChunk
 
 const Layout = preload("res://scripts/mwangaza_world_layout.gd")
 var district_data: Dictionary = {}
+var instantiated_asset_paths: Array[String] = []
+var failed_asset_paths: Array[String] = []
 
 func configure(data: Dictionary) -> void:
     district_data = data.duplicate(true)
@@ -140,14 +142,17 @@ func _build_district_assets() -> void:
 
 func _place_building(path: String, label: String, local_position: Vector3, target_height: float) -> void:
     if not ResourceLoader.exists(path):
+        failed_asset_paths.append(path)
         push_warning("District asset missing: " + path)
         return
     var packed := load(path) as PackedScene
     if packed == null:
+        failed_asset_paths.append(path)
         push_warning("District asset did not import as a PackedScene: " + path)
         return
     var model_root := packed.instantiate() as Node3D
     if model_root == null:
+        failed_asset_paths.append(path)
         push_warning("District asset root is not Node3D: " + path)
         return
     var bounds := AABB()
@@ -163,6 +168,7 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
             else:
                 bounds = bounds.expand(point)
     if not found or bounds.size.y <= 0.01:
+        failed_asset_paths.append(path)
         push_warning("District building has no measurable mesh bounds: " + path)
         model_root.queue_free()
         return
@@ -176,6 +182,7 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
         -(bounds.position.z + bounds.size.z * 0.5) * scale_factor
     )
     add_child(model_root)
+    instantiated_asset_paths.append(path)
     _apply_visibility_range(model_root, 520.0)
 
     # A single measured box collider is cheaper than per-triangle imported mesh collision.
@@ -195,14 +202,17 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
 
 func _place_prop(path: String, label: String, local_position: Vector3, scale_value: float, yaw: float) -> void:
     if not ResourceLoader.exists(path):
+        failed_asset_paths.append(path)
         push_warning("District prop missing: " + path)
         return
     var packed := load(path) as PackedScene
     if packed == null:
+        failed_asset_paths.append(path)
         push_warning("District prop did not import as PackedScene: " + path)
         return
     var instance := packed.instantiate() as Node3D
     if instance == null:
+        failed_asset_paths.append(path)
         push_warning("District prop root is not Node3D: " + path)
         return
     instance.name = label.replace(" ", "")
@@ -210,6 +220,7 @@ func _place_prop(path: String, label: String, local_position: Vector3, scale_val
     instance.rotation.y = yaw
     instance.scale = Vector3.ONE * scale_value
     add_child(instance)
+    instantiated_asset_paths.append(path)
     _apply_visibility_range(instance, 420.0)
 
 func _apply_visibility_range(root: Node3D, distance: float) -> void:

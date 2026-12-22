@@ -117,7 +117,47 @@ func _run_tests() -> void:
         _fail("Streaming exceeded the 3-by-3 active chunk budget.")
         return
 
-    print("WORLD FOUNDATION TEST PASSED: 21 districts, %d asset references, 1.6 km bounds, core connectors, airport/rural load-unload, and collision bodies." % referenced_assets.size())
+    # Visit every streamed district cell and confirm that every referenced GLB
+    # really instantiates and that the district builds its expected colliders.
+    var tested_districts := 0
+    var instantiated_total := 0
+    for district in Layout.get_districts():
+        var grid: Vector2i = district["grid"]
+        if grid == Vector2i.ZERO:
+            continue
+        player.global_position = Vector3(float(grid.x) * Layout.CHUNK_SIZE,1.0,float(grid.y) * Layout.CHUNK_SIZE)
+        streamer.call("_refresh_chunks")
+        await process_frame
+        var district_id := str(district["id"])
+        var chunk_name := "District_" + district_id
+        var district_chunk := streamer.get_node_or_null(chunk_name)
+        if district_chunk == null:
+            _fail("District chunk failed to load: " + district_id)
+            return
+        var failures: Array = district_chunk.get("failed_asset_paths")
+        if not failures.is_empty():
+            _fail("District %s could not instantiate assets: %s" % [district_id, str(failures)])
+            return
+        var successes: Array = district_chunk.get("instantiated_asset_paths")
+        var expected_count := district.get("buildings",[]).size() + district.get("props",[]).size()
+        if successes.size() != expected_count:
+            _fail("District %s instantiated %d of %d expected assets." % [district_id, successes.size(), expected_count])
+            return
+        var collider_count := 0
+        for child in district_chunk.get_children():
+            if child is StaticBody3D:
+                collider_count += 1
+        var expected_building_colliders := district.get("buildings",[]).size()
+        if collider_count < expected_building_colliders + 2:
+            _fail("District %s is missing building or road collision bodies." % district_id)
+            return
+        if int(streamer.call("get_loaded_chunk_count")) > 9:
+            _fail("Streaming exceeded the 3-by-3 active chunk budget while traversing districts.")
+            return
+        instantiated_total += successes.size()
+        tested_districts += 1
+
+    print("WORLD FOUNDATION TEST PASSED: 21 districts, %d unique asset paths, %d runtime asset instances across %d streamed districts, 1.6 km bounds, connected core roads, district collisions and 3-by-3 streaming." % [referenced_assets.size(), instantiated_total, tested_districts])
     world.queue_free()
     await process_frame
     quit(0)
