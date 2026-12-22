@@ -8,6 +8,12 @@ on:
     branches:
       - Repo
   workflow_dispatch:
+    inputs:
+      build_android:
+        description: "Enable Android export only during final Batch 10 validation"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -345,17 +351,20 @@ jobs:
           fi
 
       - name: Install Java 17
+        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Install Android SDK
+        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         uses: android-actions/setup-android@v3
         with:
           packages: "platform-tools"
 
       - name: Install Android SDK packages
+        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         run: |
           set -euxo pipefail
           (yes || true) | sdkmanager --licenses
@@ -364,6 +373,7 @@ jobs:
           test -d "$ANDROID_HOME/platform-tools"
 
       - name: Install Godot Android export templates
+        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         run: |
           set -euxo pipefail
           mkdir -p "$RUNNER_TEMP/godot-templates" "$HOME/.local/share/godot/export_templates/4.3.stable"
@@ -372,6 +382,7 @@ jobs:
           cp -a "$RUNNER_TEMP/godot-templates/unpacked/templates/." "$HOME/.local/share/godot/export_templates/4.3.stable/"
 
       - name: Configure Android export environment
+        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         run: |
           set -euxo pipefail
           mkdir -p "$HOME/.android"
@@ -391,6 +402,7 @@ jobs:
           EOF
 
       - name: Export Android APK
+        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         run: |
           set -euxo pipefail
           mkdir -p build
@@ -399,6 +411,7 @@ jobs:
           ls -lh build/CITY-OF-LAWS-debug.apk
 
       - name: Run exported APK in Android emulator and capture model scene
+        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         id: android_emulator
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
@@ -425,6 +438,7 @@ jobs:
             test -s build/CITY-OF-LAWS-android-emulator.png
 
       - name: Upload Android runtime screenshot
+        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         if: steps.android_emulator.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
@@ -434,6 +448,7 @@ jobs:
           retention-days: 30
 
       - name: Upload Android APK
+        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         if: always() && hashFiles('build/CITY-OF-LAWS-debug.apk') != ''
         uses: actions/upload-artifact@v4
         with:
