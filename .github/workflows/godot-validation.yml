@@ -102,6 +102,30 @@ jobs:
           echo "Imported $character_count rigged characters, one CC0 residential building and $vehicle_count CC BY 4.0 vehicles."
           ls -lh assets/external/people/*.glb assets/external/buildings/*.glb assets/external/vehicles/*.glb
 
+      - name: Download extended airport, aircraft, interior, nature and rural libraries
+        run: |
+          set -euxo pipefail
+          mkdir -p assets/external/buildings assets/external/roads assets/external/vehicles assets/external/people assets/external/interiors
+          # Download every published CC0 GLB in selected 3DAssets.dev packs, plus each pack's assembled starter scene.
+          python3 tools/assets/download_extended_assets.py
+          # Full-size CC0 airport terminal with gate concourse and three passenger boarding bridges.
+          curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/airport-terminal-dac2ab00/download --output assets/external/buildings/airport-terminal-innerscene.glb
+          # Tileable CC0 70 x 60 m runway segment with markings, shoulders, grass and edge lights.
+          curl --fail --location --retry 3 --retry-delay 2 https://grab3d.com/dl/runway/runway.glb --output assets/external/roads/airport-runway-segment.glb
+          # CC0 African village house, useful for rural settlements and outskirts.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/1a92f6aa456a0622a292d19de7430476b91441eefe1d049a52bbfb16933ce147 --output assets/external/buildings/african-village-house.glb
+          # CC0 everyday two-wheeler models for boda-boda variants (static display models; vehicle physics are separate).
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/motor-scooter/v1/lod1.glb --output assets/external/vehicles/motor-scooter-lod1.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://www.innerscene.com/api/library/road-motorcycle-f2519759/download --output assets/external/vehicles/road-motorcycle.glb
+          # CC0 bridge and tunnel infrastructure.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/tunnel-portal/v1/lod0.glb --output assets/external/roads/tunnel-portal.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/steel-truss-bridge/v1/lod0.glb --output assets/external/roads/steel-truss-bridge.glb
+          for asset in assets/external/buildings/airport-terminal-innerscene.glb assets/external/roads/airport-runway-segment.glb assets/external/buildings/african-village-house.glb assets/external/vehicles/motor-scooter-lod1.glb assets/external/vehicles/road-motorcycle.glb assets/external/roads/tunnel-portal.glb assets/external/roads/steel-truss-bridge.glb; do
+            test -s "$asset"
+            head -c 4 "$asset" | grep -q 'glTF'
+          done
+          echo "Extended offline libraries downloaded and validated."
+
       - name: Generate Jaguar GLB character
         run: |
           set -euxo pipefail
