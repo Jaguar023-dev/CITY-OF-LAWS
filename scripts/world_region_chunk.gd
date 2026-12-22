@@ -229,6 +229,7 @@ func _place_prop(path: String, label: String, local_position: Vector3, scale_val
     instance.position = local_position
     instance.rotation.y = yaw
     instance.scale = Vector3.ONE * scale_value
+    MeshBoundsUtils.sanitize_meshes(instance)
     add_child(instance)
     instantiated_asset_paths.append(path)
     _apply_visibility_range(instance, 420.0)

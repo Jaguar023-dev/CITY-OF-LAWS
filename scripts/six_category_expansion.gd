@@ -13,6 +13,7 @@ const BUNKER_DIR := "res://assets/external/packs/cold-war-missile-silo-and-comma
 const MILITARY_PACK_DIR := "res://assets/external/packs/armoured-column-and-field-camp/"
 const ARMOURY_DIR := "res://assets/external/packs/fps-weapon-set-and-firing-range/"
 const FACILITIES_DIR := "res://assets/external/packs/office-lobby-and-facilities/"
+const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 
 var flag_nodes: Array[Node3D] = []
 var elapsed := 0.0
@@ -86,6 +87,7 @@ func _place_asset(path: String, parent: Node3D, node_name: String, pos: Vector3,
     instance.position = pos
     instance.rotation.y = yaw
     instance.scale = Vector3.ONE * scale_value
+    MeshBoundsUtils.sanitize_meshes(instance)
     parent.add_child(instance)
     return instance
 
