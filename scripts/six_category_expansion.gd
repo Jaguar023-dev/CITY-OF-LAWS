@@ -97,8 +97,8 @@ func _build_military_compound() -> void:
     _box(compound, "BarracksBlock", Vector3(11, 2.3, 7), Vector3(13, 4.6, 10), Color(0.53, 0.58, 0.48), true)
     _label(compound, "REPUBLIC OF KENIYAA • DEFENCE COMMAND", Vector3(-8, 6.5, -12.7), 26)
     _label(compound, "SERVICE BARRACKS", Vector3(11, 5.0, 1.6), 24)
-    _build_enterable_room("Defence Command Headquarters", Vector3(320, 0, 0), Vector3(78, 0, 43) + Vector3(-8, 0, -12.7), Vector3(17, 6, 11), "HQ")
-    _build_enterable_room("Military Barracks", Vector3(350, 0, 0), Vector3(78, 0, 43) + Vector3(11, 0, 1.8), Vector3(13, 4.6, 10), "BARRACKS")
+    _build_enterable_room("Defence Command Headquarters", Vector3(320, 0, 0), Vector3(78, 0, 43) + Vector3(-8, 0, -7), Vector3(17, 6, 11), "HQ")
+    _build_enterable_room("Military Barracks", Vector3(350, 0, 0), Vector3(78, 0, 43) + Vector3(11, 0, 7), Vector3(13, 4.6, 10), "BARRACKS")
     _build_enterable_room("Military Briefing and Operations Wing", Vector3(380, 0, 0), Vector3(78, 0, 43) + Vector3(-8, 0, 10), Vector3(12, 4.0, 8), "BRIEFING")
     # Dedicated support buildings inside the same compound.
     _box(compound, "VehicleWorkshop", Vector3(-7, 2.1, 12), Vector3(12, 4.2, 7), Color(0.48, 0.52, 0.48), true)
@@ -108,8 +108,8 @@ func _build_military_compound() -> void:
     _label(compound, "ENGINEERING WORKSHOP", Vector3(-7, 4.5, 8.2), 20)
     _label(compound, "SECURE STORES", Vector3(7, 4.3, -12.8), 20)
     _label(compound, "ADMINISTRATION", Vector3(11, 4.3, -10.8), 18)
-    _build_enterable_room("Military Stores and Equipment Room", Vector3(410, 0, 0), Vector3(78, 0, 43) + Vector3(7, 0, -13), Vector3(9, 4, 7), "STORES")
-    _build_enterable_room("Military Administration Office", Vector3(590, 0, 0), Vector3(78, 0, 43) + Vector3(11, 0, -10.8), Vector3(10, 4, 7), "OFFICE")
+    _build_enterable_room("Military Stores and Equipment Room", Vector3(410, 0, 0), Vector3(78, 0, 43) + Vector3(7, 0, -9), Vector3(9, 4, 7), "STORES")
+    _build_enterable_room("Military Administration Office", Vector3(590, 0, 0), Vector3(78, 0, 43) + Vector3(11, 0, -7), Vector3(10, 4, 7), "OFFICE")
 
 func _build_enterable_room(title: String, interior_origin: Vector3, exterior_origin: Vector3, dimensions: Vector3, kind: String) -> void:
     var room := Node3D.new()
@@ -175,6 +175,10 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
         for i in range(5):
             _box(room, "TerminalWaitingSeat", Vector3(-w * 0.34 + float(i) * 2.0, 0.48, 1.7), Vector3(1.2, 0.55, 0.65), Color(0.22, 0.31, 0.34))
         _box(room, "DepartureInformationBoard", Vector3(0, 2.1, -d * 0.5 + 0.4), Vector3(w * 0.52, 1.0, 0.08), Color(0.10, 0.20, 0.22))
+    elif kind == "WORKSHOP":
+        _box(room, "WorkshopWorkbench", Vector3(0, 0.82, -1.0), Vector3(w * 0.55, 0.18, 1.0), desk_color)
+        _box(room, "WorkshopToolCabinet", Vector3(-w * 0.34, 1.1, -d * 0.25), Vector3(0.8, 2.2, 0.7), Color(0.25, 0.30, 0.28))
+        _box(room, "WorkshopServicePitCover", Vector3(0, 0.02, 1.9), Vector3(w * 0.45, 0.06, 1.4), Color(0.18, 0.20, 0.19))
     elif kind == "HOME":
         _box(room, "HomesteadBed", Vector3(-1.2, 0.52, -1.0), Vector3(2.4, 0.3, 1.4), Color(0.53, 0.42, 0.31))
         _box(room, "HomesteadTable", Vector3(1.4, 0.78, 1.0), Vector3(1.5, 0.15, 0.9), desk_color)
@@ -239,6 +243,7 @@ func _build_engineering_yard() -> void:
     _label(yard, "DEFENCE ENGINEERING • PLANT & RECOVERY", Vector3(0, 3.2, -10), 22)
     _box(yard, "ServiceBay", Vector3(-18, 2, -10), Vector3(7, 4, 6), Color(0.48, 0.51, 0.46), true)
     _label(yard, "FLEET SERVICE BAY", Vector3(-18, 4.3, -13.2), 18)
+    _build_enterable_room("Military Engineering Workshop", Vector3(620, 0, 0), yard.global_position + Vector3(-18, 0, -10), Vector3(7, 4, 6), "WORKSHOP")
 
 func _build_rural_settlement() -> void:
     var village := Node3D.new()
@@ -282,9 +287,9 @@ func _build_rural_settlement() -> void:
         _box(village, "PenRail", Vector3(40 + x, 0.75, -13), Vector3(0.12, 1.3, 0.12), Color(0.26, 0.18, 0.11))
         _box(village, "PenRail", Vector3(40 + x, 0.75, -3), Vector3(0.12, 1.3, 0.12), Color(0.26, 0.18, 0.11))
     _label(village, "LIVESTOCK & SMALLHOLDER FARMS", Vector3(20, 3.0, -28), 18)
-    _build_enterable_room("Kijiji Primary School", Vector3(440, 0, 0), village.global_position + Vector3(-33, 0, -29), Vector3(12, 4.4, 8), "SCHOOL")
-    _build_enterable_room("Kijiji Community Clinic", Vector3(470, 0, 0), village.global_position + Vector3(34, 0, 16), Vector3(11, 4, 8), "CLINIC")
-    _build_enterable_room("Kijiji Market Cooperative", Vector3(500, 0, 0), village.global_position + Vector3(3, 0, 8.5), Vector3(18, 3.5, 8), "MARKET")
+    _build_enterable_room("Kijiji Primary School", Vector3(440, 0, 0), village.global_position + Vector3(-33, 0, -25), Vector3(12, 4.4, 8), "SCHOOL")
+    _build_enterable_room("Kijiji Community Clinic", Vector3(470, 0, 0), village.global_position + Vector3(34, 0, 20), Vector3(11, 4, 8), "CLINIC")
+    _build_enterable_room("Kijiji Market Cooperative", Vector3(500, 0, 0), village.global_position + Vector3(3, 0, 11), Vector3(18, 3.5, 8), "MARKET")
     _build_enterable_room("Kijiji Family Homestead", Vector3(530, 0, 0), village.global_position + Vector3(-25, 0, -15), Vector3(7, 3.2, 6), "HOME")
 
 func _build_civic_infrastructure() -> void:
@@ -294,6 +299,7 @@ func _build_civic_infrastructure() -> void:
     add_child(district)
     _box(district, "BusTerminalApron", Vector3(0, -0.08, 0), Vector3(48, 0.16, 24), Color(0.25, 0.28, 0.27), true)
     _place_asset("res://assets/external/vehicles/city-bus-01.glb", district, "CivicBusTerminalVehicle", Vector3(-12, 0, -5), 1.6, PI * 0.5)
+    _box(district, "BusTerminalConcourseExterior", Vector3(-12, 2, -5), Vector3(15, 4, 9), Color(0.67, 0.66, 0.57), true)
     _place_asset(VOXEL_DIR + "voxel-city-districts-arcade-market-80e7a9d7.glb", district, "CivicMarketArcade", Vector3(12, 0, -8), 1.7)
     _place_asset(VOXEL_DIR + "voxel-city-districts-market-stall-2214718c.glb", district, "CivicMarketStallA", Vector3(8, 0, 8), 1.5)
     _place_asset(VOXEL_DIR + "voxel-city-districts-market-stall-2214718c.glb", district, "CivicMarketStallB", Vector3(15, 0, 8), 1.5)
@@ -301,6 +307,7 @@ func _build_civic_infrastructure() -> void:
     _place_asset(VOXEL_DIR + "voxel-city-districts-primary-school-04d29a6e.glb", district, "CivicPrimarySchool", Vector3(-20, 0, 8), 1.8)
     _label(district, "MWANGAZA PUBLIC TRANSPORT & MARKET DISTRICT", Vector3(0, 3.4, -13), 20)
     _build_enterable_room("Mwangaza Bus Terminal Concourse", Vector3(560, 0, 0), district.global_position + Vector3(-12, 0, -5), Vector3(15, 4, 9), "TERMINAL")
+    _build_enterable_room("Mwangaza Civic Market Arcade", Vector3(650, 0, 0), district.global_position + Vector3(12, 0, -8), Vector3(15, 4, 10), "MARKET")
     # Connect the existing urban grid to the rural settlement and civic extension.
     _box(self, "NorthRuralConnectorRoad", Vector3(101, 0.03, 8), Vector3(65, 0.12, 8), Color(0.075, 0.085, 0.095), true)
     _box(self, "WestCivicConnectorRoad", Vector3(-82, 0.03, 82), Vector3(55, 0.12, 8), Color(0.075, 0.085, 0.095), true)
