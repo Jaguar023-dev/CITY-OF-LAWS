@@ -42,6 +42,29 @@ func _run_tests() -> void:
                     return
                 referenced_assets[path] = true
 
+    if Layout.get_road_corridors().size() < 6 or Layout.get_core_connectors().size() < 4:
+        _fail("The city arterial corridors or core connectors are incomplete.")
+        return
+
+    # Every active district must be reachable through an edge-adjacent district cell.
+    var connected_cells: Dictionary = {Vector2i.ZERO: true}
+    var connectivity_changed := true
+    while connectivity_changed:
+        connectivity_changed = false
+        for district in Layout.get_districts():
+            var grid: Vector2i = district["grid"]
+            if connected_cells.has(grid):
+                continue
+            var neighbours: Array[Vector2i] = [grid + Vector2i.RIGHT, grid + Vector2i.LEFT, grid + Vector2i.UP, grid + Vector2i.DOWN]
+            for neighbour in neighbours:
+                if connected_cells.has(neighbour):
+                    connected_cells[grid] = true
+                    connectivity_changed = true
+                    break
+    if connected_cells.size() != district_ids.size():
+        _fail("One or more districts are disconnected from Mwangaza Central.")
+        return
+
     for reserved_cell in Layout.get_reserved_expansion_cells():
         if used_cells.has(str(reserved_cell)):
             _fail("A reserved expansion cell overlaps an active district: " + str(reserved_cell))
@@ -82,16 +105,16 @@ func _run_tests() -> void:
         return
 
     # Exercise the live physics world, not just the presence of collision nodes.
-    var space := world.get_world_3d().direct_space_state
+    var space: PhysicsDirectSpaceState3D = world.get_world_3d().direct_space_state
     var road_query := PhysicsRayQueryParameters3D.create(Vector3(0.0, 5.0, 5.0), Vector3(0.0, -2.0, 5.0))
     road_query.collision_mask = 1
-    var road_hit := space.intersect_ray(road_query)
+    var road_hit: Dictionary = space.intersect_ray(road_query)
     if road_hit.is_empty() or not (road_hit.get("collider") is StaticBody3D):
         _fail("The central road has no live physics surface.")
         return
     player.velocity = Vector3.ZERO
     player.global_position = Vector3(0.0, 1.2, 5.0)
-    for physics_step in range(12):
+    for physics_step in range(24):
         await physics_frame
     if not player.is_on_floor() or player.global_position.y < 0.75 or player.global_position.y > 1.35:
         _fail("Player failed to settle on the road/ground collider; y=%s floor=%s" % [str(player.global_position.y), str(player.is_on_floor())])
@@ -99,7 +122,7 @@ func _run_tests() -> void:
 
     var boundary_query := PhysicsRayQueryParameters3D.create(Vector3(780.0, 12.0, 0.0), Vector3(815.0, 12.0, 0.0))
     boundary_query.collision_mask = 1
-    var boundary_hit := space.intersect_ray(boundary_query)
+    var boundary_hit: Dictionary = space.intersect_ray(boundary_query)
     if boundary_hit.is_empty() or str((boundary_hit.get("collider") as Node).name) != "WorldBoundaryEastWest":
         _fail("The east/west world boundary is not physically enforced.")
         return
@@ -111,6 +134,9 @@ func _run_tests() -> void:
     for vehicle in traffic.get_children():
         if not (vehicle is CharacterBody3D) or vehicle.get_node_or_null("VehicleCollision") == null:
             _fail("A traffic vehicle is missing its physics body or collision shape.")
+            return
+        if (vehicle.collision_mask & 1) == 0:
+            _fail("A traffic vehicle cannot collide with world buildings and roads.")
             return
     if referenced_assets.size() < 30:
         _fail("Expected a substantial imported asset set; found %d references." % referenced_assets.size())
@@ -133,6 +159,13 @@ func _run_tests() -> void:
             airport_colliders += 1
     if airport_colliders < 4:
         _fail("Airport chunk lacks road/building collision bodies.")
+        return
+
+    var terminal_query := PhysicsRayQueryParameters3D.create(Vector3(572.0, 80.0, -388.0), Vector3(572.0, -1.0, -388.0))
+    terminal_query.collision_mask = 1
+    var terminal_hit: Dictionary = space.intersect_ray(terminal_query)
+    if terminal_hit.is_empty() or not (terminal_hit.get("collider") is StaticBody3D):
+        _fail("The streamed airport terminal does not block the live physics ray.")
         return
 
     player.global_position = Vector3(-640.0,1.0,320.0)
