@@ -26,6 +26,8 @@ PACKS = [
     ("rural-scavenging-settlements", "all"),
     ("voxel-city-districts", "all"),
     ("japanese-school-and-city-street", "all"),
+    ("office-lobby-and-facilities", "all"),
+    ("cold-war-missile-silo-and-command-bunker", "all"),
 ]
 AIRCRAFT_RE = re.compile(
     r"airliner|aircraft|airplane|aeroplane|plane|jet|regional|commuter|business.jet|narrow.body|freighter|"
