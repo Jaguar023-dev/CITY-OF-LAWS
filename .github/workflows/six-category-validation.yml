@@ -1,0 +1,84 @@
+name: Six-category world validation
+
+on:
+  push:
+    branches:
+      - Repo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-six-category-world:
+    name: Import and launch six-category Android world
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          mkdir -p "$RUNNER_TEMP/godot"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT_BIN="$(find "$RUNNER_TEMP/godot" -maxdepth 2 -type f -name 'Godot_v4.3-stable_linux.x86_64' -print -quit)"
+          test -n "$GODOT_BIN"
+          chmod +x "$GODOT_BIN"
+          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+          "$GODOT_BIN" --version
+
+      - name: Verify all six-category source assets are retained
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(
+            scripts/six_category_expansion.gd
+            scripts/ambient_citizen.gd
+            assets/national/keniyaa-national-flag.svg
+            assets/external/security/military/army-base.glb
+            assets/external/security/military/military-barracks-building.glb
+            assets/external/security/military/army-cargo-truck.glb
+            assets/external/security/engineering/bulldozer-lod1.glb
+            assets/external/security/engineering/crawler-bulldozer.glb
+            assets/external/security/engineering/crawler-excavator-20t.glb
+            assets/external/security/engineering/excavator-lod1.glb
+            assets/external/security/engineering/mini-excavator.glb
+            assets/external/security/engineering/wheel-loader.glb
+            assets/external/people/business-man.glb
+            assets/external/people/business-woman.glb
+            assets/external/people/casual-man.glb
+            assets/external/people/casual-woman.glb
+            assets/external/people/construction-worker.glb
+            assets/external/people/doctor.glb
+            assets/external/people/pit-crew-mechanic-lod0.glb
+            assets/external/people/road-worker-lod0.glb
+            assets/external/people/runner-woman.glb
+            assets/external/people/soldier.glb
+            assets/external/buildings/african-village-house.glb
+            assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-hand-pump-well-head-3d244b64.glb
+            assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-barn-mansard-roof-34cb3c49.glb
+            assets/external/packs/voxel-city-districts/voxel-city-districts-primary-school-04d29a6e.glb
+            assets/external/packs/voxel-city-districts/voxel-city-districts-clinic-cross-ea2616a4.glb
+            assets/external/packs/voxel-city-districts/voxel-city-districts-arcade-market-80e7a9d7.glb
+            assets/external/vehicles/city-bus-01.glb
+          )
+          for path in "${required[@]}"; do
+            test -s "$path" || { echo "Missing required asset: $path"; exit 1; }
+          done
+
+      - name: Import resources and parse Godot scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --editor --path . --import
+          "$GODOT_BIN" --headless --editor --path . --quit
+
+      - name: Launch main scene in headless runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 45s "$GODOT_BIN" --headless --path . --quit-after 8
