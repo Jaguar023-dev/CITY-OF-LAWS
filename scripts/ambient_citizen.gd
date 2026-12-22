@@ -42,6 +42,7 @@ func _ready() -> void:
         # leaving an invisible collider or running conversation code.
         collision_layer = 0
         collision_mask = 0
+        remove_from_group("ambient_citizens")
         set_process(false)
         set_physics_process(false)
         return
@@ -237,6 +238,8 @@ func _try_start_conversation() -> void:
         if candidate == self or not candidate is AmbientCitizen:
             continue
         var other := candidate as AmbientCitizen
+        if not other.visible or other.speech_bubble == null:
+            continue
         if get_instance_id() >= other.get_instance_id() or other.conversation_partner != null:
             continue
         var distance := global_position.distance_to(other.global_position)
