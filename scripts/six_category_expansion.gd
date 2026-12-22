@@ -9,6 +9,7 @@ const MILITARY_DIR := "res://assets/external/security/military/"
 const PEOPLE_DIR := "res://assets/external/people/"
 const RURAL_DIR := "res://assets/external/packs/rural-scavenging-settlements/"
 const VOXEL_DIR := "res://assets/external/packs/voxel-city-districts/"
+const BUNKER_DIR := "res://assets/external/packs/cold-war-missile-silo-and-command-bunker/"
 
 var flag_nodes: Array[Node3D] = []
 var elapsed := 0.0
@@ -135,12 +136,16 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
                 _box(room, "BriefingChair", Vector3(x, 0.55, z), Vector3(0.7, 1.1, 0.7), Color(0.18, 0.23, 0.20))
         _box(room, "OperationsMapBoard", Vector3(0, 2.0, -d * 0.5 + 0.4), Vector3(w * 0.48, 1.3, 0.08), Color(0.16, 0.31, 0.25))
         _box(room, "CommandConsole", Vector3(-w * 0.32, 0.8, -d * 0.2), Vector3(2.2, 1.5, 0.8), Color(0.12, 0.17, 0.18))
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-commander-cha-3b5c2575.glb", room, "CommandersErgonomicSeat", Vector3(-w * 0.28, 0, -d * 0.2), 0.65)
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-communication-c7172f36.glb", room, "SecureCommunicationsConsole", Vector3(w * 0.28, 0, -d * 0.2), 0.55)
+        _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-wall-map-boar-b6bce47c.glb", room, "OperationalWallMap", Vector3(0, 0.2, -d * 0.5 + 0.65), 0.7)
     elif kind == "BARRACKS":
         for x in [-w * 0.32, w * 0.32]:
             for z in [-d * 0.28, d * 0.24]:
                 _box(room, "BunkBedFrame", Vector3(x, 0.5, z), Vector3(2.2, 0.35, 0.9), Color(0.20, 0.25, 0.21))
                 _box(room, "BunkMattress", Vector3(x, 0.74, z), Vector3(2.05, 0.16, 0.82), Color(0.42, 0.48, 0.39))
                 _box(room, "Locker", Vector3(x * 0.72, 1.1, z + 1.0), Vector3(0.7, 2.1, 0.7), Color(0.25, 0.31, 0.26))
+                _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-folding-cot-14cc0a5f.glb", room, "BarracksFoldableCot", Vector3(x, 0, z), 0.55)
     elif kind == "BRIEFING":
         _box(room, "BriefingTable", Vector3(0, 0.82, 0), Vector3(w * 0.58, 0.18, 2.0), desk_color)
         _box(room, "BriefingDisplay", Vector3(0, 2.1, -d * 0.5 + 0.4), Vector3(w * 0.58, 1.3, 0.08), Color(0.12, 0.23, 0.26))
@@ -186,6 +191,7 @@ func _build_enterable_room(title: String, interior_origin: Vector3, exterior_ori
     else:
         for i in range(4):
             _box(room, "StorageRack", Vector3(-w * 0.32 + float(i) * 1.8, 1.1, -1.5), Vector3(1.3, 2.2, 0.45), Color(0.26, 0.32, 0.27))
+            _place_asset(BUNKER_DIR + "cold-war-missile-silo-and-command-bunker-filing-cabine-61f2d009.glb", room, "SecureDocumentCabinet", Vector3(w * 0.32, 0, d * 0.15), 0.5)
     var inside := interior_origin + Vector3(0, 1.0, d * 0.5 - 1.4)
     var outside := exterior_origin + Vector3(0, 1.0, dimensions.z * 0.5 + 1.8)
     _door(title, exterior_origin + Vector3(0, 1.0, dimensions.z * 0.5 + 0.1), outside, inside, false)
@@ -235,11 +241,13 @@ func _build_engineering_yard() -> void:
     for item in equipment:
         _place_asset(ENGINEERING_DIR + str(item[0]), yard, str(item[0]).get_basename(), item[1], float(item[2]))
     var support_truck := _place_asset(MILITARY_DIR + "army-cargo-truck.glb", yard, "EngineeringSupportTruck", Vector3(-15, 0, 6), 1.2)
-    _place_asset(MILITARY_DIR + "cargo-truck-6x6.glb", yard, "HeavyRecoverySupportTruck", Vector3(0, 0, 10), 1.0)
+    var heavy_truck := _place_asset(MILITARY_DIR + "cargo-truck-6x6.glb", yard, "HeavyRecoverySupportTruck", Vector3(0, 0, 10), 1.0)
     _place_asset(VOXEL_DIR + "voxel-city-districts-flatbed-truck-8029d7e2.glb", yard, "EngineeringFlatbedTransport", Vector3(15, 0, -8), 1.4)
     _place_asset("res://assets/external/security/recovery/tow-truck-lod1.glb", yard, "DedicatedRotatorRecoveryTowTruck", Vector3(16, 0, 1), 1.35)
     if support_truck != null:
         _make_flag(Vector3(0, 3.0, 0), "OfficialEngineeringVehicleFlag", 0.55, support_truck)
+    if heavy_truck != null:
+        _make_flag(Vector3(0, 3.1, 0), "OfficialHeavySupportVehicleFlag", 0.55, heavy_truck)
     _label(yard, "DEFENCE ENGINEERING • PLANT & RECOVERY", Vector3(0, 3.2, -10), 22)
     _box(yard, "ServiceBay", Vector3(-18, 2, -10), Vector3(7, 4, 6), Color(0.48, 0.51, 0.46), true)
     _label(yard, "FLEET SERVICE BAY", Vector3(-18, 4.3, -13.2), 18)
