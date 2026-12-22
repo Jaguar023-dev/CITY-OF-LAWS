@@ -130,3 +130,17 @@ The extended downloader at `tools/assets/download_extended_assets.py` reads each
 - **Light Helicopter** — CC0 Tevy model, LOD1 variant added for mobile-friendly visual use. Rotor/door animations are asset-level only; flight physics and cockpit interaction remain game systems. Source: https://tevy.dev/models/light-helicopter
 
 All downloaded assets are bundled locally for offline use. Download/import success does not imply that every model has already been placed in a playable scene or that weapon/flight mechanics are implemented.
+
+
+## Government, police, military and specialist security collection
+
+- **Tanks, Military Vehicles and Field Camp** by 3DAssets.dev: 74 CC0 GLB models (about 3.5 MB total), including twelve original armoured vehicle designs, recovery vehicle with crane, towed/emplaced equipment, tents, guard tower, lifting-barrier gate, modular walls, trenches, fortifications and supplies. No national insignia or real-world model names. Pack page: https://3dassets.dev/packs/armoured-column-and-field-camp. Manifest: https://3dassets.dev/api/v1/packs/armoured-column-and-field-camp. Starter scene: https://cdn.3dassets.dev/assets/23739/v1/model.glb. Downloaded by the extended downloader into `assets/external/packs/armoured-column-and-field-camp/`. CC0 1.0 Universal.
+- **Vinish.Dev military vehicles**: four original textured models — Main Battle Tank, 8x8 Armoured Carrier, 4x4 Patrol Vehicle and 6x6 Cargo Truck. Turrets, guns and wheels are separate named nodes; metre scale; approximately 16,283–24,159 triangles each. Source: https://vinish.dev/free-3d-models/military-vehicles. ZIP: https://models.vinish.dev/military/military.zip. Licence: CC BY 4.0; preserve the included `CREDITS.txt` and credit Vinish.Dev.
+- **SWAT Armored Truck** by Mint: CC0 static GLB, 19,444 triangles, embedded textures. Source: https://mint.gg/free-3d-models/swat-armored-truck. CI path: `assets/external/security/police/swat-armored-truck.glb`.
+- **Armored Security Van** by Mint: CC0 static GLB, 19,306 triangles, embedded textures. Source: https://mint.gg/free-3d-models/armored-security-van. CI path: `assets/external/security/police/armored-security-van.glb`.
+- **Police Patrol Helicopter** by Mint: CC0 static GLB, 18,818 triangles, embedded textures. Source: https://mint.gg/free-3d-models/police-helicopter. CI path: `assets/external/security/police/police-patrol-helicopter.glb`.
+- **Armored Black SUV** by Mint: CC0 static GLB, 19,086 triangles, embedded textures; suitable as an unmarked or executive security SUV after custom fictional livery. Source: https://mint.gg/free-3d-models/armored-black-suv. CI path: `assets/external/security/government/armored-black-suv.glb`.
+- **Armored Personnel Carrier** by Mint: CC0 static GLB, 19,454 triangles, embedded textures. Source: https://mint.gg/free-3d-models/armored-personnel-carrier. CI path: `assets/external/security/military/armored-personnel-carrier.glb`.
+- **Army Cargo Truck** by Mint: CC0 static GLB, 19,680 triangles, embedded textures. Source: https://mint.gg/free-3d-models/army-cargo-truck. CI path: `assets/external/security/military/army-cargo-truck.glb`.
+
+The workflow downloads and validates these models as binary glTF files and keeps them local for offline play. CC0 assets need no attribution; Vinish.Dev models require CC BY 4.0 credit. The Mint vehicles are static meshes, so wheels, doors, rotors, turrets, collisions, vehicle handling, occupants and LODs still need to be added or implemented. Downloading an asset does not mean it is already placed in the game world.
