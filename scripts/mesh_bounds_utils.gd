@@ -14,9 +14,10 @@ static func _get_mesh_nodes(root: Node3D) -> Array[MeshInstance3D]:
             mesh_nodes.append(child as MeshInstance3D)
     return mesh_nodes
 
-static func sanitize_meshes(root: Node3D) -> void:
+static func sanitize_meshes(root: Node3D) -> int:
     if root == null:
-        return
+        return 0
+    var valid_count := 0
     for mesh_instance in _get_mesh_nodes(root):
         if not is_instance_valid(mesh_instance) or mesh_instance.is_queued_for_deletion():
             continue
@@ -30,6 +31,9 @@ static func sanitize_meshes(root: Node3D) -> void:
             continue
         if mesh_resource.get_surface_count() <= 0:
             _discard_invalid_mesh_instance(mesh_instance, root)
+            continue
+        valid_count += 1
+    return valid_count
 
 static func get_local_bounds(root: Node3D) -> AABB:
     if root == null:

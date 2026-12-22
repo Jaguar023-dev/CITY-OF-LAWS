@@ -87,7 +87,10 @@ func _place_asset(path: String, parent: Node3D, node_name: String, pos: Vector3,
     instance.position = pos
     instance.rotation.y = yaw
     instance.scale = Vector3.ONE * scale_value
-    MeshBoundsUtils.sanitize_meshes(instance)
+    if MeshBoundsUtils.sanitize_meshes(instance) <= 0:
+        push_warning("Asset contains no renderable meshes: " + path)
+        instance.free()
+        return null
     parent.add_child(instance)
     return instance
 
