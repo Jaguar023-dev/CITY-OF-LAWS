@@ -169,6 +169,9 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/military-guard-tower/v1/lod1.glb --output assets/external/security/facilities/military-guard-tower-lod1.glb
           # CC0 fire station is included as a public emergency-service facility.
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/fire-station/v1/lod1.glb --output assets/external/security/facilities/fire-station-lod1.glb
+          # CC0 army base and barracks models; static scene assets, scale uniformly in Godot.
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/5f02fad23da9a08aafac517a9e27bd0447ea29a899b680cd87ff51871915b1cb --output assets/external/security/military/army-base.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://cdn.mint.gg/owned-artifacts/7d6d8e33ec78453625aecf18bef16af2a0da368ae78bebe361971dd13188e6a4 --output assets/external/security/military/military-barracks-building.glb
           for asset in assets/external/security/police/*.glb assets/external/security/facilities/*.glb; do
             test -s "$asset"
             head -c 4 "$asset" | grep -q 'glTF'
