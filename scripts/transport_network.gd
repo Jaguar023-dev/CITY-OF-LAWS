@@ -201,6 +201,36 @@ static func get_transport_facilities() -> Array[Dictionary]:
         {"id":"airport_pickup_zone","name":"International Airport Passenger Pickup","type":"pickup_zone","position":Vector3(640,0,-320),"district_id":"airport_aviation"}
     ]
 
+static func get_bus_stops() -> Array[Dictionary]:
+    return [
+        {"id":"cbd_bus_stop_west","name":"CBD West Bus Stop","position":Vector3(-38.0,0.0,30.0),"district_id":"central_business_district"},
+        {"id":"cbd_bus_stop_east","name":"CBD East Bus Stop","position":Vector3(38.0,0.0,-30.0),"district_id":"central_business_district"},
+        {"id":"public_transport_stop_north","name":"Public Transport North Stop","position":Vector3(-342.0,0.0,668.0),"district_id":"public_transport"},
+        {"id":"public_transport_stop_south","name":"Public Transport South Stop","position":Vector3(-298.0,0.0,612.0),"district_id":"public_transport"},
+        {"id":"market_matatu_stop_west","name":"Central Market Matatu Stop","position":Vector3(298.0,0.0,28.0),"district_id":"shopping_markets"},
+        {"id":"market_matatu_stop_east","name":"Central Market Matatu Stop East","position":Vector3(342.0,0.0,-28.0),"district_id":"shopping_markets"}
+    ]
+
+static func get_parking_facilities() -> Array[Dictionary]:
+    return [
+        {"id":"government_public_parking","name":"Government Centre Public Parking","position":Vector3(42.0,0.0,-278.0),"spaces":5},
+        {"id":"hospital_visitor_parking","name":"Mwangaza General Hospital Visitor Parking","position":Vector3(-278.0,0.0,42.0),"spaces":5},
+        {"id":"airport_public_parking","name":"International Airport Public Parking","position":Vector3(682.0,0.0,-278.0),"spaces":5},
+        {"id":"public_transport_bus_depot_parking","name":"Public Transport Depot Parking","position":Vector3(-278.0,0.0,682.0),"spaces":5},
+        {"id":"central_market_parking","name":"Central Market Parking","position":Vector3(362.0,0.0,42.0),"spaces":5},
+        {"id":"industrial_fleet_parking","name":"Industrial Fleet Parking","position":Vector3(362.0,0.0,362.0),"spaces":5}
+    ]
+
+static func get_pedestrian_routes() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for district in Layout.get_districts():
+        var grid: Vector2i = district["grid"]
+        var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE,0.0,float(grid.y) * Layout.CHUNK_SIZE)
+        var sidewalk_offset := 10.0 if str(district.get("kind","")) == "core" else 10.0
+        result.append({"id":str(district["id"]) + "_north_south_sidewalk","district_id":str(district["id"]),"path":[center + Vector3(-sidewalk_offset,0.0,-160.0),center + Vector3(-sidewalk_offset,0.0,160.0)],"width":2.6})
+        result.append({"id":str(district["id"]) + "_east_west_sidewalk","district_id":str(district["id"]),"path":[center + Vector3(-160.0,0.0,sidewalk_offset),center + Vector3(160.0,0.0,sidewalk_offset)],"width":2.6})
+    return result
+
 static func get_flyover_data() -> Array[Dictionary]:
     return [{"id":"mwangaza_cbd_north_south_flyover","name":"Mwangaza CBD North-South Flyover","from":Vector3(0,0,-150),"to":Vector3(0,0,150),"deck_height":5.5,"road_width":10.0,"clearance_m":5.0}]
 
@@ -214,6 +244,9 @@ static func get_map_data() -> Dictionary:
         "ramps": get_ramp_routes(),
         "roundabouts": get_roundabouts(),
         "bridges": get_bridges(),
+        "bus_stops": get_bus_stops(),
+        "parking_facilities": get_parking_facilities(),
+        "pedestrian_routes": get_pedestrian_routes(),
         "transport_facilities": get_transport_facilities(),
         "rail_corridors": []
     }
@@ -248,7 +281,7 @@ static func validate_network() -> Dictionary:
                 queue.append(neighbour)
     if visited.size() != nodes.size():
         return {"ok":false,"error":"District road graph is disconnected (%d/%d)." % [visited.size(), nodes.size()]}
-    if get_highway_routes().size() != 8 or get_ramp_routes().size() != 8 or get_roundabouts().size() != 1 or get_bridges().size() != 1:
+    if get_highway_routes().size() != 8 or get_ramp_routes().size() != 8 or get_roundabouts().size() != 1 or get_bridges().size() != 1 or get_bus_stops().size() < 6 or get_parking_facilities().size() < 6 or get_pedestrian_routes().size() != 42:
         return {"ok":false,"error":"Highway, ramp or roundabout route data is incomplete."}
     for segment in get_road_segments():
         var segment_from: Vector3 = segment["from"]
