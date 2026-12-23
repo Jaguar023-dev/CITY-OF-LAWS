@@ -263,6 +263,13 @@ func _run_tests() -> void:
     root.add_child(world)
     await process_frame
     await physics_frame
+    if not world.has_method("get_transport_map_data"):
+        _fail("The live world does not expose its constructed transport data to the future map.")
+        return
+    var live_transport_map: Dictionary = world.call("get_transport_map_data")
+    if live_transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)):
+        _fail("The live world map API does not expose the authoritative road registry.")
+        return
 
     var player := world.get_node_or_null("Player") as CharacterBody3D
     var streamer := world.get_node_or_null("WorldDistrictStreamer")
