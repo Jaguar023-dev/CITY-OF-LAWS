@@ -266,7 +266,8 @@ func _place_ready_made_road_sections() -> void:
         var yaw := float(section["yaw"])
         road_model.rotation.y = yaw
         var rotated_center: Vector3 = Basis(Vector3.UP,yaw) * bounds.get_center()
-        road_model.position = Vector3(section["offset"]) + Vector3(-rotated_center.x,0.137 - bounds.position.y,-rotated_center.z)
+        var section_offset: Vector3 = section["offset"]
+        road_model.position = section_offset + Vector3(-rotated_center.x,0.137 - bounds.position.y,-rotated_center.z)
         road_model.add_to_group("transport_ready_made_road_assets")
         road_model.set_meta("source_asset",asset_path)
         add_child(road_model)
