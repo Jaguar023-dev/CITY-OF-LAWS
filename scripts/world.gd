@@ -401,8 +401,13 @@ func _build_divided_expressways() -> void:
             _solid_barrier(Vector3(along, 0.48, horizontal_center), Vector3(12.0, 0.82, 0.32), concrete, "ExpresswayMedianBarrier")
             _solid_barrier(Vector3(horizontal_center, 0.48, along), Vector3(0.32, 0.82, 12.0), concrete, "ExpresswayMedianBarrier")
             for rail_side in [-1.0, 1.0]:
-                _solid_barrier(Vector3(along, 0.38, horizontal_center + rail_side * 8.0), Vector3(12.0, 0.58, 0.20), concrete, "ExpresswayGuardrail")
-                _solid_barrier(Vector3(horizontal_center + rail_side * 8.0, 0.38, along), Vector3(0.20, 0.58, 12.0), concrete, "ExpresswayGuardrail")
+                # The inner shoulder has a deliberate opening at each arm end
+                # for the corner ramps. Keep the outer shoulder protected.
+                var ramp_entry_segment: bool = segment == 0 or segment == 7
+                var inner_shoulder: bool = rail_side == -side
+                if not (ramp_entry_segment and inner_shoulder):
+                    _solid_barrier(Vector3(along, 0.38, horizontal_center + rail_side * 8.0), Vector3(12.0, 0.58, 0.20), concrete, "ExpresswayGuardrail")
+                    _solid_barrier(Vector3(horizontal_center + rail_side * 8.0, 0.38, along), Vector3(0.20, 0.58, 12.0), concrete, "ExpresswayGuardrail")
 
 func _solid_barrier(pos: Vector3, dimensions: Vector3, color: Color, group_name: String) -> void:
     var body := StaticBody3D.new()
@@ -759,7 +764,9 @@ func _build_security_landmarks() -> void:
         _place_external_building(
             external_fire_station_scene,
             "Mwangaza Fire and Rescue Station",
-            Vector3(-63.0, 0.0, 63.0),
+            # Keep the emergency station on a clear civic plot, away from the
+            # south-west interchange ramp and its vehicle swept path.
+            Vector3(-120.0, 0.0, 120.0),
             8.0
         )
     # A compact Republic Defence Force compound occupies the outer edge of the city.
