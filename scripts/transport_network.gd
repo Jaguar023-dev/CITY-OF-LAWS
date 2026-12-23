@@ -168,7 +168,7 @@ static func get_ramp_routes() -> Array[Array]:
     return result
 
 static func get_roundabouts() -> Array[Dictionary]:
-    return [{"id":"industrial_district_roundabout","name":"Mwangaza Industrial District Roundabout","position":Vector3(320.0,0.0,320.0),"outer_radius":16.0,"island_radius":4.5,"circulation":"clockwise","priority":"yield"}]
+    return [{"id":"industrial_district_roundabout","name":"Mwangaza Industrial District Roundabout","position":Vector3(320.0,0.0,320.0),"outer_radius":12.0,"island_radius":4.5,"circulation":"clockwise","priority":"yield"}]
 
 static func get_transport_facilities() -> Array[Dictionary]:
     return [
@@ -225,6 +225,8 @@ static func validate_network() -> Dictionary:
     if visited.size() != nodes.size():
         return {"ok":false,"error":"District road graph is disconnected (%d/%d)." % [visited.size(), nodes.size()]}
     for segment in get_road_segments():
-        if str(segment.get("id", "")).is_empty() or Vector3(segment["from"]).distance_to(Vector3(segment["to"])) < 1.0 or float(segment.get("width", 0.0)) < 5.0:
+        var segment_from: Vector3 = segment["from"]
+        var segment_to: Vector3 = segment["to"]
+        if str(segment.get("id", "")).is_empty() or segment_from.distance_to(segment_to) < 1.0 or float(segment.get("width", 0.0)) < 5.0:
             return {"ok":false,"error":"Invalid road segment geometry: " + str(segment.get("id", ""))}
     return {"ok":true,"district_count":nodes.size(),"connection_count":connections.size(),"road_count":get_road_segments().size(),"junction_count":get_junctions().size(),"map_ready":true}
