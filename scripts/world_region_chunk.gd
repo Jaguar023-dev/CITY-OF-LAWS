@@ -542,7 +542,7 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
         var bookcase_body := _interior_box(interior, "InteriorBookcase", bookcase_position, Vector3(1.3, 1.8, 0.55), Color(0.35, 0.25, 0.17))
         if _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-bookcase-5-shelf-8af13000.glb", "ReadyMadeBookcase", Vector3(bookcase_position.x, 0.0, bookcase_position.z), 1.8, 1.3):
             (bookcase_body.get_node("MeshInstance3D") as MeshInstance3D).visible = false
-        var sofa_position := Vector3(-room_width * 0.10, 0.5, room_depth * 0.20)
+        var sofa_position := Vector3(room_width * 0.10, 0.5, room_depth * 0.20)
         var sofa_body := _interior_box(interior, "InteriorSofa", sofa_position, Vector3(2.4, 1.0, 1.0), Color(0.29, 0.31, 0.30))
         if _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-sofa-two-seat-904fa140.glb", "ReadyMadeSofa", Vector3(sofa_position.x, 0.0, sofa_position.z), 1.0, 2.4):
             (sofa_body.get_node("MeshInstance3D") as MeshInstance3D).visible = false
