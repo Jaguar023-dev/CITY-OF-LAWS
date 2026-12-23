@@ -23,6 +23,8 @@ var conversation_partner: AmbientCitizen
 var conversation_timer: float = 0.0
 var conversation_search_clock: float = 0.0
 var speech_bubble: Label3D
+var name_tag: Label3D
+var current_animation_name: String = ""
 var speech_phase: float = 0.0
 var animation_player: AnimationPlayer
 var voice_player: AudioStreamPlayer3D
@@ -50,6 +52,7 @@ func _ready() -> void:
         set_process(false)
         set_physics_process(false)
         return
+    _build_name_tag()
     _build_speech_bubble()
     voice_player = AudioStreamPlayer3D.new()
     voice_player.name = "CitizenVoice"
@@ -71,7 +74,10 @@ func _physics_process(delta: float) -> void:
     var player := get_tree().get_first_node_in_group("player") as Node3D
     if player == null:
         return
-    active_near_player = global_position.distance_squared_to(player.global_position) < 3600.0
+    var player_distance_squared := global_position.distance_squared_to(player.global_position)
+    active_near_player = player_distance_squared < 3600.0
+    if name_tag != null:
+        name_tag.visible = player_distance_squared < 625.0
     if not active_near_player:
         return
     idle_phase += delta
@@ -85,9 +91,12 @@ func _physics_process(delta: float) -> void:
     offset.y = 0.0
     if offset.length() > 0.55:
         var direction := offset.normalized()
-        velocity.x = direction.x * walking_speed
-        velocity.z = direction.z * walking_speed
-        velocity.y -= 18.0 * delta
+        velocity.x = move_toward(velocity.x, direction.x * walking_speed, 5.5 * delta)
+        velocity.z = move_toward(velocity.z, direction.z * walking_speed, 5.5 * delta)
+        if not is_on_floor():
+            velocity.y -= 18.0 * delta
+        else:
+            velocity.y = 0.0
         move_and_slide()
         look_at(global_position + direction, Vector3.UP)
         if body_visual != null:
@@ -97,7 +106,10 @@ func _physics_process(delta: float) -> void:
     else:
         velocity.x = move_toward(velocity.x, 0.0, 8.0 * delta)
         velocity.z = move_toward(velocity.z, 0.0, 8.0 * delta)
-        velocity.y -= 18.0 * delta
+        if not is_on_floor():
+            velocity.y -= 18.0 * delta
+        else:
+            velocity.y = 0.0
         move_and_slide()
         if body_visual != null:
             body_visual.position.y = sin(idle_phase * 1.7) * 0.012
@@ -153,6 +165,8 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     if suitable.is_empty():
         available.sort()
         suitable = available
+    # Sorting makes seeded appearance selection stable across platforms.
+    suitable.sort()
     var selected_file := suitable[appearance_rng.randi_range(0, suitable.size() - 1)]
     var packed_character := load(asset_directory + "/" + selected_file) as PackedScene
     if packed_character == null:
@@ -175,7 +189,8 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
         for geometry_node in imported_character.find_children("*", "GeometryInstance3D", true, false):
             (geometry_node as GeometryInstance3D).visibility_range_end = 210.0
     animation_player = imported_character.find_child("AnimationPlayer", true, false) as AnimationPlayer
-    _play_character_animation("Idle")
+    if animation_player != null and not animation_player.get_animation_list().is_empty():
+        _play_character_animation("Idle")
     return true
 
 func _apply_clothing_variation(node: Node, tint: Color) -> void:
@@ -207,11 +222,42 @@ func _fit_npc_to_ground(model: Node3D) -> void:
 func _play_character_animation(requested_name: String) -> void:
     if animation_player == null:
         return
-    for animation_name in animation_player.get_animation_list():
-        if animation_name.to_lower().contains(requested_name.to_lower()):
-            if animation_player.current_animation != animation_name:
-                animation_player.play(animation_name)
-            return
+    var aliases: Array[String] = ["idle", "stand", "breath"] if requested_name.to_lower() == "idle" else ["walk", "walking", "locomotion"]
+    var selected := ""
+    for alias in aliases:
+        for animation_name in animation_player.get_animation_list():
+            if animation_name.to_lower() == alias:
+                selected = animation_name
+                break
+        if selected != "":
+            break
+    if selected == "":
+        for alias in aliases:
+            for animation_name in animation_player.get_animation_list():
+                if animation_name.to_lower().contains(alias):
+                    selected = animation_name
+                    break
+            if selected != "":
+                break
+    if selected != "":
+        if current_animation_name != selected:
+            animation_player.play(selected, 0.18)
+            current_animation_name = selected
+        animation_player.speed_scale = 1.0 if requested_name.to_lower() == "idle" else 0.95
+
+func _build_name_tag() -> void:
+    name_tag = Label3D.new()
+    name_tag.name = "CitizenNameTag"
+    name_tag.text = citizen_name + "\n" + occupation
+    name_tag.position = Vector3(0.0, 2.05, 0.0)
+    name_tag.font_size = 30
+    name_tag.pixel_size = 0.0032
+    name_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    name_tag.modulate = Color(0.96, 0.97, 1.0, 0.96)
+    name_tag.outline_size = 7
+    name_tag.outline_modulate = Color(0.025, 0.035, 0.045, 0.96)
+    name_tag.visible = false
+    body_visual.add_child(name_tag)
 
 func _build_speech_bubble() -> void:
     speech_bubble = Label3D.new()
