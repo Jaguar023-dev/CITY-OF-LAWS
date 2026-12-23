@@ -40,6 +40,22 @@ func _build_ground_patch() -> void:
     ground.position.y = 0.012
     add_child(ground)
 
+    # Each streamed flat district owns its own collision floor. The world-wide
+    # safety floor sits far below the terrain so it cannot mask hills or valleys.
+    var ground_body := StaticBody3D.new()
+    ground_body.name = "DistrictGroundCollision"
+    ground_body.add_to_group("district_ground_collision")
+    ground_body.collision_layer = 1
+    ground_body.collision_mask = 1
+    var ground_shape := CollisionShape3D.new()
+    ground_shape.name = "DistrictGroundShape"
+    var ground_box := BoxShape3D.new()
+    ground_box.size = Vector3(Layout.CHUNK_SIZE, 0.4, Layout.CHUNK_SIZE)
+    ground_shape.shape = ground_box
+    ground_shape.position.y = -0.2
+    ground_body.add_child(ground_shape)
+    add_child(ground_body)
+
 func _build_rolling_terrain(kind: String) -> void:
     # A shared deterministic height function keeps adjacent chunk edges aligned.
     # Roads and building pads are deliberately flattened before collision is made.
