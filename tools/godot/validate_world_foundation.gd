@@ -216,6 +216,50 @@ func _run_tests() -> void:
     if player == null or streamer == null:
         _fail("Existing player or district streamer is missing.")
         return
+
+    # The persistent core city uses paired physical door interactables and
+    # compact interiors; exercise both directions and the supporting access.
+    var core_doors: Array = world.get_tree().get_nodes_in_group("core_building_doors")
+    var core_interiors: Array = world.get_tree().get_nodes_in_group("core_building_interiors")
+    var core_stairs: Array = world.get_tree().get_nodes_in_group("core_building_stairs")
+    var core_ramps: Array = world.get_tree().get_nodes_in_group("core_building_access_ramps")
+    var core_shop_counters: Array = world.get_tree().get_nodes_in_group("shop_counters")
+    if core_interiors.is_empty() or core_doors.size() != core_interiors.size() * 2 or core_stairs.size() != core_interiors.size() or core_ramps.size() != core_interiors.size():
+        _fail("Core buildings are missing paired usable doors, stairways or accessible entrance ramps.")
+        return
+    var saved_core_player_position := player.global_position
+    var saved_core_player_rotation := player.rotation
+    for outside_door_candidate in core_doors:
+        var outside_door := outside_door_candidate as Node
+        if bool(outside_door.get("inside_door")):
+            continue
+        if not outside_door.has_method("interact"):
+            _fail("A core building entrance is not interactable.")
+            return
+        var matching_exit: Node = null
+        for exit_candidate in core_doors:
+            var exit_door := exit_candidate as Node
+            if bool(exit_door.get("inside_door")) and str(exit_door.get("building_name")) == str(outside_door.get("building_name")):
+                matching_exit = exit_door
+                break
+        if matching_exit == null:
+            _fail("Core building %s has no paired exit door." % str(outside_door.get("building_name")))
+            return
+        outside_door.call("interact", player)
+        if not bool(player.get_meta("inside_building", false)):
+            _fail("Core building %s failed to enter through its door." % str(outside_door.get("building_name")))
+            return
+        matching_exit.call("interact", player)
+        if bool(player.get_meta("inside_building", false)):
+            _fail("Core building %s failed to exit through its door." % str(outside_door.get("building_name")))
+            return
+    player.global_position = saved_core_player_position
+    player.rotation = saved_core_player_rotation
+    for shop_counter_candidate in core_shop_counters:
+        if not shop_counter_candidate.has_method("interact"):
+            _fail("A core-city shop counter is not usable.")
+            return
+
     if world.get_node_or_null("Ground/CollisionShape3D") == null:
         _fail("Expanded world ground collision is missing.")
         return
