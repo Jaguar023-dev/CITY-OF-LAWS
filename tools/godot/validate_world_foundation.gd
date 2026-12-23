@@ -227,6 +227,18 @@ func _run_tests() -> void:
     if core_interiors.is_empty() or core_doors.size() != core_interiors.size() * 2 or core_stairs.size() != core_interiors.size() or core_ramps.size() != core_interiors.size():
         _fail("Core buildings are missing paired usable doors, stairways or accessible entrance ramps.")
         return
+    var core_ready_made_asset_count := 0
+    for core_interior_candidate in core_interiors:
+        var core_interior := core_interior_candidate as Node3D
+        var core_interior_assets := core_interior.find_children("*", "Node3D", true, false)
+        var assets_in_room := 0
+        for interior_asset in core_interior_assets:
+            if interior_asset.is_in_group("interior_ready_made_assets"):
+                assets_in_room += 1
+        if assets_in_room != 4:
+            _fail("Core building %s has %d/4 ready-made interior furniture assets." % [core_interior.name, assets_in_room])
+            return
+        core_ready_made_asset_count += assets_in_room
     for core_ramp_candidate in core_ramps:
         var core_ramp := core_ramp_candidate as StaticBody3D
         var core_ramp_shapes := core_ramp.find_children("*", "CollisionShape3D", true, false)
@@ -758,6 +770,11 @@ func _run_tests() -> void:
         var stair_bodies: Array = []
         var stair_treads := 0
         var shop_counters: Array = []
+        var ready_made_interior_asset_count := 0
+        for interior_candidate in interiors:
+            for interior_asset in (interior_candidate as Node3D).find_children("*", "Node3D", true, false):
+                if interior_asset.is_in_group("interior_ready_made_assets"):
+                    ready_made_interior_asset_count += 1
         for body_candidate in district_chunk.find_children("*", "StaticBody3D", true, false):
             if body_candidate.is_in_group("building_accessibility_ramps"):
                 access_ramps.append(body_candidate)
@@ -774,8 +791,8 @@ func _run_tests() -> void:
             var building_label := str(building_entry.get("name", "")).to_lower()
             if building_label.contains("market") or building_label.contains("shop") or building_label.contains("store") or building_label.contains("grocery") or building_label.contains("supermarket") or building_label.contains("arcade"):
                 expected_shop_count += 1
-        if portals.size() != expected_building_colliders or interiors.size() != expected_building_colliders or access_ramps.size() != expected_building_colliders or stair_bodies.size() != expected_building_colliders or stair_treads != expected_building_colliders * 10 or shop_counters.size() != expected_shop_count:
-            _fail("District %s has incomplete usable interiors: portals=%d interiors=%d ramps=%d stairs=%d treads=%d shops=%d (expected %d buildings and %d shops)." % [district_id, portals.size(), interiors.size(), access_ramps.size(), stair_bodies.size(), stair_treads, shop_counters.size(), expected_building_colliders, expected_shop_count])
+        if portals.size() != expected_building_colliders or interiors.size() != expected_building_colliders or access_ramps.size() != expected_building_colliders or stair_bodies.size() != expected_building_colliders or stair_treads != expected_building_colliders * 10 or shop_counters.size() != expected_shop_count or ready_made_interior_asset_count != expected_building_colliders * 4:
+            _fail("District %s has incomplete usable interiors: portals=%d interiors=%d ramps=%d stairs=%d treads=%d shops=%d ready-made furniture=%d (expected %d buildings, %d shops and %d furniture assets)." % [district_id, portals.size(), interiors.size(), access_ramps.size(), stair_bodies.size(), stair_treads, shop_counters.size(), ready_made_interior_asset_count, expected_building_colliders, expected_shop_count, expected_building_colliders * 4])
             return
         for ramp_candidate in access_ramps:
             var entrance_ramp := ramp_candidate as StaticBody3D
