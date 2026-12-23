@@ -134,6 +134,7 @@ func _road_visual(position_value: Vector3, dimensions: Vector3, color: Color) ->
     box.size = dimensions
     mesh.mesh = box
     mesh.position = position_value
+    mesh.add_to_group("city_sidewalks")
     mesh.material_override = _material(color)
     add_child(mesh)
 
