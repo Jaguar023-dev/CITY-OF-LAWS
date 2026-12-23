@@ -102,3 +102,31 @@ func _spawn_highway_traffic() -> void:
         vehicle.position = route[route_slot].lerp(route[next_slot], fraction)
         vehicle.position.y = 0.06
         add_child(vehicle)
+
+    _spawn_ramp_traffic()
+
+func _spawn_ramp_traffic() -> void:
+    var vehicle_script: Script = load("res://scripts/traffic_vehicle.gd")
+    var ramp_routes: Array[Array] = []
+    for sx_value in [-1.0, 1.0]:
+        for sz_value in [-1.0, 1.0]:
+            var sx: float = float(sx_value)
+            var sz: float = float(sz_value)
+            var route: Array[Vector3] = [
+                Vector3(sx * 54.0, 0.0, sz * 54.0),
+                Vector3(sx * 65.75, 0.0, sz * 61.0),
+                Vector3(sx * 65.75, 0.0, sz * 65.75),
+                Vector3(sx * 61.0, 0.0, sz * 65.75)
+            ]
+            ramp_routes.append(route)
+    for route_index in range(ramp_routes.size()):
+        var vehicle := CharacterBody3D.new()
+        vehicle.set_script(vehicle_script)
+        vehicle.add_to_group("highway_ramp_traffic")
+        vehicle.set("vehicle_kind", "Sedan")
+        vehicle.set("cruise_speed", 10.0)
+        var route: Array[Vector3] = ramp_routes[route_index]
+        vehicle.set("route_points", route)
+        vehicle.set("route_index", 2)
+        vehicle.position = Vector3(route[1].x, 0.06, route[1].z)
+        add_child(vehicle)
