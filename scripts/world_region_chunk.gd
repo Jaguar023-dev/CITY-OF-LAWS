@@ -199,8 +199,8 @@ func _build_local_roads() -> void:
         _road(Vector3(0.0,0.045,offset), Vector3(Layout.CHUNK_SIZE,0.14,Layout.LOCAL_ROAD_WIDTH), Color(0.095,0.105,0.108))
     var sidewalk_offset: float = road_width * 0.5 + 2.0
     var sidewalk_crossings: Array[Dictionary] = [
-        {"center":0.0,"half_width":road_width * 0.5},
         {"center":-105.0,"half_width":3.25},
+        {"center":0.0,"half_width":road_width * 0.5},
         {"center":105.0,"half_width":3.25}
     ]
     for side_value in [-1.0,1.0]:
@@ -478,25 +478,54 @@ func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     add_child(body)
 
 func _build_streamed_sidewalk_line(vertical: bool, fixed_position: float, crossings: Array[Dictionary]) -> void:
+    var body := StaticBody3D.new()
+    body.name = "DistrictSidewalkCollision"
+    body.position = Vector3(fixed_position,0.0,0.0) if vertical else Vector3(0.0,0.0,fixed_position)
+    body.collision_layer = 1
+    body.collision_mask = 1
+    body.add_to_group("city_sidewalk_collision")
+    var multimesh := MultiMesh.new()
+    multimesh.transform_format = MultiMesh.TRANSFORM_3D
+    var unit_box := BoxMesh.new()
+    unit_box.size = Vector3.ONE
+    multimesh.mesh = unit_box
+    multimesh.instance_count = crossings.size() + 1
+    var visual := MultiMeshInstance3D.new()
+    visual.name = "DistrictSidewalkSegments"
+    visual.multimesh = multimesh
+    visual.add_to_group("city_sidewalks")
+    var sidewalk_material := StandardMaterial3D.new()
+    sidewalk_material.albedo_color = Color(0.42,0.42,0.38)
+    visual.material_override = sidewalk_material
+    body.add_child(visual)
     var cursor: float = -Layout.CHUNK_SIZE * 0.5
+    var instance_index: int = 0
     for crossing in crossings:
         var center: float = float(crossing["center"])
         var half_width: float = float(crossing["half_width"])
         var segment_end: float = center - half_width
         if segment_end > cursor:
-            var segment_length: float = segment_end - cursor
-            var midpoint: float = (cursor + segment_end) * 0.5
-            var position_value := Vector3(fixed_position,0.07,midpoint) if vertical else Vector3(midpoint,0.07,fixed_position)
-            var dimensions := Vector3(2.6,0.12,segment_length) if vertical else Vector3(segment_length,0.12,2.6)
-            _road_visual(position_value,dimensions,Color(0.42,0.42,0.38))
+            _add_streamed_sidewalk_segment(body,multimesh,instance_index,vertical,(cursor + segment_end) * 0.5,segment_end - cursor)
+            instance_index += 1
         cursor = maxf(cursor,center + half_width)
     var edge: float = Layout.CHUNK_SIZE * 0.5
     if cursor < edge:
-        var segment_length: float = edge - cursor
-        var midpoint: float = (cursor + edge) * 0.5
-        var position_value := Vector3(fixed_position,0.07,midpoint) if vertical else Vector3(midpoint,0.07,fixed_position)
-        var dimensions := Vector3(2.6,0.12,segment_length) if vertical else Vector3(segment_length,0.12,2.6)
-        _road_visual(position_value,dimensions,Color(0.42,0.42,0.38))
+        _add_streamed_sidewalk_segment(body,multimesh,instance_index,vertical,(cursor + edge) * 0.5,edge - cursor)
+    add_child(body)
+
+func _add_streamed_sidewalk_segment(body: StaticBody3D, multimesh: MultiMesh, instance_index: int, vertical: bool, center: float, length: float) -> void:
+    if length <= 0.1:
+        return
+    var dimensions := Vector3(2.6,0.12,length) if vertical else Vector3(length,0.12,2.6)
+    var offset := Vector3(0.0,0.07,center) if vertical else Vector3(center,0.07,0.0)
+    multimesh.set_instance_transform(instance_index,Transform3D(Basis.from_scale(dimensions),offset))
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    collision.position = offset
+    body.add_child(collision)
+
 
 func _road_visual(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     var body := StaticBody3D.new()
