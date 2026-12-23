@@ -47,13 +47,13 @@ func _spawn_district_population() -> void:
         var offsets: Array[float] = CORE_STREET_OFFSETS if str(district.get("kind", "")) == "core" else [float(Layout.LOCAL_STREET_OFFSETS[0]), float(Layout.LOCAL_STREET_OFFSETS[1])]
         var route: Array[Vector3] = _make_street_loop(center, offsets)
         for slot in range(VEHICLES_PER_DISTRICT):
-            _spawn_one(route, slot, VEHICLES_PER_DISTRICT, vehicle_entries.size())
+            _spawn_one(route, slot, VEHICLES_PER_DISTRICT, vehicle_entries.size(), str(district.get("id", "")))
 
 func _spawn_extra_central_population() -> void:
     var center := Vector3.ZERO
     var route: Array[Vector3] = _make_street_loop(center, CORE_STREET_OFFSETS)
     for slot in range(EXTRA_CENTRAL_VEHICLES):
-        _spawn_one(route, slot, EXTRA_CENTRAL_VEHICLES, vehicle_entries.size())
+        _spawn_one(route, slot, EXTRA_CENTRAL_VEHICLES, vehicle_entries.size(), "central_business_district")
 
 func _make_street_loop(center: Vector3, offsets: Array[float]) -> Array[Vector3]:
     return [
@@ -63,7 +63,7 @@ func _make_street_loop(center: Vector3, offsets: Array[float]) -> Array[Vector3]
         center + Vector3(offsets[0], 0.0, offsets[1])
     ]
 
-func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int) -> void:
+func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, district_id: String) -> void:
     var asset_path: String = VEHICLE_ASSETS[seed_index % VEHICLE_ASSETS.size()]
     if not ResourceLoader.exists(asset_path):
         push_warning("Ambient traffic asset is unavailable: " + asset_path)
@@ -90,6 +90,8 @@ func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int) -
     var vehicle_root := Node3D.new()
     vehicle_root.name = "AmbientVehicle_%03d" % seed_index
     vehicle_root.add_to_group("ambient_traffic")
+    vehicle_root.set_meta("route_points", route.duplicate())
+    vehicle_root.set_meta("district_id", district_id)
     vehicle_root.add_child(model)
     add_child(vehicle_root)
 
