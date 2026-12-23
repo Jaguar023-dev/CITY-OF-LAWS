@@ -111,9 +111,16 @@ func _validate_district_road_seams(district: Dictionary, space: PhysicsDirectSpa
         var inside_sample: Vector3 = center + direction * 159.0
         var outside_sample: Vector3 = center + direction * 161.0
         if not _ray_hits_group(space, inside_sample, "city_road_surfaces", player.get_rid()):
-            return "District %s is missing its road surface at a connected cell boundary." % str(district.get("id", ""))
+            var inside_query := PhysicsRayQueryParameters3D.create(inside_sample + Vector3(0.0, 5.0, 0.0), inside_sample + Vector3(0.0, -2.0, 0.0))
+            inside_query.collision_mask = 1
+            inside_query.exclude = [player.get_rid()]
+            var inside_hit: Dictionary = space.intersect_ray(inside_query)
+            var inside_collider: Object = inside_hit.get("collider")
+            var collider_name := str((inside_collider as Node).name) if inside_collider is Node else "none"
+            var collider_groups: Array = (inside_collider as Node).get_groups() if inside_collider is Node else []
+            return "District %s is missing its road surface at connected boundary direction %s sample %s; ray hit %s groups=%s." % [str(district.get("id", "")), str(grid_direction), str(inside_sample), collider_name, str(collider_groups)]
         if not _ray_hits_group(space, outside_sample, "city_road_surfaces", player.get_rid()):
-            return "Road continuity breaks between %s and its neighbouring district." % str(district.get("id", ""))
+            return "Road continuity breaks between %s and its neighbouring district at %s." % [str(district.get("id", "")), str(outside_sample)]
     return ""
 
 func _initialize() -> void:
