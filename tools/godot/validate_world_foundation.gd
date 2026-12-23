@@ -192,13 +192,22 @@ func _run_tests() -> void:
         return
 
     var traffic := world.get_node_or_null("CityTraffic")
-    if traffic == null or traffic.get_child_count() < 32:
+    if traffic == null or traffic.get_child_count() < 36:
         _fail("Expected the live city traffic fleet to be present.")
         return
     var highway_vehicles := world.get_tree().get_nodes_in_group("highway_traffic")
     if highway_vehicles.size() != 8:
         _fail("Expected eight live vehicles routed on expressway carriageways; found %d." % highway_vehicles.size())
         return
+    var ramp_traffic := world.get_tree().get_nodes_in_group("highway_ramp_traffic")
+    if ramp_traffic.size() != 4:
+        _fail("Expected four vehicles using city-to-expressway access ramps; found %d." % ramp_traffic.size())
+        return
+    for ramp_vehicle in ramp_traffic:
+        var ramp_route: Array = ramp_vehicle.get("route_points")
+        if ramp_route.size() != 4:
+            _fail("A ramp traffic vehicle is missing its city-to-expressway route.")
+            return
     for highway_vehicle in highway_vehicles:
         var route_points: Array = highway_vehicle.get("route_points")
         if route_points.size() < 4:
