@@ -356,7 +356,8 @@ func _door(title: String, pos: Vector3, outside: Vector3, inside: Vector3, is_ex
 func _build_engineering_yard() -> void:
     var yard := Node3D.new()
     yard.name = "MilitaryEngineeringAndRecoveryYard"
-    yard.position = Vector3(78, 0, 66)
+    # Keep the engineering yard inside the military district, clear of the CBD interchange ramps.
+    yard.position = Vector3(430, 0, 640)
     add_child(yard)
     _box(yard, "EngineeringHardstand", Vector3(0, -0.1, 0), Vector3(38, 0.2, 23), Color(0.34, 0.35, 0.31), true)
     var equipment := [
