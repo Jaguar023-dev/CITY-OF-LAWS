@@ -84,12 +84,13 @@ func _spawn_highway_traffic() -> void:
         push_error("Highway traffic requires eight physical carriageway routes; found %d." % physical_routes.size())
         return
     for index in range(physical_routes.size()):
-        var route: Array = physical_routes[index]
-        if route.size() != 2:
+        var source_route: Array = physical_routes[index]
+        if source_route.size() != 2:
             push_error("Expressway carriageway route %d must have two endpoints." % index)
             return
-        var start_point: Vector3 = route[0]
-        var finish_point: Vector3 = route[1]
+        var start_point: Vector3 = source_route[0]
+        var finish_point: Vector3 = source_route[1]
+        var route: Array[Vector3] = [start_point, finish_point]
         var vehicle := CharacterBody3D.new()
         vehicle.set_script(vehicle_script)
         vehicle.name = "ExpresswayVehicle_%02d" % index
