@@ -30,6 +30,21 @@ func _ray_hits_group(space: PhysicsDirectSpaceState3D, position_value: Vector3, 
     var collider: Object = hit.get("collider")
     return collider is Node and (collider as Node).is_in_group(group_name)
 
+
+func _ray_hits_any_road_group(space: PhysicsDirectSpaceState3D, position_value: Vector3, excluded_rid: RID) -> bool:
+    var query := PhysicsRayQueryParameters3D.create(
+        position_value + Vector3(0.0, 5.0, 0.0),
+        position_value + Vector3(0.0, -2.0, 0.0)
+    )
+    query.collision_mask = 1
+    query.exclude = [excluded_rid]
+    var hit: Dictionary = space.intersect_ray(query)
+    var collider: Object = hit.get("collider")
+    if not (collider is Node):
+        return false
+    var road_node := collider as Node
+    return road_node.is_in_group("city_road_surfaces") or road_node.is_in_group("expressway_surfaces") or road_node.is_in_group("highway_ramp_surfaces")
+
 func _validate_ambient_district_routes(ambient_traffic: Array, district: Dictionary, space: PhysicsDirectSpaceState3D, player: CharacterBody3D) -> String:
     var district_id := str(district.get("id", ""))
     var grid: Vector2i = district["grid"]
@@ -359,11 +374,11 @@ func _run_tests() -> void:
         if not _ray_hits_group(space, expressway_connection_sample, "expressway_surfaces", player.get_rid()):
             _fail("Ramp %d does not connect to an expressway carriageway." % ramp_index)
             return
-        # The first ramp segment is intentionally laid along the existing
-        # local street as a flush merge; the two outer segments are ramp-only.
-        for segment_index in range(1, 3):
+        # Ramp slabs deliberately overlap the local street and expressway
+        # at their joins, so accept any of the three registered road surfaces.
+        for segment_index in range(3):
             var ramp_midpoint: Vector3 = (physical_path[segment_index] + physical_path[segment_index + 1]) * 0.5
-            if not _ray_hits_group(space, ramp_midpoint, "highway_ramp_surfaces", player.get_rid()):
+            if not _ray_hits_any_road_group(space, ramp_midpoint, player.get_rid()):
                 _fail("Ramp %d has a gap in its collision-backed road segments." % ramp_index)
                 return
         for point_index in range(4):
