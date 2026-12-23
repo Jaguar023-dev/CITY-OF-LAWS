@@ -893,7 +893,19 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     _interior_box(room, "InteriorRightWall", Vector3(4.4, 2.3, 0.0), Vector3(0.2, 4.8, 9.0), wall_material, true)
     _interior_box(room, "InteriorFrontLeft", Vector3(-2.65, 2.3, 4.4), Vector3(3.5, 4.8, 0.2), wall_material, true)
     _interior_box(room, "InteriorFrontRight", Vector3(2.65, 2.3, 4.4), Vector3(3.5, 4.8, 0.2), wall_material, true)
-    _interior_box(room, "ReceptionDesk", Vector3(0.0, 0.58, -1.0), Vector3(2.6, 1.0, 0.85), trim_material, true)
+    var reception_body_position := Vector3(0.0, 0.58, -1.0)
+    _interior_box(room, "ReceptionDesk", reception_body_position, Vector3(2.6, 1.0, 0.85), trim_material, true)
+    _interior_box(room, "InteriorDeskChairCollision", Vector3(0.0, 0.5, -2.0), Vector3(0.9, 1.0, 0.9), trim_material, true)
+    _interior_box(room, "InteriorBookcaseCollision", Vector3(3.3, 0.9, -2.8), Vector3(1.3, 1.8, 0.55), trim_material, true)
+    _interior_box(room, "InteriorSofaCollision", Vector3(-2.5, 0.5, -2.7), Vector3(2.4, 1.0, 1.0), trim_material, true)
+    if _place_interior_asset(room, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-desk-writing-2f6be817.glb", "ReadyMadeReceptionDesk", Vector3(0.0, 0.0, -1.0), 0.9, 2.6):
+        (room.get_node("ReceptionDesk") as MeshInstance3D).visible = false
+    if _place_interior_asset(room, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-desk-task-chair-e1320da0.glb", "ReadyMadeReceptionChair", Vector3(0.0, 0.0, -2.0), 1.0, 0.95):
+        (room.get_node("InteriorDeskChairCollision") as MeshInstance3D).visible = false
+    if _place_interior_asset(room, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-bookcase-5-shelf-8af13000.glb", "ReadyMadeInteriorBookcase", Vector3(3.3, 0.0, -2.8), 1.8, 1.3):
+        (room.get_node("InteriorBookcaseCollision") as MeshInstance3D).visible = false
+    if _place_interior_asset(room, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-sofa-two-seat-904fa140.glb", "ReadyMadeInteriorSofa", Vector3(-2.5, 0.0, -2.7), 1.0, 2.4):
+        (room.get_node("InteriorSofaCollision") as MeshInstance3D).visible = false
     _interior_box(room, "WallSign", Vector3(0.0, 2.8, -4.27), Vector3(3.2, 0.65, 0.08), trim_material, false)
     var room_label := Label3D.new()
     room_label.text = label
@@ -939,8 +951,13 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     var is_shop := _is_shop_label(label)
     if is_shop:
         _interior_box(room, "ShopCounter", Vector3(1.4, 0.58, -1.0), Vector3(3.0, 1.0, 0.8), trim_material, true)
+        if _place_interior_asset(room, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-coffee-point-557fed7a.glb", "ReadyMadeShopCounter", Vector3(1.4, 0.0, -1.0), 1.2, 3.0):
+            (room.get_node("ShopCounter") as MeshInstance3D).visible = false
         for shelf_index in range(3):
-            _interior_box(room, "ShopShelf_%02d" % shelf_index, Vector3(3.25, 1.1, -2.8 + float(shelf_index) * 1.8), Vector3(0.45, 2.0, 1.25), trim_material, true)
+            var shelf_z := -2.8 + float(shelf_index) * 1.8
+            _interior_box(room, "ShopShelf_%02d" % shelf_index, Vector3(3.25, 1.1, shelf_z), Vector3(0.45, 2.0, 1.25), trim_material, true)
+            if _place_interior_asset(room, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-cleaners-store-shelving-907f7a98.glb", "ReadyMadeShopShelf_%02d" % shelf_index, Vector3(3.25, 0.0, shelf_z), 2.0, 1.25):
+                (room.get_node("ShopShelf_%02d" % shelf_index) as MeshInstance3D).visible = false
         var shop_area := Area3D.new()
         shop_area.name = "CoreShopCounterInteraction"
         shop_area.set_script(load("res://scripts/shop_counter.gd"))
@@ -1003,6 +1020,35 @@ func _make_building_door(position: Vector3, label: String, outside_pos: Vector3,
     collision.shape = shape
     door.add_child(collision)
     add_child(door)
+
+func _place_interior_asset(parent: Node3D, path: String, label: String, local_position: Vector3, target_height: float, max_horizontal: float) -> bool:
+    if not ResourceLoader.exists(path):
+        push_warning("Core interior furniture asset missing: " + path)
+        return false
+    var packed := load(path) as PackedScene
+    if packed == null:
+        push_warning("Core interior furniture asset did not import as a PackedScene: " + path)
+        return false
+    var model_root := packed.instantiate() as Node3D
+    if model_root == null:
+        return false
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(model_root)
+    if bounds.size.y <= 0.01:
+        model_root.queue_free()
+        return false
+    var horizontal_size := maxf(bounds.size.x, bounds.size.z)
+    var scale_factor := minf(target_height / bounds.size.y, max_horizontal / maxf(horizontal_size, 0.01))
+    model_root.name = label
+    model_root.scale = Vector3.ONE * scale_factor
+    model_root.position = local_position + Vector3(
+        -(bounds.position.x + bounds.size.x * 0.5) * scale_factor,
+        -bounds.position.y * scale_factor,
+        -(bounds.position.z + bounds.size.z * 0.5) * scale_factor
+    )
+    model_root.add_to_group("interior_ready_made_assets")
+    model_root.set_meta("asset_path", path)
+    parent.add_child(model_root)
+    return true
 
 func _is_shop_label(label: String) -> bool:
     var lowered := label.to_lower()
