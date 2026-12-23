@@ -56,7 +56,7 @@ func _ray_hits_any_road_group(space: PhysicsDirectSpaceState3D, position_value: 
     if not (collider is Node):
         return false
     var road_node := collider as Node
-    return road_node.is_in_group("city_road_surfaces") or road_node.is_in_group("expressway_surfaces") or road_node.is_in_group("highway_ramp_surfaces")
+    return road_node.is_in_group("city_road_surfaces") or road_node.is_in_group("expressway_surfaces") or road_node.is_in_group("highway_ramp_surfaces") or road_node.is_in_group("transport_flyover_surfaces")
 
 func _validate_ambient_district_routes(ambient_traffic: Array, district: Dictionary, space: PhysicsDirectSpaceState3D, player: CharacterBody3D) -> String:
     var district_id := str(district.get("id", ""))
@@ -160,7 +160,7 @@ func _validate_district_road_seams(district: Dictionary, space: PhysicsDirectSpa
         var direction := Vector3(float(grid_direction.x), 0.0, float(grid_direction.y))
         var inside_sample: Vector3 = center + direction * 159.0
         var outside_sample: Vector3 = center + direction * 161.0
-        if not _ray_hits_group(space, inside_sample, "city_road_surfaces", player.get_rid()):
+        if not _ray_hits_any_road_group(space, inside_sample, player.get_rid()):
             var inside_query := PhysicsRayQueryParameters3D.create(inside_sample + Vector3(0.0, 5.0, 0.0), inside_sample + Vector3(0.0, -2.0, 0.0))
             inside_query.collision_mask = 1
             inside_query.exclude = [player.get_rid()]
@@ -169,7 +169,7 @@ func _validate_district_road_seams(district: Dictionary, space: PhysicsDirectSpa
             var collider_name := str((inside_collider as Node).name) if inside_collider is Node else "none"
             var collider_groups: Array = (inside_collider as Node).get_groups() if inside_collider is Node else []
             return "District %s is missing its road surface at connected boundary direction %s sample %s; ray hit %s groups=%s." % [str(district.get("id", "")), str(grid_direction), str(inside_sample), collider_name, str(collider_groups)]
-        if not _ray_hits_group(space, outside_sample, "city_road_surfaces", player.get_rid()):
+        if not _ray_hits_any_road_group(space, outside_sample, player.get_rid()):
             return "Road continuity breaks between %s and its neighbouring district at %s." % [str(district.get("id", "")), str(outside_sample)]
     return ""
 
