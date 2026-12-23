@@ -1,6 +1,6 @@
 extends Node3D
 class_name MwangazaTransportInfrastructure
-## Collision-backed CBD flyover and transport furniture. Built once with the persistent world.
+## Collision-backed eastern bypass flyover and transport furniture. Built once with the persistent world.
 
 const Network = preload("res://scripts/transport_network.gd")
 const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
@@ -75,8 +75,8 @@ func _build_eastern_bypass_flyover() -> void:
             rail.add_child(rail_collision)
             flyover.add_child(rail)
     _add_ready_made_flyover_module(flyover)
-    # Portal piers stand just outside the 8 m ground carriageway, preserving
-    # a 5 m minimum vehicle clearance beneath the central deck.
+    # Portal piers stand just outside the 14 m ground carriageway, preserving
+    # a 5 m minimum vehicle clearance beneath the bypass deck.
     for z_value in [455.0,505.0]:
         var deck_y := _deck_height(z_value)
         for x_value in [471.5,488.5]:
@@ -123,7 +123,7 @@ func _add_ready_made_flyover_module(parent: Node3D) -> void:
     model.rotation.y = yaw
     model.scale = Vector3.ONE * scale_factor
     var rotated_center: Vector3 = Basis(Vector3.UP, yaw) * bounds.get_center()
-    model.position = Vector3(-rotated_center.x * scale_factor, -bounds.position.y * scale_factor, -rotated_center.z * scale_factor)
+    model.position = Vector3(480.0 - rotated_center.x * scale_factor, 0.24 - bounds.position.y * scale_factor, 480.0 - rotated_center.z * scale_factor)
     model.name = "ReadyMadeCC0ElevatedExpresswayModule"
     model.add_to_group("transport_ready_made_road_assets")
     model.set_meta("source_asset", asset_path)
