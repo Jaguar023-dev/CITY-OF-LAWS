@@ -3,8 +3,9 @@ class_name MwangazaTransportInfrastructure
 ## Collision-backed CBD flyover and transport furniture. Built once with the persistent world.
 
 const Network = preload("res://scripts/transport_network.gd")
+const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 const SIGNAL_ASSET := "res://assets/external/packs/voxel-city-districts/voxel-city-districts-traffic-signal-20c5e7c5.glb"
-const BUS_SHELTER_ASSET := "res://assets/external/roads/bus-stop-shelter.glb"
+const BUS_SHELTER_ASSET := "res://assets/external/packs/voxel-city-districts/voxel-city-districts-bus-shelter-7afe36b9.glb"
 
 func _ready() -> void:
     name = "MwangazaTransportInfrastructure"
@@ -69,6 +70,7 @@ func _build_cbd_flyover() -> void:
             rail_collision.shape = rail_shape
             rail.add_child(rail_collision)
             flyover.add_child(rail)
+    _add_ready_made_flyover_module(flyover)
     # Portal piers stand just outside the 8 m ground carriageway, preserving
     # a 5 m minimum vehicle clearance beneath the central deck.
     for z_value in [-25.0, 25.0]:
@@ -94,6 +96,34 @@ func _build_cbd_flyover() -> void:
             flyover.add_child(pier)
     _add_flyover_sign(Vector3(0.0, 0.0, -118.0), "CBD FLYOVER\nNORTH")
     _add_flyover_sign(Vector3(0.0, 0.0, 118.0), "CBD FLYOVER\nSOUTH")
+
+func _add_ready_made_flyover_module(parent: Node3D) -> void:
+    # The CC0 30 m elevated expressway module supplies authentic deck,
+    # shoulders, barriers and lamps. A matching simple collision deck remains
+    # authoritative for reliable mobile physics.
+    var asset_path := "res://assets/external/roads/elevated-expressway-straight.glb"
+    if not ResourceLoader.exists(asset_path):
+        return
+    var packed := load(asset_path) as PackedScene
+    if packed == null:
+        return
+    var model := packed.instantiate() as Node3D
+    if model == null:
+        return
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(model)
+    if bounds.size.y <= 0.1 or maxf(bounds.size.x, bounds.size.z) <= 0.1:
+        model.queue_free()
+        return
+    var scale_factor := 5.5 / bounds.size.y
+    var yaw := PI * 0.5 if bounds.size.x > bounds.size.z else 0.0
+    model.rotation.y = yaw
+    model.scale = Vector3.ONE * scale_factor
+    var rotated_center: Vector3 = Basis(Vector3.UP, yaw) * bounds.get_center()
+    model.position = Vector3(-rotated_center.x * scale_factor, -bounds.position.y * scale_factor, -rotated_center.z * scale_factor)
+    model.name = "ReadyMadeCC0ElevatedExpresswayModule"
+    model.add_to_group("transport_ready_made_road_assets")
+    model.set_meta("source_asset", asset_path)
+    parent.add_child(model)
 
 func _add_flyover_sign(position_value: Vector3, caption: String) -> void:
     var post := StaticBody3D.new()
@@ -134,7 +164,7 @@ func _build_cbd_crossings() -> void:
             var box := BoxMesh.new()
             box.size = Vector3(0.8, 0.025, 0.32)
             mark.mesh = box
-            mark.position = Vector3(-3.2 + float(stripe) * 0.92, 0.09, z_value)
+            mark.position = Vector3(-3.2 + float(stripe) * 0.92, 0.073, z_value)
             mark.material_override = _material(Color(0.92,0.91,0.82))
             mark.add_to_group("pedestrian_crossing_markings")
             add_child(mark)
