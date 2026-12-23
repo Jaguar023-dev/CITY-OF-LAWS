@@ -31,6 +31,7 @@ func interact(player: Node3D) -> void:
         interior_root.visible = true
         _set_interior_collision(true)
         player.global_position = get_parent().to_global(inside_position)
+        player.rotation.y = 0.0
         _notify("You entered " + building_label + ". Use the door and INTERACT to leave.")
         if door_leaf != null:
             door_leaf.rotation.y = -PI * 0.5
@@ -41,6 +42,7 @@ func interact(player: Node3D) -> void:
         perimeter_collision.collision_layer = 1
         perimeter_collision.collision_mask = 1
         player.global_position = get_parent().to_global(outside_position)
+        player.rotation.y = PI
         _notify("You exited " + building_label + ".")
         if door_leaf != null:
             door_leaf.rotation.y = 0.0
