@@ -168,10 +168,42 @@ func _run_tests() -> void:
         _fail("The west world boundary is not physically enforced. Hit=%s" % [str((west_boundary_collider as Node).name) if west_boundary_collider is Node else "none"])
         return
 
+    var ramp_surfaces := world.get_tree().get_nodes_in_group("highway_ramp_surfaces")
+    var ramp_barriers := world.get_tree().get_nodes_in_group("highway_ramp_barriers")
+    if ramp_surfaces.size() < 24:
+        _fail("Expected eight connected ramps with three physical road segments each; found %d." % ramp_surfaces.size())
+        return
+    if ramp_barriers.size() < 48:
+        _fail("Highway access ramps are missing physical side guardrails; found %d." % ramp_barriers.size())
+        return
+    var ramp_query := PhysicsRayQueryParameters3D.create(Vector3(60.0, 5.0, 55.0), Vector3(60.0, -2.0, 55.0))
+    ramp_query.collision_mask = 1
+    ramp_query.exclude = [player.get_rid()]
+    var ramp_hit: Dictionary = space.intersect_ray(ramp_query)
+    if ramp_hit.is_empty() or not (ramp_hit.get("collider") is StaticBody3D):
+        _fail("The east-north access ramp has no live physics surface.")
+        return
+    var ramp_rail_query := PhysicsRayQueryParameters3D.create(Vector3(62.0, 2.0, 50.9), Vector3(62.0, 0.05, 50.9))
+    ramp_rail_query.collision_mask = 1
+    ramp_rail_query.exclude = [player.get_rid()]
+    var ramp_rail_hit: Dictionary = space.intersect_ray(ramp_rail_query)
+    if ramp_rail_hit.is_empty() or not (ramp_rail_hit.get("collider") is StaticBody3D):
+        _fail("The access ramp guardrail is not physically collidable.")
+        return
+
     var traffic := world.get_node_or_null("CityTraffic")
-    if traffic == null or traffic.get_child_count() < 20:
+    if traffic == null or traffic.get_child_count() < 32:
         _fail("Expected the live city traffic fleet to be present.")
         return
+    var highway_vehicles := world.get_tree().get_nodes_in_group("highway_traffic")
+    if highway_vehicles.size() != 8:
+        _fail("Expected eight live vehicles routed on expressway carriageways; found %d." % highway_vehicles.size())
+        return
+    for highway_vehicle in highway_vehicles:
+        var route_points: Array = highway_vehicle.get("route_points")
+        if route_points.size() < 4:
+            _fail("A highway vehicle is missing its closed expressway route.")
+            return
     for vehicle in traffic.get_children():
         if not (vehicle is CharacterBody3D) or vehicle.get_node_or_null("VehicleCollision") == null:
             _fail("A traffic vehicle is missing its physics body or collision shape.")
