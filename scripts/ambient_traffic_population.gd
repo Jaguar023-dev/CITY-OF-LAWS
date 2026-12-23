@@ -128,3 +128,8 @@ func _process(_delta: float) -> void:
             continue
         var nearby := player == null or not is_instance_valid(player) or player.global_position.distance_to(vehicle_root.global_position) <= ACTIVE_SIMULATION_DISTANCE
         vehicle_root.set_physics_process(nearby)
+        # A distant district may not have a streamed road collider yet. Keep
+        # its parked LOD vehicle non-solid until its district is near/loaded.
+        var vehicle_collision := vehicle_root.get_node_or_null("AmbientVehicleCollision") as CollisionShape3D
+        if vehicle_collision != null:
+            vehicle_collision.disabled = not nearby
