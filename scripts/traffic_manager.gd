@@ -68,7 +68,7 @@ func _spawn_traffic() -> void:
         vehicle.set("route_points", route)
         vehicle.set("route_index", next_segment)
         vehicle.position = route[segment].lerp(route[next_segment], fraction)
-        vehicle.position.y = 0.06
+        vehicle.position.y = 0.14
         add_child(vehicle)
 
     _spawn_highway_traffic()
@@ -100,7 +100,7 @@ func _spawn_highway_traffic() -> void:
         vehicle.set("route_points", route)
         vehicle.set("route_index", 1)
         vehicle.position = start_point.lerp(finish_point, 0.12 + float(index % 3) * 0.08)
-        vehicle.position.y = 0.06
+        vehicle.position.y = 0.14
         add_child(vehicle)
 
     _spawn_ramp_traffic()
