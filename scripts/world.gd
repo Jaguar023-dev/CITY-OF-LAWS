@@ -934,7 +934,7 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
         tread.position = Vector3(-2.25, 0.25 + float(step_index) * 0.151, 0.65 - float(step_index) * 0.42)
         tread.material_override = _material(Color(0.57, 0.51, 0.43), 0.9)
         room.add_child(tread)
-    _interior_box(room, "UpperFloorLanding", Vector3(-2.25, 1.68, -3.2), Vector3(3.0, 0.2, 2.0), floor_material, true)
+    _interior_box(room, "UpperFloorLanding", Vector3(-2.25, 1.528, -3.6), Vector3(3.0, 0.2, 1.2), floor_material, true)
 
     var is_shop := _is_shop_label(label)
     if is_shop:
