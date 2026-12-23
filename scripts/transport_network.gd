@@ -53,9 +53,11 @@ static func get_road_segments() -> Array[Dictionary]:
         var grid: Vector2i = district["grid"]
         var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
         var district_id := str(district["id"])
-        var major_width := 10.0 if str(district.get("kind", "")) in ["rural", "outskirts", "informal"] else Layout.PRIMARY_ROAD_WIDTH
-        result.append(_segment(district_id + "_north_south", district_id + " North-South Avenue", "primary", center + Vector3(0,0,-160), center + Vector3(0,0,160), major_width, district_id))
-        result.append(_segment(district_id + "_east_west", district_id + " East-West Avenue", "primary", center + Vector3(-160,0,0), center + Vector3(160,0,0), major_width, district_id))
+        var rural_road := str(district.get("kind", "")) in ["rural", "outskirts", "informal"]
+        var major_width := 10.0 if rural_road else Layout.PRIMARY_ROAD_WIDTH
+        var major_class := "secondary" if rural_road else "primary"
+        result.append(_segment(district_id + "_north_south", district_id + " North-South Avenue", major_class, center + Vector3(0,0,-160), center + Vector3(0,0,160), major_width, district_id))
+        result.append(_segment(district_id + "_east_west", district_id + " East-West Avenue", major_class, center + Vector3(-160,0,0), center + Vector3(160,0,0), major_width, district_id))
         for offset in Layout.LOCAL_STREET_OFFSETS:
             result.append(_segment(district_id + "_collector_x_" + str(int(offset)), district_id + " Collector Street", "collector", center + Vector3(offset,0,-160), center + Vector3(offset,0,160), Layout.LOCAL_ROAD_WIDTH, district_id))
             result.append(_segment(district_id + "_collector_z_" + str(int(offset)), district_id + " Cross Collector", "collector", center + Vector3(-160,0,offset), center + Vector3(160,0,offset), Layout.LOCAL_ROAD_WIDTH, district_id))
@@ -143,6 +145,7 @@ static func get_highway_routes() -> Array[Dictionary]:
     for index in range(offsets.size()):
         var z_value := offsets[index]
         result.append({"id":"expressway_ew_lane_" + str(index),"name":"Mwangaza Expressway East-West Lane " + str(index + 1),"from":Vector3(-78,0,z_value),"to":Vector3(78,0,z_value),"lanes":1,"speed_limit_kph":100})
+    for index in range(offsets.size()):
         var x_value := offsets[index]
         result.append({"id":"expressway_ns_lane_" + str(index),"name":"Mwangaza Expressway North-South Lane " + str(index + 1),"from":Vector3(x_value,0,-78),"to":Vector3(x_value,0,78),"lanes":1,"speed_limit_kph":100})
     return result
@@ -224,6 +227,8 @@ static func validate_network() -> Dictionary:
                 queue.append(neighbour)
     if visited.size() != nodes.size():
         return {"ok":false,"error":"District road graph is disconnected (%d/%d)." % [visited.size(), nodes.size()]}
+    if get_highway_routes().size() != 8 or get_ramp_routes().size() != 8 or get_roundabouts().size() != 1:
+        return {"ok":false,"error":"Highway, ramp or roundabout route data is incomplete."}
     for segment in get_road_segments():
         var segment_from: Vector3 = segment["from"]
         var segment_to: Vector3 = segment["to"]
