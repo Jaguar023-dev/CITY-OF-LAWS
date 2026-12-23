@@ -371,7 +371,6 @@ func _build_landscape_features() -> void:
         _build_river_corridor()
         _build_park_greenery()
     elif kind == "rural" or kind == "outskirts":
-        _build_rolling_ground()
         _build_drainage_ditch()
     elif kind == "industrial" or kind == "logistics":
         _build_drainage_ditch()
