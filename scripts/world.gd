@@ -377,6 +377,14 @@ func _build_roads() -> void:
             var side: float = float(side_value)
             _build_core_sidewalk_line(true,road_coordinate + side * (ROAD_WIDTH * 0.5 + 1.0),road_coordinates)
             _build_core_sidewalk_line(false,road_coordinate + side * (ROAD_WIDTH * 0.5 + 1.0),road_coordinates)
+    _build_divided_expressways()
+    # Broken centre lines make the road network legible from street level.
+    for lane in range(-3, 4):
+        for segment in range(-7, 8):
+            var mark_z := segment * 10.0
+            _road(Vector3(lane * BLOCK_SPACING, 0.075, mark_z), Vector3(0.16, 0.025, 4.2), Color(0.82, 0.78, 0.60))
+            var mark_x := segment * 10.0
+            _road(Vector3(mark_x, 0.075, lane * BLOCK_SPACING), Vector3(4.2, 0.025, 0.16), Color(0.82, 0.78, 0.60))
 
 func _build_core_sidewalk_line(vertical: bool, fixed_position: float, crossing_coordinates: Array[float]) -> void:
     var body := StaticBody3D.new()
@@ -421,34 +429,6 @@ func _add_core_sidewalk_segment(body: StaticBody3D, multimesh: MultiMesh, instan
     collision.shape = shape
     collision.position = offset
     body.add_child(collision)
-
-func _add_core_sidewalk_segment(body: StaticBody3D, vertical: bool, center: float, length: float) -> void:
-    if length <= 0.1:
-        return
-    var dimensions := Vector3(2.0,0.12,length) if vertical else Vector3(length,0.12,2.0)
-    var offset := Vector3(0.0,0.045,center) if vertical else Vector3(center,0.045,0.0)
-    var mesh := MeshInstance3D.new()
-    var box := BoxMesh.new()
-    box.size = dimensions
-    mesh.mesh = box
-    mesh.position = offset
-    mesh.add_to_group("city_sidewalks")
-    mesh.material_override = _material(Color(0.39,0.39,0.36))
-    body.add_child(mesh)
-    var collision := CollisionShape3D.new()
-    var shape := BoxShape3D.new()
-    shape.size = dimensions
-    collision.shape = shape
-    collision.position = offset
-    body.add_child(collision)
-    _build_divided_expressways()
-    # Broken centre lines make the road network legible from street level.
-    for lane in range(-3, 4):
-        for segment in range(-7, 8):
-            var mark_z := segment * 10.0
-            _road(Vector3(lane * BLOCK_SPACING, 0.075, mark_z), Vector3(0.16, 0.025, 4.2), Color(0.82, 0.78, 0.60))
-            var mark_x := segment * 10.0
-            _road(Vector3(mark_x, 0.075, lane * BLOCK_SPACING), Vector3(4.2, 0.025, 0.16), Color(0.82, 0.78, 0.60))
 
 func _build_divided_expressways() -> void:
     # Four 160 m expressway legs, each with two independent 7 m carriageways.
