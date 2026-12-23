@@ -1,6 +1,8 @@
 extends Node3D
 class_name MwangazaHighwayNetwork
 
+const TransportNetwork = preload("res://scripts/transport_network.gd")
+
 const RAMP_WIDTH: float = 8.0
 const ROAD_COLOR := Color(0.055, 0.065, 0.075)
 const MARK_COLOR := Color(0.92, 0.91, 0.82)
@@ -37,24 +39,13 @@ func _build_expressway_traffic_paths() -> void:
         ])
 
 func _build_ramps() -> void:
-    for sx_value in [-1.0, 1.0]:
-        for sz_value in [-1.0, 1.0]:
-            var sx: float = float(sx_value)
-            var sz: float = float(sz_value)
-            var vertical_ramp: Array[Vector3] = [
-                Vector3(sx * 54.0, 0.0, sz * 54.0),
-                Vector3(sx * 58.0, 0.0, sz * 54.0),
-                Vector3(sx * 62.0, 0.0, sz * 56.0),
-                Vector3(sx * 65.75, 0.0, sz * 61.0)
-            ]
-            var horizontal_ramp: Array[Vector3] = [
-                Vector3(sx * 54.0, 0.0, sz * 54.0),
-                Vector3(sx * 54.0, 0.0, sz * 58.0),
-                Vector3(sx * 56.0, 0.0, sz * 62.0),
-                Vector3(sx * 61.0, 0.0, sz * 65.75)
-            ]
-            ramp_paths.append(vertical_ramp)
-            ramp_paths.append(horizontal_ramp)
+    # Physical ramp geometry and traffic routes consume the same master path data.
+    ramp_paths.clear()
+    for route_value in TransportNetwork.get_ramp_routes():
+        var route: Array[Vector3] = []
+        for point_value in route_value:
+            route.append(point_value)
+        ramp_paths.append(route)
     for ramp_index in range(ramp_paths.size()):
         _build_ramp(ramp_paths[ramp_index], ramp_index)
 
