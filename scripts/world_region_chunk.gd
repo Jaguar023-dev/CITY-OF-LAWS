@@ -246,13 +246,19 @@ func _place_ready_made_road_sections() -> void:
     if probe == null:
         return
     var bounds: AABB = MeshBoundsUtils.get_local_bounds(probe)
-    probe.queue_free()
+    probe.free()
     if bounds.size.x <= 0.1 or bounds.size.z <= 0.1:
         return
     long_axis_is_x = bounds.size.x > bounds.size.z
     var north_south_yaw := PI * 0.5 if long_axis_is_x else 0.0
     var east_west_yaw := 0.0 if long_axis_is_x else PI * 0.5
-    for section in [{"name":"ReadyMadeRoadSectionNS","yaw":north_south_yaw},{"name":"ReadyMadeRoadSectionEW","yaw":east_west_yaw}]:
+    var sections := [
+        {"name":"ReadyMadeRoadSectionNSNorth","yaw":north_south_yaw,"offset":Vector3(0.0,0.0,-10.0)},
+        {"name":"ReadyMadeRoadSectionNSSouth","yaw":north_south_yaw,"offset":Vector3(0.0,0.0,10.0)},
+        {"name":"ReadyMadeRoadSectionEWWest","yaw":east_west_yaw,"offset":Vector3(-10.0,0.0,0.0)},
+        {"name":"ReadyMadeRoadSectionEWEast","yaw":east_west_yaw,"offset":Vector3(10.0,0.0,0.0)}
+    ]
+    for section in sections:
         var road_model := packed.instantiate() as Node3D
         if road_model == null:
             continue
@@ -260,7 +266,7 @@ func _place_ready_made_road_sections() -> void:
         var yaw := float(section["yaw"])
         road_model.rotation.y = yaw
         var rotated_center: Vector3 = Basis(Vector3.UP,yaw) * bounds.get_center()
-        road_model.position = Vector3(-rotated_center.x,0.137 - bounds.position.y,-rotated_center.z)
+        road_model.position = Vector3(section["offset"]) + Vector3(-rotated_center.x,0.137 - bounds.position.y,-rotated_center.z)
         road_model.add_to_group("transport_ready_made_road_assets")
         road_model.set_meta("source_asset",asset_path)
         add_child(road_model)
