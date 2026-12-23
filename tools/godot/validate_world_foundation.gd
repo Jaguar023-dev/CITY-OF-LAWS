@@ -827,7 +827,7 @@ func _run_tests() -> void:
             if not _ray_hits_group(space, Vector3(0.0,0.0,-570.0), "transport_bridge_surfaces", player.get_rid()):
                 _fail("The river bridge deck is not physically connected across the water corridor.")
                 return
-            if district_chunk.get_tree().get_nodes_in_group("transport_ready_made_road_assets").is_empty():
+            if district_chunk.find_child("ReadyMadeCC0RiverTrussBridge", true, false) == null:
                 _fail("The river crossing is missing its ready-made truss bridge asset.")
                 return
         if str(district.get("kind", "")) == "rural" or str(district.get("kind", "")) == "outskirts":
