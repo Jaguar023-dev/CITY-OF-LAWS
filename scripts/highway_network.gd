@@ -7,14 +7,34 @@ const MARK_COLOR := Color(0.92, 0.91, 0.82)
 const RAIL_COLOR := Color(0.48, 0.51, 0.50)
 
 var ramp_paths: Array[Array] = []
+var expressway_traffic_paths: Array[Array] = []
 
 func _ready() -> void:
     name = "HighwayInterchanges"
     _build_ramps()
+    _build_expressway_traffic_paths()
     _build_interchange_signs()
 
 func get_ramp_count() -> int:
     return ramp_paths.size()
+
+
+func _build_expressway_traffic_paths() -> void:
+    # One straight route per actual carriageway. The expressway is a cross,
+    # not a square ring: traffic stays on each paved arm and turns only at
+    # the physical end of that arm.
+    expressway_traffic_paths.clear()
+    var lane_offsets: Array[float] = [-74.25, -65.75, 65.75, 74.25]
+    for lane_z in lane_offsets:
+        expressway_traffic_paths.append([
+            Vector3(-78.0, 0.0, lane_z),
+            Vector3(78.0, 0.0, lane_z)
+        ])
+    for lane_x in lane_offsets:
+        expressway_traffic_paths.append([
+            Vector3(lane_x, 0.0, -78.0),
+            Vector3(lane_x, 0.0, 78.0)
+        ])
 
 func _build_ramps() -> void:
     for sx_value in [-1.0, 1.0]:
