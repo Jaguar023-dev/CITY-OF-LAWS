@@ -216,6 +216,14 @@ func _run_tests() -> void:
     if player == null or streamer == null:
         _fail("Existing player or district streamer is missing.")
         return
+    var jaguar_model_path := str(player.get_meta("jaguar_model_path", ""))
+    if jaguar_model_path == "" or not ResourceLoader.exists(jaguar_model_path):
+        _fail("Jaguar is missing its selected imported character model.")
+        return
+    var jaguar_visual := player.get_node_or_null("JaguarCharacter/JaguarRiggedHuman") as Node3D
+    if jaguar_visual == null or jaguar_visual.find_children("*", "MeshInstance3D", true, false).is_empty():
+        _fail("Jaguar's imported human model has no visible mesh geometry.")
+        return
 
     # The persistent core city uses paired physical door interactables and
     # compact interiors; exercise both directions and the supporting access.
@@ -445,6 +453,10 @@ func _run_tests() -> void:
         var existing_visual: Node3D = citizen.get("body_visual") as Node3D
         if existing_visual == null or existing_visual.find_children("*", "MeshInstance3D", true, false).is_empty():
             _fail("Pedestrian %s is missing its ready-made human model." % citizen.name)
+            return
+        var citizen_name_tag := existing_visual.get_node_or_null("CitizenNameTag") as Label3D
+        if citizen_name_tag == null or citizen_name_tag.text == "":
+            _fail("Pedestrian %s is missing its readable name and occupation tag." % citizen.name)
             return
     var generated_citizens := 0
     var citizen_district_counts: Dictionary = {}
