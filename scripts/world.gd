@@ -3,6 +3,7 @@ class_name CityWorld
 
 const WorldLayout = preload("res://scripts/mwangaza_world_layout.gd")
 const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
+const TransportNetwork = preload("res://scripts/transport_network.gd")
 const BLOCK_SPACING: float = 18.0
 const ROAD_WIDTH: float = 8.0
 
@@ -105,6 +106,11 @@ func _ready() -> void:
     district_streamer.name = "WorldDistrictStreamer"
     district_streamer.set_script(load("res://scripts/world_streamer.gd"))
     add_child(district_streamer)
+
+
+func get_transport_map_data() -> Dictionary:
+    # Batch 3's map reads this exact registry used by the constructed world.
+    return TransportNetwork.get_map_data()
 
 
 func _process(delta: float) -> void:
