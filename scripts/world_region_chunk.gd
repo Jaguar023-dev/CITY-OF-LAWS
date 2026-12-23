@@ -16,6 +16,7 @@ func _ready() -> void:
     add_to_group("world_district_chunks")
     _build_ground_patch()
     _build_local_roads()
+    _build_transport_furniture()
     _build_district_assets()
     _build_landscape_features()
     if district_data.get("kind", "") == "military":
@@ -223,6 +224,87 @@ func _build_local_roads() -> void:
     horizontal_markings.material_override = _material(Color(0.86,0.78,0.54))
     add_child(vertical_markings)
     add_child(horizontal_markings)
+
+func _build_transport_furniture() -> void:
+    # The signal model and zebra markings are streamed with their district,
+    # keeping distant street furniture out of Android memory.
+    var signal_path := "res://assets/external/packs/voxel-city-districts/voxel-city-districts-traffic-signal-20c5e7c5.glb"
+    if ResourceLoader.exists(signal_path):
+        var signal_scene := load(signal_path) as PackedScene
+        if signal_scene != null:
+            for signal_position in [Vector3(-10.0,0.0,-10.0), Vector3(10.0,0.0,-10.0), Vector3(-10.0,0.0,10.0), Vector3(10.0,0.0,10.0)]:
+                var signal_model := signal_scene.instantiate() as Node3D
+                if signal_model == null:
+                    continue
+                signal_model.name = "DistrictTrafficSignal"
+                signal_model.position = signal_position
+                signal_model.scale = Vector3.ONE * 0.9
+                signal_model.add_to_group("transport_traffic_signals")
+                signal_model.set_meta("district_id", str(district_data.get("id", "")))
+                signal_model.set_meta("junction_id", str(district_data.get("id", "")) + "_central_junction")
+                add_child(signal_model)
+    # Flush zebra crossings at the main district crossroads. The markings are
+    # visual only; the underlying road collider remains continuous and flat.
+    for side in [-1.0, 1.0]:
+        for stripe_index in range(8):
+            var stripe_offset := -3.4 + float(stripe_index) * 0.96
+            _crossing_stripe(Vector3(stripe_offset,0.151,side * 10.2), Vector3(0.68,0.025,0.34))
+            _crossing_stripe(Vector3(side * 10.2,0.151,stripe_offset), Vector3(0.34,0.025,0.68))
+    # Transit districts receive real, ready-made shelter models. Stops are
+    # deliberately placed beside the arterial, not in the carriageway.
+    var district_kind := str(district_data.get("kind", ""))
+    if district_kind in ["transport", "market"]:
+        var shelter_path := "res://assets/external/roads/bus-stop-shelter.glb"
+        if ResourceLoader.exists(shelter_path):
+            var shelter_scene := load(shelter_path) as PackedScene
+            if shelter_scene != null:
+                for stop_position in [Vector3(-22.0,0.0,28.0), Vector3(22.0,0.0,-28.0)]:
+                    var shelter := shelter_scene.instantiate() as Node3D
+                    if shelter == null:
+                        continue
+                    shelter.name = "DistrictBusStopShelter"
+                    shelter.position = stop_position
+                    shelter.add_to_group("transport_bus_stops")
+                    shelter.set_meta("district_id", str(district_data.get("id", "")))
+                    add_child(shelter)
+    # Marked off-street bays are generated only in service-heavy districts.
+    if district_kind in ["government", "health", "airport", "transport", "market", "industrial"]:
+        var parking := StaticBody3D.new()
+        parking.name = "DistrictParkingApron"
+        parking.position = Vector3(42.0,0.025,42.0)
+        parking.collision_layer = 1
+        parking.collision_mask = 1
+        parking.add_to_group("transport_parking_surfaces")
+        var apron_mesh := BoxMesh.new()
+        apron_mesh.size = Vector3(18.0,0.12,10.0)
+        var apron_visual := MeshInstance3D.new()
+        apron_visual.mesh = apron_mesh
+        apron_visual.material_override = _material(Color(0.075,0.085,0.092))
+        parking.add_child(apron_visual)
+        var apron_collision := CollisionShape3D.new()
+        var apron_shape := BoxShape3D.new()
+        apron_shape.size = apron_mesh.size
+        apron_collision.shape = apron_shape
+        parking.add_child(apron_collision)
+        add_child(parking)
+        for bay_index in range(5):
+            var bay_line := MeshInstance3D.new()
+            var bay_mesh := BoxMesh.new()
+            bay_mesh.size = Vector3(0.12,0.025,4.2)
+            bay_line.mesh = bay_mesh
+            bay_line.position = Vector3(33.5 + float(bay_index) * 4.2,0.10,42.0)
+            bay_line.material_override = _material(Color(0.9,0.88,0.78))
+            add_child(bay_line)
+
+func _crossing_stripe(position_value: Vector3, dimensions: Vector3) -> void:
+    var stripe := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = dimensions
+    stripe.mesh = box
+    stripe.position = position_value
+    stripe.material_override = _material(Color(0.92,0.91,0.82))
+    stripe.add_to_group("pedestrian_crossing_markings")
+    add_child(stripe)
 
 func _build_major_corridors() -> void:
     var half := Layout.CHUNK_SIZE * 0.5
