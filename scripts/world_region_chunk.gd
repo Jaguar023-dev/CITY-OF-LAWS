@@ -232,9 +232,9 @@ func _build_industrial_roundabout(road_width: float) -> void:
     # Four independent approaches feed a one-lane circulating carriageway.
     # This replaces the straight cross so vehicles cannot drive through the island.
     for side in [-1.0, 1.0]:
-        _road(Vector3(0.0,0.055,side * 87.0), Vector3(road_width,0.16,146.0), Color(0.075,0.085,0.092))
-        _road(Vector3(side * 87.0,0.055,0.0), Vector3(146.0,0.16,road_width), Color(0.075,0.085,0.092))
-    const RADIUS: float = 12.0
+        _road(Vector3(0.0,0.055,side * 85.0), Vector3(road_width,0.16,150.0), Color(0.075,0.085,0.092))
+        _road(Vector3(side * 85.0,0.055,0.0), Vector3(150.0,0.16,road_width), Color(0.075,0.085,0.092))
+    const RADIUS: float = 8.0
     const SEGMENT_COUNT: int = 16
     for index in range(SEGMENT_COUNT):
         var angle := TAU * (float(index) + 0.5) / float(SEGMENT_COUNT)
@@ -312,11 +312,12 @@ func _build_transport_furniture() -> void:
                 add_child(signal_model)
     # Flush zebra crossings at the main district crossroads. The markings are
     # visual only; the underlying road collider remains continuous and flat.
+    var crossing_distance := 18.0 if district_kind == "industrial" else 10.2
     for side in [-1.0, 1.0]:
         for stripe_index in range(8):
             var stripe_offset := -3.4 + float(stripe_index) * 0.96
-            _crossing_stripe(Vector3(stripe_offset,0.151,side * 10.2), Vector3(0.68,0.025,0.34))
-            _crossing_stripe(Vector3(side * 10.2,0.151,stripe_offset), Vector3(0.34,0.025,0.68))
+            _crossing_stripe(Vector3(stripe_offset,0.151,side * crossing_distance), Vector3(0.68,0.025,0.34))
+            _crossing_stripe(Vector3(side * crossing_distance,0.151,stripe_offset), Vector3(0.34,0.025,0.68))
     # Transit districts receive real, ready-made shelter models. Stops are
     # deliberately placed beside the arterial, not in the carriageway.
     if district_kind in ["transport", "market"]:
