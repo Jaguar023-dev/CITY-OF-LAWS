@@ -447,10 +447,14 @@ func _road(pos: Vector3, size: Vector3, color: Color = Color(0.075, 0.085, 0.095
     road.material_override = _material(color)
     if group_name != "":
         road.add_to_group(group_name)
-    if size.x >= 6.0 and size.z >= 6.0 and size.y >= 0.07:
+    var needs_physics := (size.x >= 6.0 and size.z >= 6.0 and size.y >= 0.07) or group_name == "city_sidewalks"
+    if needs_physics:
         var road_body := StaticBody3D.new()
-        road_body.name = "RoadSurfaceCollision"
-        road_body.add_to_group("city_road_surfaces")
+        road_body.name = "SidewalkCollision" if group_name == "city_sidewalks" else "RoadSurfaceCollision"
+        if group_name == "city_sidewalks":
+            road_body.add_to_group("city_sidewalk_collision")
+        else:
+            road_body.add_to_group("city_road_surfaces")
         if group_name != "":
             road_body.add_to_group(group_name)
         road_body.position = pos
