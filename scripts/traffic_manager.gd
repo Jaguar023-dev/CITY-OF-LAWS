@@ -70,3 +70,35 @@ func _spawn_traffic() -> void:
         vehicle.position = route[segment].lerp(route[next_segment], fraction)
         vehicle.position.y = 0.06
         add_child(vehicle)
+
+    _spawn_highway_traffic()
+
+func _spawn_highway_traffic() -> void:
+    var vehicle_script: Script = load("res://scripts/traffic_vehicle.gd")
+    var clockwise_route: Array[Vector3] = [
+        Vector3(-65.75, 0.0, -65.75),
+        Vector3(65.75, 0.0, -65.75),
+        Vector3(65.75, 0.0, 65.75),
+        Vector3(-65.75, 0.0, 65.75)
+    ]
+    var counterclockwise_route: Array[Vector3] = [
+        Vector3(-74.25, 0.0, -74.25),
+        Vector3(-74.25, 0.0, 74.25),
+        Vector3(74.25, 0.0, 74.25),
+        Vector3(74.25, 0.0, -74.25)
+    ]
+    for index in range(8):
+        var vehicle := CharacterBody3D.new()
+        vehicle.set_script(vehicle_script)
+        vehicle.add_to_group("highway_traffic")
+        vehicle.set("vehicle_kind", "Bus" if index == 3 else ("Truck" if index == 6 else "Sedan"))
+        vehicle.set("cruise_speed", rng.randf_range(13.0, 18.0))
+        var route: Array[Vector3] = clockwise_route if index < 4 else counterclockwise_route
+        var route_slot: int = index % 4
+        var next_slot: int = (route_slot + 1) % route.size()
+        var fraction: float = float(index % 4) / 4.0
+        vehicle.set("route_points", route)
+        vehicle.set("route_index", next_slot)
+        vehicle.position = route[route_slot].lerp(route[next_slot], fraction)
+        vehicle.position.y = 0.06
+        add_child(vehicle)
