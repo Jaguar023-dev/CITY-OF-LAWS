@@ -75,31 +75,30 @@ func _spawn_traffic() -> void:
 
 func _spawn_highway_traffic() -> void:
     var vehicle_script: Script = load("res://scripts/traffic_vehicle.gd")
-    var clockwise_route: Array[Vector3] = [
-        Vector3(-65.75, 0.0, -65.75),
-        Vector3(65.75, 0.0, -65.75),
-        Vector3(65.75, 0.0, 65.75),
-        Vector3(-65.75, 0.0, 65.75)
-    ]
-    var counterclockwise_route: Array[Vector3] = [
-        Vector3(-74.25, 0.0, -74.25),
-        Vector3(-74.25, 0.0, 74.25),
-        Vector3(74.25, 0.0, 74.25),
-        Vector3(74.25, 0.0, -74.25)
-    ]
-    for index in range(8):
+    var highway_node := get_parent().get_node_or_null("HighwayInterchanges")
+    if highway_node == null:
+        push_error("Highway traffic cannot start: physical interchange node is missing.")
+        return
+    var physical_routes: Array = highway_node.get("expressway_traffic_paths")
+    if physical_routes.size() != 8:
+        push_error("Highway traffic requires eight physical carriageway routes; found %d." % physical_routes.size())
+        return
+    for index in range(physical_routes.size()):
+        var route: Array = physical_routes[index]
+        if route.size() != 2:
+            push_error("Expressway carriageway route %d must have two endpoints." % index)
+            return
+        var start_point: Vector3 = route[0]
+        var finish_point: Vector3 = route[1]
         var vehicle := CharacterBody3D.new()
         vehicle.set_script(vehicle_script)
+        vehicle.name = "ExpresswayVehicle_%02d" % index
         vehicle.add_to_group("highway_traffic")
         vehicle.set("vehicle_kind", "Bus" if index == 3 else ("Truck" if index == 6 else "Sedan"))
         vehicle.set("cruise_speed", rng.randf_range(13.0, 18.0))
-        var route: Array[Vector3] = clockwise_route if index < 4 else counterclockwise_route
-        var route_slot: int = index % 4
-        var next_slot: int = (route_slot + 1) % route.size()
-        var fraction: float = float(index % 4) / 4.0
         vehicle.set("route_points", route)
-        vehicle.set("route_index", next_slot)
-        vehicle.position = route[route_slot].lerp(route[next_slot], fraction)
+        vehicle.set("route_index", 1)
+        vehicle.position = start_point.lerp(finish_point, 0.12 + float(index % 3) * 0.08)
         vehicle.position.y = 0.06
         add_child(vehicle)
 
