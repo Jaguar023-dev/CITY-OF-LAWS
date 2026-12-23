@@ -385,15 +385,42 @@ func _build_core_sidewalk_line(vertical: bool, fixed_position: float, crossing_c
     body.collision_layer = 1
     body.collision_mask = 1
     body.add_to_group("city_sidewalk_collision")
+    var multimesh := MultiMesh.new()
+    multimesh.transform_format = MultiMesh.TRANSFORM_3D
+    var unit_box := BoxMesh.new()
+    unit_box.size = Vector3.ONE
+    multimesh.mesh = unit_box
+    multimesh.instance_count = crossing_coordinates.size() + 1
+    var visual := MultiMeshInstance3D.new()
+    visual.name = "CoreSidewalkSegments"
+    visual.multimesh = multimesh
+    visual.add_to_group("city_sidewalks")
+    visual.material_override = _material(Color(0.39,0.39,0.36))
+    body.add_child(visual)
     var cursor: float = -80.0
+    var instance_index: int = 0
     for crossing in crossing_coordinates:
         var segment_end: float = crossing - ROAD_WIDTH * 0.5
         if segment_end > cursor:
-            _add_core_sidewalk_segment(body,vertical,(cursor + segment_end) * 0.5,segment_end - cursor)
+            _add_core_sidewalk_segment(body,multimesh,instance_index,vertical,(cursor + segment_end) * 0.5,segment_end - cursor)
+            instance_index += 1
         cursor = maxf(cursor,crossing + ROAD_WIDTH * 0.5)
     if cursor < 80.0:
-        _add_core_sidewalk_segment(body,vertical,(cursor + 80.0) * 0.5,80.0 - cursor)
+        _add_core_sidewalk_segment(body,multimesh,instance_index,vertical,(cursor + 80.0) * 0.5,80.0 - cursor)
     add_child(body)
+
+func _add_core_sidewalk_segment(body: StaticBody3D, multimesh: MultiMesh, instance_index: int, vertical: bool, center: float, length: float) -> void:
+    if length <= 0.1:
+        return
+    var dimensions := Vector3(2.0,0.12,length) if vertical else Vector3(length,0.12,2.0)
+    var offset := Vector3(0.0,0.045,center) if vertical else Vector3(center,0.045,0.0)
+    multimesh.set_instance_transform(instance_index,Transform3D(Basis.from_scale(dimensions),offset))
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    collision.position = offset
+    body.add_child(collision)
 
 func _add_core_sidewalk_segment(body: StaticBody3D, vertical: bool, center: float, length: float) -> void:
     if length <= 0.1:
