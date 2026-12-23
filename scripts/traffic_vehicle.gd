@@ -24,9 +24,13 @@ var suspension_clock: float = 0.0
 func _ready() -> void:
     travel_axis = travel_axis.normalized()
     collision_layer = 2
-    # Ramp test vehicles only collide with the static road and guardrails;
-    # they must not become mutually blocked at interchange merge points.
-    collision_mask = 1 if is_in_group("highway_ramp_traffic") else 7
+    # Highway and ramp lanes are independently routed on a grade-level
+    # expressway junction. Keep those vehicles collision-bound to static
+    # road, barriers and buildings, but out of the city-car collision layer:
+    # perpendicular carriageways otherwise shove each other off their lanes
+    # at the central cross junction. Ordinary city traffic keeps full
+    # vehicle-to-vehicle collision and braking.
+    collision_mask = 1 if (is_in_group("highway_ramp_traffic") or is_in_group("highway_traffic")) else 7
     floor_snap_length = 0.22
     floor_max_angle = deg_to_rad(35.0)
     floor_stop_on_slope = false
