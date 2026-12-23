@@ -202,6 +202,7 @@ func _build_local_roads() -> void:
         _road_visual(Vector3(0.0,0.07,side * (road_width * 0.5 + 2.0)), Vector3(Layout.CHUNK_SIZE,0.12,2.6), Color(0.42,0.42,0.38))
     # Corridor segments come from the same master registry used by the future map.
     _build_major_corridors()
+    _place_ready_made_road_sections()
     # Batch dashed markings into two MultiMeshes to keep mobile draw calls low.
     var vertical_markings := MultiMeshInstance3D.new()
     var vertical_batch := MultiMesh.new()
@@ -227,6 +228,42 @@ func _build_local_roads() -> void:
     horizontal_markings.material_override = _material(Color(0.86,0.78,0.54))
     add_child(vertical_markings)
     add_child(horizontal_markings)
+
+func _place_ready_made_road_sections() -> void:
+    # Two low-poly CC0 road modules add worn asphalt, edge paint, gutters and
+    # drainage grates at each urban district's principal crossroads.
+    var kind := str(district_data.get("kind", ""))
+    if kind in ["rural","outskirts","informal","industrial"]:
+        return
+    var asset_path := "res://assets/external/roads/four-lane-city-road-12m.glb"
+    if not ResourceLoader.exists(asset_path):
+        return
+    var packed := load(asset_path) as PackedScene
+    if packed == null:
+        return
+    var long_axis_is_x := false
+    var probe := packed.instantiate() as Node3D
+    if probe == null:
+        return
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(probe)
+    probe.queue_free()
+    if bounds.size.x <= 0.1 or bounds.size.z <= 0.1:
+        return
+    long_axis_is_x = bounds.size.x > bounds.size.z
+    var north_south_yaw := PI * 0.5 if long_axis_is_x else 0.0
+    var east_west_yaw := 0.0 if long_axis_is_x else PI * 0.5
+    for section in [{"name":"ReadyMadeRoadSectionNS","yaw":north_south_yaw},{"name":"ReadyMadeRoadSectionEW","yaw":east_west_yaw}]:
+        var road_model := packed.instantiate() as Node3D
+        if road_model == null:
+            continue
+        road_model.name = str(section["name"])
+        var yaw := float(section["yaw"])
+        road_model.rotation.y = yaw
+        var rotated_center: Vector3 = Basis(Vector3.UP,yaw) * bounds.get_center()
+        road_model.position = Vector3(-rotated_center.x,0.137 - bounds.position.y,-rotated_center.z)
+        road_model.add_to_group("transport_ready_made_road_assets")
+        road_model.set_meta("source_asset",asset_path)
+        add_child(road_model)
 
 func _build_industrial_roundabout(road_width: float) -> void:
     # Four independent approaches feed a one-lane circulating carriageway.
