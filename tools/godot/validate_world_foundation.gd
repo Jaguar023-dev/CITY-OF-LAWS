@@ -113,6 +113,30 @@ func _run_tests() -> void:
     if road_hit.is_empty() or not (road_hit.get("collider") is StaticBody3D):
         _fail("The central road has no live physics surface.")
         return
+
+    # The expressway must be physically divided, not a single painted strip.
+    var expressway_surfaces := world.get_tree().get_nodes_in_group("expressway_surfaces")
+    var expressway_barriers := world.get_tree().get_nodes_in_group("expressway_barriers")
+    if expressway_surfaces.size() < 8:
+        _fail("Expected eight independent expressway carriageway collision surfaces; found %d." % expressway_surfaces.size())
+        return
+    if expressway_barriers.size() < 90:
+        _fail("Expected segmented median and outer guardrails; found %d barrier segments." % expressway_barriers.size())
+        return
+    var expressway_query := PhysicsRayQueryParameters3D.create(Vector3(-10.0, 5.0, 65.75), Vector3(-10.0, -2.0, 65.75))
+    expressway_query.collision_mask = 1
+    expressway_query.exclude = [player.get_rid()]
+    var expressway_hit: Dictionary = space.intersect_ray(expressway_query)
+    if expressway_hit.is_empty() or not (expressway_hit.get("collider") is StaticBody3D):
+        _fail("A divided expressway carriageway has no live collision surface.")
+        return
+    var median_query := PhysicsRayQueryParameters3D.create(Vector3(0.0, 2.0, 70.0), Vector3(0.0, -1.0, 70.0))
+    median_query.collision_mask = 1
+    median_query.exclude = [player.get_rid()]
+    var median_hit: Dictionary = space.intersect_ray(median_query)
+    if median_hit.is_empty() or not (median_hit.get("collider") is StaticBody3D):
+        _fail("The expressway median barrier is not physically collidable.")
+        return
     player.velocity = Vector3.ZERO
     player.global_position = Vector3(0.0, 1.2, 5.0)
     for physics_step in range(24):
