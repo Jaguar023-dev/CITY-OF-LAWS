@@ -197,6 +197,8 @@ func _build_ground() -> void:
     for side in [-1.0, 1.0]:
         var east_west_wall := StaticBody3D.new()
         east_west_wall.name = "WorldBoundaryEastWest"
+        east_west_wall.collision_layer = 1
+        east_west_wall.collision_mask = 1
         east_west_wall.position = Vector3(side * (WorldLayout.WORLD_MAX.x - 5.0), 35.0, 0.0)
         var ew_shape := CollisionShape3D.new()
         var ew_box := BoxShape3D.new()
@@ -207,6 +209,8 @@ func _build_ground() -> void:
 
         var north_south_wall := StaticBody3D.new()
         north_south_wall.name = "WorldBoundaryNorthSouth"
+        north_south_wall.collision_layer = 1
+        north_south_wall.collision_mask = 1
         north_south_wall.position = Vector3(0.0, 35.0, side * (WorldLayout.WORLD_MAX.y - 5.0))
         var ns_shape := CollisionShape3D.new()
         var ns_box := BoxShape3D.new()
