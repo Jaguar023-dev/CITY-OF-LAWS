@@ -4,6 +4,20 @@ extends SceneTree
 const Layout = preload("res://scripts/mwangaza_world_layout.gd")
 const MainScene = preload("res://scenes/main.tscn")
 
+func _distance_to_path(point: Vector3, path: Array) -> float:
+    var minimum_distance: float = INF
+    for segment_index in range(path.size() - 1):
+        var start: Vector3 = path[segment_index]
+        var finish: Vector3 = path[segment_index + 1]
+        var segment: Vector3 = finish - start
+        var denominator: float = segment.length_squared()
+        var fraction: float = 0.0
+        if denominator > 0.0001:
+            fraction = clampf((point - start).dot(segment) / denominator, 0.0, 1.0)
+        var closest: Vector3 = start + segment * fraction
+        minimum_distance = minf(minimum_distance, point.distance_to(closest))
+    return minimum_distance
+
 func _initialize() -> void:
     call_deferred("_run_tests")
 
@@ -192,7 +206,7 @@ func _run_tests() -> void:
         return
 
     var traffic := world.get_node_or_null("CityTraffic")
-    if traffic == null or traffic.get_child_count() < 36:
+    if traffic == null or traffic.get_child_count() < 44:
         _fail("Expected the live city traffic fleet to be present.")
         return
     var highway_vehicles := world.get_tree().get_nodes_in_group("highway_traffic")
@@ -200,19 +214,56 @@ func _run_tests() -> void:
         _fail("Expected eight live vehicles routed on expressway carriageways; found %d." % highway_vehicles.size())
         return
     var ramp_traffic := world.get_tree().get_nodes_in_group("highway_ramp_traffic")
-    if ramp_traffic.size() != 4:
-        _fail("Expected four vehicles using city-to-expressway access ramps; found %d." % ramp_traffic.size())
+    if ramp_traffic.size() != 8:
+        _fail("Expected one vehicle on each of eight city-to-expressway ramps; found %d." % ramp_traffic.size())
         return
-    for ramp_vehicle in ramp_traffic:
+    var highway_node := world.get_node_or_null("HighwayInterchanges")
+    if highway_node == null:
+        _fail("The physical highway interchange node is missing.")
+        return
+    var physical_ramp_paths: Array = highway_node.get("ramp_paths")
+    if physical_ramp_paths.size() != 8:
+        _fail("The interchange does not expose all eight physical ramp paths.")
+        return
+    var ramp_start_positions: Array[Vector3] = []
+    for ramp_index in range(ramp_traffic.size()):
+        var ramp_vehicle: Node3D = ramp_traffic[ramp_index] as Node3D
         var ramp_route: Array = ramp_vehicle.get("route_points")
-        if ramp_route.size() != 4:
-            _fail("A ramp traffic vehicle is missing its city-to-expressway route.")
+        var physical_path: Array = physical_ramp_paths[ramp_index]
+        if ramp_route.size() != 6 or physical_path.size() != 4:
+            _fail("A ramp vehicle route must trace all four ramp points and retrace them.")
             return
+        for point_index in range(4):
+            if (ramp_route[point_index] as Vector3).distance_to(physical_path[point_index]) > 0.01:
+                _fail("Ramp traffic route %d does not match physical ramp segment %d." % [ramp_index, point_index])
+                return
+        if (ramp_route[4] as Vector3).distance_to(physical_path[2]) > 0.01 or (ramp_route[5] as Vector3).distance_to(physical_path[1]) > 0.01:
+            _fail("Ramp traffic route %d does not retrace the paved road." % ramp_index)
+            return
+        ramp_start_positions.append(ramp_vehicle.global_position)
     for highway_vehicle in highway_vehicles:
         var route_points: Array = highway_vehicle.get("route_points")
         if route_points.size() < 4:
             _fail("A highway vehicle is missing its closed expressway route.")
             return
+    # Let the physics engine drive the ramp fleet and verify that each car
+    # moves while remaining close to its own collision-backed ramp centreline.
+    for physics_step in range(120):
+        await physics_frame
+    var moving_ramp_vehicles := 0
+    for ramp_index in range(ramp_traffic.size()):
+        var ramp_vehicle: Node3D = ramp_traffic[ramp_index] as Node3D
+        var physical_path: Array = physical_ramp_paths[ramp_index]
+        var moved_distance: float = ramp_vehicle.global_position.distance_to(ramp_start_positions[ramp_index])
+        var path_distance: float = _distance_to_path(ramp_vehicle.global_position, physical_path)
+        if moved_distance > 0.5:
+            moving_ramp_vehicles += 1
+        if path_distance > 2.8:
+            _fail("Ramp vehicle %d left its physical road path (%.2f m away)." % [ramp_index, path_distance])
+            return
+    if moving_ramp_vehicles < 6:
+        _fail("Ramp traffic did not demonstrate continuous movement; only %d of 8 vehicles moved." % moving_ramp_vehicles)
+        return
     for vehicle in traffic.get_children():
         if not (vehicle is CharacterBody3D) or vehicle.get_node_or_null("VehicleCollision") == null:
             _fail("A traffic vehicle is missing its physics body or collision shape.")
