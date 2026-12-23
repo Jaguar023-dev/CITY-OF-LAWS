@@ -22,21 +22,10 @@ func get_ramp_count() -> int:
 
 
 func _build_expressway_traffic_paths() -> void:
-    # One straight route per actual carriageway. The expressway is a cross,
-    # not a square ring: traffic stays on each paved arm and turns only at
-    # the physical end of that arm.
+    # The traffic system and future map share the exact lane endpoints.
     expressway_traffic_paths.clear()
-    var lane_offsets: Array[float] = [-74.25, -65.75, 65.75, 74.25]
-    for lane_z in lane_offsets:
-        expressway_traffic_paths.append([
-            Vector3(-78.0, 0.0, lane_z),
-            Vector3(78.0, 0.0, lane_z)
-        ])
-    for lane_x in lane_offsets:
-        expressway_traffic_paths.append([
-            Vector3(lane_x, 0.0, -78.0),
-            Vector3(lane_x, 0.0, 78.0)
-        ])
+    for route_data in TransportNetwork.get_highway_routes():
+        expressway_traffic_paths.append([route_data["from"], route_data["to"]])
 
 func _build_ramps() -> void:
     # Physical ramp geometry and traffic routes consume the same master path data.
