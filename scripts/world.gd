@@ -910,7 +910,7 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     var stair_body := StaticBody3D.new()
     stair_body.name = label.replace(" ", "") + "StairRampCollision"
     stair_body.add_to_group("building_stairs")
-    stair_body.position = Vector3(-2.25, 0.82, -1.0)
+    stair_body.position = room_origin + Vector3(-2.25, 0.82, -1.0)
     stair_body.rotation.x = stair_angle
     var stair_mesh := MeshInstance3D.new()
     var stair_box := BoxMesh.new()
@@ -923,7 +923,7 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     stair_collision.size = stair_box.size
     stair_shape.shape = stair_collision
     stair_body.add_child(stair_shape)
-    room.add_child(stair_body)
+    add_child(stair_body)
     for step_index in range(9):
         var tread := MeshInstance3D.new()
         tread.name = "InteriorStairTread_%02d" % step_index
@@ -947,13 +947,13 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
         shop_area.add_to_group("shop_counters")
         shop_area.collision_layer = 8
         shop_area.collision_mask = 0
-        shop_area.position = Vector3(1.4, 1.1, -1.9)
+        shop_area.position = room_origin + Vector3(1.4, 1.1, -1.9)
         var shop_shape := CollisionShape3D.new()
         var shop_box := BoxShape3D.new()
         shop_box.size = Vector3(3.2, 2.2, 1.4)
         shop_shape.shape = shop_box
         shop_area.add_child(shop_shape)
-        room.add_child(shop_area)
+        add_child(shop_area)
 
     var outside_pos := Vector3(outside_origin.x, 0.96, outside_origin.z - building_size.z * 0.5 - 2.0)
     var entrance_front_z := outside_origin.z - building_size.z * 0.5
