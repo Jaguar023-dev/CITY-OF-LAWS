@@ -106,35 +106,28 @@ func _spawn_highway_traffic() -> void:
 
 func _spawn_ramp_traffic() -> void:
     var vehicle_script: Script = load("res://scripts/traffic_vehicle.gd")
-    var ramp_paths: Array[Array] = []
-    for sx_value in [-1.0, 1.0]:
-        for sz_value in [-1.0, 1.0]:
-            var sx: float = float(sx_value)
-            var sz: float = float(sz_value)
-            var vertical_ramp: Array[Vector3] = [
-                Vector3(sx * 54.0, 0.0, sz * 54.0),
-                Vector3(sx * 58.0, 0.0, sz * 54.0),
-                Vector3(sx * 62.0, 0.0, sz * 56.0),
-                Vector3(sx * 65.75, 0.0, sz * 61.0)
-            ]
-            var horizontal_ramp: Array[Vector3] = [
-                Vector3(sx * 54.0, 0.0, sz * 54.0),
-                Vector3(sx * 54.0, 0.0, sz * 58.0),
-                Vector3(sx * 56.0, 0.0, sz * 62.0),
-                Vector3(sx * 61.0, 0.0, sz * 65.75)
-            ]
-            ramp_paths.append(vertical_ramp)
-            ramp_paths.append(horizontal_ramp)
+    var highway_node := get_parent().get_node_or_null("HighwayInterchanges")
+    if highway_node == null:
+        push_error("Ramp traffic cannot start: physical interchange node is missing.")
+        return
+    var physical_paths: Array = highway_node.get("ramp_paths")
+    if physical_paths.size() != 8:
+        push_error("Ramp traffic requires eight physical ramp paths; found %d." % physical_paths.size())
+        return
 
-    # One vehicle per physical ramp. Each route follows every built segment
-    # outward, then retraces the same paved path instead of cutting across it.
-    for route_index in range(ramp_paths.size()):
-        var path: Array[Vector3] = ramp_paths[route_index]
+    # Use the exact path arrays owned by the geometry builder. This prevents
+    # the traffic routes and the collision-backed ramps drifting apart.
+    for route_index in range(physical_paths.size()):
+        var path: Array = physical_paths[route_index]
+        if path.size() != 4:
+            push_error("Physical ramp %d does not have four authored path points." % route_index)
+            return
         var route: Array[Vector3] = [
             path[0], path[1], path[2], path[3], path[2], path[1]
         ]
         var vehicle := CharacterBody3D.new()
         vehicle.set_script(vehicle_script)
+        vehicle.name = "HighwayRampVehicle_%02d" % route_index
         vehicle.add_to_group("highway_ramp_traffic")
         vehicle.set("vehicle_kind", "Sedan")
         vehicle.set("cruise_speed", 3.0)
@@ -146,7 +139,6 @@ func _spawn_ramp_traffic() -> void:
 
     # Keep ambient models outside this physics-vehicle manager so the
     # manager's children remain exclusively CharacterBody3D traffic actors.
-    # The population still shares the world coordinate system as a sibling.
     var ambient_population := Node3D.new()
     ambient_population.name = "AmbientTrafficPopulation"
     ambient_population.set_script(load("res://scripts/ambient_traffic_population.gd"))
