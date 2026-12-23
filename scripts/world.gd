@@ -75,6 +75,10 @@ func _ready() -> void:
     _build_ground()
     _build_roads()
     _build_core_connectors()
+    var highway_network := Node3D.new()
+    highway_network.name = "HighwayInterchanges"
+    highway_network.set_script(load("res://scripts/highway_network.gd"))
+    add_child(highway_network)
     _build_city_blocks()
     _build_landmarks()
     _build_security_landmarks()
