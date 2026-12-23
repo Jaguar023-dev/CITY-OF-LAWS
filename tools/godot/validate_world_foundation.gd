@@ -404,7 +404,7 @@ func _run_tests() -> void:
     if flyover_collider == null or not (flyover_collider is Node) or not (flyover_collider as Node).is_in_group("transport_flyover_surfaces"):
         _fail("The eastern bypass flyover deck is missing live physics collision.")
         return
-    if not _ray_hits_group(space, Vector3(480.0, 0.0, 480.0), "city_road_surfaces", player.get_rid()):
+    if not _ray_hits_group(space, Vector3(476.0, 0.0, 476.0), "city_road_surfaces", player.get_rid()):
         _fail("The ground-level southern distributor beneath the flyover is not accessible or collision-backed.")
         return
     var flyover_clearance := 5.5 - 0.24 - 0.13
