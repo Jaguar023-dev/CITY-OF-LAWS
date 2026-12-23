@@ -214,7 +214,7 @@ func _run_tests() -> void:
         _fail("Road, junction or map-ready transport data is incomplete.")
         return
     var transport_map: Dictionary = TransportNetwork.get_map_data()
-    if transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)) or transport_map.get("highways", []).size() != 8 or transport_map.get("ramps", []).size() != 8 or transport_map.get("flyovers", []).size() != 1 or transport_map.get("roundabouts", []).size() != 1:
+    if transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)) or transport_map.get("highways", []).size() != 8 or transport_map.get("ramps", []).size() != 8 or transport_map.get("flyovers", []).size() != 1 or transport_map.get("roundabouts", []).size() != 1 or transport_map.get("bridges", []).size() != 1:
         _fail("The map data does not describe the constructed highway, ramps, flyover and roundabout network.")
         return
 
@@ -817,6 +817,19 @@ func _run_tests() -> void:
         if district_chunk == null:
             _fail("District chunk failed to load: " + district_id)
             return
+        if district_id == "parks_recreation":
+            var river_bridge_surfaces := district_chunk.get_tree().get_nodes_in_group("transport_bridge_surfaces")
+            var river_bridge_barriers := district_chunk.get_tree().get_nodes_in_group("transport_bridge_barriers")
+            var river_bridge_supports := district_chunk.get_tree().get_nodes_in_group("transport_bridge_supports")
+            if river_bridge_surfaces.size() < 3 or river_bridge_barriers.size() < 6 or river_bridge_supports.size() != 2:
+                _fail("The river pedestrian bridge is missing its collision-backed deck, ramps, barriers or supports.")
+                return
+            if not _ray_hits_group(space, Vector3(0.0,0.0,-570.0), "transport_bridge_surfaces", player.get_rid()):
+                _fail("The river bridge deck is not physically connected across the water corridor.")
+                return
+            if district_chunk.get_tree().get_nodes_in_group("transport_ready_made_road_assets").is_empty():
+                _fail("The river crossing is missing its ready-made truss bridge asset.")
+                return
         if str(district.get("kind", "")) == "rural" or str(district.get("kind", "")) == "outskirts":
             var terrain_node := district_chunk.get_node_or_null("DistrictTerrain") as MeshInstance3D
             if terrain_node == null or terrain_node.mesh == null:
