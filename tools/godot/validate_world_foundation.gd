@@ -446,10 +446,10 @@ func _run_tests() -> void:
                 )
                 ramp_diagnostic_query.collision_mask = 1
                 ramp_diagnostic_query.exclude = [player.get_rid()]
-                var ramp_hit: Dictionary = space.intersect_ray(ramp_diagnostic_query)
-                var ramp_collider: Object = ramp_hit.get("collider")
-                var collider_name: String = ramp_collider.name if ramp_collider is Node else "none"
-                var collider_groups: Array = ramp_collider.get_groups() if ramp_collider is Node else []
+                var ramp_diagnostic_hit: Dictionary = space.intersect_ray(ramp_diagnostic_query)
+                var ramp_diagnostic_collider: Object = ramp_diagnostic_hit.get("collider")
+                var collider_name: String = ramp_diagnostic_collider.name if ramp_diagnostic_collider is Node else "none"
+                var collider_groups: Array = ramp_diagnostic_collider.get_groups() if ramp_diagnostic_collider is Node else []
                 _fail("Ramp %d segment %d has no registered road collision at %s; hit=%s groups=%s." % [ramp_index, segment_index, ramp_midpoint, collider_name, collider_groups])
                 return
         for point_index in range(4):
