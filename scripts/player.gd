@@ -279,6 +279,11 @@ func _update_footsteps(delta: float, walking_now: bool) -> void:
     set_meta("footstep_clock", clock)
 
 func _try_interact() -> void:
+    # Tests, teleports and door transitions can rotate/move the player between
+    # physics frames. Refresh the transform hierarchy before using camera axes.
+    force_update_transform()
+    camera_pivot.force_update_transform()
+    camera.force_update_transform()
     # Start at chest height rather than the offset third-person camera. The
     # camera sits behind the player, so casting from it made nearby doors fall
     # outside the old 3.5 m ray and placed the ray above most door panels.
