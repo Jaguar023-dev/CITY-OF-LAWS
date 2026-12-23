@@ -241,10 +241,10 @@ func _build_roads() -> void:
         var road_z := i * BLOCK_SPACING
         _road(Vector3(road_x, 0.02, 0.0), Vector3(ROAD_WIDTH, 0.08, 160.0))
         _road(Vector3(0.0, 0.03, road_z), Vector3(160.0, 0.08, ROAD_WIDTH))
-        _road(Vector3(road_x - ROAD_WIDTH * 0.5 - 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36))
-        _road(Vector3(road_x + ROAD_WIDTH * 0.5 + 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36))
-        _road(Vector3(0.0, 0.05, road_z - ROAD_WIDTH * 0.5 - 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36))
-        _road(Vector3(0.0, 0.05, road_z + ROAD_WIDTH * 0.5 + 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36))
+        _road(Vector3(road_x - ROAD_WIDTH * 0.5 - 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36), "city_sidewalks")
+        _road(Vector3(road_x + ROAD_WIDTH * 0.5 + 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36), "city_sidewalks")
+        _road(Vector3(0.0, 0.05, road_z - ROAD_WIDTH * 0.5 - 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36), "city_sidewalks")
+        _road(Vector3(0.0, 0.05, road_z + ROAD_WIDTH * 0.5 + 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36), "city_sidewalks")
     _build_divided_expressways()
     # Broken centre lines make the road network legible from street level.
     for lane in range(-3, 4):
@@ -313,6 +313,8 @@ func _road(pos: Vector3, size: Vector3, color: Color = Color(0.075, 0.085, 0.095
     box.size = size
     road.mesh = box
     road.material_override = _material(color)
+    if group_name != "":
+        road.add_to_group(group_name)
     if size.x >= 6.0 and size.z >= 6.0 and size.y >= 0.07:
         var road_body := StaticBody3D.new()
         road_body.name = "RoadSurfaceCollision"
