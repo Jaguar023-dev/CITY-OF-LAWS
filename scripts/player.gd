@@ -302,6 +302,9 @@ func _try_interact() -> void:
 
 func _interact_along(from: Vector3, direction: Vector3) -> bool:
     var query := PhysicsRayQueryParameters3D.create(from, from + direction * 4.5)
+    # Interactions use layer 4 (bit value 8); ignore road, ramp and facade
+    # collision so scenery cannot block the actual door/counter target.
+    query.collision_mask = 8
     query.collide_with_areas = true
     query.collide_with_bodies = true
     query.exclude = [get_rid()]
