@@ -65,11 +65,13 @@ func _build_rolling_terrain(kind: String) -> void:
     var surface_tool := SurfaceTool.new()
     surface_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
     var edge_height_max := 0.0
+    var terrain_heights := PackedFloat32Array()
     for z_index in range(CELLS + 1):
         for x_index in range(CELLS + 1):
             var x := -half_size + float(x_index) * step
             var z := -half_size + float(z_index) * step
             var height := _terrain_height(x, z, kind)
+            terrain_heights.append(height)
             if x_index == 0 or z_index == 0 or x_index == CELLS or z_index == CELLS:
                 edge_height_max = maxf(edge_height_max, absf(height))
             surface_tool.set_uv(Vector2(float(x_index) / float(CELLS), float(z_index) / float(CELLS)))
@@ -105,8 +107,13 @@ func _build_rolling_terrain(kind: String) -> void:
     terrain_body.add_to_group("district_terrain_collision")
     terrain_body.collision_layer = 1
     terrain_body.collision_mask = 1
-    var terrain_shape := ConcavePolygonShape3D.new()
-    terrain_shape.set_faces(terrain_mesh.get_faces())
+    # HeightMapShape3D is purpose-built for static terrain and gives reliable
+    # ray/player contact across the same 17x17 samples used by the render mesh.
+    var terrain_shape := HeightMapShape3D.new()
+    terrain_shape.map_width = CELLS + 1
+    terrain_shape.map_depth = CELLS + 1
+    terrain_shape.map_data = terrain_heights
+    terrain_shape.cell_size = Vector3(step, 1.0, step)
     var terrain_collision := CollisionShape3D.new()
     terrain_collision.name = "TerrainCollisionShape"
     terrain_collision.shape = terrain_shape
