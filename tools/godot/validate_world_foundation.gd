@@ -75,6 +75,21 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
         var midpoint: Vector3 = (expected_route[segment_index] + expected_route[(segment_index + 1) % 4]) * 0.5
         if not _ray_hits_group(space, midpoint, "city_road_surfaces", player.get_rid()):
             return "Ambient route in %s leaves the collision-backed local street network." % district_id
+    var tracked_vehicle: Node3D = null
+    for ambient_vehicle in ambient_traffic:
+        if str(ambient_vehicle.get_meta("district_id", "")) == district_id:
+            tracked_vehicle = ambient_vehicle as Node3D
+            break
+    if tracked_vehicle == null:
+        return "District %s has no ambient vehicle to exercise." % district_id
+    var start_position: Vector3 = tracked_vehicle.global_position
+    for frame_index in range(12):
+        await process_frame
+    if not is_instance_valid(tracked_vehicle) or tracked_vehicle.global_position.distance_to(start_position) < 0.15:
+        return "Ambient vehicles in %s are not moving when the player is nearby." % district_id
+    var tracked_route: Array = tracked_vehicle.get_meta("route_points", [])
+    if _distance_to_path(tracked_vehicle.global_position, tracked_route) > 0.25:
+        return "Ambient vehicle in %s left its actual street route." % district_id
     return ""
 
 
@@ -303,7 +318,7 @@ func _run_tests() -> void:
         _fail("Not all 200 ambient vehicles contain imported model geometry; found %d." % ambient_model_count)
         return
     var core_district: Dictionary = Layout.get_district_at(Vector3.ZERO)
-    var core_route_error := _validate_ambient_district_routes(ambient_traffic, core_district, space, player)
+    var core_route_error := await _validate_ambient_district_routes(ambient_traffic, core_district, space, player)
     if core_route_error != "":
         _fail(core_route_error)
         return
@@ -498,7 +513,7 @@ func _run_tests() -> void:
             _fail("District %s could not instantiate assets: %s" % [district_id, str(failures)])
             return
         var successes: Array = district_chunk.get("instantiated_asset_paths")
-        var ambient_route_error := _validate_ambient_district_routes(ambient_traffic, district, space, player)
+        var ambient_route_error := await _validate_ambient_district_routes(ambient_traffic, district, space, player)
         if ambient_route_error != "":
             _fail(ambient_route_error)
             return
