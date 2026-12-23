@@ -91,7 +91,7 @@ static func get_road_segments() -> Array[Dictionary]:
     for flyover in get_flyover_data():
         result.append({
             "id":str(flyover["id"]), "name":str(flyover["name"]), "class":"flyover",
-            "from":flyover["from"], "to":flyover["to"], "path":[flyover["from"],Vector3(0.0,5.5,-35.0),Vector3(0.0,5.5,35.0),flyover["to"]],
+            "from":flyover["from"], "to":flyover["to"], "path":flyover["path"],
             "width":float(flyover["road_width"]), "lanes":2, "lane_width":3.5,
             "speed_limit_kph":50, "surface":"elevated_asphalt", "collision_group":"transport_flyover_surfaces"
         })
@@ -244,7 +244,14 @@ static func get_pedestrian_routes() -> Array[Dictionary]:
     return result
 
 static func get_flyover_data() -> Array[Dictionary]:
-    return [{"id":"mwangaza_cbd_north_south_flyover","name":"Mwangaza CBD North-South Flyover","from":Vector3(0,0,-150),"to":Vector3(0,0,150),"deck_height":5.5,"road_width":10.0,"clearance_m":5.0}]
+    return [{
+        "id":"mwangaza_eastern_bypass_flyover",
+        "name":"Mwangaza Eastern Bypass Flyover",
+        "from":Vector3(480.0,0.0,320.0),
+        "to":Vector3(480.0,0.0,640.0),
+        "path":[Vector3(480.0,0.0,320.0),Vector3(480.0,5.5,445.0),Vector3(480.0,5.5,515.0),Vector3(480.0,0.0,640.0)],
+        "deck_height":5.5,"road_width":10.0,"clearance_m":5.0
+    }]
 
 static func get_map_data() -> Dictionary:
     return {
