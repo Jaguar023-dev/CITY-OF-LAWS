@@ -370,6 +370,9 @@ func _run_tests() -> void:
     if road_hit.is_empty() or not (road_hit.get("collider") is StaticBody3D):
         _fail("The central road has no live physics surface.")
         return
+    if not _ray_hits_group(space, Vector3(5.0,0.0,5.0), "city_sidewalk_collision", player.get_rid()):
+        _fail("The persistent CBD sidewalk is missing its live pedestrian collision.")
+        return
 
     var flyover_surfaces := world.get_tree().get_nodes_in_group("transport_flyover_surfaces")
     var flyover_barriers := world.get_tree().get_nodes_in_group("transport_flyover_barriers")
@@ -897,6 +900,11 @@ func _run_tests() -> void:
                 district_sidewalks += 1
         if district_sidewalks < 4:
             _fail("District %s is missing its sidewalk network." % district_id)
+            return
+        var sidewalk_offset := 7.0 if str(district.get("kind", "")) in ["rural","outskirts","informal"] else 10.0
+        var sidewalk_probe := Vector3(float(grid.x) * Layout.CHUNK_SIZE + sidewalk_offset,0.0,float(grid.y) * Layout.CHUNK_SIZE + 50.0)
+        if not _ray_hits_group(space, sidewalk_probe, "city_sidewalk_collision", player.get_rid()):
+            _fail("District %s sidewalk is missing its physical pedestrian collision." % district_id)
             return
         var seam_error := _validate_district_road_seams(district, space, player)
         if seam_error != "":
