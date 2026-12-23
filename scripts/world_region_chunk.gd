@@ -503,18 +503,19 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
         interior.add_child(rail)
 
     if _is_shop_building(label):
-        _interior_box(interior, "ShopCounterVisual", Vector3(room_width * 0.20, 0.62, -room_depth * 0.10), Vector3(4.2, 1.0, 0.9), Color(0.34, 0.22, 0.13))
+        _interior_box(interior, "ShopCounterVisual", Vector3(1.0, 0.62, -room_depth * 0.22), Vector3(4.2, 1.0, 0.9), Color(0.34, 0.22, 0.13))
         for shelf_index in range(3):
             _interior_box(interior, "ShopShelf_%02d" % shelf_index, Vector3(room_width * 0.34, 1.15, -room_depth * 0.30 + float(shelf_index) * 2.0), Vector3(0.55, 2.1, 1.5), Color(0.40, 0.34, 0.25))
         var counter := Area3D.new()
         counter.name = "ShopCounterInteraction"
+        counter.add_to_group("shop_counters")
         counter.set_script(load("res://scripts/shop_counter.gd"))
         counter.set("shop_name", label)
         counter.collision_layer = 8
         counter.collision_mask = 0
         counter.monitoring = false
         counter.monitorable = false
-        counter.position = Vector3(room_width * 0.20, 1.1, -room_depth * 0.10 - 0.9)
+        counter.position = Vector3(1.0, 1.1, -room_depth * 0.22 - 0.7)
         var counter_shape := CollisionShape3D.new()
         var counter_box := BoxShape3D.new()
         counter_box.size = Vector3(4.4, 2.2, 1.4)
