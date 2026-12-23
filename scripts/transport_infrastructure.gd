@@ -96,7 +96,7 @@ func _build_eastern_bypass_flyover() -> void:
             pier_collision.shape = pier_shape
             pier.add_child(pier_collision)
             flyover.add_child(pier)
-    _add_flyover_sign(Vector3(center_x,0.0,float(path[0].z) + 40.0),"EASTERN BYPASS\\nFLYOVER")
+    _add_flyover_sign(Vector3(center_x,0.0,float(path[0].z) + 40.0),"EASTERN BYPASS\nFLYOVER")
     _add_flyover_sign(Vector3(center_x,0.0,float(path[path.size() - 1].z) - 40.0),"EASTERN BYPASS\\nFLYOVER")
 
 
