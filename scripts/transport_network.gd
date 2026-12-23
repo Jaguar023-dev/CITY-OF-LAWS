@@ -111,8 +111,9 @@ static func get_district_connections() -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     for district in Layout.get_districts():
         var grid: Vector2i = district["grid"]
-        for direction in [Vector2i.RIGHT, Vector2i.DOWN]:
-            var neighbour_grid := grid + direction
+        for direction_value in [Vector2i.RIGHT, Vector2i.DOWN]:
+            var direction: Vector2i = direction_value
+            var neighbour_grid: Vector2i = grid + direction
             for other in Layout.get_districts():
                 if other["grid"] == neighbour_grid:
                     var first_id := str(district["id"])
@@ -304,7 +305,7 @@ static func validate_network() -> Dictionary:
     queue.append(str(nodes[0]["id"]))
     visited[queue[0]] = true
     while not queue.is_empty():
-        var current := queue.pop_front()
+        var current: String = queue.pop_front()
         for neighbour in adjacency[current]:
             if not visited.has(neighbour):
                 visited[neighbour] = true
