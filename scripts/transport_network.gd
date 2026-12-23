@@ -70,7 +70,7 @@ static func get_road_segments() -> Array[Dictionary]:
         result.append({
             "id":str(highway["id"]), "name":str(highway["name"]), "class":"highway",
             "from":highway["from"], "to":highway["to"], "width":7.0,
-            "lanes":1, "lane_width":3.5, "speed_limit_kph":100,
+            "lanes":2, "lane_width":3.5, "speed_limit_kph":100,
             "surface":"asphalt", "collision_group":"expressway_surfaces"
         })
     for ramp_index in range(get_ramp_routes().size()):
@@ -150,10 +150,22 @@ static func get_highway_routes() -> Array[Dictionary]:
     var offsets: Array[float] = [-74.25, -65.75, 65.75, 74.25]
     for index in range(offsets.size()):
         var z_value := offsets[index]
-        result.append({"id":"expressway_ew_lane_" + str(index),"name":"Mwangaza Expressway East-West Lane " + str(index + 1),"from":Vector3(-78,0,z_value),"to":Vector3(78,0,z_value),"lanes":1,"speed_limit_kph":100})
+        var horizontal_start := Vector3(-78,0,z_value)
+        var horizontal_finish := Vector3(78,0,z_value)
+        if index % 2 == 1:
+            var swap_horizontal := horizontal_start
+            horizontal_start = horizontal_finish
+            horizontal_finish = swap_horizontal
+        result.append({"id":"expressway_ew_carriageway_" + str(index),"name":"Mwangaza Expressway East-West Carriageway " + str(index + 1),"from":horizontal_start,"to":horizontal_finish,"lanes":2,"speed_limit_kph":100})
     for index in range(offsets.size()):
         var x_value := offsets[index]
-        result.append({"id":"expressway_ns_lane_" + str(index),"name":"Mwangaza Expressway North-South Lane " + str(index + 1),"from":Vector3(x_value,0,-78),"to":Vector3(x_value,0,78),"lanes":1,"speed_limit_kph":100})
+        var vertical_start := Vector3(x_value,0,-78)
+        var vertical_finish := Vector3(x_value,0,78)
+        if index % 2 == 1:
+            var swap_vertical := vertical_start
+            vertical_start = vertical_finish
+            vertical_finish = swap_vertical
+        result.append({"id":"expressway_ns_carriageway_" + str(index),"name":"Mwangaza Expressway North-South Carriageway " + str(index + 1),"from":vertical_start,"to":vertical_finish,"lanes":2,"speed_limit_kph":100})
     return result
 
 static func get_ramp_routes() -> Array[Array]:
