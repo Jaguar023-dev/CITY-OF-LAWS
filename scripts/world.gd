@@ -241,15 +241,7 @@ func _build_roads() -> void:
         _road(Vector3(road_x + ROAD_WIDTH * 0.5 + 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36))
         _road(Vector3(0.0, 0.05, road_z - ROAD_WIDTH * 0.5 - 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36))
         _road(Vector3(0.0, 0.05, road_z + ROAD_WIDTH * 0.5 + 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36))
-    # Peripheral divided expressways connect the urban grid to the wider country.
-    for side in [-1.0, 1.0]:
-        _road(Vector3(0.0, 0.035, side * 70.0), Vector3(160.0, 0.14, 10.0))
-        _road(Vector3(side * 70.0, 0.035, 0.0), Vector3(10.0, 0.14, 160.0))
-        _road(Vector3(0.0, 0.12, side * 70.0), Vector3(160.0, 0.035, 0.18), Color(0.88, 0.78, 0.45))
-        _road(Vector3(side * 70.0, 0.12, 0.0), Vector3(0.18, 0.035, 160.0), Color(0.88, 0.78, 0.45))
-        for barrier_side in [-1.0, 1.0]:
-            _road(Vector3(0.0, 0.42, side * 70.0 + barrier_side * 5.0), Vector3(160.0, 0.72, 0.24), Color(0.42, 0.44, 0.43))
-            _road(Vector3(side * 70.0 + barrier_side * 5.0, 0.42, 0.0), Vector3(0.24, 0.72, 160.0), Color(0.42, 0.44, 0.43))
+    _build_divided_expressways()
     # Broken centre lines make the road network legible from street level.
     for lane in range(-3, 4):
         for segment in range(-7, 8):
@@ -258,7 +250,60 @@ func _build_roads() -> void:
             var mark_x := segment * 10.0
             _road(Vector3(mark_x, 0.075, lane * BLOCK_SPACING), Vector3(4.2, 0.025, 0.16), Color(0.82, 0.78, 0.60))
 
-func _road(pos: Vector3, size: Vector3, color: Color = Color(0.075, 0.085, 0.095)) -> void:
+func _build_divided_expressways() -> void:
+    # Four 160 m expressway legs, each with two independent 7 m carriageways.
+    # The 1.5 m median and outer safety rails are physically collidable.
+    var asphalt := Color(0.055, 0.065, 0.075)
+    var lane_paint := Color(0.91, 0.89, 0.78)
+    var edge_paint := Color(0.93, 0.78, 0.36)
+    var concrete := Color(0.43, 0.46, 0.45)
+    for side in [-1.0, 1.0]:
+        var horizontal_center := side * 70.0
+        var vertical_center := side * 70.0
+        for direction in [-1.0, 1.0]:
+            var horizontal_z := horizontal_center + direction * 4.25
+            var vertical_x := vertical_center + direction * 4.25
+            _road(Vector3(0.0, 0.045, horizontal_z), Vector3(160.0, 0.16, 7.0), asphalt, "expressway_surfaces")
+            _road(Vector3(vertical_x, 0.045, 0.0), Vector3(7.0, 0.16, 160.0), asphalt, "expressway_surfaces")
+            # Dashed lane divider and continuous outer/inner edge lines.
+            for segment in range(-7, 8):
+                var mark := float(segment) * 10.0
+                _road(Vector3(mark, 0.137, horizontal_z), Vector3(4.5, 0.025, 0.13), lane_paint)
+                _road(Vector3(vertical_x, 0.137, mark), Vector3(0.13, 0.025, 4.5), lane_paint)
+            _road(Vector3(0.0, 0.139, horizontal_center + direction * 7.55), Vector3(160.0, 0.025, 0.16), edge_paint)
+            _road(Vector3(vertical_center + direction * 7.55, 0.139, 0.0), Vector3(0.16, 0.025, 160.0), edge_paint)
+
+        # Segmented median barriers and outer crash rails leave deliberate
+        # openings at the perpendicular expressway junctions.
+        for segment in range(-4, 4):
+            var along := -63.0 + float(segment) * 18.0
+            _solid_barrier(Vector3(along, 0.48, horizontal_center), Vector3(12.0, 0.82, 0.32), concrete, "ExpresswayMedianBarrier")
+            _solid_barrier(Vector3(horizontal_center, 0.48, along), Vector3(0.32, 0.82, 12.0), concrete, "ExpresswayMedianBarrier")
+            for rail_side in [-1.0, 1.0]:
+                _solid_barrier(Vector3(along, 0.38, horizontal_center + rail_side * 8.0), Vector3(12.0, 0.58, 0.20), concrete, "ExpresswayGuardrail")
+                _solid_barrier(Vector3(horizontal_center + rail_side * 8.0, 0.38, along), Vector3(0.20, 0.58, 12.0), concrete, "ExpresswayGuardrail")
+
+func _solid_barrier(pos: Vector3, dimensions: Vector3, color: Color, group_name: String) -> void:
+    var body := StaticBody3D.new()
+    body.name = group_name
+    body.position = pos
+    body.collision_layer = 1
+    body.collision_mask = 1
+    body.add_to_group("expressway_barriers")
+    var mesh := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh.mesh = box
+    mesh.material_override = _material(color)
+    body.add_child(mesh)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    body.add_child(collision)
+    add_child(body)
+
+func _road(pos: Vector3, size: Vector3, color: Color = Color(0.075, 0.085, 0.095), group_name: String = "") -> void:
     var road := MeshInstance3D.new()
     var box := BoxMesh.new()
     box.size = size
@@ -267,6 +312,8 @@ func _road(pos: Vector3, size: Vector3, color: Color = Color(0.075, 0.085, 0.095
     if size.x >= 6.0 and size.z >= 6.0 and size.y >= 0.07:
         var road_body := StaticBody3D.new()
         road_body.name = "RoadSurfaceCollision"
+        if group_name != "":
+            road_body.add_to_group(group_name)
         road_body.position = pos
         road_body.add_child(road)
         var road_collision := CollisionShape3D.new()
