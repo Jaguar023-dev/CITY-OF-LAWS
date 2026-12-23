@@ -20,15 +20,18 @@ const VEHICLE_ASSETS: Array[String] = [
 ]
 const VEHICLES_PER_DISTRICT: int = 8
 const EXTRA_CENTRAL_VEHICLES: int = 32
-const ROAD_OFFSET: float = 105.0
+const CORE_STREET_OFFSETS: Array[float] = [-54.0, 54.0]
+const ACTIVE_SIMULATION_DISTANCE: float = 360.0
 const MODEL_VISIBILITY_DISTANCE: float = 260.0
 
 var rng := RandomNumberGenerator.new()
 var vehicle_entries: Array[Dictionary] = []
 var elapsed: float = 0.0
+var player: Node3D
 
 func _ready() -> void:
     rng.seed = 20261223
+    player = get_tree().get_first_node_in_group("player") as Node3D
     _spawn_district_population()
     _spawn_extra_central_population()
 
@@ -39,25 +42,26 @@ func _spawn_district_population() -> void:
     for district in Layout.get_districts():
         var grid: Vector2i = district["grid"]
         var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
-        var route: Array[Vector3] = [
-            center + Vector3(-ROAD_OFFSET, 0.0, -ROAD_OFFSET),
-            center + Vector3(ROAD_OFFSET, 0.0, -ROAD_OFFSET),
-            center + Vector3(ROAD_OFFSET, 0.0, ROAD_OFFSET),
-            center + Vector3(-ROAD_OFFSET, 0.0, ROAD_OFFSET)
-        ]
+        # The core city has its own 18 m grid (roads at +/-54 m).
+        # Streamed districts use the two registered local streets at +/-105 m.
+        var offsets: Array[float] = CORE_STREET_OFFSETS if str(district.get("kind", "")) == "core" else [float(Layout.LOCAL_STREET_OFFSETS[0]), float(Layout.LOCAL_STREET_OFFSETS[1])]
+        var route: Array[Vector3] = _make_street_loop(center, offsets)
         for slot in range(VEHICLES_PER_DISTRICT):
             _spawn_one(route, slot, VEHICLES_PER_DISTRICT, vehicle_entries.size())
 
 func _spawn_extra_central_population() -> void:
     var center := Vector3.ZERO
-    var route: Array[Vector3] = [
-        center + Vector3(-ROAD_OFFSET, 0.0, -ROAD_OFFSET),
-        center + Vector3(ROAD_OFFSET, 0.0, -ROAD_OFFSET),
-        center + Vector3(ROAD_OFFSET, 0.0, ROAD_OFFSET),
-        center + Vector3(-ROAD_OFFSET, 0.0, ROAD_OFFSET)
-    ]
+    var route: Array[Vector3] = _make_street_loop(center, CORE_STREET_OFFSETS)
     for slot in range(EXTRA_CENTRAL_VEHICLES):
         _spawn_one(route, slot, EXTRA_CENTRAL_VEHICLES, vehicle_entries.size())
+
+func _make_street_loop(center: Vector3, offsets: Array[float]) -> Array[Vector3]:
+    return [
+        center + Vector3(offsets[0], 0.0, offsets[0]),
+        center + Vector3(offsets[1], 0.0, offsets[0]),
+        center + Vector3(offsets[1], 0.0, offsets[1]),
+        center + Vector3(offsets[0], 0.0, offsets[1])
+    ]
 
 func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int) -> void:
     var asset_path: String = VEHICLE_ASSETS[seed_index % VEHICLE_ASSETS.size()]
@@ -111,6 +115,9 @@ func _process(delta: float) -> void:
     elapsed += delta
     for index in range(vehicle_entries.size()):
         var entry: Dictionary = vehicle_entries[index]
+        var vehicle_root := entry["root"] as Node3D
+        if player != null and is_instance_valid(player) and is_instance_valid(vehicle_root) and player.global_position.distance_to(vehicle_root.global_position) > ACTIVE_SIMULATION_DISTANCE:
+            continue
         var route: Array = entry["route"]
         var segment: int = int(entry["segment"])
         var start: Vector3 = route[segment]
@@ -123,7 +130,6 @@ func _process(delta: float) -> void:
             start = route[segment]
             finish = route[(segment + 1) % route.size()]
             distance = start.distance_to(finish)
-        var vehicle_root := entry["root"] as Node3D
         if is_instance_valid(vehicle_root):
             vehicle_root.position = start.lerp(finish, progress)
             vehicle_root.position.y = 0.07
