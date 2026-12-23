@@ -600,7 +600,18 @@ func _run_tests() -> void:
             var terrain_hit: Dictionary = space.intersect_ray(terrain_probe)
             var terrain_collider: Object = terrain_hit.get("collider")
             if not (terrain_collider is Node) or not (terrain_collider as Node).is_in_group("district_terrain_collision"):
-                _fail("District %s rolling ground is not physically ray-collidable." % district_id)
+                var terrain_body_debug: Node = district_chunk.find_child("DistrictTerrainCollision", true, false)
+                var terrain_faces_debug := 0
+                if terrain_node.mesh is ArrayMesh:
+                    terrain_faces_debug = (terrain_node.mesh as ArrayMesh).get_faces().size()
+                _fail("District %s rolling ground ray missed its terrain collider. Hit=%s at %s; terrain_body=%s faces=%d probe=%s." % [
+                    district_id,
+                    str(terrain_collider),
+                    str(terrain_hit.get("position", Vector3.ZERO)),
+                    str(terrain_body_debug),
+                    terrain_faces_debug,
+                    str(terrain_probe.from)
+                ])
                 return
             var landscape_tree_count := 0
             for landscape_tree in district_chunk.find_children("LandscapeTree_*", "Node3D", true, false):
