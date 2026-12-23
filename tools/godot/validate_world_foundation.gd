@@ -440,13 +440,13 @@ func _run_tests() -> void:
         for segment_index in range(3):
             var ramp_midpoint: Vector3 = (physical_path[segment_index] + physical_path[segment_index + 1]) * 0.5
             if not _ray_hits_any_road_group(space, ramp_midpoint, player.get_rid()):
-                var ramp_query := PhysicsRayQueryParameters3D.create(
+                var ramp_diagnostic_query := PhysicsRayQueryParameters3D.create(
                     ramp_midpoint + Vector3(0.0, 5.0, 0.0),
                     ramp_midpoint + Vector3(0.0, -2.0, 0.0)
                 )
-                ramp_query.collision_mask = 1
-                ramp_query.exclude = [player.get_rid()]
-                var ramp_hit: Dictionary = space.intersect_ray(ramp_query)
+                ramp_diagnostic_query.collision_mask = 1
+                ramp_diagnostic_query.exclude = [player.get_rid()]
+                var ramp_hit: Dictionary = space.intersect_ray(ramp_diagnostic_query)
                 var ramp_collider: Object = ramp_hit.get("collider")
                 var collider_name: String = ramp_collider.name if ramp_collider is Node else "none"
                 var collider_groups: Array = ramp_collider.get_groups() if ramp_collider is Node else []
