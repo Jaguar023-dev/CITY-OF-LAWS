@@ -470,14 +470,25 @@ func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     add_child(body)
 
 func _road_visual(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
+    var body := StaticBody3D.new()
+    body.name = "SidewalkOrBankCollision"
+    body.position = position_value
+    body.collision_layer = 1
+    body.collision_mask = 1
+    body.add_to_group("city_sidewalk_collision")
     var mesh := MeshInstance3D.new()
     var box := BoxMesh.new()
     box.size = dimensions
     mesh.mesh = box
-    mesh.position = position_value
     mesh.add_to_group("city_sidewalks")
     mesh.material_override = _material(color)
-    add_child(mesh)
+    body.add_child(mesh)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    body.add_child(collision)
+    add_child(body)
 
 func _material(color: Color) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
