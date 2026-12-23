@@ -177,6 +177,96 @@ func _spawn_ambient_population() -> void:
         citizen.position = home
         add_child(citizen)
 
+    _spawn_district_citizens()
+
+func _spawn_district_citizens() -> void:
+    var citizen_script: Script = load("res://scripts/ambient_citizen.gd")
+    var first_names: Array[String] = ["Amina", "Peter", "Grace", "Samuel", "Lydia", "Joseph", "Miriam", "David", "Esther", "Michael", "Nia", "Daniel", "Wanjiku", "Brian", "Njeri", "Kevin", "Faith", "Zawadi", "Eric", "Mercy", "Collins", "Asha", "Noah", "Ruth", "Dennis", "Imani", "Victor", "Joy", "Hassan", "Alice", "Moses", "Beatrice", "Ethan", "Naomi", "Patrick", "Leah"]
+    var surnames: Array[String] = ["Okello", "Mwangi", "Kamau", "Achieng", "Kiptoo", "Wanjiru", "Otieno", "Njeri", "Barasa", "Mutua", "Omondi", "Kariuki", "Muthoni", "Abdi", "Maina", "Chebet"]
+    var jobs: Array[String] = ["Market vendor", "Delivery rider", "Office clerk", "Mechanic", "Nurse", "Taxi operator", "Shop assistant", "Construction worker", "Student", "Security guard", "Teacher", "Doctor", "Trader", "Driver", "Road worker", "Engineer"]
+    var skin_palette: Array[Color] = [Color(0.25,0.14,0.09), Color(0.34,0.20,0.13), Color(0.42,0.27,0.18), Color(0.29,0.16,0.10), Color(0.37,0.23,0.15), Color(0.46,0.30,0.20)]
+    var clothing_palette: Array[Color] = [Color(0.18,0.30,0.46), Color(0.52,0.22,0.16), Color(0.24,0.36,0.25), Color(0.62,0.52,0.22), Color(0.34,0.25,0.43), Color(0.72,0.72,0.68), Color(0.20,0.38,0.42), Color(0.48,0.36,0.22)]
+    var citizen_index: int = 0
+    for district in WorldLayout.get_districts():
+        var grid: Vector2i = district["grid"]
+        var center := Vector3(float(grid.x) * WorldLayout.CHUNK_SIZE, 0.0, float(grid.y) * WorldLayout.CHUNK_SIZE)
+        var sidewalk_offset: float = ROAD_WIDTH * 0.5 + 1.0 if str(district.get("kind", "")) == "core" else WorldLayout.PRIMARY_ROAD_WIDTH * 0.5 + 2.0
+        for slot in range(8):
+            var side: int = slot % 4
+            var along: float = -82.0 if slot < 4 else 82.0
+            var home := center
+            if side == 0:
+                home += Vector3(sidewalk_offset, 0.0, along)
+            elif side == 1:
+                home += Vector3(-sidewalk_offset, 0.0, along)
+            elif side == 2:
+                home += Vector3(along, 0.0, sidewalk_offset)
+            else:
+                home += Vector3(along, 0.0, -sidewalk_offset)
+            var work := home
+            var leisure := home
+            if side < 2:
+                work.z = center.z + clampf(along + 22.0, -132.0, 132.0)
+                leisure.z = center.z + clampf(along - 22.0, -132.0, 132.0)
+            else:
+                work.x = center.x + clampf(along + 22.0, -132.0, 132.0)
+                leisure.x = center.x + clampf(along - 22.0, -132.0, 132.0)
+            var citizen := CharacterBody3D.new()
+            citizen.set_script(citizen_script)
+            citizen.set("citizen_name", "%s %s %03d" % [first_names[citizen_index % first_names.size()], surnames[(citizen_index * 7) % surnames.size()], citizen_index + 1])
+            citizen.set("occupation", jobs[(citizen_index * 5) % jobs.size()])
+            citizen.set("home_position", home)
+            citizen.set("work_position", work)
+            citizen.set("leisure_position", leisure)
+            citizen.set("skin_color", skin_palette[citizen_index % skin_palette.size()])
+            citizen.set("clothing_color", clothing_palette[(citizen_index * 3) % clothing_palette.size()])
+            citizen.set("enable_conversations", false)
+            citizen.set("use_low_detail_model", true)
+            citizen.set("walking_speed", rng.randf_range(0.85, 1.25))
+            citizen.position = home
+            add_child(citizen)
+            citizen_index += 1
+
+    # Add 32 more residents to the central sidewalks, giving the core a denser
+    # pedestrian presence while preserving the 8-per-district distribution.
+    var core_center := Vector3.ZERO
+    for extra_slot in range(32):
+        var side: int = extra_slot % 4
+        var along: float = -70.0 + float(extra_slot / 4) * 18.0
+        var home := core_center
+        if side == 0:
+            home += Vector3(ROAD_WIDTH * 0.5 + 1.0, 0.0, along)
+        elif side == 1:
+            home += Vector3(-ROAD_WIDTH * 0.5 - 1.0, 0.0, along)
+        elif side == 2:
+            home += Vector3(along, 0.0, ROAD_WIDTH * 0.5 + 1.0)
+        else:
+            home += Vector3(along, 0.0, -ROAD_WIDTH * 0.5 - 1.0)
+        var work := home
+        var leisure := home
+        if side < 2:
+            work.z += 14.0
+            leisure.z -= 14.0
+        else:
+            work.x += 14.0
+            leisure.x -= 14.0
+        var citizen := CharacterBody3D.new()
+        citizen.set_script(citizen_script)
+        citizen.set("citizen_name", "%s %s %03d" % [first_names[citizen_index % first_names.size()], surnames[(citizen_index * 7) % surnames.size()], citizen_index + 1])
+        citizen.set("occupation", jobs[(citizen_index * 5) % jobs.size()])
+        citizen.set("home_position", home)
+        citizen.set("work_position", work)
+        citizen.set("leisure_position", leisure)
+        citizen.set("skin_color", skin_palette[citizen_index % skin_palette.size()])
+        citizen.set("clothing_color", clothing_palette[(citizen_index * 3) % clothing_palette.size()])
+        citizen.set("enable_conversations", false)
+        citizen.set("use_low_detail_model", true)
+        citizen.set("walking_speed", rng.randf_range(0.85, 1.25))
+        citizen.position = home
+        add_child(citizen)
+        citizen_index += 1
+    print("Spawned %d additional ready-made district citizens." % citizen_index)
+
 func _build_ground() -> void:
     # One inexpensive continuous ground collider supports the streamed city.
     var world_size: Vector2 = WorldLayout.WORLD_BOUNDS.size
