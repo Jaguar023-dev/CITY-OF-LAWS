@@ -1003,6 +1003,9 @@ func _make_building_door(position: Vector3, label: String, outside_pos: Vector3,
     door.add_to_group("core_building_doors")
     door.add_to_group("building_interactables")
     door.position = position
+    # Dedicated interaction layer keeps the door ray clear of ramps and walls.
+    door.collision_layer = 8
+    door.collision_mask = 0
     door.set_script(load("res://scripts/building_entrance.gd"))
     door.set("building_name", label)
     door.set("outside_position", outside_pos)
