@@ -663,9 +663,11 @@ func _run_tests() -> void:
         var first_delta: Vector3 = physical_path[1] - physical_path[0]
         var local_connection_sample: Vector3 = physical_path[0]
         if absf(first_delta.x) > absf(first_delta.z):
-            local_connection_sample.x -= signf(local_connection_sample.x) * 5.0
-        else:
+            # The ramp starts on a north-south street, perpendicular to its first segment.
             local_connection_sample.z -= signf(local_connection_sample.z) * 5.0
+        else:
+            # The ramp starts on an east-west street, perpendicular to its first segment.
+            local_connection_sample.x -= signf(local_connection_sample.x) * 5.0
         if not _ray_hits_group(space, local_connection_sample, "city_road_surfaces", player.get_rid()):
             _fail("Ramp %d does not connect to a collision-backed local street." % ramp_index)
             return
