@@ -275,7 +275,7 @@ func _build_divided_expressways() -> void:
 
         # Segmented median barriers and outer crash rails leave deliberate
         # openings at the perpendicular expressway junctions.
-        for segment in range(-4, 4):
+        for segment in range(8):
             var along := -63.0 + float(segment) * 18.0
             _solid_barrier(Vector3(along, 0.48, horizontal_center), Vector3(12.0, 0.82, 0.32), concrete, "ExpresswayMedianBarrier")
             _solid_barrier(Vector3(horizontal_center, 0.48, along), Vector3(0.32, 0.82, 12.0), concrete, "ExpresswayMedianBarrier")
