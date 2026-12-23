@@ -42,7 +42,7 @@ func interact(player: Node3D) -> void:
         perimeter_collision.collision_layer = 1
         perimeter_collision.collision_mask = 1
         player.global_position = get_parent().to_global(outside_position)
-        player.rotation.y = PI
+        player.rotation.y = 0.0
         _notify("You exited " + building_label + ".")
         if door_leaf != null:
             door_leaf.rotation.y = 0.0
