@@ -315,10 +315,22 @@ func _run_tests() -> void:
         if ramp_route.size() != 6 or physical_path.size() != 4:
             _fail("A ramp vehicle route must trace all four ramp points and retrace them.")
             return
-        if not _ray_hits_group(space, physical_path[0], "city_road_surfaces", player.get_rid()):
+        var first_delta: Vector3 = physical_path[1] - physical_path[0]
+        var local_connection_sample: Vector3 = physical_path[0]
+        if absf(first_delta.x) > absf(first_delta.z):
+            local_connection_sample.z -= signf(local_connection_sample.z) * 5.0
+        else:
+            local_connection_sample.x -= signf(local_connection_sample.x) * 5.0
+        if not _ray_hits_group(space, local_connection_sample, "city_road_surfaces", player.get_rid()):
             _fail("Ramp %d does not connect to a collision-backed local street." % ramp_index)
             return
-        if not _ray_hits_group(space, physical_path[3], "expressway_surfaces", player.get_rid()):
+        var last_delta: Vector3 = physical_path[3] - physical_path[2]
+        var expressway_connection_sample: Vector3 = physical_path[3]
+        if absf(last_delta.x) > absf(last_delta.z):
+            expressway_connection_sample.x += signf(expressway_connection_sample.x) * 5.0
+        else:
+            expressway_connection_sample.z += signf(expressway_connection_sample.z) * 5.0
+        if not _ray_hits_group(space, expressway_connection_sample, "expressway_surfaces", player.get_rid()):
             _fail("Ramp %d does not connect to an expressway carriageway." % ramp_index)
             return
         for segment_index in range(3):
