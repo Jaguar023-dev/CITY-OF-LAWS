@@ -14,27 +14,25 @@ func _ready() -> void:
     _build_core_signals()
     _build_bus_stop_assets()
 
-func _deck_height(z_value: float) -> float:
-    if z_value < 445.0:
-        return 5.5 * smoothstep(320.0,445.0,z_value)
-    if z_value > 515.0:
-        return 5.5 * (1.0 - smoothstep(515.0,640.0,z_value))
-    return 5.5
-
 func _build_eastern_bypass_flyover() -> void:
+    var flyover_records: Array[Dictionary] = Network.get_flyover_data()
+    if flyover_records.is_empty():
+        return
+    var flyover_data: Dictionary = flyover_records[0]
+    var path: Array = flyover_data["path"]
+    var road_width := float(flyover_data["road_width"])
+    var deck_height := float(flyover_data["deck_height"])
+    var center_x := float(path[0].x)
     var flyover := Node3D.new()
     flyover.name = "MwangazaEasternBypassFlyover"
     flyover.add_to_group("transport_flyovers")
     add_child(flyover)
-    const SEGMENTS: int = 32
-    for index in range(SEGMENTS):
-        var z_start := 320.0 + 320.0 * float(index) / float(SEGMENTS)
-        var z_end := 320.0 + 320.0 * float(index + 1) / float(SEGMENTS)
-        var y_start := _deck_height(z_start)
-        var y_end := _deck_height(z_end)
-        var delta := Vector3(0.0, y_end - y_start, z_end - z_start)
+    for index in range(path.size() - 1):
+        var start: Vector3 = path[index]
+        var finish: Vector3 = path[index + 1]
+        var delta := finish - start
         var length := delta.length()
-        var midpoint := Vector3(480.0, (y_start + y_end) * 0.5, (z_start + z_end) * 0.5)
+        var midpoint := (start + finish) * 0.5
         var body := StaticBody3D.new()
         body.name = "FlyoverDeckSegment_%02d" % index
         body.position = midpoint
@@ -43,7 +41,7 @@ func _build_eastern_bypass_flyover() -> void:
         body.collision_mask = 1
         body.add_to_group("transport_flyover_surfaces")
         var deck_mesh := BoxMesh.new()
-        deck_mesh.size = Vector3(10.0, 0.48, length + 0.18)
+        deck_mesh.size = Vector3(road_width, 0.48, length + 0.18)
         var deck := MeshInstance3D.new()
         deck.mesh = deck_mesh
         deck.material_override = _material(Color(0.075,0.085,0.092))
@@ -57,7 +55,7 @@ func _build_eastern_bypass_flyover() -> void:
         for side in [-1.0, 1.0]:
             var rail := StaticBody3D.new()
             rail.name = "FlyoverCrashBarrier"
-            rail.position = midpoint + Vector3(side * 5.15, 0.58, 0.0)
+            rail.position = midpoint + Vector3(side * (road_width * 0.5 + 0.15), 0.58, 0.0)
             rail.rotation.x = body.rotation.x
             rail.collision_layer = 1
             rail.collision_mask = 1
@@ -74,20 +72,20 @@ func _build_eastern_bypass_flyover() -> void:
             rail_collision.shape = rail_shape
             rail.add_child(rail_collision)
             flyover.add_child(rail)
-    _add_ready_made_flyover_module(flyover)
-    # Portal piers stand just outside the 14 m ground carriageway, preserving
-    # a 5 m minimum vehicle clearance beneath the bypass deck.
-    for z_value in [455.0,505.0]:
-        var deck_y := _deck_height(z_value)
-        for x_value in [471.5,488.5]:
+    var center := Vector3(center_x,deck_height,(float(path[0].z) + float(path[path.size() - 1].z)) * 0.5)
+    _add_ready_made_flyover_module(flyover,center,deck_height)
+    # Portal piers stand outside the ground bypass carriageway, preserving
+    # a minimum 5 m clearance beneath the central elevated deck.
+    for z_value in [460.0,510.0]:
+        for x_value in [center_x - road_width * 0.5 - 3.5, center_x + road_width * 0.5 + 3.5]:
             var pier := StaticBody3D.new()
             pier.name = "FlyoverSupportPier"
-            pier.position = Vector3(x_value, (deck_y - 0.48) * 0.5, z_value)
+            pier.position = Vector3(x_value,(deck_height - 0.48) * 0.5,z_value)
             pier.collision_layer = 1
             pier.collision_mask = 1
             pier.add_to_group("transport_flyover_supports")
             var pier_mesh := BoxMesh.new()
-            pier_mesh.size = Vector3(0.8, maxf(0.5, deck_y - 0.48), 0.9)
+            pier_mesh.size = Vector3(0.8,deck_height - 0.48,0.9)
             var pier_visual := MeshInstance3D.new()
             pier_visual.mesh = pier_mesh
             pier_visual.material_override = _material(Color(0.48,0.49,0.47))
@@ -98,10 +96,11 @@ func _build_eastern_bypass_flyover() -> void:
             pier_collision.shape = pier_shape
             pier.add_child(pier_collision)
             flyover.add_child(pier)
-    _add_flyover_sign(Vector3(480.0, 0.0, 360.0), "EASTERN BYPASS\nFLYOVER")
-    _add_flyover_sign(Vector3(480.0, 0.0, 600.0), "EASTERN BYPASS\nFLYOVER")
+    _add_flyover_sign(Vector3(center_x,0.0,float(path[0].z) + 40.0),"EASTERN BYPASS\\nFLYOVER")
+    _add_flyover_sign(Vector3(center_x,0.0,float(path[path.size() - 1].z) - 40.0),"EASTERN BYPASS\\nFLYOVER")
 
-func _add_ready_made_flyover_module(parent: Node3D) -> void:
+
+func _add_ready_made_flyover_module(parent: Node3D, center: Vector3, deck_height: float) -> void:
     # The CC0 30 m elevated expressway module supplies authentic deck,
     # shoulders, barriers and lamps. A matching simple collision deck remains
     # authoritative for reliable mobile physics.
@@ -118,12 +117,12 @@ func _add_ready_made_flyover_module(parent: Node3D) -> void:
     if bounds.size.y <= 0.1 or maxf(bounds.size.x, bounds.size.z) <= 0.1:
         model.queue_free()
         return
-    var scale_factor := 5.5 / bounds.size.y
+    var scale_factor := deck_height / bounds.size.y
     var yaw := PI * 0.5 if bounds.size.x > bounds.size.z else 0.0
     model.rotation.y = yaw
     model.scale = Vector3.ONE * scale_factor
     var rotated_center: Vector3 = Basis(Vector3.UP, yaw) * bounds.get_center()
-    model.position = Vector3(480.0 - rotated_center.x * scale_factor, 0.24 - bounds.position.y * scale_factor, 480.0 - rotated_center.z * scale_factor)
+    model.position = Vector3(center.x - rotated_center.x * scale_factor, 0.24 - bounds.position.y * scale_factor, center.z - rotated_center.z * scale_factor)
     model.name = "ReadyMadeCC0ElevatedExpresswayModule"
     model.add_to_group("transport_ready_made_road_assets")
     model.set_meta("source_asset", asset_path)
