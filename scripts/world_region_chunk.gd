@@ -436,6 +436,7 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
     var room_depth := clampf(footprint_depth - 1.6, 8.0, 20.0)
     var interior := Node3D.new()
     interior.name = label.replace(" ", "") + "Interior"
+    interior.add_to_group("building_interiors")
     interior.position = local_position + Vector3(0.0, 0.0, (room_depth - footprint_depth) * 0.5)
     interior.visible = false
     interior.set_meta("building_label", label)
