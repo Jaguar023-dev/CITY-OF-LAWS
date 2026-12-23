@@ -363,15 +363,57 @@ func _build_core_connectors() -> void:
         _road((from + to) * 0.5 + Vector3(0.0,0.055,0.0), dimensions, Color(0.065,0.075,0.082), "city_road_surfaces")
 
 func _build_roads() -> void:
+    var road_coordinates: Array[float] = []
     for i in range(-3, 4):
-        var road_x := i * BLOCK_SPACING
-        var road_z := i * BLOCK_SPACING
+        var road_x: float = float(i) * BLOCK_SPACING
+        var road_z: float = float(i) * BLOCK_SPACING
+        road_coordinates.append(road_x)
         _road(Vector3(road_x, 0.02, 0.0), Vector3(ROAD_WIDTH, 0.08, 160.0))
         _road(Vector3(0.0, 0.03, road_z), Vector3(160.0, 0.08, ROAD_WIDTH))
-        _road(Vector3(road_x - ROAD_WIDTH * 0.5 - 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36), "city_sidewalks")
-        _road(Vector3(road_x + ROAD_WIDTH * 0.5 + 1.0, 0.045, 0.0), Vector3(2.0, 0.12, 160.0), Color(0.39, 0.39, 0.36), "city_sidewalks")
-        _road(Vector3(0.0, 0.05, road_z - ROAD_WIDTH * 0.5 - 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36), "city_sidewalks")
-        _road(Vector3(0.0, 0.05, road_z + ROAD_WIDTH * 0.5 + 1.0), Vector3(160.0, 0.12, 2.0), Color(0.39, 0.39, 0.36), "city_sidewalks")
+    # Sidewalks stop at every perpendicular carriageway instead of covering
+    # intersections and hiding the actual road collision.
+    for road_coordinate in road_coordinates:
+        for side_value in [-1.0,1.0]:
+            var side: float = float(side_value)
+            _build_core_sidewalk_line(true,road_coordinate + side * (ROAD_WIDTH * 0.5 + 1.0),road_coordinates)
+            _build_core_sidewalk_line(false,road_coordinate + side * (ROAD_WIDTH * 0.5 + 1.0),road_coordinates)
+
+func _build_core_sidewalk_line(vertical: bool, fixed_position: float, crossing_coordinates: Array[float]) -> void:
+    var body := StaticBody3D.new()
+    body.name = "CoreSidewalkCollision"
+    body.position = Vector3(fixed_position,0.0,0.0) if vertical else Vector3(0.0,0.0,fixed_position)
+    body.collision_layer = 1
+    body.collision_mask = 1
+    body.add_to_group("city_sidewalk_collision")
+    var cursor: float = -80.0
+    for crossing in crossing_coordinates:
+        var segment_end: float = crossing - ROAD_WIDTH * 0.5
+        if segment_end > cursor:
+            _add_core_sidewalk_segment(body,vertical,(cursor + segment_end) * 0.5,segment_end - cursor)
+        cursor = maxf(cursor,crossing + ROAD_WIDTH * 0.5)
+    if cursor < 80.0:
+        _add_core_sidewalk_segment(body,vertical,(cursor + 80.0) * 0.5,80.0 - cursor)
+    add_child(body)
+
+func _add_core_sidewalk_segment(body: StaticBody3D, vertical: bool, center: float, length: float) -> void:
+    if length <= 0.1:
+        return
+    var dimensions := Vector3(2.0,0.12,length) if vertical else Vector3(length,0.12,2.0)
+    var offset := Vector3(0.0,0.045,center) if vertical else Vector3(center,0.045,0.0)
+    var mesh := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh.mesh = box
+    mesh.position = offset
+    mesh.add_to_group("city_sidewalks")
+    mesh.material_override = _material(Color(0.39,0.39,0.36))
+    body.add_child(mesh)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    collision.position = offset
+    body.add_child(collision)
     _build_divided_expressways()
     # Broken centre lines make the road network legible from street level.
     for lane in range(-3, 4):
