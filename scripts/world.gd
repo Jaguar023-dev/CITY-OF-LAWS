@@ -186,6 +186,7 @@ func _build_ground() -> void:
     mesh.material_override = _material(Color(0.16, 0.23, 0.18))
     ground.add_child(mesh)
     var collision := CollisionShape3D.new()
+    collision.name = "CollisionShape3D"
     var shape := BoxShape3D.new()
     shape.size = Vector3(world_size.x, 0.4, world_size.y)
     collision.shape = shape
