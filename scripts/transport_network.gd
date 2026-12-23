@@ -34,12 +34,12 @@ static func get_district_nodes() -> Array[Dictionary]:
 static func get_road_segments() -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     for corridor in Layout.get_road_corridors():
-        var class_name := str(corridor.get("class", "primary"))
-        var profile: Dictionary = CLASS_DATA.get(class_name, CLASS_DATA["primary"])
+        var road_class := str(corridor.get("class", "primary"))
+        var profile: Dictionary = CLASS_DATA.get(road_class, CLASS_DATA["primary"])
         result.append({
             "id": str(corridor["id"]),
             "name": str(corridor["name"]),
-            "class": class_name,
+            "class": road_class,
             "from": corridor["from"],
             "to": corridor["to"],
             "width": float(corridor.get("width", profile["width"])),
