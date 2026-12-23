@@ -140,7 +140,7 @@ func _spawn_ramp_traffic() -> void:
         vehicle.set("vehicle_kind", "Sedan")
         vehicle.set("cruise_speed", 7.0)
         vehicle.set("route_points", route)
-        vehicle.set("route_index", 1)
-        vehicle.position = path[0].lerp(path[1], 0.72)
+        vehicle.set("route_index", 3)
+        vehicle.position = path[2].lerp(path[3], 0.45)
         vehicle.position.y = 0.06
         add_child(vehicle)
