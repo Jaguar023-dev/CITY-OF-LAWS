@@ -64,6 +64,20 @@ static func get_road_segments() -> Array[Dictionary]:
         var offset := float(lane) * 18.0
         result.append(_segment("cbd_ns_" + str(lane), "CBD Street " + str(lane), "local", Vector3(offset,0,-80), Vector3(offset,0,80), 8.0, "central_business_district"))
         result.append(_segment("cbd_ew_" + str(lane), "CBD Avenue " + str(lane), "local", Vector3(-80,0,offset), Vector3(80,0,offset), 8.0, "central_business_district"))
+    for highway in get_highway_routes():
+        result.append({
+            "id":str(highway["id"]), "name":str(highway["name"]), "class":"highway",
+            "from":highway["from"], "to":highway["to"], "width":7.0,
+            "lanes":1, "lane_width":3.5, "speed_limit_kph":100,
+            "surface":"asphalt", "collision_group":"expressway_surfaces"
+        })
+    for flyover in get_flyover_data():
+        result.append({
+            "id":str(flyover["id"]), "name":str(flyover["name"]), "class":"flyover",
+            "from":flyover["from"], "to":flyover["to"], "width":float(flyover["road_width"]),
+            "lanes":2, "lane_width":3.5, "speed_limit_kph":50,
+            "surface":"elevated_asphalt", "collision_group":"transport_flyover_surfaces"
+        })
     return result
 
 static func _segment(id: String, road_name: String, road_class: String, start: Vector3, finish: Vector3, road_width: float, district_id: String) -> Dictionary:
@@ -116,12 +130,14 @@ static func get_junctions() -> Array[Dictionary]:
     return result
 
 static func get_highway_routes() -> Array[Dictionary]:
-    return [
-        {"id":"mwangaza_expressway_north_south_westbound","name":"Mwangaza Expressway West Carriageway","from":Vector3(-78,0,-74.25),"to":Vector3(78,0,-74.25),"lanes":2,"speed_limit_kph":100},
-        {"id":"mwangaza_expressway_north_south_eastbound","name":"Mwangaza Expressway East Carriageway","from":Vector3(-78,0,74.25),"to":Vector3(78,0,74.25),"lanes":2,"speed_limit_kph":100},
-        {"id":"mwangaza_expressway_northbound","name":"Mwangaza Expressway Northbound","from":Vector3(-74.25,0,-78),"to":Vector3(-74.25,0,78),"lanes":2,"speed_limit_kph":100},
-        {"id":"mwangaza_expressway_southbound","name":"Mwangaza Expressway Southbound","from":Vector3(74.25,0,-78),"to":Vector3(74.25,0,78),"lanes":2,"speed_limit_kph":100}
-    ]
+    var result: Array[Dictionary] = []
+    var offsets: Array[float] = [-74.25, -65.75, 65.75, 74.25]
+    for index in range(offsets.size()):
+        var z_value := offsets[index]
+        result.append({"id":"expressway_ew_lane_" + str(index),"name":"Mwangaza Expressway East-West Lane " + str(index + 1),"from":Vector3(-78,0,z_value),"to":Vector3(78,0,z_value),"lanes":1,"speed_limit_kph":100})
+        var x_value := offsets[index]
+        result.append({"id":"expressway_ns_lane_" + str(index),"name":"Mwangaza Expressway North-South Lane " + str(index + 1),"from":Vector3(x_value,0,-78),"to":Vector3(x_value,0,78),"lanes":1,"speed_limit_kph":100})
+    return result
 
 static func get_transport_facilities() -> Array[Dictionary]:
     return [
