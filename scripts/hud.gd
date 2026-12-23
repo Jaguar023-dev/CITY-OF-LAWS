@@ -136,9 +136,11 @@ func _ready() -> void:
 
     var mission_state: Node = get_node_or_null("/root/MissionState")
     if mission_state != null:
-        mission_state.objective_changed.connect(_on_objective_changed)
-        mission_state.dialogue_requested.connect(_on_dialogue_requested)
-        _on_objective_changed(str(mission_state.current_objective))
+        var objective_signal: Signal = mission_state.get("objective_changed")
+        var dialogue_signal: Signal = mission_state.get("dialogue_requested")
+        objective_signal.connect(_on_objective_changed)
+        dialogue_signal.connect(_on_dialogue_requested)
+        _on_objective_changed(str(mission_state.get("current_objective")))
 
 func _add_touch_controls(root: Control) -> void:
     _make_action_button(root, "↑", "move_forward", Vector2(94.0, -190.0), Vector2(62.0, 62.0))
