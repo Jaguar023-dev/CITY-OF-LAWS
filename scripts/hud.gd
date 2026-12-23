@@ -134,9 +134,11 @@ func _ready() -> void:
         controls.visible = false
         _add_touch_controls(root)
 
-    MissionState.objective_changed.connect(_on_objective_changed)
-    MissionState.dialogue_requested.connect(_on_dialogue_requested)
-    _on_objective_changed(MissionState.current_objective)
+    var mission_state: Node = get_node_or_null("/root/MissionState")
+    if mission_state != null:
+        mission_state.objective_changed.connect(_on_objective_changed)
+        mission_state.dialogue_requested.connect(_on_dialogue_requested)
+        _on_objective_changed(str(mission_state.current_objective))
 
 func _add_touch_controls(root: Control) -> void:
     _make_action_button(root, "↑", "move_forward", Vector2(94.0, -190.0), Vector2(62.0, 62.0))
@@ -168,7 +170,9 @@ func _make_action_button(root: Control, caption: String, action: String, offset:
 func _save_local_game() -> void:
     var players := get_tree().get_nodes_in_group("player")
     if not players.is_empty():
-        SaveManager.save_game(players[0])
+        var save_manager: Node = get_node_or_null("/root/SaveManager")
+        if save_manager != null:
+            save_manager.call("save_game", players[0])
         _on_dialogue_requested("CITY OF LAWS", "Your progress has been saved on this device.")
 
 func _press_action(action: String) -> void:
