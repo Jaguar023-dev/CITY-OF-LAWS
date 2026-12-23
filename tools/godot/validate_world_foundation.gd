@@ -392,6 +392,19 @@ func _run_tests() -> void:
     if ambient_traffic.size() != 200:
         _fail("Expected 200 ready-made ambient vehicles across the 21 districts; found %d." % ambient_traffic.size())
         return
+    for ambient_vehicle in ambient_traffic:
+        if not (ambient_vehicle is CharacterBody3D):
+            _fail("Ambient vehicle %s is not a physics body." % ambient_vehicle.name)
+            return
+        if ambient_vehicle.get_node_or_null("AmbientVehicleCollision") == null:
+            _fail("Ambient vehicle %s has no physical collision shape." % ambient_vehicle.name)
+            return
+        if (ambient_vehicle.collision_mask & 1) == 0 or ambient_vehicle.collision_layer != 2:
+            _fail("Ambient vehicle %s is not configured to collide with the world and player." % ambient_vehicle.name)
+            return
+        if ambient_vehicle.global_position.y < 0.10 or ambient_vehicle.global_position.y > 0.35:
+            _fail("Ambient vehicle %s is incorrectly grounded at y=%.3f." % [ambient_vehicle.name, ambient_vehicle.global_position.y])
+            return
     var ambient_model_count := 0
     for ambient_vehicle in ambient_traffic:
         var model_nodes := ambient_vehicle.find_children("*", "MeshInstance3D", true, false)
