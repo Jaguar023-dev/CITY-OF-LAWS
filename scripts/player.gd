@@ -43,12 +43,14 @@ func _ready() -> void:
     # Traffic bodies use collision layer 2; keep the player able to collide with them.
     collision_mask = collision_mask | 2 | 4
     _build_jaguar_character()
-    var saved := SaveManager.load_game()
+    var save_manager: Node = get_node_or_null("/root/SaveManager")
+    var saved: Dictionary = save_manager.call("load_game") if save_manager != null else {}
     if not saved.is_empty():
         var position_data: Dictionary = saved.get("player_position", {})
         if position_data.size() == 3:
             global_position = Vector3(float(position_data.x), float(position_data.y), float(position_data.z))
-        SaveManager.apply_saved_mission(saved)
+        if save_manager != null:
+            save_manager.call("apply_saved_mission", saved)
     if not DisplayServer.is_touchscreen_available():
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -161,7 +163,9 @@ func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed:
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
     elif event is InputEventKey and event.keycode == KEY_F5 and event.pressed:
-        SaveManager.save_game(self)
+        var save_manager: Node = get_node_or_null("/root/SaveManager")
+        if save_manager != null:
+            save_manager.call("save_game", self)
     elif event is InputEventMouseButton and event.pressed and not DisplayServer.is_touchscreen_available():
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
