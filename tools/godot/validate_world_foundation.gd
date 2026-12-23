@@ -739,7 +739,7 @@ func _run_tests() -> void:
                 _fail("A building in %s is missing its interior, exterior, perimeter or stair collision reference." % district_id)
                 return
             portal.call("interact", player)
-            if not bool(portal.get("is_inside")) or interior_root.visible or not exterior_root.visible or perimeter.collision_layer != 0 or stair_collision.collision_layer != 1:
+            if not bool(portal.get("is_inside")) or not interior_root.visible or exterior_root.visible or perimeter.collision_layer != 0 or stair_collision.collision_layer != 1:
                 _fail("Building entrance in %s failed to enter and enable interior collision." % district_id)
                 return
             portal.call("interact", player)
