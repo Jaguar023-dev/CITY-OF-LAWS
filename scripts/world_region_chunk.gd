@@ -189,8 +189,11 @@ func _build_local_roads() -> void:
     var road_width := Layout.PRIMARY_ROAD_WIDTH
     if district_data.get("kind", "") in ["rural", "outskirts", "informal"]:
         road_width = 10.0
-    _road(Vector3(0.0,0.055,0.0), Vector3(road_width,0.16,Layout.CHUNK_SIZE), Color(0.075,0.085,0.092))
-    _road(Vector3(0.0,0.055,0.0), Vector3(Layout.CHUNK_SIZE,0.16,road_width), Color(0.075,0.085,0.092))
+    if str(district_data.get("kind", "")) == "industrial":
+        _build_industrial_roundabout(road_width)
+    else:
+        _road(Vector3(0.0,0.055,0.0), Vector3(road_width,0.16,Layout.CHUNK_SIZE), Color(0.075,0.085,0.092))
+        _road(Vector3(0.0,0.055,0.0), Vector3(Layout.CHUNK_SIZE,0.16,road_width), Color(0.075,0.085,0.092))
     for offset in Layout.LOCAL_STREET_OFFSETS:
         _road(Vector3(offset,0.045,0.0), Vector3(Layout.LOCAL_ROAD_WIDTH,0.14,Layout.CHUNK_SIZE), Color(0.095,0.105,0.108))
         _road(Vector3(0.0,0.045,offset), Vector3(Layout.CHUNK_SIZE,0.14,Layout.LOCAL_ROAD_WIDTH), Color(0.095,0.105,0.108))
@@ -225,11 +228,75 @@ func _build_local_roads() -> void:
     add_child(vertical_markings)
     add_child(horizontal_markings)
 
+func _build_industrial_roundabout(road_width: float) -> void:
+    # Four independent approaches feed a one-lane circulating carriageway.
+    # This replaces the straight cross so vehicles cannot drive through the island.
+    for side in [-1.0, 1.0]:
+        _road(Vector3(0.0,0.055,side * 87.0), Vector3(road_width,0.16,146.0), Color(0.075,0.085,0.092))
+        _road(Vector3(side * 87.0,0.055,0.0), Vector3(146.0,0.16,road_width), Color(0.075,0.085,0.092))
+    const RADIUS: float = 12.0
+    const SEGMENT_COUNT: int = 16
+    for index in range(SEGMENT_COUNT):
+        var angle := TAU * (float(index) + 0.5) / float(SEGMENT_COUNT)
+        var chord := 2.0 * RADIUS * sin(PI / float(SEGMENT_COUNT))
+        var body := StaticBody3D.new()
+        body.name = "IndustrialRoundaboutRoadSegment_%02d" % index
+        body.position = Vector3(cos(angle) * RADIUS,0.055,sin(angle) * RADIUS)
+        body.rotation.y = -angle
+        body.collision_layer = 1
+        body.collision_mask = 1
+        body.add_to_group("city_road_surfaces")
+        body.add_to_group("transport_roundabout_surfaces")
+        var mesh := BoxMesh.new()
+        mesh.size = Vector3(8.0,0.16,chord + 0.35)
+        var visual := MeshInstance3D.new()
+        visual.mesh = mesh
+        visual.material_override = _material(Color(0.075,0.085,0.092))
+        body.add_child(visual)
+        var collision := CollisionShape3D.new()
+        var shape := BoxShape3D.new()
+        shape.size = mesh.size
+        collision.shape = shape
+        body.add_child(collision)
+        add_child(body)
+    var island := StaticBody3D.new()
+    island.name = "IndustrialRoundaboutCentralIsland"
+    island.position.y = 0.12
+    island.collision_layer = 1
+    island.collision_mask = 1
+    island.add_to_group("transport_roundabout_islands")
+    var island_mesh := CylinderMesh.new()
+    island_mesh.top_radius = 4.5
+    island_mesh.bottom_radius = 4.5
+    island_mesh.height = 0.24
+    var island_visual := MeshInstance3D.new()
+    island_visual.mesh = island_mesh
+    island_visual.material_override = _material(Color(0.19,0.34,0.20))
+    island.add_child(island_visual)
+    var island_collision := CollisionShape3D.new()
+    var island_shape := CylinderShape3D.new()
+    island_shape.radius = 4.5
+    island_shape.height = 0.3
+    island_collision.shape = island_shape
+    island.add_child(island_collision)
+    add_child(island)
+    for approach in [Vector3(0.0,0.0,-21.0),Vector3(0.0,0.0,21.0),Vector3(-21.0,0.0,0.0),Vector3(21.0,0.0,0.0)]:
+        var yield_sign := Label3D.new()
+        yield_sign.name = "KENIYAA_RoundaboutGiveWaySign"
+        yield_sign.text = "GIVE WAY"
+        yield_sign.font_size = 28
+        yield_sign.pixel_size = 0.012
+        yield_sign.position = approach + Vector3(0.0,2.2,0.0)
+        yield_sign.modulate = Color(1.0,0.92,0.78)
+        yield_sign.add_to_group("transport_yield_signs")
+        add_child(yield_sign)
+
 func _build_transport_furniture() -> void:
     # The signal model and zebra markings are streamed with their district,
     # keeping distant street furniture out of Android memory.
+    var district_kind := str(district_data.get("kind", ""))
     var signal_path := "res://assets/external/packs/voxel-city-districts/voxel-city-districts-traffic-signal-20c5e7c5.glb"
-    if ResourceLoader.exists(signal_path):
+    if district_kind != "industrial" and ResourceLoader.exists(signal_path):
         var signal_scene := load(signal_path) as PackedScene
         if signal_scene != null:
             for signal_position in [Vector3(-10.0,0.0,-10.0), Vector3(10.0,0.0,-10.0), Vector3(-10.0,0.0,10.0), Vector3(10.0,0.0,10.0)]:
@@ -252,7 +319,6 @@ func _build_transport_furniture() -> void:
             _crossing_stripe(Vector3(side * 10.2,0.151,stripe_offset), Vector3(0.34,0.025,0.68))
     # Transit districts receive real, ready-made shelter models. Stops are
     # deliberately placed beside the arterial, not in the carriageway.
-    var district_kind := str(district_data.get("kind", ""))
     if district_kind in ["transport", "market"]:
         var shelter_path := "res://assets/external/roads/bus-stop-shelter.glb"
         if ResourceLoader.exists(shelter_path):
