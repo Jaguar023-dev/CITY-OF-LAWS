@@ -309,8 +309,11 @@ func _run_tests() -> void:
     if expressway_surfaces.size() < 8:
         _fail("Expected eight independent expressway carriageway collision surfaces; found %d." % expressway_surfaces.size())
         return
-    if expressway_barriers.size() < 90:
-        _fail("Expected segmented median and outer guardrails; found %d barrier segments." % expressway_barriers.size())
+    # Eight inner-shoulder segments are intentionally omitted to create
+    # collision-free ramp entries. The remaining 88 median/outer barriers
+    # must still be present and physically collidable.
+    if expressway_barriers.size() < 88:
+        _fail("Expected at least 88 segmented median and outer guardrails after ramp-entry openings; found %d barrier segments." % expressway_barriers.size())
         return
     var expressway_query := PhysicsRayQueryParameters3D.create(Vector3(-10.0, 5.0, 65.75), Vector3(-10.0, -2.0, 65.75))
     expressway_query.collision_mask = 1
