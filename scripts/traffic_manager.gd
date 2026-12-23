@@ -135,7 +135,9 @@ func _spawn_ramp_traffic() -> void:
         vehicle.set("route_points", route)
         vehicle.set("route_index", 3)
         vehicle.position = path[2].lerp(path[3], 0.45)
-        vehicle.position.y = 0.06
+        # Ramp surface top is y=0.125 m; keep the vehicle collision box
+        # just above it instead of spawning inside the asphalt collider.
+        vehicle.position.y = 0.15
         add_child(vehicle)
 
     # Keep ambient models outside this physics-vehicle manager so the
