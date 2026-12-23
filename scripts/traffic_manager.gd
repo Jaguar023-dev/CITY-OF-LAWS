@@ -138,9 +138,16 @@ func _spawn_ramp_traffic() -> void:
         vehicle.set_script(vehicle_script)
         vehicle.add_to_group("highway_ramp_traffic")
         vehicle.set("vehicle_kind", "Sedan")
-        vehicle.set("cruise_speed", 4.0)
+        vehicle.set("cruise_speed", 3.0)
         vehicle.set("route_points", route)
         vehicle.set("route_index", 3)
         vehicle.position = path[2].lerp(path[3], 0.45)
         vehicle.position.y = 0.06
         add_child(vehicle)
+
+    # Add 200 collision-free distant vehicles using the repository's imported
+    # CC0 vehicle GLBs. Close traffic remains fully simulated above.
+    var ambient_population := Node3D.new()
+    ambient_population.name = "AmbientTrafficPopulation"
+    ambient_population.set_script(load("res://scripts/ambient_traffic_population.gd"))
+    add_child(ambient_population)
