@@ -386,8 +386,8 @@ func _build_rural_settlement() -> void:
     var village := Node3D.new()
     village.name = "KijijiChaMwangazaRuralSettlement"
     # Place the rural settlement inside its registered agricultural district,
-	# not on top of the CBD east connector at x=118 m.
-	village.position = Vector3(-640, 0, 320)
+    # not on top of the CBD east connector at x=118 m.
+    village.position = Vector3(-640, 0, 320)
     add_child(village)
     _box(village, "VillageEarthRoad", Vector3(0, -0.08, 0), Vector3(75, 0.16, 10), Color(0.42, 0.34, 0.23), true)
     var houses := [
