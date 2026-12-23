@@ -88,6 +88,7 @@ func _build_jaguar_character() -> void:
     model.rotation.y = PI
     character_root.add_child(model)
     _fit_humanoid_to_ground(model, 1.78)
+    set_meta("jaguar_model_path", jaguar_model_path)
     authored_animation_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
     if authored_animation_player == null or authored_animation_player.get_animation_list().is_empty():
         push_warning("Jaguar model has no authored animation clips; movement remains physics-driven.")
