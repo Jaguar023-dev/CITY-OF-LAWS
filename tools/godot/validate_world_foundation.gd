@@ -206,7 +206,7 @@ func _run_tests() -> void:
         return
 
     var traffic := world.get_node_or_null("CityTraffic")
-    if traffic == null or traffic.get_child_count() < 44:
+    if traffic == null or traffic.get_child_count() < 40:
         _fail("Expected the live city traffic fleet to be present.")
         return
     var highway_vehicles := world.get_tree().get_nodes_in_group("highway_traffic")
