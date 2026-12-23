@@ -887,12 +887,12 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     var floor_material := _material(Color(0.31, 0.29, 0.25), 0.92)
     var trim_material := _material(Color(0.17, 0.22, 0.23), 0.7)
     _interior_box(room, "InteriorFloor", Vector3(0.0, -0.12, 0.0), Vector3(9.0, 0.24, 9.0), floor_material, true)
-    _interior_box(room, "InteriorCeiling", Vector3(0.0, 3.8, 0.0), Vector3(9.0, 0.2, 9.0), wall_material, true)
-    _interior_box(room, "InteriorBackWall", Vector3(0.0, 1.8, -4.4), Vector3(9.0, 3.8, 0.2), wall_material, true)
-    _interior_box(room, "InteriorLeftWall", Vector3(-4.4, 1.8, 0.0), Vector3(0.2, 3.8, 9.0), wall_material, true)
-    _interior_box(room, "InteriorRightWall", Vector3(4.4, 1.8, 0.0), Vector3(0.2, 3.8, 9.0), wall_material, true)
-    _interior_box(room, "InteriorFrontLeft", Vector3(-2.65, 1.8, 4.4), Vector3(3.5, 3.8, 0.2), wall_material, true)
-    _interior_box(room, "InteriorFrontRight", Vector3(2.65, 1.8, 4.4), Vector3(3.5, 3.8, 0.2), wall_material, true)
+    _interior_box(room, "InteriorCeiling", Vector3(0.0, 4.9, 0.0), Vector3(9.0, 0.2, 9.0), wall_material, true)
+    _interior_box(room, "InteriorBackWall", Vector3(0.0, 2.3, -4.4), Vector3(9.0, 4.8, 0.2), wall_material, true)
+    _interior_box(room, "InteriorLeftWall", Vector3(-4.4, 2.3, 0.0), Vector3(0.2, 4.8, 9.0), wall_material, true)
+    _interior_box(room, "InteriorRightWall", Vector3(4.4, 2.3, 0.0), Vector3(0.2, 4.8, 9.0), wall_material, true)
+    _interior_box(room, "InteriorFrontLeft", Vector3(-2.65, 2.3, 4.4), Vector3(3.5, 4.8, 0.2), wall_material, true)
+    _interior_box(room, "InteriorFrontRight", Vector3(2.65, 2.3, 4.4), Vector3(3.5, 4.8, 0.2), wall_material, true)
     _interior_box(room, "ReceptionDesk", Vector3(0.0, 0.58, -1.0), Vector3(2.6, 1.0, 0.85), trim_material, true)
     _interior_box(room, "WallSign", Vector3(0.0, 2.8, -4.27), Vector3(3.2, 0.65, 0.08), trim_material, false)
     var room_label := Label3D.new()
@@ -931,7 +931,7 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
         var tread_mesh := BoxMesh.new()
         tread_mesh.size = Vector3(2.15, 0.12, 0.42)
         tread.mesh = tread_mesh
-        tread.position = Vector3(-2.25, 0.16 + float(step_index + 1) * 0.17, 0.65 - float(step_index) * 0.42)
+        tread.position = Vector3(-2.25, 0.25 + float(step_index) * 0.151, 0.65 - float(step_index) * 0.42)
         tread.material_override = _material(Color(0.57, 0.51, 0.43), 0.9)
         room.add_child(tread)
     _interior_box(room, "UpperFloorLanding", Vector3(-2.25, 1.68, -3.2), Vector3(3.0, 0.2, 2.0), floor_material, true)
@@ -1071,6 +1071,26 @@ func _build_sunrise_guest_house() -> void:
     entrance.set("arrival_message", "Welcome to Sunrise Guest House. Your temporary room is ready. Use the exit door to return to Market Street.")
     entrance.set("mission_objective", "You have found temporary accommodation. Explore Mwangaza City and look for your first job.")
     add_child(entrance)
+
+    # The guest-house porch step is paired with a low-gradient, collision-backed
+    # approach so the opening mission's accommodation is wheelchair accessible.
+    var guest_access_ramp := StaticBody3D.new()
+    guest_access_ramp.name = "SunriseGuestHouseAccessibleRamp"
+    guest_access_ramp.add_to_group("building_accessibility_ramps")
+    guest_access_ramp.position = Vector3(45.0, 0.0, 38.1)
+    guest_access_ramp.rotation.x = -atan2(0.15, 1.8)
+    var guest_ramp_mesh := MeshInstance3D.new()
+    var guest_ramp_box := BoxMesh.new()
+    guest_ramp_box.size = Vector3(2.0, 0.16, 1.8)
+    guest_ramp_mesh.mesh = guest_ramp_box
+    guest_ramp_mesh.material_override = _material(Color(0.56, 0.55, 0.50), 0.92)
+    guest_access_ramp.add_child(guest_ramp_mesh)
+    var guest_ramp_shape := CollisionShape3D.new()
+    var guest_ramp_collision := BoxShape3D.new()
+    guest_ramp_collision.size = guest_ramp_box.size
+    guest_ramp_shape.shape = guest_ramp_collision
+    guest_access_ramp.add_child(guest_ramp_shape)
+    add_child(guest_access_ramp)
 
     _build_guest_house_interior()
 
