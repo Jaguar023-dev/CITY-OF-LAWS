@@ -402,8 +402,22 @@ func _run_tests() -> void:
         if (ambient_vehicle.collision_mask & 1) == 0 or ambient_vehicle.collision_layer != 2:
             _fail("Ambient vehicle %s is not configured to collide with the world and player." % ambient_vehicle.name)
             return
-        if ambient_vehicle.global_position.y < 0.10 or ambient_vehicle.global_position.y > 0.35:
-            _fail("Ambient vehicle %s is incorrectly grounded at y=%.3f." % [ambient_vehicle.name, ambient_vehicle.global_position.y])
+        # A CharacterBody3D settles to the actual collision surface height.
+        # Road meshes in this world are not all at y=0, so validate contact
+        # against the surface beneath the chassis rather than imposing a
+        # false fixed root-height range.
+        if ambient_vehicle.global_position.y < 0.02 or ambient_vehicle.global_position.y > 0.35:
+            _fail("Ambient vehicle %s is outside the valid road-height range at y=%.3f." % [ambient_vehicle.name, ambient_vehicle.global_position.y])
+            return
+        var ambient_ground_probe := PhysicsRayQueryParameters3D.create(
+            ambient_vehicle.global_position + Vector3(0.0, 0.35, 0.0),
+            ambient_vehicle.global_position + Vector3(0.0, -0.18, 0.0)
+        )
+        ambient_ground_probe.collision_mask = 1
+        ambient_ground_probe.exclude = [player.get_rid(), ambient_vehicle.get_rid()]
+        var ambient_ground_hit: Dictionary = space.intersect_ray(ambient_ground_probe)
+        if ambient_ground_hit.is_empty() or absf(float(ambient_ground_hit.position.y) - ambient_vehicle.global_position.y) > 0.14:
+            _fail("Ambient vehicle %s is not grounded on its collision-backed road (root y=%.3f, hit=%s)." % [ambient_vehicle.name, ambient_vehicle.global_position.y, str(ambient_ground_hit.get("position", Vector3.ZERO))])
             return
     var ambient_model_count := 0
     for ambient_vehicle in ambient_traffic:
