@@ -962,8 +962,8 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     access_ramp.name = label.replace(" ", "") + "AccessibleEntranceRamp"
     access_ramp.add_to_group("building_accessibility_ramps")
     access_ramp.add_to_group("core_building_access_ramps")
-    access_ramp.position = Vector3(outside_origin.x, 0.08, entrance_front_z - 0.9)
-    access_ramp.rotation.x = atan2(0.15, 1.8)
+    access_ramp.position = Vector3(outside_origin.x, 0.0, entrance_front_z - 0.9)
+    access_ramp.rotation.x = -atan2(0.15, 1.8)
     var access_ramp_mesh := MeshInstance3D.new()
     var access_ramp_box := BoxMesh.new()
     access_ramp_box.size = Vector3(1.8, 0.16, 1.8)
