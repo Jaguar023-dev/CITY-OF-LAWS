@@ -687,6 +687,70 @@ func _run_tests() -> void:
         if accessible_building_count != expected_building_colliders or access_path_count != expected_building_colliders:
             _fail("District %s has %d/%d accessible building entrances and %d/%d pedestrian access paths." % [district_id, accessible_building_count, expected_building_colliders, access_path_count, expected_building_colliders])
             return
+
+        var portals: Array = []
+        for portal_candidate in district_chunk.find_children("*", "Area3D", true, false):
+            if portal_candidate.is_in_group("building_interactables"):
+                portals.append(portal_candidate)
+        var interiors: Array = []
+        for interior_candidate in district_chunk.find_children("*", "Node3D", true, false):
+            if interior_candidate.is_in_group("building_interiors"):
+                interiors.append(interior_candidate)
+        var access_ramps: Array = []
+        var stair_bodies: Array = []
+        var stair_treads := 0
+        var shop_counters: Array = []
+        for body_candidate in district_chunk.find_children("*", "StaticBody3D", true, false):
+            if body_candidate.is_in_group("building_accessibility_ramps"):
+                access_ramps.append(body_candidate)
+            if body_candidate.is_in_group("building_stairs"):
+                stair_bodies.append(body_candidate)
+        for tread_candidate in district_chunk.find_children("*", "MeshInstance3D", true, false):
+            if tread_candidate.is_in_group("building_stair_treads"):
+                stair_treads += 1
+        for area_candidate in district_chunk.find_children("*", "Area3D", true, false):
+            if area_candidate.name == "ShopCounterInteraction":
+                shop_counters.append(area_candidate)
+        var expected_shop_count := 0
+        for building_entry in building_entries:
+            var building_label := str(building_entry.get("name", "")).to_lower()
+            if building_label.contains("market") or building_label.contains("shop") or building_label.contains("store") or building_label.contains("grocery") or building_label.contains("supermarket") or building_label.contains("arcade"):
+                expected_shop_count += 1
+        if portals.size() != expected_building_colliders or interiors.size() != expected_building_colliders or access_ramps.size() != expected_building_colliders or stair_bodies.size() != expected_building_colliders or stair_treads != expected_building_colliders * 10 or shop_counters.size() != expected_shop_count:
+            _fail("District %s has incomplete usable interiors: portals=%d interiors=%d ramps=%d stairs=%d treads=%d shops=%d (expected %d buildings and %d shops)." % [district_id, portals.size(), interiors.size(), access_ramps.size(), stair_bodies.size(), stair_treads, shop_counters.size(), expected_building_colliders, expected_shop_count])
+            return
+
+        var saved_player_position := player.global_position
+        for portal_candidate in portals:
+            if not portal_candidate.has_method("interact"):
+                _fail("A building entrance in %s has no interaction method." % district_id)
+                return
+            var portal := portal_candidate as Area3D
+            var interior_root: Node3D = portal.get("interior_root")
+            var exterior_root: Node3D = portal.get("exterior_model")
+            var perimeter: StaticBody3D = portal.get("perimeter_collision")
+            var stair_collision: StaticBody3D = null
+            if interior_root != null:
+                for stair_candidate in interior_root.find_children("*", "StaticBody3D", true, false):
+                    if stair_candidate.is_in_group("building_stairs"):
+                        stair_collision = stair_candidate as StaticBody3D
+                        break
+            if interior_root == null or exterior_root == null or perimeter == null or stair_collision == null:
+                _fail("A building in %s is missing its interior, exterior, perimeter or stair collision reference." % district_id)
+                return
+            portal.call("interact", player)
+            if not bool(portal.get("is_inside")) or interior_root.visible or not exterior_root.visible or perimeter.collision_layer != 0 or stair_collision.collision_layer != 1:
+                _fail("Building entrance in %s failed to enter and enable interior collision." % district_id)
+                return
+            portal.call("interact", player)
+            if bool(portal.get("is_inside")) or interior_root.visible or not exterior_root.visible or perimeter.collision_layer != 1 or stair_collision.collision_layer != 0:
+                _fail("Building entrance in %s failed to exit and restore exterior collision." % district_id)
+                return
+        player.global_position = saved_player_position
+        for shop_candidate in shop_counters:
+            if not shop_candidate.has_method("interact"):
+                _fail("A shop counter in %s is not interactable." % district_id)
+                return
         if int(streamer.call("get_loaded_chunk_count")) > 9:
             _fail("Streaming exceeded the 3-by-3 active chunk budget while traversing districts.")
             return
