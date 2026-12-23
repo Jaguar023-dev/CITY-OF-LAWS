@@ -321,7 +321,7 @@ func _build_transport_furniture() -> void:
     # Transit districts receive real, ready-made shelter models. Stops are
     # deliberately placed beside the arterial, not in the carriageway.
     if district_kind in ["transport", "market"]:
-        var shelter_path := "res://assets/external/roads/bus-stop-shelter.glb"
+        var shelter_path := "res://assets/external/packs/voxel-city-districts/voxel-city-districts-bus-shelter-7afe36b9.glb"
         if ResourceLoader.exists(shelter_path):
             var shelter_scene := load(shelter_path) as PackedScene
             if shelter_scene != null:
