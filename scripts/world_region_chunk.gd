@@ -112,11 +112,17 @@ func _build_rolling_terrain(kind: String) -> void:
     var terrain_shape := HeightMapShape3D.new()
     terrain_shape.map_width = CELLS + 1
     terrain_shape.map_depth = CELLS + 1
-    terrain_shape.map_data = terrain_heights
-    terrain_shape.cell_size = Vector3(step, 1.0, step)
+    # HeightMapShape3D uses one-metre sample spacing in Godot 4.3. Apply a
+    # uniform scale to reach the terrain's 20 m grid spacing, and pre-scale
+    # heights inversely so the vertical profile remains in world metres.
+    var scaled_heights := PackedFloat32Array()
+    for sample_height in terrain_heights:
+        scaled_heights.append(sample_height / step)
+    terrain_shape.map_data = scaled_heights
     var terrain_collision := CollisionShape3D.new()
     terrain_collision.name = "TerrainCollisionShape"
     terrain_collision.shape = terrain_shape
+    terrain_collision.scale = Vector3.ONE * step
     terrain_body.add_child(terrain_collision)
     add_child(terrain_body)
 
