@@ -62,6 +62,24 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
             return "Ambient route in %s leaves the collision-backed local street network." % district_id
     return ""
 
+
+func _validate_district_road_seams(district: Dictionary, space: PhysicsDirectSpaceState3D, player: CharacterBody3D) -> String:
+    var grid: Vector2i = district["grid"]
+    var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
+    for grid_direction in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]:
+        var neighbour_grid: Vector2i = grid + grid_direction
+        var neighbour_center := Vector3(float(neighbour_grid.x) * Layout.CHUNK_SIZE, 0.0, float(neighbour_grid.y) * Layout.CHUNK_SIZE)
+        if Layout.get_district_at(neighbour_center).is_empty():
+            continue
+        var direction := Vector3(float(grid_direction.x), 0.0, float(grid_direction.y))
+        var inside_sample: Vector3 = center + direction * 159.0
+        var outside_sample: Vector3 = center + direction * 161.0
+        if not _ray_hits_group(space, inside_sample, "city_road_surfaces", player.get_rid()):
+            return "District %s is missing its road surface at a connected cell boundary." % str(district.get("id", ""))
+        if not _ray_hits_group(space, outside_sample, "city_road_surfaces", player.get_rid()):
+            return "Road continuity breaks between %s and its neighbouring district." % str(district.get("id", ""))
+    return ""
+
 func _initialize() -> void:
     call_deferred("_run_tests")
 
@@ -274,6 +292,14 @@ func _run_tests() -> void:
     if core_route_error != "":
         _fail(core_route_error)
         return
+    var core_sidewalks := world.get_tree().get_nodes_in_group("city_sidewalks")
+    if core_sidewalks.size() < 28:
+        _fail("The central road grid is missing its continuous sidewalk strips.")
+        return
+    var core_seam_error := _validate_district_road_seams(core_district, space, player)
+    if core_seam_error != "":
+        _fail(core_seam_error)
+        return
     var ramp_traffic := world.get_tree().get_nodes_in_group("highway_ramp_traffic")
     if ramp_traffic.size() != 8:
         _fail("Expected one vehicle on each of eight city-to-expressway ramps; found %d." % ramp_traffic.size())
@@ -443,6 +469,7 @@ func _run_tests() -> void:
         player.global_position = Vector3(float(grid.x) * Layout.CHUNK_SIZE,1.0,float(grid.y) * Layout.CHUNK_SIZE)
         streamer.call("_refresh_chunks")
         await process_frame
+        await physics_frame
         var district_id := str(district["id"])
         var chunk_name := "District_" + district_id
         var district_chunk := streamer.get_node_or_null(chunk_name)
@@ -457,6 +484,17 @@ func _run_tests() -> void:
         var ambient_route_error := _validate_ambient_district_routes(ambient_traffic, district, space, player)
         if ambient_route_error != "":
             _fail(ambient_route_error)
+            return
+        var district_sidewalks := 0
+        for sidewalk_node in district_chunk.find_children("*", "MeshInstance3D", true, false):
+            if sidewalk_node.is_in_group("city_sidewalks"):
+                district_sidewalks += 1
+        if district_sidewalks < 4:
+            _fail("District %s is missing its sidewalk network." % district_id)
+            return
+        var seam_error := _validate_district_road_seams(district, space, player)
+        if seam_error != "":
+            _fail(seam_error)
             return
         var building_entries: Array = district.get("buildings", [])
         var prop_entries: Array = district.get("props", [])
