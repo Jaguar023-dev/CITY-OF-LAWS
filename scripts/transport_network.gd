@@ -71,12 +71,20 @@ static func get_road_segments() -> Array[Dictionary]:
             "lanes":1, "lane_width":3.5, "speed_limit_kph":100,
             "surface":"asphalt", "collision_group":"expressway_surfaces"
         })
+    for ramp_index in range(get_ramp_routes().size()):
+        var ramp_path: Array = get_ramp_routes()[ramp_index]
+        result.append({
+            "id":"expressway_ramp_" + str(ramp_index), "name":"Mwangaza Expressway Access Ramp " + str(ramp_index + 1),
+            "class":"highway_ramp", "from":ramp_path[0], "to":ramp_path[ramp_path.size() - 1],
+            "path":ramp_path, "width":8.0, "lanes":1, "lane_width":3.5,
+            "speed_limit_kph":30, "surface":"asphalt", "collision_group":"highway_ramp_surfaces"
+        })
     for flyover in get_flyover_data():
         result.append({
             "id":str(flyover["id"]), "name":str(flyover["name"]), "class":"flyover",
-            "from":flyover["from"], "to":flyover["to"], "width":float(flyover["road_width"]),
-            "lanes":2, "lane_width":3.5, "speed_limit_kph":50,
-            "surface":"elevated_asphalt", "collision_group":"transport_flyover_surfaces"
+            "from":flyover["from"], "to":flyover["to"], "path":[flyover["from"],Vector3(0.0,5.5,-35.0),Vector3(0.0,5.5,35.0),flyover["to"]],
+            "width":float(flyover["road_width"]), "lanes":2, "lane_width":3.5,
+            "speed_limit_kph":50, "surface":"elevated_asphalt", "collision_group":"transport_flyover_surfaces"
         })
     return result
 
@@ -122,7 +130,7 @@ static func get_junctions() -> Array[Dictionary]:
                 result.append({
                     "id": str(district["id"]) + "_junction_" + str(int(x_offset)) + "_" + str(int(z_offset)),
                     "position": center + Vector3(x_offset, 0.0, z_offset),
-                    "type": "signalised_four_way" if x_offset == 0.0 and z_offset == 0.0 else "four_way",
+                    "type": ("roundabout" if str(district.get("kind", "")) == "industrial" else "signalised_four_way") if x_offset == 0.0 and z_offset == 0.0 else "four_way",
                     "district_id": str(district["id"]),
                     "stop_line_offset": 5.5,
                     "pedestrian_crossing": true
@@ -138,6 +146,29 @@ static func get_highway_routes() -> Array[Dictionary]:
         var x_value := offsets[index]
         result.append({"id":"expressway_ns_lane_" + str(index),"name":"Mwangaza Expressway North-South Lane " + str(index + 1),"from":Vector3(x_value,0,-78),"to":Vector3(x_value,0,78),"lanes":1,"speed_limit_kph":100})
     return result
+
+static func get_ramp_routes() -> Array[Array]:
+    var result: Array[Array] = []
+    for sx_value in [-1.0, 1.0]:
+        for sz_value in [-1.0, 1.0]:
+            var sx: float = float(sx_value)
+            var sz: float = float(sz_value)
+            result.append([
+                Vector3(sx * 54.0,0.0,sz * 54.0),
+                Vector3(sx * 58.0,0.0,sz * 54.0),
+                Vector3(sx * 62.0,0.0,sz * 56.0),
+                Vector3(sx * 65.75,0.0,sz * 61.0)
+            ])
+            result.append([
+                Vector3(sx * 54.0,0.0,sz * 54.0),
+                Vector3(sx * 54.0,0.0,sz * 58.0),
+                Vector3(sx * 56.0,0.0,sz * 62.0),
+                Vector3(sx * 61.0,0.0,sz * 65.75)
+            ])
+    return result
+
+static func get_roundabouts() -> Array[Dictionary]:
+    return [{"id":"industrial_district_roundabout","name":"Mwangaza Industrial District Roundabout","position":Vector3(320.0,0.0,320.0),"outer_radius":16.0,"island_radius":4.5,"circulation":"clockwise","priority":"yield"}]
 
 static func get_transport_facilities() -> Array[Dictionary]:
     return [
@@ -157,6 +188,8 @@ static func get_map_data() -> Dictionary:
         "junctions": get_junctions(),
         "highways": get_highway_routes(),
         "flyovers": get_flyover_data(),
+        "ramps": get_ramp_routes(),
+        "roundabouts": get_roundabouts(),
         "transport_facilities": get_transport_facilities(),
         "rail_corridors": []
     }
