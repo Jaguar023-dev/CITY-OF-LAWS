@@ -253,6 +253,7 @@ static func validate_network() -> Dictionary:
     for segment in get_road_segments():
         var segment_from: Vector3 = segment["from"]
         var segment_to: Vector3 = segment["to"]
-        if str(segment.get("id", "")).is_empty() or segment_from.distance_to(segment_to) < 1.0 or float(segment.get("width", 0.0)) < 5.0:
+        var minimum_width := 3.5 if str(segment.get("class", "")) == "pedestrian_bridge" else 5.0
+        if str(segment.get("id", "")).is_empty() or segment_from.distance_to(segment_to) < 1.0 or float(segment.get("width", 0.0)) < minimum_width:
             return {"ok":false,"error":"Invalid road segment geometry: " + str(segment.get("id", ""))}
     return {"ok":true,"district_count":nodes.size(),"connection_count":connections.size(),"road_count":get_road_segments().size(),"junction_count":get_junctions().size(),"map_ready":true}
