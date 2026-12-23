@@ -1,7 +1,7 @@
 extends Node3D
 class_name AmbientTrafficPopulation
-## Collision-free, ready-made vehicle traffic for distant districts.
-## Nearby traffic continues to use the full CharacterBody3D simulation.
+## Ready-made district traffic. Each vehicle is a lightweight physics body;
+## collision simulation is enabled only near the player.
 
 const Layout = preload("res://scripts/mwangaza_world_layout.gd")
 const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
@@ -88,12 +88,22 @@ func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, d
     for geometry_node in model.find_children("*", "GeometryInstance3D", true, false):
         var geometry := geometry_node as GeometryInstance3D
         geometry.visibility_range_end = MODEL_VISIBILITY_DISTANCE
-    var vehicle_root := Node3D.new()
+    var vehicle_root := CharacterBody3D.new()
+    vehicle_root.set_script(load("res://scripts/ambient_traffic_vehicle.gd"))
     vehicle_root.name = "AmbientVehicle_%03d" % seed_index
     vehicle_root.add_to_group("ambient_traffic")
     vehicle_root.set_meta("route_points", route.duplicate())
     vehicle_root.set_meta("district_id", district_id)
+    vehicle_root.set("route_points", route)
+    vehicle_root.set("cruise_speed", rng.randf_range(5.0, 8.0))
     vehicle_root.add_child(model)
+    var collision := CollisionShape3D.new()
+    collision.name = "AmbientVehicleCollision"
+    var collision_box := BoxShape3D.new()
+    collision_box.size = Vector3(2.0, 1.6, 4.2)
+    collision.shape = collision_box
+    collision.position.y = 0.8
+    vehicle_root.add_child(collision)
     add_child(vehicle_root)
 
     var segment: int = slot % route.size()
@@ -104,40 +114,17 @@ func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, d
     var finish: Vector3 = route[next_segment]
     var direction := (finish - start).normalized()
     vehicle_root.position = start.lerp(finish, fraction)
-    vehicle_root.position.y = 0.07
+    vehicle_root.position.y = 0.14
     vehicle_root.rotation.y = atan2(direction.x, direction.z)
-    vehicle_entries.append({
-        "root": vehicle_root,
-        "route": route,
-        "segment": segment,
-        "progress": fraction,
-        "speed": rng.randf_range(5.0, 9.0)
-    })
+    vehicle_root.set("route_index", next_segment)
+    vehicle_root.set("travel_axis", direction)
+    vehicle_root.set_physics_process(false)
+    vehicle_entries.append({"root": vehicle_root})
 
-func _process(delta: float) -> void:
-    elapsed += delta
-    for index in range(vehicle_entries.size()):
-        var entry: Dictionary = vehicle_entries[index]
-        var vehicle_root := entry["root"] as Node3D
-        if player != null and is_instance_valid(player) and is_instance_valid(vehicle_root) and player.global_position.distance_to(vehicle_root.global_position) > ACTIVE_SIMULATION_DISTANCE:
+func _process(_delta: float) -> void:
+    for entry in vehicle_entries:
+        var vehicle_root := entry["root"] as CharacterBody3D
+        if not is_instance_valid(vehicle_root):
             continue
-        var route: Array = entry["route"]
-        var segment: int = int(entry["segment"])
-        var start: Vector3 = route[segment]
-        var finish: Vector3 = route[(segment + 1) % route.size()]
-        var distance: float = start.distance_to(finish)
-        var progress: float = float(entry["progress"]) + (float(entry["speed"]) * delta / maxf(distance, 0.01))
-        while progress >= 1.0:
-            progress -= 1.0
-            segment = (segment + 1) % route.size()
-            start = route[segment]
-            finish = route[(segment + 1) % route.size()]
-            distance = start.distance_to(finish)
-        if is_instance_valid(vehicle_root):
-            vehicle_root.position = start.lerp(finish, progress)
-            vehicle_root.position.y = 0.07
-            var direction := (finish - start).normalized()
-            vehicle_root.rotation.y = atan2(direction.x, direction.z)
-        entry["segment"] = segment
-        entry["progress"] = progress
-        vehicle_entries[index] = entry
+        var nearby := player == null or not is_instance_valid(player) or player.global_position.distance_to(vehicle_root.global_position) <= ACTIVE_SIMULATION_DISTANCE
+        vehicle_root.set_physics_process(nearby)
