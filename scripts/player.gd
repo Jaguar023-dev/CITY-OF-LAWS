@@ -16,6 +16,7 @@ var look_pitch: float = 0.0
 var character_root: Node3D
 var authored_animation_player: AnimationPlayer
 var authored_current_animation: String = ""
+var jaguar_model_path: String = ""
 var left_arm: Node3D
 var right_arm: Node3D
 var left_leg: Node3D
@@ -58,10 +59,19 @@ func _build_jaguar_character() -> void:
     var old_visual := get_node_or_null("Visual")
     if old_visual is MeshInstance3D:
         old_visual.visible = false
-    var human_path := "res://assets/external/people/casual-man.glb"
-    var packed: PackedScene = load(human_path) as PackedScene if ResourceLoader.exists(human_path) else null
-    if packed == null and ResourceLoader.exists("res://assets/characters/jaguar.glb"):
-        packed = load("res://assets/characters/jaguar.glb") as PackedScene
+    # Prefer the project's dedicated Jaguar avatar; use sourced rigged humans as fallbacks.
+    var model_candidates: Array[String] = [
+        "res://assets/characters/jaguar.glb",
+        "res://assets/external/people/casual-man.glb",
+        "res://assets/external/people/casual-walker-lod0.glb"
+    ]
+    var packed: PackedScene = null
+    for candidate_path in model_candidates:
+        if ResourceLoader.exists(candidate_path):
+            packed = load(candidate_path) as PackedScene
+            if packed != null:
+                jaguar_model_path = candidate_path
+                break
     if packed == null:
         push_error("No licensed rigged human model is available for Jaguar.")
         return
@@ -79,8 +89,8 @@ func _build_jaguar_character() -> void:
     character_root.add_child(model)
     _fit_humanoid_to_ground(model, 1.78)
     authored_animation_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
-    if authored_animation_player == null:
-        push_error("Jaguar rig has no AnimationPlayer; refusing to fake a walk cycle.")
+    if authored_animation_player == null or authored_animation_player.get_animation_list().is_empty():
+        push_warning("Jaguar model has no authored animation clips; movement remains physics-driven.")
     else:
         authored_current_animation = _play_human_animation("idle")
     var footstep_audio := AudioStreamPlayer3D.new()
@@ -103,15 +113,38 @@ func _fit_humanoid_to_ground(model: Node3D, target_height: float) -> void:
     model.scale *= factor
     model.position.y -= bounds.position.y * factor
 
-func _play_human_animation(kind: String) -> String:
+func _find_human_animation(kind: String) -> String:
     if authored_animation_player == null:
         return ""
-    for animation_name in authored_animation_player.get_animation_list():
-        if animation_name.to_lower().contains(kind.to_lower()):
-            authored_animation_player.play(animation_name)
-            return animation_name
-    push_warning("Jaguar animation not found for state: " + kind)
+    var aliases: Array[String] = []
+    match kind.to_lower():
+        "idle":
+            aliases = ["idle", "breath", "stand", "rest"]
+        "walk":
+            aliases = ["walk", "walking", "locomotion"]
+        "run":
+            aliases = ["run", "sprint", "jog"]
+        "jump":
+            aliases = ["jump", "fall"]
+        _:
+            aliases = [kind.to_lower()]
+    var names := authored_animation_player.get_animation_list()
+    for alias in aliases:
+        for animation_name in names:
+            if animation_name.to_lower() == alias:
+                return animation_name
+    for alias in aliases:
+        for animation_name in names:
+            if animation_name.to_lower().contains(alias):
+                return animation_name
     return ""
+
+func _play_human_animation(kind: String) -> String:
+    var animation_name := _find_human_animation(kind)
+    if animation_name == "":
+        return ""
+    authored_animation_player.play(animation_name, 0.2)
+    return animation_name
 
 func _limb_pivot(part_name: String, part_position: Vector3, parent: Node3D) -> Node3D:
     var pivot := Node3D.new()
@@ -228,39 +261,22 @@ func _physics_process(delta: float) -> void:
 func _animate_character(delta: float, moving: bool) -> void:
     if authored_animation_player != null:
         var desired_kind := "idle"
-        if moving:
+        if not is_on_floor():
+            desired_kind = "jump"
+        elif moving:
             desired_kind = "run" if Input.is_action_pressed("sprint") else "walk"
-        var desired_animation := ""
-        if character_root != null and character_root.get_node_or_null("JaguarRiggedHuman") != null:
-            for animation_name in authored_animation_player.get_animation_list():
-                if animation_name.to_lower().contains(desired_kind):
-                    desired_animation = animation_name
-                    break
-        else:
-            desired_animation = "Idle_Breathing" if desired_kind == "idle" else ("Run_Cycle" if desired_kind == "run" else "Walk_Cycle")
-        if desired_animation != "" and authored_animation_player.has_animation(desired_animation):
+        var desired_animation := _find_human_animation(desired_kind)
+        # Use authored walk animation during sprint if this rig has no run clip.
+        if desired_animation == "" and desired_kind == "run":
+            desired_animation = _find_human_animation("walk")
+        if desired_animation == "" and desired_kind == "jump":
+            desired_animation = _find_human_animation("idle")
+        if desired_animation != "":
             if authored_current_animation != desired_animation:
                 authored_animation_player.play(desired_animation, 0.18)
                 authored_current_animation = desired_animation
-            authored_animation_player.speed_scale = 1.15 if desired_kind == "run" else 1.0
+            authored_animation_player.speed_scale = 1.18 if desired_kind == "run" else (0.92 if desired_kind == "walk" else 1.0)
         return
-    if left_leg == null or right_leg == null or left_arm == null or right_arm == null:
-        return
-    if moving:
-        var pace := 11.0 if Input.is_action_pressed("sprint") else 8.0
-        walk_clock += delta * pace
-        var swing := sin(walk_clock) * 0.48
-        left_leg.rotation.x = swing
-        right_leg.rotation.x = -swing
-        left_arm.rotation.x = -swing * 0.72
-        right_arm.rotation.x = swing * 0.72
-        character_root.position.y = -0.9 + absf(sin(walk_clock * 2.0)) * 0.025
-    else:
-        left_leg.rotation.x = lerpf(left_leg.rotation.x, 0.0, delta * 8.0)
-        right_leg.rotation.x = lerpf(right_leg.rotation.x, 0.0, delta * 8.0)
-        left_arm.rotation.x = lerpf(left_arm.rotation.x, 0.0, delta * 8.0)
-        right_arm.rotation.x = lerpf(right_arm.rotation.x, 0.0, delta * 8.0)
-        character_root.position.y = lerpf(character_root.position.y, -0.9, delta * 8.0)
 
 func _update_footsteps(delta: float, walking_now: bool) -> void:
     var player := get_meta("footstep_audio", null) as AudioStreamPlayer3D
