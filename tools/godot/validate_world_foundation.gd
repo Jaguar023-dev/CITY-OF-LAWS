@@ -213,6 +213,18 @@ func _run_tests() -> void:
     if highway_vehicles.size() != 8:
         _fail("Expected eight live vehicles routed on expressway carriageways; found %d." % highway_vehicles.size())
         return
+    var ambient_traffic := world.get_tree().get_nodes_in_group("ambient_traffic")
+    if ambient_traffic.size() != 200:
+        _fail("Expected 200 ready-made ambient vehicles across the 21 districts; found %d." % ambient_traffic.size())
+        return
+    var ambient_model_count := 0
+    for ambient_vehicle in ambient_traffic:
+        var model_nodes := ambient_vehicle.find_children("*", "MeshInstance3D", true, false)
+        if model_nodes.size() > 0:
+            ambient_model_count += 1
+    if ambient_model_count != 200:
+        _fail("Not all 200 ambient vehicles contain imported model geometry; found %d." % ambient_model_count)
+        return
     var ramp_traffic := world.get_tree().get_nodes_in_group("highway_ramp_traffic")
     if ramp_traffic.size() != 8:
         _fail("Expected one vehicle on each of eight city-to-expressway ramps; found %d." % ramp_traffic.size())
