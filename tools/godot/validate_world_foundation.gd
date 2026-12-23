@@ -479,7 +479,15 @@ func _run_tests() -> void:
             _fail("Ramp vehicle %d left its physical road path (%.2f m away)." % [ramp_index, path_distance])
             return
     if moving_ramp_vehicles < 6:
-        _fail("Ramp traffic did not demonstrate continuous movement; only %d of 8 vehicles moved." % moving_ramp_vehicles)
+        var ramp_motion_report: Array[String] = []
+        for ramp_index in range(ramp_traffic.size()):
+            var diagnostic_vehicle: Node3D = ramp_traffic[ramp_index] as Node3D
+            var diagnostic_start: Vector3 = ramp_start_positions[ramp_index]
+            var diagnostic_distance: float = diagnostic_vehicle.global_position.distance_to(diagnostic_start)
+            var diagnostic_speed: float = float(diagnostic_vehicle.get("current_speed"))
+            var diagnostic_blocked: float = float(diagnostic_vehicle.get("blocked_timer"))
+            ramp_motion_report.append("%d: moved=%.2f speed=%.2f blocked=%.2f pos=%s" % [ramp_index, diagnostic_distance, diagnostic_speed, diagnostic_blocked, diagnostic_vehicle.global_position])
+        _fail("Ramp traffic did not demonstrate continuous movement; only %d of 8 vehicles moved. Per-vehicle diagnostics: %s" % [moving_ramp_vehicles, "; ".join(ramp_motion_report)])
         return
     var moving_highway_vehicles := 0
     for highway_index in range(highway_vehicles.size()):
