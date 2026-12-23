@@ -23,6 +23,9 @@ func configure(exterior: Node3D, perimeter: StaticBody3D, interior: Node3D, insi
 func interact(player: Node3D) -> void:
     if player == null or not is_instance_valid(player) or interior_root == null:
         return
+    var host := get_parent() as Node3D
+    if host == null:
+        return
     is_inside = not is_inside
     if is_inside:
         exterior_model.visible = false
@@ -30,7 +33,7 @@ func interact(player: Node3D) -> void:
         perimeter_collision.collision_mask = 0
         interior_root.visible = true
         _set_interior_collision(true)
-        player.global_position = get_parent().to_global(inside_position)
+        player.global_position = host.to_global(inside_position)
         player.rotation.y = 0.0
         _notify("You entered " + building_label + ". Use the door and INTERACT to leave.")
         if door_leaf != null:
@@ -41,7 +44,7 @@ func interact(player: Node3D) -> void:
         exterior_model.visible = true
         perimeter_collision.collision_layer = 1
         perimeter_collision.collision_mask = 1
-        player.global_position = get_parent().to_global(outside_position)
+        player.global_position = host.to_global(outside_position)
         player.rotation.y = 0.0
         _notify("You exited " + building_label + ".")
         if door_leaf != null:
