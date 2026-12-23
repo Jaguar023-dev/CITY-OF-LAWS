@@ -317,6 +317,31 @@ func _run_tests() -> void:
     if ambient_model_count != 200:
         _fail("Not all 200 ambient vehicles contain imported model geometry; found %d." % ambient_model_count)
         return
+    var citizens := world.get_tree().get_nodes_in_group("ambient_citizens")
+    if citizens.size() != 240:
+        _fail("Expected 240 visible ready-made pedestrian NPCs (40 existing plus 200 new); found %d." % citizens.size())
+        return
+    var generated_citizens := 0
+    var citizen_district_counts: Dictionary = {}
+    for citizen in citizens:
+        if not bool(citizen.get_meta("crowd_generated", false)):
+            continue
+        generated_citizens += 1
+        var citizen_district_id := str(citizen.get_meta("district_id", ""))
+        citizen_district_counts[citizen_district_id] = int(citizen_district_counts.get(citizen_district_id, 0)) + 1
+        var visual: Node3D = citizen.get("body_visual") as Node3D
+        if visual == null or visual.find_children("*", "MeshInstance3D", true, false).is_empty():
+            _fail("Generated pedestrian %s is missing its ready-made human model." % citizen.name)
+            return
+    if generated_citizens != 200:
+        _fail("Expected 200 additional generated pedestrian NPCs; found %d." % generated_citizens)
+        return
+    for district in Layout.get_districts():
+        var district_id := str(district.get("id", ""))
+        var expected_citizens := 40 if district_id == "central_business_district" else 8
+        if int(citizen_district_counts.get(district_id, 0)) != expected_citizens:
+            _fail("District %s has %d new pedestrians; expected %d." % [district_id, int(citizen_district_counts.get(district_id, 0)), expected_citizens])
+            return
     var core_district: Dictionary = Layout.get_district_at(Vector3.ZERO)
     var core_route_error := await _validate_ambient_district_routes(ambient_traffic, core_district, space, player)
     if core_route_error != "":
