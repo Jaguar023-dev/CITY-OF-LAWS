@@ -50,7 +50,8 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
         if route.size() != 4:
             return "Ambient vehicle in %s is missing its four-point street route." % district_id
         for point_index in range(4):
-            if (route[point_index] as Vector3).distance_to(expected_route[point_index]) > 0.01:
+            var route_point: Vector3 = route[point_index]
+            if route_point.distance_to(expected_route[point_index]) > 0.01:
                 return "Ambient vehicle in %s is not following its registered street grid." % district_id
     var expected_count := 40 if district_id == "central_business_district" else 8
     if found_count != expected_count:
