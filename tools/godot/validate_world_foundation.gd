@@ -393,19 +393,19 @@ func _run_tests() -> void:
     var flyover_surfaces := world.get_tree().get_nodes_in_group("transport_flyover_surfaces")
     var flyover_barriers := world.get_tree().get_nodes_in_group("transport_flyover_barriers")
     var flyover_supports := world.get_tree().get_nodes_in_group("transport_flyover_supports")
-    if flyover_surfaces.size() != 20 or flyover_barriers.size() < 40 or flyover_supports.size() != 4:
-        _fail("The CBD flyover is missing deck segments, collision-backed crash barriers or structural piers.")
+    if flyover_surfaces.size() != 32 or flyover_barriers.size() < 64 or flyover_supports.size() != 4:
+        _fail("The eastern bypass flyover is missing deck segments, collision-backed crash barriers or structural piers.")
         return
-    var flyover_query := PhysicsRayQueryParameters3D.create(Vector3(0.0, 12.0, 0.0), Vector3(0.0, 4.0, 0.0))
+    var flyover_query := PhysicsRayQueryParameters3D.create(Vector3(480.0, 12.0, 480.0), Vector3(480.0, 4.0, 480.0))
     flyover_query.collision_mask = 1
     flyover_query.exclude = [player.get_rid()]
     var flyover_hit: Dictionary = space.intersect_ray(flyover_query)
     var flyover_collider: Object = flyover_hit.get("collider")
     if flyover_collider == null or not (flyover_collider is Node) or not (flyover_collider as Node).is_in_group("transport_flyover_surfaces"):
-        _fail("The elevated flyover deck is missing live physics collision.")
+        _fail("The eastern bypass flyover deck is missing live physics collision.")
         return
-    if not _ray_hits_group(space, Vector3(0.0, 0.0, 0.0), "city_road_surfaces", player.get_rid()):
-        _fail("The ground-level arterial beneath the flyover is not accessible or collision-backed.")
+    if not _ray_hits_group(space, Vector3(480.0, 0.0, 480.0), "city_road_surfaces", player.get_rid()):
+        _fail("The ground-level southern distributor beneath the flyover is not accessible or collision-backed.")
         return
     var flyover_clearance := 5.5 - 0.24 - 0.13
     if flyover_clearance < 5.0:
