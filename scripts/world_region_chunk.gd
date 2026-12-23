@@ -433,7 +433,7 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
 
 func _build_building_interior(label: String, local_position: Vector3, footprint_width: float, footprint_depth: float, doorway_width: float) -> Node3D:
     var room_width := clampf(footprint_width - 1.6, 8.0, 22.0)
-    var room_depth := clampf(footprint_depth - 1.6, 8.0, 20.0)
+    var room_depth := clampf(footprint_depth - 1.6, 10.0, 20.0)
     var interior := Node3D.new()
     interior.name = label.replace(" ", "") + "Interior"
     interior.add_to_group("building_interiors")
@@ -465,7 +465,8 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
     stair_body.add_to_group("building_stairs")
     stair_body.collision_layer = 0
     stair_body.collision_mask = 0
-    stair_body.position = Vector3(-room_width * 0.22, 0.9, room_depth * 0.16)
+    var stair_center_z := room_depth * 0.08
+    stair_body.position = Vector3(-room_width * 0.22, 0.9, stair_center_z)
     stair_body.rotation.x = stair_angle
     var stair_mesh := MeshInstance3D.new()
     var stair_box := BoxMesh.new()
@@ -480,7 +481,7 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
     stair_body.add_child(stair_shape)
     interior.add_child(stair_body)
 
-    var stair_start_z := room_depth * 0.16 - 1.75
+    var stair_start_z := stair_center_z - 1.75
     for step_index in range(10):
         var tread := MeshInstance3D.new()
         tread.name = "StairTread_%02d" % step_index
@@ -491,13 +492,13 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
         tread.position = Vector3(-room_width * 0.22, 0.27 + float(step_index) * 0.15, stair_start_z + float(step_index) * 0.40)
         tread.add_to_group("building_stair_treads")
         interior.add_child(tread)
-    _interior_box(interior, "UpperFloorLanding", Vector3(-room_width * 0.22, 1.82, room_depth * 0.16 + 2.1), Vector3(3.6, 0.2, 2.4), Color(0.43, 0.39, 0.33))
+    _interior_box(interior, "UpperFloorLanding", Vector3(-room_width * 0.22, 1.67, stair_center_z + 2.7), Vector3(3.6, 0.2, 1.2), Color(0.43, 0.39, 0.33))
     for side in [-1.0, 1.0]:
         var rail := MeshInstance3D.new()
         var rail_mesh := BoxMesh.new()
         rail_mesh.size = Vector3(0.12, 0.12, 4.4)
         rail.mesh = rail_mesh
-        rail.position = Vector3(-room_width * 0.22 + side * 1.34, 1.0, room_depth * 0.16)
+        rail.position = Vector3(-room_width * 0.22 + side * 1.34, 1.0, stair_center_z)
         rail.rotation.x = stair_angle
         rail.material_override = _material(Color(0.20, 0.22, 0.22))
         interior.add_child(rail)
