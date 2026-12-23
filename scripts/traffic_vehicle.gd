@@ -30,7 +30,10 @@ func _ready() -> void:
     floor_snap_length = 0.22
     floor_max_angle = deg_to_rad(35.0)
     floor_stop_on_slope = false
-    safe_margin = 0.06
+    # The ramp asphalt collider has its top at y=0.125 m. A lower
+    # safe margin prevents CharacterBody3D from being continuously depenetrated
+    # upward by the road surface while retaining physical rail collisions.
+    safe_margin = 0.015 if is_in_group("highway_ramp_traffic") else 0.06
     max_slides = 6
     current_speed = cruise_speed
     _build_vehicle()
