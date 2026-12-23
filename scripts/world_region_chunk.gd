@@ -556,8 +556,8 @@ func _build_accessibility_ramp(label: String, local_x: float, entrance_z: float,
     var ramp := StaticBody3D.new()
     ramp.name = label.replace(" ", "") + "AccessibleEntranceRamp"
     ramp.add_to_group("building_accessibility_ramps")
-    ramp.position = Vector3(local_x, 0.08, entrance_z - 0.9)
-    ramp.rotation.x = atan2(0.15, 1.8)
+    ramp.position = Vector3(local_x, 0.0, entrance_z - 0.9)
+    ramp.rotation.x = -atan2(0.15, 1.8)
     ramp.collision_layer = 1
     ramp.collision_mask = 1
     var ramp_mesh := MeshInstance3D.new()
