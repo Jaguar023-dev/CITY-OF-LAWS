@@ -97,7 +97,9 @@ func _place_asset(path: String, parent: Node3D, node_name: String, pos: Vector3,
 func _build_military_compound() -> void:
     var compound := Node3D.new()
     compound.name = "RepublicanDefenceCommandCompound"
-    compound.position = Vector3(78.0, 0.0, 43.0)
+    # The command compound belongs in the military district, not inside
+    # the south-east expressway ramp's swept vehicle path.
+    compound.position = Vector3(640.0, 0.0, 640.0)
     add_child(compound)
     _box(compound, "CommandCompoundApron", Vector3(0, -0.12, 0), Vector3(42, 0.22, 34), Color(0.28, 0.31, 0.27), true)
     # Keep the south entrance open for the vehicle gate.
