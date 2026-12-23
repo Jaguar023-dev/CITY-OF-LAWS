@@ -218,14 +218,15 @@ func _run_tests() -> void:
         _fail("The map data does not describe the constructed highway, ramps, flyover and roundabout network.")
         return
     var registered_highway_routes: Array = transport_map.get("highways", [])
-    for pair_start in [0,2,4,6]:
+    for pair_start_value in [0,2,4,6]:
+        var pair_start: int = int(pair_start_value)
         var first_route: Dictionary = registered_highway_routes[pair_start]
         var opposing_route: Dictionary = registered_highway_routes[pair_start + 1]
         var first_from: Vector3 = first_route["from"]
         var first_to: Vector3 = first_route["to"]
         var opposing_from: Vector3 = opposing_route["from"]
         var opposing_to: Vector3 = opposing_route["to"]
-        var horizontal_pair := pair_start < 4
+        var horizontal_pair: bool = pair_start < 4
         if horizontal_pair:
             if absf(first_from.x - opposing_to.x) > 0.01 or absf(first_to.x - opposing_from.x) > 0.01:
                 _fail("Opposing expressway carriageways do not carry traffic in opposite directions.")
