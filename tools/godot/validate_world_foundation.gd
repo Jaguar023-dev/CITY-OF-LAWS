@@ -587,7 +587,10 @@ func _run_tests() -> void:
             var diagnostic_distance: float = diagnostic_vehicle.global_position.distance_to(diagnostic_start)
             var diagnostic_speed: float = float(diagnostic_vehicle.get("current_speed"))
             var diagnostic_blocked: float = float(diagnostic_vehicle.get("blocked_timer"))
-            ramp_motion_report.append("%d: moved=%.2f speed=%.2f blocked=%.2f pos=%s" % [ramp_index, diagnostic_distance, diagnostic_speed, diagnostic_blocked, diagnostic_vehicle.global_position])
+            var blocker_name := str(diagnostic_vehicle.get("last_blocker_name"))
+            var blocker_groups: Array = diagnostic_vehicle.get("last_blocker_groups")
+            var blocker_normal: Vector3 = diagnostic_vehicle.get("last_blocker_normal")
+            ramp_motion_report.append("%d: moved=%.2f speed=%.2f blocked=%.2f pos=%s blocker=%s groups=%s normal=%s" % [ramp_index, diagnostic_distance, diagnostic_speed, diagnostic_blocked, diagnostic_vehicle.global_position, blocker_name, str(blocker_groups), str(blocker_normal)])
         _fail("Ramp traffic did not demonstrate continuous movement; only %d of 8 vehicles moved. Per-vehicle diagnostics: %s" % [moving_ramp_vehicles, "; ".join(ramp_motion_report)])
         return
     var moving_highway_vehicles := 0
