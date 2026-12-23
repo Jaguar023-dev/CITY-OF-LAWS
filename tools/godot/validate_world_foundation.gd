@@ -18,6 +18,49 @@ func _distance_to_path(point: Vector3, path: Array) -> float:
         minimum_distance = minf(minimum_distance, point.distance_to(closest))
     return minimum_distance
 
+
+func _ray_hits_group(space: PhysicsDirectSpaceState3D, position_value: Vector3, group_name: String, excluded_rid: RID) -> bool:
+    var query := PhysicsRayQueryParameters3D.create(
+        position_value + Vector3(0.0, 5.0, 0.0),
+        position_value + Vector3(0.0, -2.0, 0.0)
+    )
+    query.collision_mask = 1
+    query.exclude = [excluded_rid]
+    var hit: Dictionary = space.intersect_ray(query)
+    var collider: Object = hit.get("collider")
+    return collider is Node and (collider as Node).is_in_group(group_name)
+
+func _validate_ambient_district_routes(ambient_traffic: Array, district: Dictionary, space: PhysicsDirectSpaceState3D, player: CharacterBody3D) -> String:
+    var district_id := str(district.get("id", ""))
+    var grid: Vector2i = district["grid"]
+    var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
+    var offsets: Array[float] = [-54.0, 54.0] if district_id == "central_business_district" else [float(Layout.LOCAL_STREET_OFFSETS[0]), float(Layout.LOCAL_STREET_OFFSETS[1])]
+    var expected_route: Array[Vector3] = [
+        center + Vector3(offsets[0], 0.0, offsets[0]),
+        center + Vector3(offsets[1], 0.0, offsets[0]),
+        center + Vector3(offsets[1], 0.0, offsets[1]),
+        center + Vector3(offsets[0], 0.0, offsets[1])
+    ]
+    var found_count := 0
+    for ambient_vehicle in ambient_traffic:
+        if str(ambient_vehicle.get_meta("district_id", "")) != district_id:
+            continue
+        found_count += 1
+        var route: Array = ambient_vehicle.get_meta("route_points", [])
+        if route.size() != 4:
+            return "Ambient vehicle in %s is missing its four-point street route." % district_id
+        for point_index in range(4):
+            if (route[point_index] as Vector3).distance_to(expected_route[point_index]) > 0.01:
+                return "Ambient vehicle in %s is not following its registered street grid." % district_id
+    var expected_count := 40 if district_id == "central_business_district" else 8
+    if found_count != expected_count:
+        return "District %s has %d ambient vehicles; expected %d." % [district_id, found_count, expected_count]
+    for segment_index in range(4):
+        var midpoint: Vector3 = (expected_route[segment_index] + expected_route[(segment_index + 1) % 4]) * 0.5
+        if not _ray_hits_group(space, midpoint, "city_road_surfaces", player.get_rid()):
+            return "Ambient route in %s leaves the collision-backed local street network." % district_id
+    return ""
+
 func _initialize() -> void:
     call_deferred("_run_tests")
 
@@ -225,6 +268,11 @@ func _run_tests() -> void:
     if ambient_model_count != 200:
         _fail("Not all 200 ambient vehicles contain imported model geometry; found %d." % ambient_model_count)
         return
+    var core_district: Dictionary = Layout.get_district_at(Vector3.ZERO)
+    var core_route_error := _validate_ambient_district_routes(ambient_traffic, core_district, space, player)
+    if core_route_error != "":
+        _fail(core_route_error)
+        return
     var ramp_traffic := world.get_tree().get_nodes_in_group("highway_ramp_traffic")
     if ramp_traffic.size() != 8:
         _fail("Expected one vehicle on each of eight city-to-expressway ramps; found %d." % ramp_traffic.size())
@@ -237,6 +285,27 @@ func _run_tests() -> void:
     if physical_ramp_paths.size() != 8:
         _fail("The interchange does not expose all eight physical ramp paths.")
         return
+    var physical_expressway_paths: Array = highway_node.get("expressway_traffic_paths")
+    if physical_expressway_paths.size() != 8:
+        _fail("The interchange does not expose eight straight carriageway traffic paths.")
+        return
+    var highway_start_positions: Array[Vector3] = []
+    for highway_index in range(highway_vehicles.size()):
+        var highway_vehicle: Node3D = highway_vehicles[highway_index] as Node3D
+        var highway_route: Array = highway_vehicle.get("route_points")
+        var physical_route: Array = physical_expressway_paths[highway_index]
+        if highway_route.size() != 2 or physical_route.size() != 2:
+            _fail("Expressway traffic must follow a straight two-endpoint carriageway path, not a square loop.")
+            return
+        if highway_route[0].distance_to(physical_route[0]) > 0.01 or highway_route[1].distance_to(physical_route[1]) > 0.01:
+            _fail("Expressway vehicle %d does not follow its exact physical carriageway." % highway_index)
+            return
+        for fraction in [0.1, 0.5, 0.9]:
+            var sample: Vector3 = physical_route[0].lerp(physical_route[1], fraction)
+            if not _ray_hits_group(space, sample, "expressway_surfaces", player.get_rid()):
+                _fail("Expressway vehicle %d route leaves its collision-backed carriageway." % highway_index)
+                return
+        highway_start_positions.append(highway_vehicle.global_position)
     var ramp_start_positions: Array[Vector3] = []
     for ramp_index in range(ramp_traffic.size()):
         var ramp_vehicle: Node3D = ramp_traffic[ramp_index] as Node3D
@@ -245,6 +314,17 @@ func _run_tests() -> void:
         if ramp_route.size() != 6 or physical_path.size() != 4:
             _fail("A ramp vehicle route must trace all four ramp points and retrace them.")
             return
+        if not _ray_hits_group(space, physical_path[0], "city_road_surfaces", player.get_rid()):
+            _fail("Ramp %d does not connect to a collision-backed local street." % ramp_index)
+            return
+        if not _ray_hits_group(space, physical_path[3], "expressway_surfaces", player.get_rid()):
+            _fail("Ramp %d does not connect to an expressway carriageway." % ramp_index)
+            return
+        for segment_index in range(3):
+            var ramp_midpoint: Vector3 = (physical_path[segment_index] + physical_path[segment_index + 1]) * 0.5
+            if not _ray_hits_group(space, ramp_midpoint, "highway_ramp_surfaces", player.get_rid()):
+                _fail("Ramp %d has a gap in its collision-backed road segments." % ramp_index)
+                return
         for point_index in range(4):
             if ramp_route[point_index].distance_to(physical_path[point_index]) > 0.01:
                 _fail("Ramp traffic route %d does not match physical ramp segment %d." % [ramp_index, point_index])
@@ -253,11 +333,8 @@ func _run_tests() -> void:
             _fail("Ramp traffic route %d does not retrace the paved road." % ramp_index)
             return
         ramp_start_positions.append(ramp_vehicle.global_position)
-    for highway_vehicle in highway_vehicles:
-        var route_points: Array = highway_vehicle.get("route_points")
-        if route_points.size() < 4:
-            _fail("A highway vehicle is missing its closed expressway route.")
-            return
+    # Let the physics engine drive both fleets along the collision-backed
+    # carriageways and ramps; no route may shortcut across the city blocks.
     # Let the physics engine drive the ramp fleet. Ramp cars use a tighter
     # waypoint tolerance and reduced speed so they negotiate bends without
     # cutting across the collision-backed road surface.
@@ -276,6 +353,20 @@ func _run_tests() -> void:
             return
     if moving_ramp_vehicles < 6:
         _fail("Ramp traffic did not demonstrate continuous movement; only %d of 8 vehicles moved." % moving_ramp_vehicles)
+        return
+    var moving_highway_vehicles := 0
+    for highway_index in range(highway_vehicles.size()):
+        var highway_vehicle: Node3D = highway_vehicles[highway_index] as Node3D
+        var physical_route: Array = physical_expressway_paths[highway_index]
+        var moved_distance: float = highway_vehicle.global_position.distance_to(highway_start_positions[highway_index])
+        var path_distance: float = _distance_to_path(highway_vehicle.global_position, physical_route)
+        if moved_distance > 1.0:
+            moving_highway_vehicles += 1
+        if path_distance > 2.8:
+            _fail("Expressway vehicle %d left its physical carriageway (%.2f m away)." % [highway_index, path_distance])
+            return
+    if moving_highway_vehicles < 7:
+        _fail("Expressway traffic did not demonstrate continuous movement; only %d of 8 vehicles moved." % moving_highway_vehicles)
         return
     for vehicle in traffic.get_children():
         if not (vehicle is CharacterBody3D) or vehicle.get_node_or_null("VehicleCollision") == null:
@@ -350,6 +441,10 @@ func _run_tests() -> void:
             _fail("District %s could not instantiate assets: %s" % [district_id, str(failures)])
             return
         var successes: Array = district_chunk.get("instantiated_asset_paths")
+        var ambient_route_error := _validate_ambient_district_routes(ambient_traffic, district, space, player)
+        if ambient_route_error != "":
+            _fail(ambient_route_error)
+            return
         var building_entries: Array = district.get("buildings", [])
         var prop_entries: Array = district.get("props", [])
         var expected_count: int = building_entries.size() + prop_entries.size()
