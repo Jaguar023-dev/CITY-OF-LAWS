@@ -286,28 +286,34 @@ jobs:
           test -s assets/audio/vehicle_engine.wav
           test -s assets/audio/npc_morning.wav
 
-      - name: Convert quantized GLBs to Godot-compatible glTF
-        if: github.event_name == 'workflow_dispatch' && inputs.refresh_assets == true
+      - name: Normalize compressed GLBs for Godot 4.3
         shell: bash
         run: |
           set -euo pipefail
           npm install --global @gltf-transform/cli@4.5.1
-          find assets -type f -iname '*.glb' -print0 | xargs -0 -r -n 1 -P 4 bash -c '
-            asset="$1"
-            if grep -a -q "KHR_mesh_quantization" "$asset"; then
-              temporary="${asset%.glb}.godot-compat.glb"
+          # Godot 4.3 cannot import KHR_mesh_quantization or EXT_meshopt_compression.
+          # glTF Transform copy decodes Meshopt streams; dequantize converts quantized
+          # vertex attributes back to standard glTF accessors without changing models.
+          while IFS= read -r -d '' asset; do
+            temporary="${asset%.glb}.godot-compat.glb"
+            if grep -a -q 'EXT_meshopt_compression' "$asset"; then
+              gltf-transform copy "$asset" "$temporary"
+              mv -f "$temporary" "$asset"
+              printf 'Decoded Meshopt compression: %s\\n' "$asset"
+            fi
+            if grep -a -q 'KHR_mesh_quantization' "$asset"; then
               gltf-transform dequantize "$asset" "$temporary"
               mv -f "$temporary" "$asset"
-              printf "Dequantized %s\\n" "$asset"
+              printf 'Dequantized vertex attributes: %s\\n' "$asset"
             fi
-          ' _
-          echo "Completed parallel GLB dequantization."
+          done < <(find assets -type f -iname '*.glb' -print0)
           while IFS= read -r -d '' asset; do
-            if grep -a -q 'KHR_mesh_quantization' "$asset"; then
-              echo "Unsupported quantization remains in $asset"
+            if grep -a -Eq 'KHR_mesh_quantization|EXT_meshopt_compression' "$asset"; then
+              echo "Unsupported glTF compression remains in $asset"
               exit 1
             fi
           done < <(find assets -type f -iname '*.glb' -print0)
+          echo "All GLB files are normalized for Godot 4.3."
 
       - name: Commit requested offline asset collections before validation
         if: github.event_name == 'workflow_dispatch' && inputs.refresh_assets == true && github.ref == 'refs/heads/Repo'
