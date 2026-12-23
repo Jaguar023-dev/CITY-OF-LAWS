@@ -7,6 +7,9 @@ signal save_completed(success: bool, message: String)
 
 func save_game(player: Node3D) -> bool:
     var mission_state: Node = get_node_or_null("/root/MissionState")
+    if mission_state == null:
+        save_completed.emit(false, "Save failed: mission state is unavailable.")
+        return false
     if player == null or not is_instance_valid(player):
         save_completed.emit(false, "Cannot save: player is unavailable.")
         return false
@@ -54,9 +57,10 @@ func apply_saved_mission(data: Dictionary) -> void:
     if mission_state == null:
         return
     if data.has("mission_objective"):
-        MissionState.current_objective = str(data["mission_objective"])
+        mission_state.set("current_objective", str(data["mission_objective"]))
     var saved_interactions: Variant = data.get("completed_interactions", [])
     if saved_interactions is Array:
-        MissionState.completed_interactions.clear()
+        var completed: Array = mission_state.get("completed_interactions")
+        completed.clear()
         for item in saved_interactions:
-            MissionState.completed_interactions.append(str(item))
+            completed.append(str(item))
