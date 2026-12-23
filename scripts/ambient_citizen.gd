@@ -222,7 +222,15 @@ func _fit_npc_to_ground(model: Node3D) -> void:
 func _play_character_animation(requested_name: String) -> void:
     if animation_player == null:
         return
-    var aliases: Array[String] = ["idle", "stand", "breath"] if requested_name.to_lower() == "idle" else ["walk", "walking", "locomotion"]
+    var aliases: Array[String] = []
+    if requested_name.to_lower() == "idle":
+        aliases.append("idle")
+        aliases.append("stand")
+        aliases.append("breath")
+    else:
+        aliases.append("walk")
+        aliases.append("walking")
+        aliases.append("locomotion")
     var selected := ""
     for alias in aliases:
         for animation_name in animation_player.get_animation_list():
