@@ -346,20 +346,58 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
     instantiated_asset_paths.append(path)
     _apply_visibility_range(model_root, 520.0)
 
-    # A single measured box collider is cheaper than per-triangle imported mesh collision.
+    # Use a low-cost perimeter collider instead of a solid bounding box.
+    # The north-facing doorway remains open so pedestrians and the player can
+    # approach the facade without being blocked by an invisible collision slab.
+    var footprint_width := maxf(4.0, bounds.size.x * scale_factor * 0.88)
+    var footprint_depth := maxf(4.0, bounds.size.z * scale_factor * 0.88)
+    var wall_height := maxf(2.4, bounds.size.y * scale_factor * 0.92)
+    var wall_thickness := 0.8
+    var doorway_width := minf(4.2, maxf(3.0, footprint_width * 0.28))
+    var segment_width := maxf(0.6, (footprint_width - doorway_width) * 0.5)
     var collider := StaticBody3D.new()
-    collider.name = label.replace(" ", "") + "Collision"
-    collider.position = local_position + Vector3(0.0, bounds.size.y * scale_factor * 0.5, 0.0)
-    var collision := CollisionShape3D.new()
-    var shape := BoxShape3D.new()
-    shape.size = Vector3(
-        maxf(2.5, bounds.size.x * scale_factor * 0.88),
-        maxf(2.0, bounds.size.y * scale_factor * 0.92),
-        maxf(2.5, bounds.size.z * scale_factor * 0.88)
-    )
-    collision.shape = shape
-    collider.add_child(collision)
+    collider.name = label.replace(" ", "") + "PerimeterCollision"
+    collider.position = local_position
+    collider.collision_layer = 1
+    collider.collision_mask = 1
+    collider.add_to_group("building_perimeter_collision")
+    collider.set_meta("building_label", label)
+    collider.set_meta("entrance_probe", local_position + Vector3(0.0, 1.0, -footprint_depth * 0.5 - 0.55))
+    _add_building_collision_piece(collider, "WestWall", Vector3(-footprint_width * 0.5 + wall_thickness * 0.5, wall_height * 0.5, 0.0), Vector3(wall_thickness, wall_height, footprint_depth))
+    _add_building_collision_piece(collider, "EastWall", Vector3(footprint_width * 0.5 - wall_thickness * 0.5, wall_height * 0.5, 0.0), Vector3(wall_thickness, wall_height, footprint_depth))
+    _add_building_collision_piece(collider, "SouthWall", Vector3(0.0, wall_height * 0.5, footprint_depth * 0.5 - wall_thickness * 0.5), Vector3(footprint_width, wall_height, wall_thickness))
+    var front_z := -footprint_depth * 0.5 + wall_thickness * 0.5
+    _add_building_collision_piece(collider, "NorthWallLeft", Vector3(-(doorway_width + segment_width) * 0.5, wall_height * 0.5, front_z), Vector3(segment_width, wall_height, wall_thickness))
+    _add_building_collision_piece(collider, "NorthWallRight", Vector3((doorway_width + segment_width) * 0.5, wall_height * 0.5, front_z), Vector3(segment_width, wall_height, wall_thickness))
     add_child(collider)
+
+    # A visible, level pedestrian approach connects the doorway to the nearest
+    # main-street sidewalk. The path is deliberately separate from the model
+    # and has no raised collision of its own.
+    var entrance_z := local_position.z - footprint_depth * 0.5 - 0.8
+    var sidewalk_z := -10.0 if local_position.z < 0.0 else 10.0
+    var access_length := absf(sidewalk_z - entrance_z)
+    if access_length > 1.0:
+        var access_path := MeshInstance3D.new()
+        access_path.name = label.replace(" ", "") + "AccessPath"
+        access_path.add_to_group("building_access_paths")
+        var access_mesh := BoxMesh.new()
+        access_mesh.size = Vector3(2.4, 0.08, access_length)
+        access_path.mesh = access_mesh
+        access_path.material_override = _material(Color(0.48, 0.47, 0.41))
+        access_path.position = Vector3(local_position.x, 0.10, (entrance_z + sidewalk_z) * 0.5)
+        access_path.set_meta("building_label", label)
+        access_path.set_meta("entrance_probe", local_position + Vector3(0.0, 1.0, -footprint_depth * 0.5 - 0.55))
+        add_child(access_path)
+
+func _add_building_collision_piece(parent: StaticBody3D, piece_name: String, local_offset: Vector3, dimensions: Vector3) -> void:
+    var collision := CollisionShape3D.new()
+    collision.name = piece_name
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    collision.position = local_offset
+    parent.add_child(collision)
 
 func _place_prop(path: String, label: String, local_position: Vector3, scale_value: float, yaw: float) -> void:
     if not ResourceLoader.exists(path):
