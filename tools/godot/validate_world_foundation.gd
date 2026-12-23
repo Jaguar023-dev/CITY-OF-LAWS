@@ -227,6 +227,18 @@ func _run_tests() -> void:
     if core_interiors.is_empty() or core_doors.size() != core_interiors.size() * 2 or core_stairs.size() != core_interiors.size() or core_ramps.size() != core_interiors.size():
         _fail("Core buildings are missing paired usable doors, stairways or accessible entrance ramps.")
         return
+    for core_ramp_candidate in core_ramps:
+        var core_ramp := core_ramp_candidate as StaticBody3D
+        var core_ramp_shapes := core_ramp.find_children("*", "CollisionShape3D", true, false)
+        var core_ramp_entrance_top := core_ramp.to_global(Vector3(0.0, 0.08, 0.9))
+        var core_ramp_street_top := core_ramp.to_global(Vector3(0.0, 0.08, -0.9))
+        if core_ramp_shapes.is_empty() or core_ramp.rotation.x >= -0.01 or core_ramp_entrance_top.y <= core_ramp_street_top.y + 0.1:
+            _fail("A core building entrance ramp is missing collision or slopes away from its doorway.")
+            return
+    var guest_house_ramp := world.get_node_or_null("SunriseGuestHouseAccessibleRamp") as StaticBody3D
+    if guest_house_ramp == null or guest_house_ramp.find_children("*", "CollisionShape3D", true, false).is_empty():
+        _fail("Sunrise Guest House is missing its physical accessibility ramp.")
+        return
     var saved_core_player_position := player.global_position
     var saved_core_player_rotation := player.rotation
     for outside_door_candidate in core_doors:
@@ -765,6 +777,14 @@ func _run_tests() -> void:
         if portals.size() != expected_building_colliders or interiors.size() != expected_building_colliders or access_ramps.size() != expected_building_colliders or stair_bodies.size() != expected_building_colliders or stair_treads != expected_building_colliders * 10 or shop_counters.size() != expected_shop_count:
             _fail("District %s has incomplete usable interiors: portals=%d interiors=%d ramps=%d stairs=%d treads=%d shops=%d (expected %d buildings and %d shops)." % [district_id, portals.size(), interiors.size(), access_ramps.size(), stair_bodies.size(), stair_treads, shop_counters.size(), expected_building_colliders, expected_shop_count])
             return
+        for ramp_candidate in access_ramps:
+            var entrance_ramp := ramp_candidate as StaticBody3D
+            var ramp_shapes := entrance_ramp.find_children("*", "CollisionShape3D", true, false)
+            var entrance_top := entrance_ramp.to_global(Vector3(0.0, 0.08, 0.9))
+            var street_top := entrance_ramp.to_global(Vector3(0.0, 0.08, -0.9))
+            if ramp_shapes.is_empty() or entrance_ramp.rotation.x >= -0.01 or entrance_top.y <= street_top.y + 0.1:
+                _fail("A building entrance ramp in %s is missing collision or slopes away from its doorway." % district_id)
+                return
 
         var saved_player_position := player.global_position
         for portal_candidate in portals:
