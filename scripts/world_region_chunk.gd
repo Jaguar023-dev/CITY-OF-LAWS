@@ -488,7 +488,7 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
         tread_mesh.size = Vector3(2.55, 0.12, 0.42)
         tread.mesh = tread_mesh
         tread.material_override = _material(Color(0.56, 0.51, 0.43))
-        tread.position = Vector3(-room_width * 0.22, 0.18 + float(step_index + 1) * 0.17, stair_start_z + float(step_index) * 0.40)
+        tread.position = Vector3(-room_width * 0.22, 0.27 + float(step_index) * 0.15, stair_start_z + float(step_index) * 0.40)
         tread.add_to_group("building_stair_treads")
         interior.add_child(tread)
     _interior_box(interior, "UpperFloorLanding", Vector3(-room_width * 0.22, 1.82, room_depth * 0.16 + 2.1), Vector3(3.6, 0.2, 2.4), Color(0.43, 0.39, 0.33))
