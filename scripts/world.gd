@@ -316,6 +316,7 @@ func _road(pos: Vector3, size: Vector3, color: Color = Color(0.075, 0.085, 0.095
     if size.x >= 6.0 and size.z >= 6.0 and size.y >= 0.07:
         var road_body := StaticBody3D.new()
         road_body.name = "RoadSurfaceCollision"
+        road_body.add_to_group("city_road_surfaces")
         if group_name != "":
             road_body.add_to_group(group_name)
         road_body.position = pos
