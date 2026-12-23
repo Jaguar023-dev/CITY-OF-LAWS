@@ -507,12 +507,12 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
         var counter_position := Vector3(1.0, 0.62, room_depth * 0.15)
         var counter_body := _interior_box(interior, "ShopCounterVisual", counter_position, Vector3(4.2, 1.0, 0.9), Color(0.34, 0.22, 0.13))
         if _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-coffee-point-557fed7a.glb", "ReadyMadeShopCounter", Vector3(1.0, 0.0, room_depth * 0.15), 1.2, 4.2):
-            (counter_body.get_node("MeshInstance3D") as MeshInstance3D).visible = false
+            _hide_interior_placeholder(counter_body)
         for shelf_index in range(3):
             var shelf_position := Vector3(room_width * 0.34, 1.15, -room_depth * 0.30 + float(shelf_index) * 2.0)
             var shelf_body := _interior_box(interior, "ShopShelf_%02d" % shelf_index, shelf_position, Vector3(0.55, 2.1, 1.5), Color(0.40, 0.34, 0.25))
             if _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-cleaners-store-shelving-907f7a98.glb", "ReadyMadeShopShelf_%02d" % shelf_index, Vector3(shelf_position.x, 0.0, shelf_position.z), 2.0, 1.5):
-                (shelf_body.get_node("MeshInstance3D") as MeshInstance3D).visible = false
+                _hide_interior_placeholder(shelf_body)
         var counter := Area3D.new()
         counter.name = "ShopCounterInteraction"
         counter.add_to_group("shop_counters")
@@ -533,19 +533,19 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
         var desk_position := Vector3(room_width * 0.20, 0.58, -room_depth * 0.18)
         var desk_body := _interior_box(interior, "InteriorServiceDesk", desk_position, Vector3(3.2, 0.9, 1.0), Color(0.34, 0.25, 0.18))
         if _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-desk-writing-2f6be817.glb", "ReadyMadeServiceDesk", Vector3(desk_position.x, 0.0, desk_position.z), 0.9, 2.8):
-            (desk_body.get_node("MeshInstance3D") as MeshInstance3D).visible = false
+            _hide_interior_placeholder(desk_body)
         var chair_position := Vector3(desk_position.x, 0.5, desk_position.z + 1.35)
         var chair_body := _interior_box(interior, "InteriorDeskChair", chair_position, Vector3(0.9, 1.0, 0.9), Color(0.22, 0.24, 0.24))
         if _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-desk-task-chair-e1320da0.glb", "ReadyMadeDeskChair", Vector3(chair_position.x, 0.0, chair_position.z), 1.0, 0.95):
-            (chair_body.get_node("MeshInstance3D") as MeshInstance3D).visible = false
+            _hide_interior_placeholder(chair_body)
         var bookcase_position := Vector3(room_width * 0.34, 0.9, room_depth * 0.20)
         var bookcase_body := _interior_box(interior, "InteriorBookcase", bookcase_position, Vector3(1.3, 1.8, 0.55), Color(0.35, 0.25, 0.17))
         if _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-bookcase-5-shelf-8af13000.glb", "ReadyMadeBookcase", Vector3(bookcase_position.x, 0.0, bookcase_position.z), 1.8, 1.3):
-            (bookcase_body.get_node("MeshInstance3D") as MeshInstance3D).visible = false
+            _hide_interior_placeholder(bookcase_body)
         var sofa_position := Vector3(room_width * 0.10, 0.5, room_depth * 0.20)
         var sofa_body := _interior_box(interior, "InteriorSofa", sofa_position, Vector3(2.4, 1.0, 1.0), Color(0.29, 0.31, 0.30))
         if _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-sofa-two-seat-904fa140.glb", "ReadyMadeSofa", Vector3(sofa_position.x, 0.0, sofa_position.z), 1.0, 2.4):
-            (sofa_body.get_node("MeshInstance3D") as MeshInstance3D).visible = false
+            _hide_interior_placeholder(sofa_body)
     return interior
 
 func _place_interior_asset(parent: Node3D, path: String, label: String, local_position: Vector3, target_height: float, max_horizontal: float) -> bool:
@@ -585,6 +585,13 @@ func _place_interior_asset(parent: Node3D, path: String, label: String, local_po
 func _is_shop_building(label: String) -> bool:
     var lowered := label.to_lower()
     return lowered.contains("market") or lowered.contains("shop") or lowered.contains("store") or lowered.contains("grocery") or lowered.contains("supermarket") or lowered.contains("arcade")
+
+func _hide_interior_placeholder(body: StaticBody3D) -> void:
+    if body == null or body.get_child_count() == 0:
+        return
+    var visual := body.get_child(0) as MeshInstance3D
+    if visual != null:
+        visual.visible = false
 
 func _interior_box(parent: Node3D, label: String, local_position: Vector3, dimensions: Vector3, color: Color) -> StaticBody3D:
     var body := StaticBody3D.new()
