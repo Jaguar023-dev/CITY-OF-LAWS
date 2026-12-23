@@ -131,7 +131,17 @@ func _run_tests() -> void:
     var boundary_hit: Dictionary = space.intersect_ray(boundary_query)
     var boundary_collider: Object = boundary_hit.get("collider")
     if boundary_collider == null or not (boundary_collider is StaticBody3D) or (boundary_collider as Node).name != "WorldBoundaryEastWest":
-        _fail("The east/west world boundary is not physically enforced. Hit=%s" % [str((boundary_collider as Node).name) if boundary_collider is Node else "none"])
+        _fail("The east world boundary is not physically enforced. Hit=%s" % [str((boundary_collider as Node).name) if boundary_collider is Node else "none"])
+        return
+    var west_boundary_query := PhysicsRayQueryParameters3D.create(
+        Vector3(-780.0, 65.0, 790.0),
+        Vector3(-815.0, 65.0, 790.0)
+    )
+    west_boundary_query.collision_mask = 1
+    var west_boundary_hit: Dictionary = space.intersect_ray(west_boundary_query)
+    var west_boundary_collider: Object = west_boundary_hit.get("collider")
+    if west_boundary_collider == null or not (west_boundary_collider is StaticBody3D) or (west_boundary_collider as Node).name != "WorldBoundaryEastWest":
+        _fail("The west world boundary is not physically enforced. Hit=%s" % [str((west_boundary_collider as Node).name) if west_boundary_collider is Node else "none"])
         return
 
     var traffic := world.get_node_or_null("CityTraffic")
