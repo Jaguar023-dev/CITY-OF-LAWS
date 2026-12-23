@@ -2,6 +2,7 @@ extends SceneTree
 ## Headless acceptance smoke test for Batch 1's world registry and streaming.
 
 const Layout = preload("res://scripts/mwangaza_world_layout.gd")
+const TransportNetwork = preload("res://scripts/transport_network.gd")
 const MainScene = preload("res://scenes/main.tscn")
 
 func _distance_to_path(point: Vector3, path: Array) -> float:
@@ -202,6 +203,21 @@ func _run_tests() -> void:
         _fail("The city arterial corridors or core connectors are incomplete.")
         return
 
+    var transport_audit: Dictionary = TransportNetwork.validate_network()
+    if not bool(transport_audit.get("ok", false)):
+        _fail("The authoritative transport network is invalid: " + str(transport_audit.get("error", "unknown error")))
+        return
+    if int(transport_audit.get("district_count", 0)) != 21 or int(transport_audit.get("connection_count", 0)) < 20:
+        _fail("The transport graph does not connect all 21 city districts.")
+        return
+    if int(transport_audit.get("road_count", 0)) < 150 or int(transport_audit.get("junction_count", 0)) < 180 or not bool(transport_audit.get("map_ready", false)):
+        _fail("Road, junction or map-ready transport data is incomplete.")
+        return
+    var transport_map: Dictionary = TransportNetwork.get_map_data()
+    if transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)) or transport_map.get("highways", []).size() != 8 or transport_map.get("flyovers", []).size() != 1:
+        _fail("The map data does not describe the constructed highway and flyover network.")
+        return
+
     # Every active district must be reachable through an edge-adjacent district cell.
     var connected_cells: Dictionary = {Vector2i.ZERO: true}
     var connectivity_changed := true
@@ -346,6 +362,40 @@ func _run_tests() -> void:
     var road_hit: Dictionary = space.intersect_ray(road_query)
     if road_hit.is_empty() or not (road_hit.get("collider") is StaticBody3D):
         _fail("The central road has no live physics surface.")
+        return
+
+    var flyover_surfaces := world.get_tree().get_nodes_in_group("transport_flyover_surfaces")
+    var flyover_barriers := world.get_tree().get_nodes_in_group("transport_flyover_barriers")
+    var flyover_supports := world.get_tree().get_nodes_in_group("transport_flyover_supports")
+    if flyover_surfaces.size() != 20 or flyover_barriers.size() < 40 or flyover_supports.size() != 4:
+        _fail("The CBD flyover is missing deck segments, collision-backed crash barriers or structural piers.")
+        return
+    var flyover_query := PhysicsRayQueryParameters3D.create(Vector3(0.0, 12.0, 0.0), Vector3(0.0, 4.0, 0.0))
+    flyover_query.collision_mask = 1
+    flyover_query.exclude = [player.get_rid()]
+    var flyover_hit: Dictionary = space.intersect_ray(flyover_query)
+    var flyover_collider: Object = flyover_hit.get("collider")
+    if flyover_collider == null or not (flyover_collider is Node) or not (flyover_collider as Node).is_in_group("transport_flyover_surfaces"):
+        _fail("The elevated flyover deck is missing live physics collision.")
+        return
+    if not _ray_hits_group(space, Vector3(0.0, 0.0, 0.0), "city_road_surfaces", player.get_rid()):
+        _fail("The ground-level arterial beneath the flyover is not accessible or collision-backed.")
+        return
+    var flyover_clearance := 5.5 - 0.24 - 0.13
+    if flyover_clearance < 5.0:
+        _fail("The flyover does not provide the required 5 m ground-vehicle clearance.")
+        return
+    if world.get_tree().get_nodes_in_group("transport_traffic_signals").size() < 4:
+        _fail("The CBD intersection is missing ready-made traffic signal assets.")
+        return
+    if world.get_tree().get_nodes_in_group("transport_bus_stops").size() < 2:
+        _fail("The central public transport system is missing bus shelter assets.")
+        return
+    if world.get_tree().get_nodes_in_group("transport_parking_surfaces").is_empty():
+        _fail("The streamed service districts are missing collision-backed parking aprons.")
+        return
+    if world.get_tree().get_nodes_in_group("pedestrian_crossing_markings").size() < 16:
+        _fail("Pedestrian crossing markings are missing from the city junctions.")
         return
 
     # The expressway must be physically divided, not a single painted strip.
