@@ -906,12 +906,12 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     # A collision-backed incline with visible treads gives the upper level a
     # continuous walkable route; a separate low-gradient porch ramp serves the
     # street entrance.
-    var stair_angle := atan2(1.55, 4.0)
+    var stair_angle := asin(1.55 / 4.0)
     var stair_body := StaticBody3D.new()
     stair_body.name = label.replace(" ", "") + "StairRampCollision"
     stair_body.add_to_group("building_stairs")
     stair_body.add_to_group("core_building_stairs")
-    stair_body.position = room_origin + Vector3(-2.25, 0.82, -1.0)
+    stair_body.position = room_origin + Vector3(-2.25, 0.775, -1.0)
     stair_body.rotation.x = stair_angle
     var stair_mesh := MeshInstance3D.new()
     var stair_box := BoxMesh.new()
@@ -931,7 +931,7 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
         var tread_mesh := BoxMesh.new()
         tread_mesh.size = Vector3(2.15, 0.12, 0.42)
         tread.mesh = tread_mesh
-        tread.position = Vector3(-2.25, 0.25 + float(step_index) * 0.151, 0.65 - float(step_index) * 0.42)
+        tread.position = Vector3(-2.25, 0.16 + float(step_index) * 0.163, 0.65 - float(step_index) * 0.42)
         tread.material_override = _material(Color(0.57, 0.51, 0.43), 0.9)
         room.add_child(tread)
     _interior_box(room, "UpperFloorLanding", Vector3(-2.25, 1.528, -3.6), Vector3(3.0, 0.2, 1.2), floor_material, true)
