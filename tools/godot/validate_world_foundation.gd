@@ -32,6 +32,18 @@ func _ray_hits_group(space: PhysicsDirectSpaceState3D, position_value: Vector3, 
     return collider is Node and (collider as Node).is_in_group(group_name)
 
 
+func _ray_hit_debug(space: PhysicsDirectSpaceState3D, position_value: Vector3, excluded_rid: RID) -> String:
+    var query := PhysicsRayQueryParameters3D.create(position_value + Vector3(0.0,5.0,0.0),position_value + Vector3(0.0,-2.0,0.0))
+    query.collision_mask = 1
+    query.exclude = [excluded_rid]
+    var hit: Dictionary = space.intersect_ray(query)
+    if hit.is_empty():
+        return "no collider"
+    var collider: Object = hit.get("collider")
+    if collider is Node:
+        return str((collider as Node).name) + " groups=" + str((collider as Node).get_groups())
+    return str(collider)
+
 func _ray_hits_any_road_group(space: PhysicsDirectSpaceState3D, position_value: Vector3, excluded_rid: RID) -> bool:
     var query := PhysicsRayQueryParameters3D.create(
         position_value + Vector3(0.0, 5.0, 0.0),
@@ -669,7 +681,7 @@ func _run_tests() -> void:
             # The ramp starts on an east-west street, perpendicular to its first segment.
             local_connection_sample.x -= signf(local_connection_sample.x) * 5.0
         if not _ray_hits_group(space, local_connection_sample, "city_road_surfaces", player.get_rid()):
-            _fail("Ramp %d does not connect to a collision-backed local street." % ramp_index)
+            _fail("Ramp %d does not connect to a collision-backed local street at %s; hit %s." % [ramp_index,local_connection_sample,_ray_hit_debug(space,local_connection_sample,player.get_rid())])
             return
         var last_delta: Vector3 = physical_path[3] - physical_path[2]
         var expressway_connection_sample: Vector3 = physical_path[3]
