@@ -371,6 +371,47 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
     _add_building_collision_piece(collider, "NorthWallRight", Vector3((doorway_width + segment_width) * 0.5, wall_height * 0.5, front_z), Vector3(segment_width, wall_height, wall_thickness))
     add_child(collider)
 
+    # Every streamed building gets a compact interior, usable door and a
+    # collision-backed accessible approach. The imported GLB remains its facade.
+    var interior_root := _build_building_interior(label, local_position, footprint_width, footprint_depth, doorway_width)
+    var entrance_z := local_position.z - footprint_depth * 0.5
+
+    var door_pivot := Node3D.new()
+    door_pivot.name = label.replace(" ", "") + "DoorLeaf"
+    door_pivot.position = Vector3(local_position.x, 1.1, entrance_z - 0.12)
+    add_child(door_pivot)
+    var door_mesh := MeshInstance3D.new()
+    var door_box := BoxMesh.new()
+    door_box.size = Vector3(maxf(1.8, doorway_width - 0.18), 2.2, 0.14)
+    door_mesh.mesh = door_box
+    door_mesh.material_override = _material(Color(0.25, 0.17, 0.11))
+    door_pivot.add_child(door_mesh)
+
+    var portal := Area3D.new()
+    portal.name = label.replace(" ", "") + "EntrancePortal"
+    portal.set_script(load("res://scripts/building_portal.gd"))
+    portal.add_to_group("building_interactables")
+    portal.collision_layer = 8
+    portal.collision_mask = 0
+    portal.position = Vector3(local_position.x, 1.1, entrance_z - 0.12)
+    var portal_shape := CollisionShape3D.new()
+    var portal_box := BoxShape3D.new()
+    portal_box.size = Vector3(doorway_width, 2.3, 1.3)
+    portal_shape.shape = portal_box
+    portal.add_child(portal_shape)
+    add_child(portal)
+    portal.call(
+        "configure",
+        model_root,
+        collider,
+        interior_root,
+        Vector3(local_position.x, 0.98, entrance_z + 2.25),
+        Vector3(local_position.x, 0.98, entrance_z - 1.8),
+        door_pivot,
+        label
+    )
+    _build_accessibility_ramp(label, local_position.x, entrance_z, doorway_width)
+
     # A visible, level pedestrian approach connects the doorway to the nearest
     # main-street sidewalk. The path is deliberately separate from the model
     # and has no raised collision of its own.
@@ -389,6 +430,146 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
         access_path.set_meta("building_label", label)
         access_path.set_meta("entrance_probe", local_position + Vector3(0.0, 1.0, -footprint_depth * 0.5 - 0.55))
         add_child(access_path)
+
+func _build_building_interior(label: String, local_position: Vector3, footprint_width: float, footprint_depth: float, doorway_width: float) -> Node3D:
+    var room_width := clampf(footprint_width - 1.6, 8.0, 22.0)
+    var room_depth := clampf(footprint_depth - 1.6, 8.0, 20.0)
+    var interior := Node3D.new()
+    interior.name = label.replace(" ", "") + "Interior"
+    interior.position = local_position + Vector3(0.0, 0.0, (room_depth - footprint_depth) * 0.5)
+    interior.visible = false
+    interior.set_meta("building_label", label)
+    interior.set_meta("has_stairs", true)
+    interior.set_meta("has_accessible_route", true)
+    add_child(interior)
+
+    _interior_box(interior, "InteriorFloor", Vector3.ZERO, Vector3(room_width, 0.2, room_depth), Color(0.47, 0.43, 0.36))
+    var wall_height := 3.4
+    var wall_thickness := 0.28
+    var wall_color := Color(0.72, 0.69, 0.60)
+    _interior_box(interior, "WestInteriorWall", Vector3(-room_width * 0.5 + wall_thickness * 0.5, wall_height * 0.5, 0.0), Vector3(wall_thickness, wall_height, room_depth), wall_color)
+    _interior_box(interior, "EastInteriorWall", Vector3(room_width * 0.5 - wall_thickness * 0.5, wall_height * 0.5, 0.0), Vector3(wall_thickness, wall_height, room_depth), wall_color)
+    _interior_box(interior, "SouthInteriorWall", Vector3(0.0, wall_height * 0.5, room_depth * 0.5 - wall_thickness * 0.5), Vector3(room_width, wall_height, wall_thickness), wall_color)
+    var interior_door_width := minf(doorway_width, room_width * 0.42)
+    var side_width := maxf(0.8, (room_width - interior_door_width) * 0.5)
+    var north_z := -room_depth * 0.5 + wall_thickness * 0.5
+    _interior_box(interior, "NorthWallLeft", Vector3(-(interior_door_width + side_width) * 0.5, wall_height * 0.5, north_z), Vector3(side_width, wall_height, wall_thickness), wall_color)
+    _interior_box(interior, "NorthWallRight", Vector3((interior_door_width + side_width) * 0.5, wall_height * 0.5, north_z), Vector3(side_width, wall_height, wall_thickness), wall_color)
+
+    # A continuous collision ramp sits beneath the visible treads so the
+    # CharacterBody can climb the stairway without hopping onto every riser.
+    var stair_angle := -atan2(1.7, 4.2)
+    var stair_body := StaticBody3D.new()
+    stair_body.name = "WalkableStairRampCollision"
+    stair_body.add_to_group("building_stairs")
+    stair_body.collision_layer = 0
+    stair_body.collision_mask = 0
+    stair_body.position = Vector3(-room_width * 0.22, 0.9, room_depth * 0.16)
+    stair_body.rotation.x = stair_angle
+    var stair_mesh := MeshInstance3D.new()
+    var stair_box := BoxMesh.new()
+    stair_box.size = Vector3(2.5, 0.18, 4.2)
+    stair_mesh.mesh = stair_box
+    stair_mesh.material_override = _material(Color(0.36, 0.34, 0.30))
+    stair_body.add_child(stair_mesh)
+    var stair_shape := CollisionShape3D.new()
+    var stair_collision_box := BoxShape3D.new()
+    stair_collision_box.size = stair_box.size
+    stair_shape.shape = stair_collision_box
+    stair_body.add_child(stair_shape)
+    interior.add_child(stair_body)
+
+    var stair_start_z := room_depth * 0.16 - 1.75
+    for step_index in range(10):
+        var tread := MeshInstance3D.new()
+        tread.name = "StairTread_%02d" % step_index
+        var tread_mesh := BoxMesh.new()
+        tread_mesh.size = Vector3(2.55, 0.12, 0.42)
+        tread.mesh = tread_mesh
+        tread.material_override = _material(Color(0.56, 0.51, 0.43))
+        tread.position = Vector3(-room_width * 0.22, 0.18 + float(step_index + 1) * 0.17, stair_start_z + float(step_index) * 0.40)
+        tread.add_to_group("building_stair_treads")
+        interior.add_child(tread)
+    _interior_box(interior, "UpperFloorLanding", Vector3(-room_width * 0.22, 1.82, room_depth * 0.16 + 2.1), Vector3(3.6, 0.2, 2.4), Color(0.43, 0.39, 0.33))
+    for side in [-1.0, 1.0]:
+        var rail := MeshInstance3D.new()
+        var rail_mesh := BoxMesh.new()
+        rail_mesh.size = Vector3(0.12, 0.12, 4.4)
+        rail.mesh = rail_mesh
+        rail.position = Vector3(-room_width * 0.22 + side * 1.34, 1.0, room_depth * 0.16)
+        rail.rotation.x = stair_angle
+        rail.material_override = _material(Color(0.20, 0.22, 0.22))
+        interior.add_child(rail)
+
+    if _is_shop_building(label):
+        _interior_box(interior, "ShopCounterVisual", Vector3(room_width * 0.20, 0.62, -room_depth * 0.10), Vector3(4.2, 1.0, 0.9), Color(0.34, 0.22, 0.13))
+        for shelf_index in range(3):
+            _interior_box(interior, "ShopShelf_%02d" % shelf_index, Vector3(room_width * 0.34, 1.15, -room_depth * 0.30 + float(shelf_index) * 2.0), Vector3(0.55, 2.1, 1.5), Color(0.40, 0.34, 0.25))
+        var counter := Area3D.new()
+        counter.name = "ShopCounterInteraction"
+        counter.set_script(load("res://scripts/shop_counter.gd"))
+        counter.set("shop_name", label)
+        counter.collision_layer = 8
+        counter.collision_mask = 0
+        counter.monitoring = false
+        counter.monitorable = false
+        counter.position = Vector3(room_width * 0.20, 1.1, -room_depth * 0.10 - 0.9)
+        var counter_shape := CollisionShape3D.new()
+        var counter_box := BoxShape3D.new()
+        counter_box.size = Vector3(4.4, 2.2, 1.4)
+        counter_shape.shape = counter_box
+        counter.add_child(counter_shape)
+        interior.add_child(counter)
+    else:
+        _interior_box(interior, "InteriorServiceDesk", Vector3(room_width * 0.20, 0.58, -room_depth * 0.18), Vector3(3.2, 0.9, 1.0), Color(0.34, 0.25, 0.18))
+        _interior_box(interior, "InteriorBench", Vector3(0.0, 0.38, room_depth * 0.20), Vector3(3.2, 0.7, 0.8), Color(0.29, 0.31, 0.30))
+    return interior
+
+func _is_shop_building(label: String) -> bool:
+    var lowered := label.to_lower()
+    return lowered.contains("market") or lowered.contains("shop") or lowered.contains("store") or lowered.contains("grocery") or lowered.contains("supermarket") or lowered.contains("arcade")
+
+func _interior_box(parent: Node3D, label: String, local_position: Vector3, dimensions: Vector3, color: Color) -> StaticBody3D:
+    var body := StaticBody3D.new()
+    body.name = label
+    body.add_to_group("building_interior_geometry")
+    body.collision_layer = 0
+    body.collision_mask = 0
+    body.position = local_position
+    var mesh := MeshInstance3D.new()
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh.mesh = box
+    mesh.material_override = _material(color)
+    body.add_child(mesh)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = dimensions
+    collision.shape = shape
+    body.add_child(collision)
+    parent.add_child(body)
+    return body
+
+func _build_accessibility_ramp(label: String, local_x: float, entrance_z: float, width: float) -> void:
+    var ramp := StaticBody3D.new()
+    ramp.name = label.replace(" ", "") + "AccessibleEntranceRamp"
+    ramp.add_to_group("building_accessibility_ramps")
+    ramp.position = Vector3(local_x, 0.08, entrance_z - 0.9)
+    ramp.rotation.x = atan2(0.15, 1.8)
+    ramp.collision_layer = 1
+    ramp.collision_mask = 1
+    var ramp_mesh := MeshInstance3D.new()
+    var ramp_box := BoxMesh.new()
+    ramp_box.size = Vector3(width, 0.16, 1.8)
+    ramp_mesh.mesh = ramp_box
+    ramp_mesh.material_override = _material(Color(0.56, 0.55, 0.50))
+    ramp.add_child(ramp_mesh)
+    var ramp_shape := CollisionShape3D.new()
+    var ramp_collision_box := BoxShape3D.new()
+    ramp_collision_box.size = ramp_box.size
+    ramp_shape.shape = ramp_collision_box
+    ramp.add_child(ramp_shape)
+    add_child(ramp)
 
 func _add_building_collision_piece(parent: StaticBody3D, piece_name: String, local_offset: Vector3, dimensions: Vector3) -> void:
     var collision := CollisionShape3D.new()
