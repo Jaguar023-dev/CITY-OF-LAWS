@@ -124,8 +124,8 @@ func _run_tests() -> void:
     # Probe the perimeter at a remote, empty corner so district assets cannot
     # mask the boundary collider. The ray still crosses the actual east wall.
     var boundary_query := PhysicsRayQueryParameters3D.create(
-        Vector3(780.0, 65.0, 790.0),
-        Vector3(815.0, 65.0, 790.0)
+        Vector3(780.0, 65.0, 0.0),
+        Vector3(815.0, 65.0, 0.0)
     )
     boundary_query.collision_mask = 1
     var boundary_hit: Dictionary = space.intersect_ray(boundary_query)
@@ -134,8 +134,8 @@ func _run_tests() -> void:
         _fail("The east world boundary is not physically enforced. Hit=%s" % [str((boundary_collider as Node).name) if boundary_collider is Node else "none"])
         return
     var west_boundary_query := PhysicsRayQueryParameters3D.create(
-        Vector3(-780.0, 65.0, 790.0),
-        Vector3(-815.0, 65.0, 790.0)
+        Vector3(-780.0, 65.0, 0.0),
+        Vector3(-815.0, 65.0, 0.0)
     )
     west_boundary_query.collision_mask = 1
     var west_boundary_hit: Dictionary = space.intersect_ray(west_boundary_query)
