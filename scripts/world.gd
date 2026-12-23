@@ -274,8 +274,11 @@ func _spawn_district_citizens() -> void:
 func _build_ground() -> void:
     # One inexpensive continuous ground collider supports the streamed city.
     var world_size: Vector2 = WorldLayout.WORLD_BOUNDS.size
+    # Deep safety floor: streamed districts now own their actual ground/terrain
+    # collision, so this broad floor must never mask rolling valleys above it.
     var ground := StaticBody3D.new()
     ground.name = "Ground"
+    ground.position.y = -8.0
     add_child(ground)
     var mesh := MeshInstance3D.new()
     var plane := PlaneMesh.new()
@@ -290,6 +293,26 @@ func _build_ground() -> void:
     collision.shape = shape
     collision.position.y = -0.2
     ground.add_child(collision)
+
+    # The persistent central city is not streamed, so give it its own level floor.
+    var core_ground := StaticBody3D.new()
+    core_ground.name = "CoreGround"
+    core_ground.collision_layer = 1
+    core_ground.collision_mask = 1
+    var core_mesh := MeshInstance3D.new()
+    var core_plane := PlaneMesh.new()
+    core_plane.size = Vector2(WorldLayout.CHUNK_SIZE, WorldLayout.CHUNK_SIZE)
+    core_mesh.mesh = core_plane
+    core_mesh.position.y = 0.012
+    core_mesh.material_override = _material(Color(0.16, 0.23, 0.18))
+    core_ground.add_child(core_mesh)
+    var core_collision := CollisionShape3D.new()
+    var core_shape := BoxShape3D.new()
+    core_shape.size = Vector3(WorldLayout.CHUNK_SIZE, 0.4, WorldLayout.CHUNK_SIZE)
+    core_collision.shape = core_shape
+    core_collision.position.y = -0.2
+    core_ground.add_child(core_collision)
+    add_child(core_ground)
 
     # Invisible perimeter walls use the exact master world bounds.
     for side in [-1.0, 1.0]:
