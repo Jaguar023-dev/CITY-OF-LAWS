@@ -279,9 +279,14 @@ func _update_footsteps(delta: float, walking_now: bool) -> void:
     set_meta("footstep_clock", clock)
 
 func _try_interact() -> void:
-    var from := camera.global_position
-    var to := from + (-camera.global_basis.z * 3.5)
+    # Start at chest height rather than the offset third-person camera. The
+    # camera sits behind the player, so casting from it made nearby doors fall
+    # outside the old 3.5 m ray and placed the ray above most door panels.
+    var from := global_position + Vector3(0.0, 1.0, 0.0)
+    var to := from + (-camera.global_basis.z * 4.5)
     var query := PhysicsRayQueryParameters3D.create(from, to)
+    query.collide_with_areas = true
+    query.collide_with_bodies = true
     query.exclude = [get_rid()]
     var hit := get_world_3d().direct_space_state.intersect_ray(query)
     if hit.is_empty():
