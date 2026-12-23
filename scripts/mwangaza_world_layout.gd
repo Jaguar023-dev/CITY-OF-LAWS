@@ -207,4 +207,7 @@ static func get_district_at(world_position: Vector3) -> Dictionary:
     return {}
 
 static func get_reserved_expansion_cells() -> Array[Vector2i]:
-    return RESERVED_EXPANSION_CELLS.duplicate()
+    var result: Array[Vector2i] = []
+    for cell in RESERVED_EXPANSION_CELLS:
+        result.append(cell)
+    return result
