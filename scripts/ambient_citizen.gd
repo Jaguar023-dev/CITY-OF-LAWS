@@ -11,6 +11,8 @@ const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 @export var skin_color: Color = Color(0.30, 0.18, 0.12)
 @export var clothing_color: Color = Color(0.16, 0.28, 0.32)
 @export var walking_speed: float = 1.15
+@export var enable_conversations: bool = true
+@export var use_low_detail_model: bool = false
 
 var city_hour: float = 8.0
 var destination: Vector3
@@ -76,7 +78,7 @@ func _physics_process(delta: float) -> void:
     if _update_conversation(delta):
         return
     conversation_search_clock += delta
-    if conversation_search_clock >= 2.5:
+    if enable_conversations and conversation_search_clock >= 2.5:
         conversation_search_clock = 0.0
         _try_start_conversation()
     var offset := destination - global_position
@@ -130,19 +132,19 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     if role.contains("nurse") or role.contains("doctor") or role.contains("medical"):
         preferred = ["doctor.glb", "business-woman.glb"]
     elif role.contains("mechanic") or role.contains("recovery") or role.contains("technician"):
-        preferred = ["pit-crew-mechanic-lod0.glb", "construction-worker.glb"]
+        preferred = ["pit-crew-mechanic-lod1.glb" if use_low_detail_model else "pit-crew-mechanic-lod0.glb", "construction-worker.glb"]
     elif role.contains("road worker") or role.contains("engineer") or role.contains("construction"):
-        preferred = ["road-worker-lod0.glb", "construction-worker.glb"]
+        preferred = ["road-worker-lod1.glb" if use_low_detail_model else "road-worker-lod0.glb", "construction-worker.glb"]
     elif role.contains("security") or role.contains("police") or role.contains("guard") or role.contains("military"):
         preferred = ["soldier.glb", "business-man.glb"]
     elif role.contains("teacher") or role.contains("office") or role.contains("clerk") or role.contains("manager"):
         preferred = ["business-woman.glb", "business-man.glb"]
     elif role.contains("student") or role.contains("runner"):
-        preferred = ["runner-woman.glb", "casual-walker-lod0.glb", "casual-man.glb", "casual-woman.glb"]
+        preferred = ["runner-woman.glb", "casual-walker-lod1.glb" if use_low_detail_model else "casual-walker-lod0.glb", "casual-man.glb", "casual-woman.glb"]
     elif role.contains("vendor") or role.contains("trader") or role.contains("shop") or role.contains("taxi") or role.contains("driver") or role.contains("delivery"):
-        preferred = ["casual-walker-lod0.glb", "casual-man.glb", "casual-woman.glb"]
+        preferred = ["casual-walker-lod1.glb" if use_low_detail_model else "casual-walker-lod0.glb", "casual-man.glb", "casual-woman.glb"]
     else:
-        preferred = ["casual-walker-lod0.glb", "casual-man.glb", "casual-woman.glb", "business-man.glb", "business-woman.glb"]
+        preferred = ["casual-walker-lod1.glb" if use_low_detail_model else "casual-walker-lod0.glb", "casual-man.glb", "casual-woman.glb", "business-man.glb", "business-woman.glb"]
 
     var suitable: Array[String] = []
     for candidate in preferred:
@@ -169,6 +171,9 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     body_visual.add_child(imported_character)
     _apply_clothing_variation(imported_character, clothing_color)
     _fit_npc_to_ground(imported_character)
+    if use_low_detail_model:
+        for geometry_node in imported_character.find_children("*", "GeometryInstance3D", true, false):
+            (geometry_node as GeometryInstance3D).visibility_range_end = 210.0
     animation_player = imported_character.find_child("AnimationPlayer", true, false) as AnimationPlayer
     _play_character_animation("Idle")
     return true
