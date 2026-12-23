@@ -246,8 +246,9 @@ func _run_tests() -> void:
         if route_points.size() < 4:
             _fail("A highway vehicle is missing its closed expressway route.")
             return
-    # Let the physics engine drive the ramp fleet and verify that each car
-    # moves while remaining close to its own collision-backed ramp centreline.
+    # Let the physics engine drive the ramp fleet. Ramp cars use a tighter
+    # waypoint tolerance and reduced speed so they negotiate bends without
+    # cutting across the collision-backed road surface.
     for physics_step in range(120):
         await physics_frame
     var moving_ramp_vehicles := 0
