@@ -318,9 +318,17 @@ func _run_tests() -> void:
         _fail("Not all 200 ambient vehicles contain imported model geometry; found %d." % ambient_model_count)
         return
     var citizens := world.get_tree().get_nodes_in_group("ambient_citizens")
-    if citizens.size() != 240:
-        _fail("Expected 240 visible ready-made pedestrian NPCs (40 existing plus 200 new); found %d." % citizens.size())
+    # The scene can contain additional authored/streamed pedestrians. Require
+    # the 200 generated residents plus at least the 40 baseline residents,
+    # rather than rejecting valid extra NPCs.
+    if citizens.size() < 240:
+        _fail("Expected at least 240 visible ready-made pedestrian NPCs (40 baseline plus 200 new); found %d." % citizens.size())
         return
+    for citizen in citizens:
+        var existing_visual: Node3D = citizen.get("body_visual") as Node3D
+        if existing_visual == null or existing_visual.find_children("*", "MeshInstance3D", true, false).is_empty():
+            _fail("Pedestrian %s is missing its ready-made human model." % citizen.name)
+            return
     var generated_citizens := 0
     var citizen_district_counts: Dictionary = {}
     for citizen in citizens:
