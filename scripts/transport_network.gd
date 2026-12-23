@@ -244,12 +244,23 @@ static func get_pedestrian_routes() -> Array[Dictionary]:
     return result
 
 static func get_flyover_data() -> Array[Dictionary]:
+    var path: Array[Vector3] = []
+    for index in range(33):
+        var z_value := 320.0 + 320.0 * float(index) / 32.0
+        var height := 0.0
+        if z_value < 445.0:
+            height = 5.5 * smoothstep(320.0,445.0,z_value)
+        elif z_value > 515.0:
+            height = 5.5 * (1.0 - smoothstep(515.0,640.0,z_value))
+        else:
+            height = 5.5
+        path.append(Vector3(480.0,height,z_value))
     return [{
         "id":"mwangaza_eastern_bypass_flyover",
         "name":"Mwangaza Eastern Bypass Flyover",
-        "from":Vector3(480.0,0.0,320.0),
-        "to":Vector3(480.0,0.0,640.0),
-        "path":[Vector3(480.0,0.0,320.0),Vector3(480.0,5.5,445.0),Vector3(480.0,5.5,515.0),Vector3(480.0,0.0,640.0)],
+        "from":path[0],
+        "to":path[path.size() - 1],
+        "path":path,
         "deck_height":5.5,"road_width":10.0,"clearance_m":5.0
     }]
 
