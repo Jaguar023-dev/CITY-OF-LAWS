@@ -165,7 +165,13 @@ func _add_vehicle_collision() -> void:
     var collision := CollisionShape3D.new()
     collision.name = "VehicleCollision"
     var shape := BoxShape3D.new()
-    if vehicle_kind == "Bus":
+    if is_in_group("highway_ramp_traffic"):
+        # The interchange ramps have tight, collision-backed 45-degree bends.
+        # A full-size 4.7 m traffic box clips the inside/outside guardrails
+        # while the visual vehicle is turning. Use a compact low-speed
+        # collision footprint for ramp actors; rails and road remain solid.
+        shape.size = Vector3(1.75, 1.45, 3.2)
+    elif vehicle_kind == "Bus":
         shape.size = Vector3(2.5, 2.8, 7.0)
     elif vehicle_kind == "Truck":
         shape.size = Vector3(2.5, 2.7, 6.0)
