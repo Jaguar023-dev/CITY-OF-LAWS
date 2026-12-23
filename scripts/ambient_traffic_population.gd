@@ -21,6 +21,7 @@ const VEHICLE_ASSETS: Array[String] = [
 const VEHICLES_PER_DISTRICT: int = 8
 const EXTRA_CENTRAL_VEHICLES: int = 32
 const CORE_STREET_OFFSETS: Array[float] = [-54.0, 54.0]
+const OUTER_STREET_OFFSETS: Array[float] = [-105.0, 105.0]
 const ACTIVE_SIMULATION_DISTANCE: float = 360.0
 const MODEL_VISIBILITY_DISTANCE: float = 260.0
 
@@ -44,7 +45,7 @@ func _spawn_district_population() -> void:
         var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
         # The core city has its own 18 m grid (roads at +/-54 m).
         # Streamed districts use the two registered local streets at +/-105 m.
-        var offsets: Array[float] = CORE_STREET_OFFSETS if str(district.get("kind", "")) == "core" else [float(Layout.LOCAL_STREET_OFFSETS[0]), float(Layout.LOCAL_STREET_OFFSETS[1])]
+        var offsets: Array[float] = CORE_STREET_OFFSETS if str(district.get("kind", "")) == "core" else OUTER_STREET_OFFSETS
         var route: Array[Vector3] = _make_street_loop(center, offsets)
         for slot in range(VEHICLES_PER_DISTRICT):
             _spawn_one(route, slot, VEHICLES_PER_DISTRICT, vehicle_entries.size(), str(district.get("id", "")))
