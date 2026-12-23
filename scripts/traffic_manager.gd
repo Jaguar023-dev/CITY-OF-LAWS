@@ -138,7 +138,7 @@ func _spawn_ramp_traffic() -> void:
         vehicle.set_script(vehicle_script)
         vehicle.add_to_group("highway_ramp_traffic")
         vehicle.set("vehicle_kind", "Sedan")
-        vehicle.set("cruise_speed", 7.0)
+        vehicle.set("cruise_speed", 4.0)
         vehicle.set("route_points", route)
         vehicle.set("route_index", 3)
         vehicle.position = path[2].lerp(path[3], 0.45)
