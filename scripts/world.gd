@@ -910,6 +910,7 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     var stair_body := StaticBody3D.new()
     stair_body.name = label.replace(" ", "") + "StairRampCollision"
     stair_body.add_to_group("building_stairs")
+    stair_body.add_to_group("core_building_stairs")
     stair_body.position = room_origin + Vector3(-2.25, 0.82, -1.0)
     stair_body.rotation.x = stair_angle
     var stair_mesh := MeshInstance3D.new()
@@ -960,6 +961,7 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     var access_ramp := StaticBody3D.new()
     access_ramp.name = label.replace(" ", "") + "AccessibleEntranceRamp"
     access_ramp.add_to_group("building_accessibility_ramps")
+    access_ramp.add_to_group("core_building_access_ramps")
     access_ramp.position = Vector3(outside_origin.x, 0.08, entrance_front_z - 0.9)
     access_ramp.rotation.x = atan2(0.15, 1.8)
     var access_ramp_mesh := MeshInstance3D.new()
@@ -991,7 +993,7 @@ func _make_building_door(position: Vector3, label: String, outside_pos: Vector3,
     door.set("inside_door", is_inside)
     var mesh := MeshInstance3D.new()
     var door_mesh := BoxMesh.new()
-    door_mesh.size = Vector3(1.25, 2.2, 0.18)
+    door_mesh.size = Vector3(1.8, 2.2, 0.18)
     mesh.mesh = door_mesh
     mesh.material_override = _material(Color(0.12, 0.18, 0.20), 0.52)
     door.add_child(mesh)
