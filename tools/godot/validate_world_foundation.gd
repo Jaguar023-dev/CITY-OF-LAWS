@@ -130,7 +130,7 @@ func _run_tests() -> void:
     if expressway_hit.is_empty() or not (expressway_hit.get("collider") is StaticBody3D):
         _fail("A divided expressway carriageway has no live collision surface.")
         return
-    var median_query := PhysicsRayQueryParameters3D.create(Vector3(0.0, 2.0, 70.0), Vector3(0.0, -1.0, 70.0))
+    var median_query := PhysicsRayQueryParameters3D.create(Vector3(9.0, 2.0, 70.0), Vector3(9.0, -1.0, 70.0))
     median_query.collision_mask = 1
     median_query.exclude = [player.get_rid()]
     var median_hit: Dictionary = space.intersect_ray(median_query)
