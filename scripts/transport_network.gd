@@ -1,0 +1,181 @@
+extends RefCounted
+class_name MwangazaTransportNetwork
+## Single source of truth for constructed roads, junctions and future map/traffic routes.
+
+const Layout = preload("res://scripts/mwangaza_world_layout.gd")
+
+const CLASS_DATA := {
+    "highway": {"width": 14.0, "lanes": 4, "lane_width": 3.5, "speed_kph": 100, "surface": "asphalt"},
+    "primary": {"width": 16.0, "lanes": 4, "lane_width": 3.5, "speed_kph": 60, "surface": "asphalt"},
+    "secondary": {"width": 12.0, "lanes": 2, "lane_width": 3.5, "speed_kph": 50, "surface": "asphalt"},
+    "collector": {"width": 8.0, "lanes": 2, "lane_width": 3.25, "speed_kph": 40, "surface": "asphalt"},
+    "local": {"width": 8.0, "lanes": 2, "lane_width": 3.0, "speed_kph": 30, "surface": "asphalt"},
+    "service": {"width": 6.0, "lanes": 2, "lane_width": 2.5, "speed_kph": 20, "surface": "concrete"}
+}
+
+static func _district_lookup() -> Dictionary:
+    var result := {}
+    for district in Layout.get_districts():
+        result[str(district["id"])] = district
+    return result
+
+static func get_district_nodes() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for district in Layout.get_districts():
+        var grid: Vector2i = district["grid"]
+        result.append({
+            "id": str(district["id"]),
+            "name": str(district["name"]),
+            "grid": grid,
+            "position": Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
+        })
+    return result
+
+static func get_road_segments() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for corridor in Layout.get_road_corridors():
+        var class_name := str(corridor.get("class", "primary"))
+        var profile: Dictionary = CLASS_DATA.get(class_name, CLASS_DATA["primary"])
+        result.append({
+            "id": str(corridor["id"]),
+            "name": str(corridor["name"]),
+            "class": class_name,
+            "from": corridor["from"],
+            "to": corridor["to"],
+            "width": float(corridor.get("width", profile["width"])),
+            "lanes": int(profile["lanes"]),
+            "lane_width": float(profile["lane_width"]),
+            "speed_limit_kph": int(profile["speed_kph"]),
+            "surface": str(profile["surface"]),
+            "collision_group": "city_road_surfaces"
+        })
+    for district in Layout.get_districts():
+        var grid: Vector2i = district["grid"]
+        var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
+        var district_id := str(district["id"])
+        var major_width := 10.0 if str(district.get("kind", "")) in ["rural", "outskirts", "informal"] else Layout.PRIMARY_ROAD_WIDTH
+        result.append(_segment(district_id + "_north_south", district_id + " North-South Avenue", "primary", center + Vector3(0,0,-160), center + Vector3(0,0,160), major_width, district_id))
+        result.append(_segment(district_id + "_east_west", district_id + " East-West Avenue", "primary", center + Vector3(-160,0,0), center + Vector3(160,0,0), major_width, district_id))
+        for offset in Layout.LOCAL_STREET_OFFSETS:
+            result.append(_segment(district_id + "_collector_x_" + str(int(offset)), district_id + " Collector Street", "collector", center + Vector3(offset,0,-160), center + Vector3(offset,0,160), Layout.LOCAL_ROAD_WIDTH, district_id))
+            result.append(_segment(district_id + "_collector_z_" + str(int(offset)), district_id + " Cross Collector", "collector", center + Vector3(-160,0,offset), center + Vector3(160,0,offset), Layout.LOCAL_ROAD_WIDTH, district_id))
+    # The persistent 160 m CBD grid is also represented for the map and route planner.
+    for lane in range(-3, 4):
+        var offset := float(lane) * 18.0
+        result.append(_segment("cbd_ns_" + str(lane), "CBD Street " + str(lane), "local", Vector3(offset,0,-80), Vector3(offset,0,80), 8.0, "central_business_district"))
+        result.append(_segment("cbd_ew_" + str(lane), "CBD Avenue " + str(lane), "local", Vector3(-80,0,offset), Vector3(80,0,offset), 8.0, "central_business_district"))
+    return result
+
+static func _segment(id: String, road_name: String, road_class: String, start: Vector3, finish: Vector3, road_width: float, district_id: String) -> Dictionary:
+    var profile: Dictionary = CLASS_DATA.get(road_class, CLASS_DATA["local"])
+    return {
+        "id": id, "name": road_name, "class": road_class,
+        "from": start, "to": finish, "width": road_width,
+        "lanes": int(profile["lanes"]), "lane_width": float(profile["lane_width"]),
+        "speed_limit_kph": int(profile["speed_kph"]), "surface": str(profile["surface"]),
+        "district_id": district_id, "collision_group": "city_road_surfaces"
+    }
+
+static func get_district_connections() -> Array[Dictionary]:
+    var lookup := _district_lookup()
+    var result: Array[Dictionary] = []
+    for district in Layout.get_districts():
+        var grid: Vector2i = district["grid"]
+        for direction in [Vector2i.RIGHT, Vector2i.DOWN]:
+            var neighbour_grid := grid + direction
+            for other in Layout.get_districts():
+                if other["grid"] == neighbour_grid:
+                    var first_id := str(district["id"])
+                    var second_id := str(other["id"])
+                    result.append({
+                        "id": first_id + "__" + second_id,
+                        "from_district": first_id,
+                        "to_district": second_id,
+                        "from": Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE),
+                        "to": Vector3(float(neighbour_grid.x) * Layout.CHUNK_SIZE, 0.0, float(neighbour_grid.y) * Layout.CHUNK_SIZE),
+                        "road_class": "primary",
+                        "connection_type": "at_grade"
+                    })
+    return result
+
+static func get_junctions() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for district in Layout.get_districts():
+        var grid: Vector2i = district["grid"]
+        var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
+        for x_offset in [-105.0, 0.0, 105.0]:
+            for z_offset in [-105.0, 0.0, 105.0]:
+                result.append({
+                    "id": str(district["id"]) + "_junction_" + str(int(x_offset)) + "_" + str(int(z_offset)),
+                    "position": center + Vector3(x_offset, 0.0, z_offset),
+                    "type": "signalised_four_way" if x_offset == 0.0 and z_offset == 0.0 else "four_way",
+                    "district_id": str(district["id"]),
+                    "stop_line_offset": 5.5,
+                    "pedestrian_crossing": true
+                })
+    return result
+
+static func get_highway_routes() -> Array[Dictionary]:
+    return [
+        {"id":"mwangaza_expressway_north_south_westbound","name":"Mwangaza Expressway West Carriageway","from":Vector3(-78,0,-74.25),"to":Vector3(78,0,-74.25),"lanes":2,"speed_limit_kph":100},
+        {"id":"mwangaza_expressway_north_south_eastbound","name":"Mwangaza Expressway East Carriageway","from":Vector3(-78,0,74.25),"to":Vector3(78,0,74.25),"lanes":2,"speed_limit_kph":100},
+        {"id":"mwangaza_expressway_northbound","name":"Mwangaza Expressway Northbound","from":Vector3(-74.25,0,-78),"to":Vector3(-74.25,0,78),"lanes":2,"speed_limit_kph":100},
+        {"id":"mwangaza_expressway_southbound","name":"Mwangaza Expressway Southbound","from":Vector3(74.25,0,-78),"to":Vector3(74.25,0,78),"lanes":2,"speed_limit_kph":100}
+    ]
+
+static func get_transport_facilities() -> Array[Dictionary]:
+    return [
+        {"id":"mwangaza_central_bus_terminal","name":"Mwangaza Central Bus Terminal","type":"bus_terminal","position":Vector3(-27,0,27),"district_id":"central_business_district"},
+        {"id":"public_transport_interchange","name":"Mwangaza Public Transport Interchange","type":"bus_depot","position":Vector3(-320,0,640),"district_id":"public_transport"},
+        {"id":"central_market_taxi_rank","name":"Central Market Taxi and Matatu Rank","type":"taxi_rank","position":Vector3(320,0,0),"district_id":"shopping_markets"},
+        {"id":"airport_pickup_zone","name":"International Airport Passenger Pickup","type":"pickup_zone","position":Vector3(640,0,-320),"district_id":"airport_aviation"}
+    ]
+
+static func get_flyover_data() -> Array[Dictionary]:
+    return [{"id":"mwangaza_cbd_north_south_flyover","name":"Mwangaza CBD North-South Flyover","from":Vector3(0,0,-150),"to":Vector3(0,0,150),"deck_height":5.5,"road_width":10.0,"clearance_m":5.0}]
+
+static func get_map_data() -> Dictionary:
+    return {
+        "roads": get_road_segments(),
+        "district_connections": get_district_connections(),
+        "junctions": get_junctions(),
+        "highways": get_highway_routes(),
+        "flyovers": get_flyover_data(),
+        "transport_facilities": get_transport_facilities(),
+        "rail_corridors": []
+    }
+
+static func validate_network() -> Dictionary:
+    var nodes := get_district_nodes()
+    var connections := get_district_connections()
+    var known := {}
+    for node in nodes:
+        known[str(node["id"])] = true
+    var adjacency := {}
+    for node in nodes:
+        adjacency[str(node["id"])] = []
+    for connection in connections:
+        var first_id := str(connection["from_district"])
+        var second_id := str(connection["to_district"])
+        if not known.has(first_id) or not known.has(second_id):
+            return {"ok":false,"error":"Road connection references an unknown district."}
+        adjacency[first_id].append(second_id)
+        adjacency[second_id].append(first_id)
+    var visited := {}
+    var queue: Array[String] = []
+    if nodes.is_empty():
+        return {"ok":false,"error":"No district nodes are registered."}
+    queue.append(str(nodes[0]["id"]))
+    visited[queue[0]] = true
+    while not queue.is_empty():
+        var current := queue.pop_front()
+        for neighbour in adjacency[current]:
+            if not visited.has(neighbour):
+                visited[neighbour] = true
+                queue.append(neighbour)
+    if visited.size() != nodes.size():
+        return {"ok":false,"error":"District road graph is disconnected (%d/%d)." % [visited.size(), nodes.size()]}
+    for segment in get_road_segments():
+        if str(segment.get("id", "")).is_empty() or Vector3(segment["from"]).distance_to(Vector3(segment["to"])) < 1.0 or float(segment.get("width", 0.0)) < 5.0:
+            return {"ok":false,"error":"Invalid road segment geometry: " + str(segment.get("id", ""))}
+    return {"ok":true,"district_count":nodes.size(),"connection_count":connections.size(),"road_count":get_road_segments().size(),"junction_count":get_junctions().size(),"map_ready":true}
