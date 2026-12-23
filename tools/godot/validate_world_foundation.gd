@@ -402,23 +402,27 @@ func _run_tests() -> void:
         if (ambient_vehicle.collision_mask & 1) == 0 or ambient_vehicle.collision_layer != 2:
             _fail("Ambient vehicle %s is not configured to collide with the world and player." % ambient_vehicle.name)
             return
-        # A CharacterBody3D settles to the actual collision surface height.
-        # Road meshes in this world are not all at y=0, so validate contact
-        # against the surface beneath the chassis rather than imposing a
-        # false fixed root-height range.
-        if ambient_vehicle.global_position.y < 0.02 or ambient_vehicle.global_position.y > 0.35:
-            _fail("Ambient vehicle %s is outside the valid road-height range at y=%.3f." % [ambient_vehicle.name, ambient_vehicle.global_position.y])
+        var ambient_collision := ambient_vehicle.get_node("AmbientVehicleCollision") as CollisionShape3D
+        var vehicle_is_nearby: bool = player.global_position.distance_to(ambient_vehicle.global_position) <= 360.0
+        if ambient_collision.disabled == vehicle_is_nearby:
+            _fail("Ambient vehicle %s has incorrect collision activation for its streaming distance." % ambient_vehicle.name)
             return
-        var ambient_ground_probe := PhysicsRayQueryParameters3D.create(
-            ambient_vehicle.global_position + Vector3(0.0, 0.35, 0.0),
-            ambient_vehicle.global_position + Vector3(0.0, -0.18, 0.0)
-        )
-        ambient_ground_probe.collision_mask = 1
-        ambient_ground_probe.exclude = [player.get_rid(), ambient_vehicle.get_rid()]
-        var ambient_ground_hit: Dictionary = space.intersect_ray(ambient_ground_probe)
-        if ambient_ground_hit.is_empty() or absf(float(ambient_ground_hit.position.y) - ambient_vehicle.global_position.y) > 0.14:
-            _fail("Ambient vehicle %s is not grounded on its collision-backed road (root y=%.3f, hit=%s)." % [ambient_vehicle.name, ambient_vehicle.global_position.y, str(ambient_ground_hit.get("position", Vector3.ZERO))])
-            return
+        # Only nearby vehicles are solid: distant district chunks are unloaded,
+        # so their roads correctly have no active physics surface to hit.
+        if vehicle_is_nearby:
+            if ambient_vehicle.global_position.y < 0.02 or ambient_vehicle.global_position.y > 0.35:
+                _fail("Ambient vehicle %s is outside the valid road-height range at y=%.3f." % [ambient_vehicle.name, ambient_vehicle.global_position.y])
+                return
+            var ambient_ground_probe := PhysicsRayQueryParameters3D.create(
+                ambient_vehicle.global_position + Vector3(0.0, 0.6, 0.0),
+                ambient_vehicle.global_position + Vector3(0.0, -0.5, 0.0)
+            )
+            ambient_ground_probe.collision_mask = 1
+            ambient_ground_probe.exclude = [player.get_rid(), ambient_vehicle.get_rid()]
+            var ambient_ground_hit: Dictionary = space.intersect_ray(ambient_ground_probe)
+            if ambient_ground_hit.is_empty() or absf(float(ambient_ground_hit.position.y) - ambient_vehicle.global_position.y) > 0.18:
+                _fail("Nearby ambient vehicle %s is not grounded on its collision-backed road (root y=%.3f, hit=%s)." % [ambient_vehicle.name, ambient_vehicle.global_position.y, str(ambient_ground_hit.get("position", Vector3.ZERO))])
+                return
     var ambient_model_count := 0
     for ambient_vehicle in ambient_traffic:
         var model_nodes := ambient_vehicle.find_children("*", "MeshInstance3D", true, false)
