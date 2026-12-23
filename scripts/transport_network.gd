@@ -81,6 +81,13 @@ static func get_road_segments() -> Array[Dictionary]:
             "path":ramp_path, "width":8.0, "lanes":1, "lane_width":3.5,
             "speed_limit_kph":30, "surface":"asphalt", "collision_group":"highway_ramp_surfaces"
         })
+    for bridge in get_bridges():
+        result.append({
+            "id":str(bridge["id"]), "name":str(bridge["name"]), "class":"pedestrian_bridge",
+            "from":bridge["from"], "to":bridge["to"], "path":bridge["path"],
+            "width":float(bridge["width"]), "lanes":1, "lane_width":2.0,
+            "speed_limit_kph":5, "surface":"bridge_deck", "collision_group":"transport_bridge_surfaces"
+        })
     for flyover in get_flyover_data():
         result.append({
             "id":str(flyover["id"]), "name":str(flyover["name"]), "class":"flyover",
@@ -170,6 +177,19 @@ static func get_ramp_routes() -> Array[Array]:
             ])
     return result
 
+static func get_bridges() -> Array[Dictionary]:
+    return [{
+        "id":"mwangaza_river_pedestrian_bridge",
+        "name":"Mwangaza River Walk Footbridge",
+        "type":"pedestrian_bridge",
+        "district_id":"parks_recreation",
+        "from":Vector3(0.0,0.0,-585.0),
+        "to":Vector3(0.0,0.0,-555.0),
+        "path":[Vector3(0.0,0.0,-585.0),Vector3(0.0,0.6,-576.5),Vector3(0.0,0.6,-563.5),Vector3(0.0,0.0,-555.0)],
+        "width":4.0,
+        "collision_group":"transport_bridge_surfaces"
+    }]
+
 static func get_roundabouts() -> Array[Dictionary]:
     return [{"id":"industrial_district_roundabout","name":"Mwangaza Industrial District Roundabout","position":Vector3(320.0,0.0,320.0),"outer_radius":12.0,"island_radius":4.5,"circulation":"clockwise","priority":"yield"}]
 
@@ -193,6 +213,7 @@ static func get_map_data() -> Dictionary:
         "flyovers": get_flyover_data(),
         "ramps": get_ramp_routes(),
         "roundabouts": get_roundabouts(),
+        "bridges": get_bridges(),
         "transport_facilities": get_transport_facilities(),
         "rail_corridors": []
     }
@@ -227,7 +248,7 @@ static func validate_network() -> Dictionary:
                 queue.append(neighbour)
     if visited.size() != nodes.size():
         return {"ok":false,"error":"District road graph is disconnected (%d/%d)." % [visited.size(), nodes.size()]}
-    if get_highway_routes().size() != 8 or get_ramp_routes().size() != 8 or get_roundabouts().size() != 1:
+    if get_highway_routes().size() != 8 or get_ramp_routes().size() != 8 or get_roundabouts().size() != 1 or get_bridges().size() != 1:
         return {"ok":false,"error":"Highway, ramp or roundabout route data is incomplete."}
     for segment in get_road_segments():
         var segment_from: Vector3 = segment["from"]
