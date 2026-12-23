@@ -49,7 +49,13 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
     var district_id := str(district.get("id", ""))
     var grid: Vector2i = district["grid"]
     var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
-    var offsets: Array[float] = [-54.0, 54.0] if district_id == "central_business_district" else [float(Layout.LOCAL_STREET_OFFSETS[0]), float(Layout.LOCAL_STREET_OFFSETS[1])]
+    var offsets: Array[float] = []
+    if district_id == "central_business_district":
+        offsets.append(-54.0)
+        offsets.append(54.0)
+    else:
+        offsets.append(float(Layout.LOCAL_STREET_OFFSETS[0]))
+        offsets.append(float(Layout.LOCAL_STREET_OFFSETS[1]))
     var expected_route: Array[Vector3] = [
         center + Vector3(offsets[0], 0.0, offsets[0]),
         center + Vector3(offsets[1], 0.0, offsets[0]),
