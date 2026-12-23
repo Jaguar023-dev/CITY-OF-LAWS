@@ -415,9 +415,9 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
     # A visible, level pedestrian approach connects the doorway to the nearest
     # main-street sidewalk. The path is deliberately separate from the model
     # and has no raised collision of its own.
-    var entrance_z := local_position.z - footprint_depth * 0.5 - 0.8
+    var access_start_z := local_position.z - footprint_depth * 0.5 - 0.8
     var sidewalk_z := -10.0 if local_position.z < 0.0 else 10.0
-    var access_length := absf(sidewalk_z - entrance_z)
+    var access_length := absf(sidewalk_z - access_start_z)
     if access_length > 1.0:
         var access_path := MeshInstance3D.new()
         access_path.name = label.replace(" ", "") + "AccessPath"
@@ -426,7 +426,7 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
         access_mesh.size = Vector3(2.4, 0.08, access_length)
         access_path.mesh = access_mesh
         access_path.material_override = _material(Color(0.48, 0.47, 0.41))
-        access_path.position = Vector3(local_position.x, 0.10, (entrance_z + sidewalk_z) * 0.5)
+        access_path.position = Vector3(local_position.x, 0.10, (access_start_z + sidewalk_z) * 0.5)
         access_path.set_meta("building_label", label)
         access_path.set_meta("entrance_probe", local_position + Vector3(0.0, 1.0, -footprint_depth * 0.5 - 0.55))
         add_child(access_path)
