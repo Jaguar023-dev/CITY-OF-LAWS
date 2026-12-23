@@ -99,6 +99,43 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
     return ""
 
 
+func _expected_streamed_district_ids(center_grid: Vector2i, radius: int) -> Dictionary:
+    var expected: Dictionary = {}
+    for district in Layout.get_districts():
+        var grid: Vector2i = district["grid"]
+        if grid == Vector2i.ZERO:
+            continue
+        if abs(grid.x - center_grid.x) <= radius and abs(grid.y - center_grid.y) <= radius:
+            expected[str(district.get("id", ""))] = true
+    return expected
+
+
+func _validate_streaming_state(streamer: Node, center_grid: Vector2i) -> String:
+    var radius := int(streamer.get("load_radius"))
+    var expected := _expected_streamed_district_ids(center_grid, radius)
+    var loaded_ids: Array = streamer.call("get_loaded_district_ids")
+    var observed: Dictionary = {}
+    for district_id_value in loaded_ids:
+        var district_id := str(district_id_value)
+        if observed.has(district_id):
+            return "Streaming loaded district %s more than once." % district_id
+        observed[district_id] = true
+        if not expected.has(district_id):
+            return "Streaming retained unexpected distant district %s at grid %s." % [district_id, str(center_grid)]
+        var chunk := streamer.get_node_or_null("District_" + district_id) as Node3D
+        if chunk == null:
+            return "Streaming reports district %s loaded but its chunk node is missing." % district_id
+        var district_data: Dictionary = chunk.get("district_data")
+        var actual_grid: Vector2i = district_data.get("grid", Vector2i(99999, 99999))
+        if actual_grid.distance_to(Vector2(center_grid)) > float(radius) * 1.4143 + 0.01:
+            return "Loaded district %s is outside the active streaming radius." % district_id
+    if observed.size() != expected.size():
+        return "Streaming around %s has %d/%d expected district chunks." % [str(center_grid), observed.size(), expected.size()]
+    if int(streamer.call("get_loaded_chunk_count")) != expected.size():
+        return "Streaming chunk count disagrees with its loaded district registry."
+    return ""
+
+
 func _validate_district_road_seams(district: Dictionary, space: PhysicsDirectSpaceState3D, player: CharacterBody3D) -> String:
     var grid: Vector2i = district["grid"]
     var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
@@ -686,6 +723,25 @@ func _run_tests() -> void:
         await process_frame
         await physics_frame
         var district_id := str(district["id"])
+        var streaming_state_error := _validate_streaming_state(streamer, grid)
+        if streaming_state_error != "":
+            _fail(streaming_state_error)
+            return
+        # Refreshing without moving must be idempotent: no duplicate chunks,
+        # no unnecessary unload/reload, and the same exact active neighbourhood.
+        var loaded_before_repeat: Array = streamer.call("get_loaded_district_ids")
+        streamer.call("_refresh_chunks")
+        await process_frame
+        var repeat_error := _validate_streaming_state(streamer, grid)
+        if repeat_error != "":
+            _fail("Repeated streaming refresh failed: " + repeat_error)
+            return
+        var loaded_after_repeat: Array = streamer.call("get_loaded_district_ids")
+        loaded_before_repeat.sort()
+        loaded_after_repeat.sort()
+        if loaded_before_repeat != loaded_after_repeat:
+            _fail("A stationary streaming refresh changed the active district set.")
+            return
         var chunk_name := "District_" + district_id
         var district_chunk := streamer.get_node_or_null(chunk_name)
         if district_chunk == null:
@@ -893,7 +949,17 @@ func _run_tests() -> void:
         instantiated_total += successes.size()
         tested_districts += 1
 
-    print("WORLD FOUNDATION TEST PASSED: 21 districts, %d unique asset paths, %d runtime asset instances across %d streamed districts, %d ready-made core interior assets, usable doors, stairs, entrance ramps, shop counters and 3-by-3 streaming." % [referenced_assets.size(), instantiated_total, tested_districts, core_ready_made_asset_count])
+    # Finish at the city centre and verify that the streamer's active set
+    # returns to the correct neighbourhood after a long-distance journey.
+    player.global_position = Vector3.ZERO
+    streamer.call("_refresh_chunks")
+    await process_frame
+    var return_streaming_error := _validate_streaming_state(streamer, Vector2i.ZERO)
+    if return_streaming_error != "":
+        _fail("Return-to-city streaming failed: " + return_streaming_error)
+        return
+
+    print("WORLD FOUNDATION TEST PASSED: 21 districts, %d unique asset paths, %d runtime asset instances across %d streamed districts, %d ready-made core interior assets, stable repeated refreshes, exact neighbourhood loading/unloading, return-to-city streaming, usable doors, stairs, entrance ramps, shop counters and 3-by-3 streaming." % [referenced_assets.size(), instantiated_total, tested_districts, core_ready_made_asset_count])
     world.queue_free()
     await process_frame
     quit(0)
