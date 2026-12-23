@@ -258,11 +258,11 @@ func _build_divided_expressways() -> void:
     var edge_paint := Color(0.93, 0.78, 0.36)
     var concrete := Color(0.43, 0.46, 0.45)
     for side in [-1.0, 1.0]:
-        var horizontal_center := side * 70.0
-        var vertical_center := side * 70.0
+        var horizontal_center: float = float(side) * 70.0
+        var vertical_center: float = float(side) * 70.0
         for direction in [-1.0, 1.0]:
-            var horizontal_z := horizontal_center + direction * 4.25
-            var vertical_x := vertical_center + direction * 4.25
+            var horizontal_z: float = horizontal_center + float(direction) * 4.25
+            var vertical_x: float = vertical_center + float(direction) * 4.25
             _road(Vector3(0.0, 0.045, horizontal_z), Vector3(160.0, 0.16, 7.0), asphalt, "expressway_surfaces")
             _road(Vector3(vertical_x, 0.045, 0.0), Vector3(7.0, 0.16, 160.0), asphalt, "expressway_surfaces")
             # Dashed lane divider and continuous outer/inner edge lines.
