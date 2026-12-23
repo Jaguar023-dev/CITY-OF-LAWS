@@ -477,7 +477,9 @@ jobs:
           set -euxo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/characters assets/external/people assets/external/buildings assets/external/vehicles assets/external/roads assets/external/interiors assets/external/packs assets/external/rural assets/external/national assets/audio assets/external/security
+          # Some optional asset categories may be empty; create their directories so git add pathspecs remain valid.
+          mkdir -p assets/characters assets/external/people assets/external/buildings assets/external/vehicles assets/external/roads assets/external/interiors assets/external/packs assets/external/rural assets/external/national assets/audio assets/external/security
+          git add -A -- assets/characters assets/external/people assets/external/buildings assets/external/vehicles assets/external/roads assets/external/interiors assets/external/packs assets/external/rural assets/external/national assets/audio assets/external/security
           if git diff --cached --quiet; then
             echo "Jaguar model is already current."
           else
