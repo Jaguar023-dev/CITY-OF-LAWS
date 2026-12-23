@@ -24,7 +24,9 @@ var suspension_clock: float = 0.0
 func _ready() -> void:
     travel_axis = travel_axis.normalized()
     collision_layer = 2
-    collision_mask = 7
+    # Ramp test vehicles only collide with the static road and guardrails;
+    # they must not become mutually blocked at interchange merge points.
+    collision_mask = 1 if is_in_group("highway_ramp_traffic") else 7
     floor_snap_length = 0.22
     floor_max_angle = deg_to_rad(35.0)
     floor_stop_on_slope = false
@@ -33,18 +35,19 @@ func _ready() -> void:
     current_speed = cruise_speed
     _build_vehicle()
     _add_vehicle_collision()
-    _build_suspension_rays()
-    engine_player = AudioStreamPlayer3D.new()
-    engine_player.name = "EngineAudio"
-    engine_player.volume_db = -24.0
-    engine_player.max_distance = 34.0
-    var engine_path := "res://assets/audio/vehicle_engine.wav"
-    if ResourceLoader.exists(engine_path):
-        engine_player.stream = load(engine_path)
-        engine_player.finished.connect(_loop_engine)
-    add_child(engine_player)
-    if engine_player.stream != null:
-        engine_player.play()
+    if not is_in_group("highway_ramp_traffic"):
+        _build_suspension_rays()
+        engine_player = AudioStreamPlayer3D.new()
+        engine_player.name = "EngineAudio"
+        engine_player.volume_db = -24.0
+        engine_player.max_distance = 34.0
+        var engine_path := "res://assets/audio/vehicle_engine.wav"
+        if ResourceLoader.exists(engine_path):
+            engine_player.stream = load(engine_path)
+            engine_player.finished.connect(_loop_engine)
+        add_child(engine_player)
+        if engine_player.stream != null:
+            engine_player.play()
     if using_external_model:
         if travel_axis.x > 0.5:
             rotation.y = PI * 0.5
