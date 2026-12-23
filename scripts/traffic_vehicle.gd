@@ -95,7 +95,9 @@ func _physics_process(delta: float) -> void:
 
     if blocked_timer > 0.0:
         blocked_timer = maxf(0.0, blocked_timer - delta)
-        current_speed = move_toward(current_speed, -2.0, delta * 10.0)
+        # Brake to a stop when a fixed obstacle blocks the lane. Reversing
+        # blindly sent cars backwards across junctions and sidewalks.
+        current_speed = move_toward(current_speed, 0.0, delta * 18.0)
     else:
         current_speed = move_toward(current_speed, cruise_speed, delta * 2.0)
 
@@ -116,11 +118,11 @@ func _physics_process(delta: float) -> void:
         var collider := hit.get_collider()
         if normal.y < 0.45:
             if collider is TrafficVehicle:
-                current_speed = minf(current_speed, 1.2)
+                # Reduce contact impulses without steering out of the lane.
+                current_speed = minf(current_speed, 0.6)
             else:
-                travel_axis = -travel_axis
-                blocked_timer = 0.65
-                _update_heading()
+                blocked_timer = 0.75
+                current_speed = 0.0
             break
 
     _update_suspension(delta)
