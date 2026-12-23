@@ -440,7 +440,17 @@ func _run_tests() -> void:
         for segment_index in range(3):
             var ramp_midpoint: Vector3 = (physical_path[segment_index] + physical_path[segment_index + 1]) * 0.5
             if not _ray_hits_any_road_group(space, ramp_midpoint, player.get_rid()):
-                _fail("Ramp %d has a gap in its collision-backed road segments." % ramp_index)
+                var ramp_query := PhysicsRayQueryParameters3D.create(
+                    ramp_midpoint + Vector3(0.0, 5.0, 0.0),
+                    ramp_midpoint + Vector3(0.0, -2.0, 0.0)
+                )
+                ramp_query.collision_mask = 1
+                ramp_query.exclude = [player.get_rid()]
+                var ramp_hit: Dictionary = space.intersect_ray(ramp_query)
+                var ramp_collider: Object = ramp_hit.get("collider")
+                var collider_name: String = ramp_collider.name if ramp_collider is Node else "none"
+                var collider_groups: Array = ramp_collider.get_groups() if ramp_collider is Node else []
+                _fail("Ramp %d segment %d has no registered road collision at %s; hit=%s groups=%s." % [ramp_index, segment_index, ramp_midpoint, collider_name, collider_groups])
                 return
         for point_index in range(4):
             if ramp_route[point_index].distance_to(physical_path[point_index]) > 0.01:
