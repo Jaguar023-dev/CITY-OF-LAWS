@@ -23,6 +23,11 @@ func _ready() -> void:
     _build_district_sign()
 
 func _build_ground_patch() -> void:
+    var kind := str(district_data.get("kind", ""))
+    if kind == "rural" or kind == "outskirts":
+        _build_rolling_terrain(kind)
+        _build_natural_tree_scatter()
+        return
     var ground := MeshInstance3D.new()
     ground.name = "DistrictGround"
     var plane := PlaneMesh.new()
@@ -34,6 +39,121 @@ func _build_ground_patch() -> void:
     ground.material_override = material
     ground.position.y = 0.012
     add_child(ground)
+
+func _build_rolling_terrain(kind: String) -> void:
+    # A shared deterministic height function keeps adjacent chunk edges aligned.
+    # Roads and building pads are deliberately flattened before collision is made.
+    const CELLS: int = 16
+    var half_size := Layout.CHUNK_SIZE * 0.5
+    var step := Layout.CHUNK_SIZE / float(CELLS)
+    var surface_tool := SurfaceTool.new()
+    surface_tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var edge_height_max := 0.0
+    for z_index in range(CELLS + 1):
+        for x_index in range(CELLS + 1):
+            var x := -half_size + float(x_index) * step
+            var z := -half_size + float(z_index) * step
+            var height := _terrain_height(x, z, kind)
+            if x_index == 0 or z_index == 0 or x_index == CELLS or z_index == CELLS:
+                edge_height_max = maxf(edge_height_max, absf(height))
+            surface_tool.set_uv(Vector2(float(x_index) / float(CELLS), float(z_index) / float(CELLS)))
+            surface_tool.add_vertex(Vector3(x, height, z))
+    for z_index in range(CELLS):
+        for x_index in range(CELLS):
+            var a := z_index * (CELLS + 1) + x_index
+            var b := a + 1
+            var c := a + CELLS + 1
+            var d := c + 1
+            surface_tool.add_index(a)
+            surface_tool.add_index(c)
+            surface_tool.add_index(b)
+            surface_tool.add_index(b)
+            surface_tool.add_index(c)
+            surface_tool.add_index(d)
+    surface_tool.generate_normals()
+    var terrain_mesh := surface_tool.commit()
+    var terrain := MeshInstance3D.new()
+    terrain.name = "DistrictTerrain"
+    terrain.mesh = terrain_mesh
+    var terrain_material := StandardMaterial3D.new()
+    terrain_material.albedo_color = Color(0.34, 0.39, 0.27) if kind == "rural" else Color(0.36, 0.42, 0.31)
+    terrain_material.roughness = 1.0
+    terrain_material.metallic = 0.0
+    terrain.material_override = terrain_material
+    terrain.set_meta("edge_height_max_abs", edge_height_max)
+    terrain.set_meta("height_range", terrain_mesh.get_aabb().size.y)
+    add_child(terrain)
+
+    var terrain_body := StaticBody3D.new()
+    terrain_body.name = "DistrictTerrainCollision"
+    terrain_body.add_to_group("district_terrain_collision")
+    terrain_body.collision_layer = 1
+    terrain_body.collision_mask = 1
+    var terrain_shape := ConcavePolygonShape3D.new()
+    terrain_shape.set_faces(terrain_mesh.get_faces())
+    var terrain_collision := CollisionShape3D.new()
+    terrain_collision.name = "TerrainCollisionShape"
+    terrain_collision.shape = terrain_shape
+    terrain_body.add_child(terrain_collision)
+    add_child(terrain_body)
+
+func _terrain_height(x: float, z: float, kind: String) -> float:
+    var phase := 0.0 if kind == "rural" else 1.7
+    var rolling := sin(x * 0.019 + phase) * cos(z * 0.016 - phase) * 2.0
+    rolling += sin((x + z) * 0.011) * 1.25
+    var hill_one := exp(-((x + 48.0) * (x + 48.0) + (z - 66.0) * (z - 66.0)) / 2600.0) * 3.2
+    var hill_two := exp(-((x - 58.0) * (x - 58.0) + (z + 54.0) * (z + 54.0)) / 3400.0) * 2.4
+    var edge_distance := minf(160.0 - absf(x), 160.0 - absf(z))
+    var edge_blend := smoothstep(0.0, 34.0, edge_distance)
+    var road_clearance := minf(
+        minf(absf(x), absf(z)),
+        minf(minf(absf(x - 105.0), absf(x + 105.0)), minf(absf(z - 105.0), absf(z + 105.0)))
+    )
+    road_clearance = minf(road_clearance, absf(z + 120.0))
+    var road_blend := smoothstep(9.0, 23.0, road_clearance)
+    var building_clearance := minf(
+        minf(Vector2(x + 68.0, z + 68.0).length(), Vector2(x - 68.0, z - 68.0).length()),
+        minf(Vector2(x + 68.0, z - 68.0).length(), Vector2(x - 68.0, z + 68.0).length())
+    )
+    var plot_blend := smoothstep(25.0, 39.0, building_clearance)
+    return (rolling + hill_one + hill_two) * edge_blend * road_blend * plot_blend
+
+func _build_natural_tree_scatter() -> void:
+    var tree_paths := [
+        "res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-oak-mature-658d06b2.glb",
+        "res://assets/external/packs/stylized-trees-and-rocks-kit/stylized-trees-and-rocks-kit-palm-mature-beca4440.glb"
+    ]
+    var tree_sites: Array[Vector3] = [
+        Vector3(-132.0, 0.0, -42.0),
+        Vector3(132.0, 0.0, -42.0),
+        Vector3(-42.0, 0.0, 132.0),
+        Vector3(42.0, 0.0, 132.0)
+    ]
+    for index in range(tree_sites.size()):
+        var path: String = tree_paths[index % tree_paths.size()]
+        if not ResourceLoader.exists(path):
+            continue
+        var packed := load(path) as PackedScene
+        if packed == null:
+            continue
+        var tree := packed.instantiate() as Node3D
+        if tree == null:
+            continue
+        var bounds: AABB = MeshBoundsUtils.get_local_bounds(tree)
+        if bounds.size.y <= 0.01:
+            tree.free()
+            continue
+        var target_height := 6.5 if index % 2 == 0 else 7.5
+        var scale_factor := target_height / bounds.size.y
+        tree.name = "LandscapeTree_%02d" % index
+        tree.scale = Vector3.ONE * scale_factor
+        tree.position = tree_sites[index] + Vector3(
+            -(bounds.position.x + bounds.size.x * 0.5) * scale_factor,
+            -bounds.position.y * scale_factor + _terrain_height(tree_sites[index].x, tree_sites[index].z, str(district_data.get("kind", ""))),
+            -(bounds.position.z + bounds.size.z * 0.5) * scale_factor
+        )
+        add_child(tree)
+        _apply_visibility_range(tree, 300.0)
 
 func _build_local_roads() -> void:
     var road_width := Layout.PRIMARY_ROAD_WIDTH
