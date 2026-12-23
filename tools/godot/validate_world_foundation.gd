@@ -214,8 +214,8 @@ func _run_tests() -> void:
         _fail("Road, junction or map-ready transport data is incomplete.")
         return
     var transport_map: Dictionary = TransportNetwork.get_map_data()
-    if transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)) or transport_map.get("highways", []).size() != 8 or transport_map.get("flyovers", []).size() != 1:
-        _fail("The map data does not describe the constructed highway and flyover network.")
+    if transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)) or transport_map.get("highways", []).size() != 8 or transport_map.get("ramps", []).size() != 8 or transport_map.get("flyovers", []).size() != 1 or transport_map.get("roundabouts", []).size() != 1:
+        _fail("The map data does not describe the constructed highway, ramps, flyover and roundabout network.")
         return
 
     # Every active district must be reachable through an edge-adjacent district cell.
@@ -396,6 +396,19 @@ func _run_tests() -> void:
         return
     if world.get_tree().get_nodes_in_group("pedestrian_crossing_markings").size() < 16:
         _fail("Pedestrian crossing markings are missing from the city junctions.")
+        return
+
+    var roundabout_surfaces := world.get_tree().get_nodes_in_group("transport_roundabout_surfaces")
+    var roundabout_islands := world.get_tree().get_nodes_in_group("transport_roundabout_islands")
+    var yield_signs := world.get_tree().get_nodes_in_group("transport_yield_signs")
+    if roundabout_surfaces.size() != 16 or roundabout_islands.size() != 1 or yield_signs.size() != 4:
+        _fail("The industrial district roundabout is missing its circulating road, central island or give-way controls.")
+        return
+    if not _ray_hits_group(space, Vector3(328.0,0.0,320.0), "transport_roundabout_surfaces", player.get_rid()):
+        _fail("The industrial roundabout has no live collision-backed circulating carriageway.")
+        return
+    if not _ray_hits_group(space, Vector3(320.0,0.0,320.0), "transport_roundabout_islands", player.get_rid()):
+        _fail("The roundabout central island has no physical collision.")
         return
 
     # The expressway must be physically divided, not a single painted strip.
