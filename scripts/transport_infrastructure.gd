@@ -9,28 +9,32 @@ const BUS_SHELTER_ASSET := "res://assets/external/packs/voxel-city-districts/vox
 
 func _ready() -> void:
     name = "MwangazaTransportInfrastructure"
-    _build_cbd_flyover()
+    _build_eastern_bypass_flyover()
     _build_cbd_crossings()
     _build_core_signals()
     _build_bus_stop_assets()
 
 func _deck_height(z_value: float) -> float:
-    return 5.5 * (1.0 - smoothstep(35.0, 150.0, absf(z_value)))
+    if z_value < 445.0:
+        return 5.5 * smoothstep(320.0,445.0,z_value)
+    if z_value > 515.0:
+        return 5.5 * (1.0 - smoothstep(515.0,640.0,z_value))
+    return 5.5
 
-func _build_cbd_flyover() -> void:
+func _build_eastern_bypass_flyover() -> void:
     var flyover := Node3D.new()
-    flyover.name = "MwangazaCBDNorthSouthFlyover"
+    flyover.name = "MwangazaEasternBypassFlyover"
     flyover.add_to_group("transport_flyovers")
     add_child(flyover)
-    const SEGMENTS: int = 20
+    const SEGMENTS: int = 32
     for index in range(SEGMENTS):
-        var z_start := -150.0 + 300.0 * float(index) / float(SEGMENTS)
-        var z_end := -150.0 + 300.0 * float(index + 1) / float(SEGMENTS)
+        var z_start := 320.0 + 320.0 * float(index) / float(SEGMENTS)
+        var z_end := 320.0 + 320.0 * float(index + 1) / float(SEGMENTS)
         var y_start := _deck_height(z_start)
         var y_end := _deck_height(z_end)
         var delta := Vector3(0.0, y_end - y_start, z_end - z_start)
         var length := delta.length()
-        var midpoint := Vector3(0.0, (y_start + y_end) * 0.5, (z_start + z_end) * 0.5)
+        var midpoint := Vector3(480.0, (y_start + y_end) * 0.5, (z_start + z_end) * 0.5)
         var body := StaticBody3D.new()
         body.name = "FlyoverDeckSegment_%02d" % index
         body.position = midpoint
@@ -73,9 +77,9 @@ func _build_cbd_flyover() -> void:
     _add_ready_made_flyover_module(flyover)
     # Portal piers stand just outside the 8 m ground carriageway, preserving
     # a 5 m minimum vehicle clearance beneath the central deck.
-    for z_value in [-25.0, 25.0]:
+    for z_value in [455.0,505.0]:
         var deck_y := _deck_height(z_value)
-        for x_value in [-6.4, 6.4]:
+        for x_value in [471.5,488.5]:
             var pier := StaticBody3D.new()
             pier.name = "FlyoverSupportPier"
             pier.position = Vector3(x_value, (deck_y - 0.48) * 0.5, z_value)
@@ -94,8 +98,8 @@ func _build_cbd_flyover() -> void:
             pier_collision.shape = pier_shape
             pier.add_child(pier_collision)
             flyover.add_child(pier)
-    _add_flyover_sign(Vector3(0.0, 0.0, -118.0), "CBD FLYOVER\nNORTH")
-    _add_flyover_sign(Vector3(0.0, 0.0, 118.0), "CBD FLYOVER\nSOUTH")
+    _add_flyover_sign(Vector3(480.0, 0.0, 360.0), "EASTERN BYPASS\nFLYOVER")
+    _add_flyover_sign(Vector3(480.0, 0.0, 600.0), "EASTERN BYPASS\nFLYOVER")
 
 func _add_ready_made_flyover_module(parent: Node3D) -> void:
     # The CC0 30 m elevated expressway module supplies authentic deck,
@@ -128,7 +132,7 @@ func _add_ready_made_flyover_module(parent: Node3D) -> void:
 func _add_flyover_sign(position_value: Vector3, caption: String) -> void:
     var post := StaticBody3D.new()
     post.name = "KENIYAA_FlyoverSignPost"
-    post.position = position_value + Vector3(6.5, 2.1, 0.0)
+    post.position = position_value + Vector3(8.5, 2.1, 0.0)
     var post_mesh := BoxMesh.new()
     post_mesh.size = Vector3(0.16, 4.2, 0.16)
     var post_visual := MeshInstance3D.new()
@@ -145,7 +149,7 @@ func _add_flyover_sign(position_value: Vector3, caption: String) -> void:
     var board_mesh := BoxMesh.new()
     board_mesh.size = Vector3(4.5, 1.3, 0.12)
     board.mesh = board_mesh
-    board.position = position_value + Vector3(6.5, 3.8, 0.0)
+    board.position = position_value + Vector3(8.5, 3.8, 0.0)
     board.material_override = _material(Color(0.025,0.25,0.15))
     add_child(board)
     var label := Label3D.new()
