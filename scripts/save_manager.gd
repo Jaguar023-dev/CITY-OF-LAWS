@@ -18,8 +18,8 @@ func save_game(player: Node3D) -> bool:
             "y": player.global_position.y,
             "z": player.global_position.z
         },
-        "mission_objective": mission_state.current_objective,
-        "completed_interactions": mission_state.completed_interactions,
+        "mission_objective": mission_state.get("current_objective"),
+        "completed_interactions": mission_state.get("completed_interactions"),
         "saved_at_play_session": Time.get_ticks_msec()
     }
 
