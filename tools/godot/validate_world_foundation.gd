@@ -237,7 +237,7 @@ func _run_tests() -> void:
             if (ramp_route[point_index] as Vector3).distance_to(physical_path[point_index]) > 0.01:
                 _fail("Ramp traffic route %d does not match physical ramp segment %d." % [ramp_index, point_index])
                 return
-        if (ramp_route[4] as Vector3).distance_to(physical_path[2]) > 0.01 or (ramp_route[5] as Vector3).distance_to(physical_path[1]) > 0.01:
+        if ramp_route[4].distance_to(physical_path[2]) > 0.01 or ramp_route[5].distance_to(physical_path[1]) > 0.01:
             _fail("Ramp traffic route %d does not retrace the paved road." % ramp_index)
             return
         ramp_start_positions.append(ramp_vehicle.global_position)
