@@ -69,7 +69,12 @@ func _physics_process(delta: float) -> void:
         var target := route_points[route_index % route_points.size()]
         var offset := target - global_position
         offset.y = 0.0
-        if offset.length() < 2.4:
+        # Ramp vehicles must reach the actual bend vertex before turning.
+        # The normal 2.4 m look-ahead cuts across the narrow interchange ramps.
+        var waypoint_tolerance: float = 2.4
+        if is_in_group("highway_ramp_traffic"):
+            waypoint_tolerance = 0.45
+        if offset.length() < waypoint_tolerance:
             route_index = (route_index + 1) % route_points.size()
             target = route_points[route_index]
             offset = target - global_position
