@@ -844,7 +844,7 @@ func _run_tests() -> void:
         instantiated_total += successes.size()
         tested_districts += 1
 
-    print("WORLD FOUNDATION TEST PASSED: 21 districts, %d unique asset paths, %d runtime asset instances across %d streamed districts, 1.6 km bounds, connected core roads, district collisions and 3-by-3 streaming." % [referenced_assets.size(), instantiated_total, tested_districts])
+    print("WORLD FOUNDATION TEST PASSED: 21 districts, %d unique asset paths, %d runtime asset instances across %d streamed districts, %d ready-made core interior assets, usable doors, stairs, entrance ramps, shop counters and 3-by-3 streaming." % [referenced_assets.size(), instantiated_total, tested_districts, core_ready_made_asset_count])
     world.queue_free()
     await process_frame
     quit(0)
