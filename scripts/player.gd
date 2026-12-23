@@ -288,14 +288,28 @@ func _try_interact() -> void:
     # camera sits behind the player, so casting from it made nearby doors fall
     # outside the old 3.5 m ray and placed the ray above most door panels.
     var from := global_position + Vector3(0.0, 1.0, 0.0)
-    var to := from + (-camera.global_basis.z * 4.5)
-    var query := PhysicsRayQueryParameters3D.create(from, to)
+    var camera_forward := -camera.global_basis.z.normalized()
+    if _interact_along(from, camera_forward):
+        return
+    # Third-person camera pitch/offset can put a nearby doorway just outside
+    # the reticle ray. A short level ray along Jaguar's facing direction keeps
+    # doors usable on touch devices and after scripted teleports.
+    var facing_forward := -global_basis.z
+    facing_forward.y = 0.0
+    facing_forward = facing_forward.normalized()
+    if facing_forward.length_squared() > 0.5:
+        _interact_along(from, facing_forward)
+
+func _interact_along(from: Vector3, direction: Vector3) -> bool:
+    var query := PhysicsRayQueryParameters3D.create(from, from + direction * 4.5)
     query.collide_with_areas = true
     query.collide_with_bodies = true
     query.exclude = [get_rid()]
     var hit := get_world_3d().direct_space_state.intersect_ray(query)
     if hit.is_empty():
-        return
+        return false
     var target: Object = hit.get("collider")
     if target != null and target.has_method("interact"):
         target.interact(self)
+        return true
+    return false
