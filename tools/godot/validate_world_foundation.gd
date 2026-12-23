@@ -572,6 +572,42 @@ func _run_tests() -> void:
         if district_chunk == null:
             _fail("District chunk failed to load: " + district_id)
             return
+        if str(district.get("kind", "")) == "rural" or str(district.get("kind", "")) == "outskirts":
+            var terrain_node := district_chunk.get_node_or_null("DistrictTerrain") as MeshInstance3D
+            if terrain_node == null or terrain_node.mesh == null:
+                _fail("District %s is missing its generated rolling terrain mesh." % district_id)
+                return
+            if terrain_node.mesh.get_aabb().size.y < 1.5:
+                _fail("District %s terrain has insufficient height variation." % district_id)
+                return
+            if float(terrain_node.get_meta("edge_height_max_abs", 999.0)) > 0.01:
+                _fail("District %s terrain does not meet its neighbour at a level edge." % district_id)
+                return
+            var terrain_collision_found := false
+            for terrain_body in district_chunk.find_children("*", "StaticBody3D", true, false):
+                if (terrain_body as Node).is_in_group("district_terrain_collision"):
+                    terrain_collision_found = true
+                    break
+            if not terrain_collision_found:
+                _fail("District %s rolling terrain has no static collision body." % district_id)
+                return
+            var terrain_probe := PhysicsRayQueryParameters3D.create(
+                district_chunk.global_position + Vector3(-40.0, 12.0, 40.0),
+                district_chunk.global_position + Vector3(-40.0, -4.0, 40.0)
+            )
+            terrain_probe.collision_mask = 1
+            terrain_probe.exclude = [player.get_rid()]
+            var terrain_hit: Dictionary = space.intersect_ray(terrain_probe)
+            var terrain_collider: Object = terrain_hit.get("collider")
+            if not (terrain_collider is Node) or not (terrain_collider as Node).is_in_group("district_terrain_collision"):
+                _fail("District %s rolling ground is not physically ray-collidable." % district_id)
+                return
+            var landscape_tree_count := 0
+            for landscape_tree in district_chunk.find_children("LandscapeTree_*", "Node3D", true, false):
+                landscape_tree_count += 1
+            if landscape_tree_count < 4:
+                _fail("District %s is missing its ready-made natural tree scatter." % district_id)
+                return
         var failures: Array = district_chunk.get("failed_asset_paths")
         if not failures.is_empty():
             _fail("District %s could not instantiate assets: %s" % [district_id, str(failures)])
