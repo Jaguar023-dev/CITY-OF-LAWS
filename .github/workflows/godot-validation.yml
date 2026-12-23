@@ -352,9 +352,9 @@ jobs:
       - name: Launch main scene
         run: |
           set -euxo pipefail
-          # Headless startup avoids software-GPU frame stalls on the large imported city scene.
-          # Scene _ready() still runs, and the dedicated world validator below exercises physics.
-          timeout 120s "$GODOT_BIN" --headless --path . --rendering-method gl_compatibility --audio-driver Dummy --quit-after 2 2>&1 | tee /tmp/godot-launch.log
+          # Use the same real OpenGL compatibility renderer as the passing six-category launch.
+          # The dummy headless renderer cannot query imported mesh surfaces and reports false null-mesh errors.
+          timeout 120s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --audio-driver Dummy --quit-after 2 2>&1 | tee /tmp/godot-launch.log
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable|ERROR: Parameter "m" is null|ERR_CANT_OPEN|ERROR: Condition "status < 0" is true' /tmp/godot-launch.log; then
             exit 1
           fi
