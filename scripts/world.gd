@@ -880,6 +880,7 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     var room_origin := Vector3(outside_origin.x + 230.0, -24.0, outside_origin.z)
     var room := StaticBody3D.new()
     room.name = label.replace(" ", "") + "Interior"
+    room.add_to_group("core_building_interiors")
     room.position = room_origin
     add_child(room)
     var wall_material := _material(Color(0.72, 0.70, 0.64), 0.86)
@@ -902,7 +903,77 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     room_label.modulate = Color(0.96, 0.91, 0.78)
     room.add_child(room_label)
 
+    # A collision-backed incline with visible treads gives the upper level a
+    # continuous walkable route; a separate low-gradient porch ramp serves the
+    # street entrance.
+    var stair_angle := atan2(1.55, 4.0)
+    var stair_body := StaticBody3D.new()
+    stair_body.name = label.replace(" ", "") + "StairRampCollision"
+    stair_body.add_to_group("building_stairs")
+    stair_body.position = Vector3(-2.25, 0.82, -1.0)
+    stair_body.rotation.x = stair_angle
+    var stair_mesh := MeshInstance3D.new()
+    var stair_box := BoxMesh.new()
+    stair_box.size = Vector3(2.1, 0.18, 4.0)
+    stair_mesh.mesh = stair_box
+    stair_mesh.material_override = _material(Color(0.38, 0.34, 0.29), 0.9)
+    stair_body.add_child(stair_mesh)
+    var stair_shape := CollisionShape3D.new()
+    var stair_collision := BoxShape3D.new()
+    stair_collision.size = stair_box.size
+    stair_shape.shape = stair_collision
+    stair_body.add_child(stair_shape)
+    room.add_child(stair_body)
+    for step_index in range(9):
+        var tread := MeshInstance3D.new()
+        tread.name = "InteriorStairTread_%02d" % step_index
+        var tread_mesh := BoxMesh.new()
+        tread_mesh.size = Vector3(2.15, 0.12, 0.42)
+        tread.mesh = tread_mesh
+        tread.position = Vector3(-2.25, 0.16 + float(step_index + 1) * 0.17, 0.65 - float(step_index) * 0.42)
+        tread.material_override = _material(Color(0.57, 0.51, 0.43), 0.9)
+        room.add_child(tread)
+    _interior_box(room, "UpperFloorLanding", Vector3(-2.25, 1.68, -3.2), Vector3(3.0, 0.2, 2.0), floor_material, true)
+
+    var is_shop := _is_shop_label(label)
+    if is_shop:
+        _interior_box(room, "ShopCounter", Vector3(1.4, 0.58, -1.0), Vector3(3.0, 1.0, 0.8), trim_material, true)
+        for shelf_index in range(3):
+            _interior_box(room, "ShopShelf_%02d" % shelf_index, Vector3(3.25, 1.1, -2.8 + float(shelf_index) * 1.8), Vector3(0.45, 2.0, 1.25), trim_material, true)
+        var shop_area := Area3D.new()
+        shop_area.name = "CoreShopCounterInteraction"
+        shop_area.set_script(load("res://scripts/shop_counter.gd"))
+        shop_area.set("shop_name", label)
+        shop_area.add_to_group("shop_counters")
+        shop_area.collision_layer = 8
+        shop_area.collision_mask = 0
+        shop_area.position = Vector3(1.4, 1.1, -1.9)
+        var shop_shape := CollisionShape3D.new()
+        var shop_box := BoxShape3D.new()
+        shop_box.size = Vector3(3.2, 2.2, 1.4)
+        shop_shape.shape = shop_box
+        shop_area.add_child(shop_shape)
+        room.add_child(shop_area)
+
     var outside_pos := Vector3(outside_origin.x, 0.96, outside_origin.z - building_size.z * 0.5 - 2.0)
+    var entrance_front_z := outside_origin.z - building_size.z * 0.5
+    var access_ramp := StaticBody3D.new()
+    access_ramp.name = label.replace(" ", "") + "AccessibleEntranceRamp"
+    access_ramp.add_to_group("building_accessibility_ramps")
+    access_ramp.position = Vector3(outside_origin.x, 0.08, entrance_front_z - 0.9)
+    access_ramp.rotation.x = atan2(0.15, 1.8)
+    var access_ramp_mesh := MeshInstance3D.new()
+    var access_ramp_box := BoxMesh.new()
+    access_ramp_box.size = Vector3(1.8, 0.16, 1.8)
+    access_ramp_mesh.mesh = access_ramp_box
+    access_ramp_mesh.material_override = _material(Color(0.56, 0.55, 0.50), 0.92)
+    access_ramp.add_child(access_ramp_mesh)
+    var access_ramp_shape := CollisionShape3D.new()
+    var access_ramp_collision := BoxShape3D.new()
+    access_ramp_collision.size = access_ramp_box.size
+    access_ramp_shape.shape = access_ramp_collision
+    access_ramp.add_child(access_ramp_shape)
+    add_child(access_ramp)
     var inside_pos := room_origin + Vector3(0.0, 0.96, 2.4)
     _make_building_door(outside_origin + Vector3(0.0, 1.1, -building_size.z * 0.5 - 0.32), label, outside_pos, inside_pos, false)
     _make_building_door(room_origin + Vector3(0.0, 1.1, 4.15), label, outside_pos, inside_pos, true)
@@ -910,6 +981,8 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
 func _make_building_door(position: Vector3, label: String, outside_pos: Vector3, inside_pos: Vector3, is_inside: bool) -> void:
     var door := StaticBody3D.new()
     door.name = label.replace(" ", "") + ("ExitDoor" if is_inside else "EntranceDoor")
+    door.add_to_group("core_building_doors")
+    door.add_to_group("building_interactables")
     door.position = position
     door.set_script(load("res://scripts/building_entrance.gd"))
     door.set("building_name", label)
@@ -928,6 +1001,10 @@ func _make_building_door(position: Vector3, label: String, outside_pos: Vector3,
     collision.shape = shape
     door.add_child(collision)
     add_child(door)
+
+func _is_shop_label(label: String) -> bool:
+    var lowered := label.to_lower()
+    return lowered.contains("market") or lowered.contains("shop") or lowered.contains("store") or lowered.contains("grocery") or lowered.contains("supermarket") or lowered.contains("mixed-use") or lowered.contains("commercial")
 
 func _interior_box(parent: Node3D, label: String, position: Vector3, size: Vector3, material: Material, solid: bool) -> void:
     var mesh := MeshInstance3D.new()
