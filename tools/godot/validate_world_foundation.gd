@@ -239,19 +239,21 @@ func _run_tests() -> void:
         var matching_exit: Node = null
         for exit_candidate in core_doors:
             var exit_door := exit_candidate as Node
-            if bool(exit_door.get("inside_door")) and str(exit_door.get("building_name")) == str(outside_door.get("building_name")):
+            if bool(exit_door.get("inside_door")) and exit_door.get("outside_position") == outside_door.get("outside_position") and exit_door.get("inside_position") == outside_door.get("inside_position"):
                 matching_exit = exit_door
                 break
         if matching_exit == null:
             _fail("Core building %s has no paired exit door." % str(outside_door.get("building_name")))
             return
-        outside_door.call("interact", player)
+        player.global_position = outside_door.get("outside_position")
+        player.rotation.y = PI
+        player.call("_try_interact")
         if not bool(player.get_meta("inside_building", false)):
-            _fail("Core building %s failed to enter through its door." % str(outside_door.get("building_name")))
+            _fail("Core building %s failed to enter through its physical door ray." % str(outside_door.get("building_name")))
             return
-        matching_exit.call("interact", player)
-        if bool(player.get_meta("inside_building", false)):
-            _fail("Core building %s failed to exit through its door." % str(outside_door.get("building_name")))
+        player.call("_try_interact")
+        if bool(player.get_meta("inside_building", false)) or player.global_position.distance_to(outside_door.get("outside_position")) > 0.05:
+            _fail("Core building %s failed to exit through its physical door ray." % str(outside_door.get("building_name")))
             return
     player.global_position = saved_core_player_position
     player.rotation = saved_core_player_rotation
@@ -782,13 +784,17 @@ func _run_tests() -> void:
             if interior_root == null or exterior_root == null or perimeter == null or stair_collision == null:
                 _fail("A building in %s is missing its interior, exterior, perimeter or stair collision reference." % district_id)
                 return
-            portal.call("interact", player)
+            var portal_host := portal.get_parent() as Node3D
+            var outside_local: Vector3 = portal.get("outside_position")
+            player.global_position = portal_host.to_global(outside_local)
+            player.rotation.y = PI
+            player.call("_try_interact")
             if not bool(portal.get("is_inside")) or not interior_root.visible or exterior_root.visible or perimeter.collision_layer != 0 or stair_collision.collision_layer != 1:
-                _fail("Building entrance in %s failed to enter and enable interior collision." % district_id)
+                _fail("Building entrance in %s failed to enter through its usable door and enable interior collision." % district_id)
                 return
-            portal.call("interact", player)
+            player.call("_try_interact")
             if bool(portal.get("is_inside")) or interior_root.visible or not exterior_root.visible or perimeter.collision_layer != 1 or stair_collision.collision_layer != 0:
-                _fail("Building entrance in %s failed to exit and restore exterior collision." % district_id)
+                _fail("Building entrance in %s failed to exit through its usable door and restore exterior collision." % district_id)
                 return
         player.global_position = saved_player_position
         for shop_candidate in shop_counters:
