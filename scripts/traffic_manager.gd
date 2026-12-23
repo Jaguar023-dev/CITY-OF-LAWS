@@ -145,9 +145,10 @@ func _spawn_ramp_traffic() -> void:
         vehicle.position.y = 0.06
         add_child(vehicle)
 
-    # Add 200 collision-free distant vehicles using the repository's imported
-    # CC0 vehicle GLBs. Close traffic remains fully simulated above.
+    # Keep ambient models outside this physics-vehicle manager so the
+    # manager's children remain exclusively CharacterBody3D traffic actors.
+    # The population still shares the world coordinate system as a sibling.
     var ambient_population := Node3D.new()
     ambient_population.name = "AmbientTrafficPopulation"
     ambient_population.set_script(load("res://scripts/ambient_traffic_population.gd"))
-    add_child(ambient_population)
+    get_parent().add_child(ambient_population)
