@@ -926,7 +926,7 @@ func _run_tests() -> void:
             _fail(ambient_route_error)
             return
         var district_sidewalks := 0
-        for sidewalk_node in district_chunk.find_children("*", "MeshInstance3D", true, false):
+        for sidewalk_node in district_chunk.find_children("*", "GeometryInstance3D", true, false):
             if sidewalk_node.is_in_group("city_sidewalks"):
                 district_sidewalks += 1
         if district_sidewalks < 4:
