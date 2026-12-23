@@ -653,6 +653,40 @@ func _run_tests() -> void:
         if collider_count < expected_building_colliders + 2:
             _fail("District %s is missing building or road collision bodies." % district_id)
             return
+
+        # Every building must have a perimeter collider with an actual doorway
+        # gap, plus a visible pedestrian path to the street-side sidewalk.
+        var perimeter_bodies := district_chunk.find_children("*", "StaticBody3D", true, false)
+        var accessible_building_count := 0
+        for perimeter_candidate in perimeter_bodies:
+            var perimeter_body := perimeter_candidate as StaticBody3D
+            if not perimeter_body.is_in_group("building_perimeter_collision"):
+                continue
+            var wall_shapes := perimeter_body.find_children("*", "CollisionShape3D", true, false)
+            if wall_shapes.size() < 5:
+                _fail("Building %s does not have separated perimeter walls and an open entrance." % str(perimeter_body.get_meta("building_label", perimeter_body.name)))
+                return
+            var entrance_probe: Vector3 = perimeter_body.get_meta("entrance_probe", Vector3.ZERO)
+            var entrance_query := PhysicsRayQueryParameters3D.create(
+                district_chunk.to_global(entrance_probe + Vector3(0.0, 4.0, 0.0)),
+                district_chunk.to_global(entrance_probe + Vector3(0.0, -2.0, 0.0))
+            )
+            entrance_query.collision_mask = 1
+            entrance_query.exclude = [player.get_rid()]
+            var entrance_hit: Dictionary = space.intersect_ray(entrance_query)
+            var entrance_collider: Object = entrance_hit.get("collider")
+            if entrance_collider is Node and (entrance_collider as Node).is_in_group("building_perimeter_collision"):
+                _fail("Building %s has a blocked pedestrian entrance." % str(perimeter_body.get_meta("building_label", perimeter_body.name)))
+                return
+            accessible_building_count += 1
+        var access_paths := district_chunk.find_children("*", "MeshInstance3D", true, false)
+        var access_path_count := 0
+        for access_path_candidate in access_paths:
+            if (access_path_candidate as Node).is_in_group("building_access_paths"):
+                access_path_count += 1
+        if accessible_building_count != expected_building_colliders or access_path_count != expected_building_colliders:
+            _fail("District %s has %d/%d accessible building entrances and %d/%d pedestrian access paths." % [district_id, accessible_building_count, expected_building_colliders, access_path_count, expected_building_colliders])
+            return
         if int(streamer.call("get_loaded_chunk_count")) > 9:
             _fail("Streaming exceeded the 3-by-3 active chunk budget while traversing districts.")
             return
