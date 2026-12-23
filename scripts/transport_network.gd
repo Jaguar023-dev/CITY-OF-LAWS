@@ -108,7 +108,6 @@ static func _segment(id: String, road_name: String, road_class: String, start: V
     }
 
 static func get_district_connections() -> Array[Dictionary]:
-    var lookup := _district_lookup()
     var result: Array[Dictionary] = []
     for district in Layout.get_districts():
         var grid: Vector2i = district["grid"]
@@ -226,7 +225,8 @@ static func get_pedestrian_routes() -> Array[Dictionary]:
     for district in Layout.get_districts():
         var grid: Vector2i = district["grid"]
         var center := Vector3(float(grid.x) * Layout.CHUNK_SIZE,0.0,float(grid.y) * Layout.CHUNK_SIZE)
-        var sidewalk_offset := 10.0 if str(district.get("kind","")) == "core" else 10.0
+        var district_kind := str(district.get("kind",""))
+        var sidewalk_offset := 5.0 if district_kind == "core" else (7.0 if district_kind in ["rural","outskirts","informal"] else 10.0)
         result.append({"id":str(district["id"]) + "_north_south_sidewalk","district_id":str(district["id"]),"path":[center + Vector3(-sidewalk_offset,0.0,-160.0),center + Vector3(-sidewalk_offset,0.0,160.0)],"width":2.6})
         result.append({"id":str(district["id"]) + "_east_west_sidewalk","district_id":str(district["id"]),"path":[center + Vector3(-160.0,0.0,sidewalk_offset),center + Vector3(160.0,0.0,sidewalk_offset)],"width":2.6})
     return result
