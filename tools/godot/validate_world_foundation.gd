@@ -217,6 +217,22 @@ func _run_tests() -> void:
     if transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)) or transport_map.get("highways", []).size() != 8 or transport_map.get("ramps", []).size() != 8 or transport_map.get("flyovers", []).size() != 1 or transport_map.get("roundabouts", []).size() != 1 or transport_map.get("bridges", []).size() != 1 or transport_map.get("bus_stops", []).size() < 6 or transport_map.get("parking_facilities", []).size() < 6 or transport_map.get("pedestrian_routes", []).size() != 42:
         _fail("The map data does not describe the constructed highway, ramps, flyover and roundabout network.")
         return
+    var registered_highway_routes: Array = transport_map.get("highways", [])
+    for pair_start in [0,2,4,6]:
+        var first_route: Dictionary = registered_highway_routes[pair_start]
+        var opposing_route: Dictionary = registered_highway_routes[pair_start + 1]
+        var first_from: Vector3 = first_route["from"]
+        var first_to: Vector3 = first_route["to"]
+        var opposing_from: Vector3 = opposing_route["from"]
+        var opposing_to: Vector3 = opposing_route["to"]
+        var horizontal_pair := pair_start < 4
+        if horizontal_pair:
+            if absf(first_from.x - opposing_to.x) > 0.01 or absf(first_to.x - opposing_from.x) > 0.01:
+                _fail("Opposing expressway carriageways do not carry traffic in opposite directions.")
+                return
+        elif absf(first_from.z - opposing_to.z) > 0.01 or absf(first_to.z - opposing_from.z) > 0.01:
+            _fail("Opposing expressway carriageways do not carry traffic in opposite directions.")
+            return
 
     # Every active district must be reachable through an edge-adjacent district cell.
     var connected_cells: Dictionary = {Vector2i.ZERO: true}
