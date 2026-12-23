@@ -121,11 +121,17 @@ func _run_tests() -> void:
         _fail("Player failed to settle on the road/ground collider; y=%s floor=%s" % [str(player.global_position.y), str(player.is_on_floor())])
         return
 
-    var boundary_query := PhysicsRayQueryParameters3D.create(Vector3(780.0, 12.0, 0.0), Vector3(815.0, 12.0, 0.0))
+    # Probe the perimeter at a remote, empty corner so district assets cannot
+    # mask the boundary collider. The ray still crosses the actual east wall.
+    var boundary_query := PhysicsRayQueryParameters3D.create(
+        Vector3(780.0, 65.0, 790.0),
+        Vector3(815.0, 65.0, 790.0)
+    )
     boundary_query.collision_mask = 1
     var boundary_hit: Dictionary = space.intersect_ray(boundary_query)
-    if boundary_hit.is_empty() or str((boundary_hit.get("collider") as Node).name) != "WorldBoundaryEastWest":
-        _fail("The east/west world boundary is not physically enforced.")
+    var boundary_collider: Object = boundary_hit.get("collider")
+    if boundary_collider == null or not (boundary_collider is StaticBody3D) or (boundary_collider as Node).name != "WorldBoundaryEastWest":
+        _fail("The east/west world boundary is not physically enforced. Hit=%s" % [str((boundary_collider as Node).name) if boundary_collider is Node else "none"])
         return
 
     var traffic := world.get_node_or_null("CityTraffic")
