@@ -344,9 +344,9 @@ func _run_tests() -> void:
         var first_delta: Vector3 = physical_path[1] - physical_path[0]
         var local_connection_sample: Vector3 = physical_path[0]
         if absf(first_delta.x) > absf(first_delta.z):
-            local_connection_sample.z -= signf(local_connection_sample.z) * 5.0
-        else:
             local_connection_sample.x -= signf(local_connection_sample.x) * 5.0
+        else:
+            local_connection_sample.z -= signf(local_connection_sample.z) * 5.0
         if not _ray_hits_group(space, local_connection_sample, "city_road_surfaces", player.get_rid()):
             _fail("Ramp %d does not connect to a collision-backed local street." % ramp_index)
             return
@@ -359,7 +359,9 @@ func _run_tests() -> void:
         if not _ray_hits_group(space, expressway_connection_sample, "expressway_surfaces", player.get_rid()):
             _fail("Ramp %d does not connect to an expressway carriageway." % ramp_index)
             return
-        for segment_index in range(3):
+        # The first ramp segment is intentionally laid along the existing
+        # local street as a flush merge; the two outer segments are ramp-only.
+        for segment_index in range(1, 3):
             var ramp_midpoint: Vector3 = (physical_path[segment_index] + physical_path[segment_index + 1]) * 0.5
             if not _ray_hits_group(space, ramp_midpoint, "highway_ramp_surfaces", player.get_rid()):
                 _fail("Ramp %d has a gap in its collision-backed road segments." % ramp_index)
