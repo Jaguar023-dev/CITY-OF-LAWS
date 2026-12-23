@@ -197,9 +197,16 @@ func _build_local_roads() -> void:
     for offset in Layout.LOCAL_STREET_OFFSETS:
         _road(Vector3(offset,0.045,0.0), Vector3(Layout.LOCAL_ROAD_WIDTH,0.14,Layout.CHUNK_SIZE), Color(0.095,0.105,0.108))
         _road(Vector3(0.0,0.045,offset), Vector3(Layout.CHUNK_SIZE,0.14,Layout.LOCAL_ROAD_WIDTH), Color(0.095,0.105,0.108))
-    for side in [-1.0, 1.0]:
-        _road_visual(Vector3(side * (road_width * 0.5 + 2.0),0.07,0.0), Vector3(2.6,0.12,Layout.CHUNK_SIZE), Color(0.42,0.42,0.38))
-        _road_visual(Vector3(0.0,0.07,side * (road_width * 0.5 + 2.0)), Vector3(Layout.CHUNK_SIZE,0.12,2.6), Color(0.42,0.42,0.38))
+    var sidewalk_offset: float = road_width * 0.5 + 2.0
+    var sidewalk_crossings: Array[Dictionary] = [
+        {"center":0.0,"half_width":road_width * 0.5},
+        {"center":-105.0,"half_width":3.25},
+        {"center":105.0,"half_width":3.25}
+    ]
+    for side_value in [-1.0,1.0]:
+        var side: float = float(side_value)
+        _build_streamed_sidewalk_line(true,side * sidewalk_offset,sidewalk_crossings)
+        _build_streamed_sidewalk_line(false,side * sidewalk_offset,sidewalk_crossings)
     # Corridor segments come from the same master registry used by the future map.
     _build_major_corridors()
     _place_ready_made_road_sections()
@@ -469,6 +476,27 @@ func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     collision.shape = shape
     body.add_child(collision)
     add_child(body)
+
+func _build_streamed_sidewalk_line(vertical: bool, fixed_position: float, crossings: Array[Dictionary]) -> void:
+    var cursor: float = -Layout.CHUNK_SIZE * 0.5
+    for crossing in crossings:
+        var center: float = float(crossing["center"])
+        var half_width: float = float(crossing["half_width"])
+        var segment_end: float = center - half_width
+        if segment_end > cursor:
+            var segment_length: float = segment_end - cursor
+            var midpoint: float = (cursor + segment_end) * 0.5
+            var position_value := Vector3(fixed_position,0.07,midpoint) if vertical else Vector3(midpoint,0.07,fixed_position)
+            var dimensions := Vector3(2.6,0.12,segment_length) if vertical else Vector3(segment_length,0.12,2.6)
+            _road_visual(position_value,dimensions,Color(0.42,0.42,0.38))
+        cursor = maxf(cursor,center + half_width)
+    var edge: float = Layout.CHUNK_SIZE * 0.5
+    if cursor < edge:
+        var segment_length: float = edge - cursor
+        var midpoint: float = (cursor + edge) * 0.5
+        var position_value := Vector3(fixed_position,0.07,midpoint) if vertical else Vector3(midpoint,0.07,fixed_position)
+        var dimensions := Vector3(2.6,0.12,segment_length) if vertical else Vector3(segment_length,0.12,2.6)
+        _road_visual(position_value,dimensions,Color(0.42,0.42,0.38))
 
 func _road_visual(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     var body := StaticBody3D.new()
