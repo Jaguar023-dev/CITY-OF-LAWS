@@ -113,6 +113,7 @@ func _build_major_corridors() -> void:
 func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     var body := StaticBody3D.new()
     body.name = "DistrictRoadCollision"
+    body.add_to_group("city_road_surfaces")
     body.position = position_value
     var mesh := MeshInstance3D.new()
     var box := BoxMesh.new()
