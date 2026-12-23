@@ -327,7 +327,7 @@ func _build_core_connectors() -> void:
         var dimensions := Vector3(width,0.16,direction.length())
         if absf(direction.x) > absf(direction.z):
             dimensions = Vector3(direction.length(),0.16,width)
-        _road((from + to) * 0.5 + Vector3(0.0,0.055,0.0), dimensions, Color(0.065,0.075,0.082))
+        _road((from + to) * 0.5 + Vector3(0.0,0.055,0.0), dimensions, Color(0.065,0.075,0.082), "city_road_surfaces")
 
 func _build_roads() -> void:
     for i in range(-3, 4):
