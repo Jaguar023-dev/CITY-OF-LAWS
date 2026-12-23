@@ -20,6 +20,9 @@ var current_speed: float = 0.0
 var blocked_timer: float = 0.0
 var suspension_rays: Array[RayCast3D] = []
 var suspension_clock: float = 0.0
+var last_blocker_name: String = "none"
+var last_blocker_groups: Array[String] = []
+var last_blocker_normal: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
     travel_axis = travel_axis.normalized()
@@ -117,6 +120,12 @@ func _physics_process(delta: float) -> void:
         var normal := hit.get_normal()
         var collider := hit.get_collider()
         if normal.y < 0.45:
+            last_blocker_name = str((collider as Node).name) if collider is Node else str(collider)
+            last_blocker_groups.clear()
+            if collider is Node:
+                for group_name in (collider as Node).get_groups():
+                    last_blocker_groups.append(str(group_name))
+            last_blocker_normal = normal
             if collider is TrafficVehicle:
                 # Reduce contact impulses without steering out of the lane.
                 current_speed = minf(current_speed, 0.6)
