@@ -9,4 +9,4 @@ func interact(_player: Node3D) -> void:
     if mission_state == null:
         return
     var signal_value: Signal = mission_state.get("dialogue_requested")
-    signal_value.emit(shop_name, "Welcome. The shop is open for browsing. More stock, purchases and inventory can be connected to the game's economy system.")
+    signal_value.emit(shop_name, "Welcome! Have a look around. Let me know if you need help finding anything.")
