@@ -140,6 +140,8 @@ func _terrain_height(x: float, z: float, kind: String) -> float:
         minf(minf(absf(x - 105.0), absf(x + 105.0)), minf(absf(z - 105.0), absf(z + 105.0)))
     )
     road_clearance = minf(road_clearance, absf(z + 120.0))
+    # Keep the southern double-track railway right-of-way level in rolling rural terrain.
+    road_clearance = minf(road_clearance, absf(z - 120.0))
     var road_blend := smoothstep(9.0, 23.0, road_clearance)
     var building_clearance := minf(
         minf(Vector2(x + 68.0, z + 68.0).length(), Vector2(x - 68.0, z - 68.0).length()),
