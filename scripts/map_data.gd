@@ -5,6 +5,7 @@ class_name MwangazaMapData
 
 const Layout = preload("res://scripts/mwangaza_world_layout.gd")
 const Transport = preload("res://scripts/transport_network.gd")
+const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 
 static func build() -> Dictionary:
     var districts: Array[Dictionary] = Layout.get_districts()
@@ -17,7 +18,24 @@ static func build() -> Dictionary:
         var origin := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
         for building in district.get("buildings", []):
             var p: Vector3 = origin + building.get("position", Vector3.ZERO)
-            landmarks.append(_marker(str(district["id"]) + "_" + str(building.get("name", "building")).to_snake_case(), str(building.get("name", "Building")), _category_for_district(str(district.get("kind", ""))), p, str(district["id"]), true, str(building.get("path", ""))))
+            var building_name := str(building.get("name", "Building"))
+            var building_id := str(district["id"]) + "_" + building_name.to_snake_case()
+            var asset_path := str(building.get("path", ""))
+            var category := _category_for_building(building_name, str(district.get("kind", "")))
+            var dimensions := _building_footprint(asset_path, float(building.get("height", 12.0)))
+            var entrance := p + Vector3(0.0, 0.0, -dimensions.y * 0.5)
+            var inside_position := entrance + Vector3(0.0, 0.98, 2.25)
+            var outside_position := entrance + Vector3(0.0, 0.98, -1.8)
+            var accessible := dimensions.x > 0.0 and ResourceLoader.exists("res://scripts/building_portal.gd")
+            var marker := _marker(building_id, building_name, category, p, str(district["id"]), accessible, asset_path)
+            marker["building_id"] = building_id
+            marker["entrance_position"] = entrance
+            marker["interior_entry_position"] = inside_position
+            marker["exterior_exit_position"] = outside_position
+            marker["interior_scene_ref"] = "runtime://district/%s/building/%s" % [str(district["id"]), building_name.to_snake_case()] if accessible else ""
+            marker["accessibility_status"] = "Enterable" if accessible else "Exterior only"
+            marker["interaction_points"] = _interaction_roles_for_category(category)
+            landmarks.append(marker)
         for prop in district.get("props", []):
             var prop_name := str(prop.get("name", ""))
             if prop_name.to_lower().contains("runway") or prop_name.to_lower().contains("terminal") or prop_name.to_lower().contains("bus"):
@@ -62,6 +80,50 @@ static func build() -> Dictionary:
 
 static func _marker(id: String, title: String, category: String, position: Vector3, district_id: String, accessible: bool, asset_path: String) -> Dictionary:
     return {"id":id,"name":title,"category":category,"position":position,"district_id":district_id,"accessible":accessible,"asset_path":asset_path}
+
+static func _category_for_building(label: String, district_kind: String) -> String:
+    var value := label.to_lower()
+    if value.contains("police") or district_kind == "emergency": return "police"
+    if value.contains("military") or value.contains("defence") or value.contains("barrack") or district_kind == "military": return "military"
+    if value.contains("hospital") or value.contains("clinic") or value.contains("medical") or district_kind == "health": return "hospital"
+    if value.contains("school") or value.contains("college") or value.contains("university") or district_kind == "education": return "school"
+    if value.contains("hotel") or value.contains("lodge") or value.contains("guest") or value.contains("restaurant") or district_kind == "hospitality": return "hospitality"
+    if value.contains("house") or value.contains("home") or value.contains("apartment") or district_kind in ["high_residential","middle_residential","informal","rural","outskirts"]: return "residential"
+    if value.contains("factory") or value.contains("warehouse") or value.contains("workshop") or value.contains("motor") or district_kind in ["industrial","logistics"]: return "industrial"
+    if value.contains("terminal") or value.contains("airport") or district_kind in ["transport","airport"]: return "transport"
+    if value.contains("market") or value.contains("shop") or value.contains("store") or value.contains("grocery") or value.contains("supermarket") or value.contains("arcade") or district_kind == "market": return "retail"
+    if value.contains("bank") or district_kind == "finance": return "finance"
+    if value.contains("government") or value.contains("presidential") or value.contains("ministry") or value.contains("administration") or district_kind == "government": return "government"
+    return "office"
+
+static func _building_footprint(asset_path: String, target_height: float) -> Vector2:
+    if asset_path == "" or not ResourceLoader.exists(asset_path):
+        return Vector2.ZERO
+    var packed := load(asset_path) as PackedScene
+    if packed == null:
+        return Vector2.ZERO
+    var probe := packed.instantiate() as Node3D
+    if probe == null:
+        return Vector2.ZERO
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(probe)
+    probe.free()
+    if bounds.size.y <= 0.01:
+        return Vector2.ZERO
+    var scale_factor := minf(target_height / bounds.size.y, 58.0 / maxf(maxf(bounds.size.x, bounds.size.z), 0.01))
+    return Vector2(bounds.size.x * scale_factor * 0.88, maxf(4.0, bounds.size.z * scale_factor * 0.88))
+
+static func _interaction_roles_for_category(category: String) -> Array[String]:
+    match category:
+        "government": return ["Records"]
+        "police", "military": return ["Briefing"]
+        "hospital": return ["Consultation"]
+        "school": return ["Classroom"]
+        "hospitality": return ["GuestServices"]
+        "residential": return ["Residential"]
+        "industrial": return ["Workshop"]
+        "transport": return ["Ticketing"]
+        "retail": return ["ShopCounter"]
+        _: return ["Reception"]
 
 static func _category_for_district(kind: String) -> String:
     match kind:
