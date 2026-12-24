@@ -35,6 +35,8 @@ static func get_district_nodes() -> Array[Dictionary]:
 static func get_road_segments() -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     for corridor in Layout.get_road_corridors():
+        if str(corridor.get("id","")) == "central_north_south":
+            continue # The district segments below contain the park river crossing gap and bridge detour.
         var road_class := str(corridor.get("class", "primary"))
         var profile: Dictionary = CLASS_DATA.get(road_class, CLASS_DATA["primary"])
         result.append({
@@ -57,7 +59,13 @@ static func get_road_segments() -> Array[Dictionary]:
         var rural_road := str(district.get("kind", "")) in ["rural", "outskirts", "informal"]
         var major_width := 10.0 if rural_road else Layout.PRIMARY_ROAD_WIDTH
         var major_class := "secondary" if rural_road else "primary"
-        result.append(_segment(district_id + "_north_south", district_id + " North-South Avenue", major_class, center + Vector3(0,0,-160), center + Vector3(0,0,160), major_width, district_id))
+        if district_id == "parks_recreation":
+            result.append(_segment(district_id + "_north_south_south_bank", "Greenbelt South Bank Avenue", major_class, center + Vector3(0,0,-160), center + Vector3(0,0,55), major_width, district_id))
+            result.append(_segment(district_id + "_north_south_north_bank", "Greenbelt North Bank Avenue", major_class, center + Vector3(0,0,85), center + Vector3(0,0,160), major_width, district_id))
+            result.append(_segment(district_id + "_vehicle_bridge_south_connector", "River Bridge South Connector", "collector", center + Vector3(0,0,55), center + Vector3(18,0,55), Layout.LOCAL_ROAD_WIDTH, district_id))
+            result.append(_segment(district_id + "_vehicle_bridge_north_connector", "River Bridge North Connector", "collector", center + Vector3(18,0,85), center + Vector3(0,0,85), Layout.LOCAL_ROAD_WIDTH, district_id))
+        else:
+            result.append(_segment(district_id + "_north_south", district_id + " North-South Avenue", major_class, center + Vector3(0,0,-160), center + Vector3(0,0,160), major_width, district_id))
         result.append(_segment(district_id + "_east_west", district_id + " East-West Avenue", major_class, center + Vector3(-160,0,0), center + Vector3(160,0,0), major_width, district_id))
         for offset in Layout.LOCAL_STREET_OFFSETS:
             result.append(_segment(district_id + "_collector_x_" + str(int(offset)), district_id + " Collector Street", "collector", center + Vector3(offset,0,-160), center + Vector3(offset,0,160), Layout.LOCAL_ROAD_WIDTH, district_id))
@@ -211,9 +219,9 @@ static func get_bridges() -> Array[Dictionary]:
             "name":"Mwangaza River Road Bridge",
             "type":"vehicle_bridge",
             "district_id":"parks_recreation",
-            "from":Vector3(54.0,0.0,-585.0),
-            "to":Vector3(54.0,0.0,-555.0),
-            "path":[Vector3(54.0,0.0,-585.0),Vector3(18.0,0.6,-576.5),Vector3(18.0,0.6,-563.5),Vector3(54.0,0.0,-555.0)],
+            "from":Vector3(18.0,0.0,-585.0),
+            "to":Vector3(18.0,0.0,-555.0),
+            "path":[Vector3(18.0,0.0,-585.0),Vector3(18.0,0.6,-576.5),Vector3(18.0,0.6,-563.5),Vector3(18.0,0.0,-555.0)],
             "width":9.0,
             "lanes":2,
             "lane_width":3.5,
