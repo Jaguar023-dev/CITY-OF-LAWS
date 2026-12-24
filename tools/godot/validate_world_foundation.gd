@@ -280,6 +280,39 @@ func _validate_batch4_catalog() -> String:
         return "Android virtual joystick does not correctly drive the right movement action."
     return ""
 
+func _validate_batch5_vehicle_catalog() -> String:
+    var catalog_script := load("res://scripts/vehicle_catalog.gd") as Script
+    var vehicle_script := load("res://scripts/drivable_vehicle.gd") as Script
+    var touch_script := load("res://scripts/vehicle_touch_controls.gd") as Script
+    if catalog_script == null or vehicle_script == null or touch_script == null:
+        return "Batch 5 vehicle catalog, physics controller or touch-control script failed to load."
+    var ids: Array = catalog_script.get_script_constant_map().get("VEHICLES", {}).keys()
+    if ids.size() < 12:
+        return "Batch 5 vehicle catalog has fewer than twelve distinct handling profiles."
+    for vehicle_id in ids:
+        var profile: Dictionary = catalog_script.call("get_profile", str(vehicle_id))
+        var model_path := str(profile.get("model_path", ""))
+        if model_path == "" or not ResourceLoader.exists(model_path):
+            return "Drivable vehicle %s references a missing model: %s." % [str(vehicle_id), model_path]
+        if not FileAccess.file_exists(model_path + ".import"):
+            return "Vehicle model %s is missing its genuine Godot import sidecar." % model_path
+        var packed := ResourceLoader.load(model_path) as PackedScene
+        if packed == null:
+            return "Vehicle model %s did not import as a PackedScene." % model_path
+        var model := packed.instantiate() as Node3D
+        if model == null:
+            return "Vehicle model %s has no Node3D root." % model_path
+        var bounds: AABB = MeshBoundsUtils.get_local_bounds(model)
+        model.free()
+        if bounds.size.x <= 0.01 or bounds.size.y <= 0.01 or bounds.size.z <= 0.01:
+            return "Vehicle model %s has unusable imported geometry bounds." % model_path
+        if float(profile.get("mass", 0.0)) <= 0.0 or float(profile.get("engine_force", 0.0)) <= 0.0 or float(profile.get("wheel_radius", 0.0)) <= 0.0:
+            return "Vehicle %s lacks its own positive mass, torque or wheel-radius configuration." % str(vehicle_id)
+    for action in ["vehicle_accelerate","vehicle_brake","vehicle_steer_left","vehicle_steer_right","vehicle_reverse","vehicle_handbrake","vehicle_engine","vehicle_lights","vehicle_indicator_left","vehicle_indicator_right","vehicle_horn","vehicle_exit"]:
+        if not InputMap.has_action(action):
+            return "Vehicle control action is missing from InputMap: " + action
+    return ""
+
 func _run_tests() -> void:
     if Layout.get_district_count() != 21:
         _fail("Expected 21 named districts; found %d." % Layout.get_district_count())
@@ -314,6 +347,11 @@ func _run_tests() -> void:
     var batch4_catalog_error := _validate_batch4_catalog()
     if batch4_catalog_error != "":
         _fail(batch4_catalog_error)
+        return
+
+    var batch5_vehicle_catalog_error := _validate_batch5_vehicle_catalog()
+    if batch5_vehicle_catalog_error != "":
+        _fail(batch5_vehicle_catalog_error)
         return
 
     if Layout.get_road_corridors().size() < 6 or Layout.get_core_connectors().size() < 4:
