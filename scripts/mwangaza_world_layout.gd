@@ -13,7 +13,8 @@ const DISTRICTS := [
     {"id":"central_business_district","name":"Central Business District","grid":Vector2i(0,0),"kind":"core","ground":Color(0.25,0.28,0.29),"landmark":"Mwangaza Central","buildings":[],"props":[]},
     {"id":"government_administrative","name":"Government & Administrative District","grid":Vector2i(0,-1),"kind":"government","ground":Color(0.35,0.37,0.34),"landmark":"Republic Government Centre","buildings":[
         {"path":"res://assets/external/buildings/modern-office-building.glb","name":"Republic Government Secretariat","position":Vector3(-68,0,-68),"height":25.0},
-        {"path":"res://assets/external/buildings/realistic-city-building.glb","name":"National Public Administration Offices","position":Vector3(68,0,68),"height":18.0}
+        {"path":"res://assets/external/buildings/realistic-city-building.glb","name":"National Public Administration Offices","position":Vector3(68,0,68),"height":18.0},
+        {"path":"res://assets/external/buildings/modern-commercial-building.glb","name":"Republic Presidential State House","position":Vector3(-68,0,68),"height":17.0}
     ],"props":[]},
     {"id":"financial_commercial","name":"Financial & Commercial District","grid":Vector2i(1,-1),"kind":"finance","ground":Color(0.29,0.32,0.34),"landmark":"Mwangaza Financial Quarter","buildings":[
         {"path":"res://assets/external/buildings/modern-office-skyscraper.glb","name":"Keniyaa National Bank Tower","position":Vector3(-68,0,-68),"height":48.0},
@@ -50,7 +51,9 @@ const DISTRICTS := [
     ]},
     {"id":"educational_district","name":"Educational District","grid":Vector2i(0,1),"kind":"education","ground":Color(0.34,0.39,0.34),"landmark":"Mwangaza Education Campus","buildings":[
         {"path":"res://assets/external/packs/voxel-city-districts/voxel-city-districts-primary-school-04d29a6e.glb","name":"Mwangaza Primary School","position":Vector3(-68,0,-68),"height":13.0},
-        {"path":"res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-gymnasium-shell-5e112e46.glb","name":"Mwangaza School Gymnasium","position":Vector3(68,0,68),"height":15.0}
+        {"path":"res://assets/external/packs/japanese-school-and-city-street/japanese-school-and-city-street-gymnasium-shell-5e112e46.glb","name":"Mwangaza School Gymnasium","position":Vector3(68,0,68),"height":15.0},
+        {"path":"res://assets/external/buildings/modern-office-building.glb","name":"Mwangaza Technical College","position":Vector3(-68,0,68),"height":16.0},
+        {"path":"res://assets/external/buildings/modern-commercial-building.glb","name":"Republic University Faculty Building","position":Vector3(68,0,-68),"height":18.0}
     ],"props":[]},
     {"id":"healthcare_district","name":"Healthcare District","grid":Vector2i(-1,0),"kind":"health","ground":Color(0.38,0.41,0.39),"landmark":"Mwangaza General Hospital Campus","buildings":[
         {"path":"res://assets/external/buildings/hospital-building.glb","name":"Mwangaza General Hospital Campus","position":Vector3(-68,0,-68),"height":20.0},
