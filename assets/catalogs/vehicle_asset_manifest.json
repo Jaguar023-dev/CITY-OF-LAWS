@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "licence_policy": "Vehicle source assets retain their original licences. Original project scripts and gameplay integration are proprietary.",
+  "assets": [
+    {
+      "file": "assets/external/vehicles/sedan-01.glb",
+      "display_name": "Sedan 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "sedan",
+      "import_sidecar": "assets/external/vehicles/sedan-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/taxi-01.glb",
+      "display_name": "Taxi 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "taxi",
+      "import_sidecar": "assets/external/vehicles/taxi-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/hatchback-01.glb",
+      "display_name": "Hatchback 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "compact",
+      "import_sidecar": "assets/external/vehicles/hatchback-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/suv-01.glb",
+      "display_name": "SUV 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "suv",
+      "import_sidecar": "assets/external/vehicles/suv-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/pickup-truck-01.glb",
+      "display_name": "Pickup Truck 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "pickup",
+      "import_sidecar": "assets/external/vehicles/pickup-truck-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/delivery-van-01.glb",
+      "display_name": "Delivery Van 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "van",
+      "import_sidecar": "assets/external/vehicles/delivery-van-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/box-truck-01.glb",
+      "display_name": "Box Truck 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "truck",
+      "import_sidecar": "assets/external/vehicles/box-truck-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/city-bus-01.glb",
+      "display_name": "City Bus 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "bus",
+      "import_sidecar": "assets/external/vehicles/city-bus-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/police-car-01.glb",
+      "display_name": "Police Car 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "police",
+      "import_sidecar": "assets/external/vehicles/police-car-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/sports-car-01.glb",
+      "display_name": "Sports Car 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "sports",
+      "import_sidecar": "assets/external/vehicles/sports-car-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/race-car-01.glb",
+      "display_name": "Race Car 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "sports",
+      "import_sidecar": "assets/external/vehicles/race-car-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/rally-car-01.glb",
+      "display_name": "Rally Car 01",
+      "licence": "CC-BY-4.0",
+      "source": "Vinish.Dev Low Poly Cars",
+      "intended_use": "sports",
+      "import_sidecar": "assets/external/vehicles/rally-car-01.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/realistic-modern-car.glb",
+      "display_name": "Realistic Modern Car",
+      "licence": "CC0-1.0",
+      "source": "Mint",
+      "intended_use": "sedan",
+      "import_sidecar": "assets/external/vehicles/realistic-modern-car.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/realistic-fastback-sedan.glb",
+      "display_name": "Realistic Fastback Sedan",
+      "licence": "CC0-1.0",
+      "source": "Mint",
+      "intended_use": "luxury",
+      "import_sidecar": "assets/external/vehicles/realistic-fastback-sedan.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/road-motorcycle.glb",
+      "display_name": "Road Motorcycle",
+      "licence": "unverified-in-source-register",
+      "source": "Repository source asset",
+      "intended_use": "motorcycle",
+      "import_sidecar": "assets/external/vehicles/road-motorcycle.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/motor-scooter-lod1.glb",
+      "display_name": "Motor Scooter LOD1",
+      "licence": "unverified-in-source-register",
+      "source": "Repository source asset",
+      "intended_use": "scooter",
+      "import_sidecar": "assets/external/vehicles/motor-scooter-lod1.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/regional-turboprop-lod1.glb",
+      "display_name": "Regional Turboprop LOD1",
+      "licence": "CC0-1.0",
+      "source": "Tevy",
+      "intended_use": "aircraft-only",
+      "import_sidecar": "assets/external/vehicles/regional-turboprop-lod1.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/diesel-locomotive-lod1.glb",
+      "display_name": "Diesel Locomotive LOD1",
+      "licence": "CC0-1.0",
+      "source": "Tevy",
+      "intended_use": "rail-only",
+      "import_sidecar": "assets/external/vehicles/diesel-locomotive-lod1.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    },
+    {
+      "file": "assets/external/vehicles/passenger-coach-lod1.glb",
+      "display_name": "Passenger Coach LOD1",
+      "licence": "CC0-1.0",
+      "source": "Tevy",
+      "intended_use": "rail-only",
+      "import_sidecar": "assets/external/vehicles/passenger-coach-lod1.glb.import",
+      "status": "repository-presence-verified; Godot-import-and-material-validation-pending"
+    }
+  ]
+}
