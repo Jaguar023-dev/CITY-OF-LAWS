@@ -114,13 +114,21 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
             break
     if tracked_vehicle == null:
         return "District %s has no ambient vehicle to exercise." % district_id
+    # The railway boarding test may have left the player at a distant station.
+    # Put the player beside this vehicle so the proximity-based simulation is
+    # genuinely active, then wait for physics ticks (not only render frames).
+    var saved_player_position: Vector3 = player.global_position
+    player.global_position = tracked_vehicle.global_position + Vector3(0.0, 0.0, 4.0)
     var start_position: Vector3 = tracked_vehicle.global_position
     for frame_index in range(12):
-        await process_frame
-    if not is_instance_valid(tracked_vehicle) or tracked_vehicle.global_position.distance_to(start_position) < 0.15:
+        await physics_frame
+    var moved: bool = is_instance_valid(tracked_vehicle) and tracked_vehicle.global_position.distance_to(start_position) >= 0.15
+    var tracked_route: Array = tracked_vehicle.get_meta("route_points", []) if is_instance_valid(tracked_vehicle) else []
+    var stayed_on_route: bool = is_instance_valid(tracked_vehicle) and _distance_to_path(tracked_vehicle.global_position, tracked_route) <= 0.25
+    player.global_position = saved_player_position
+    if not moved:
         return "Ambient vehicles in %s are not moving when the player is nearby." % district_id
-    var tracked_route: Array = tracked_vehicle.get_meta("route_points", [])
-    if _distance_to_path(tracked_vehicle.global_position, tracked_route) > 0.25:
+    if not stayed_on_route:
         return "Ambient vehicle in %s left its actual street route." % district_id
     return ""
 
