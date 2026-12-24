@@ -19,7 +19,8 @@ const VEHICLES := {
 }
 
 static func get_profile(vehicle_id: String) -> Dictionary:
-    return (VEHICLES.get(vehicle_id, VEHICLES["sedan"]) as Dictionary).duplicate(true)
+    var profile: Dictionary = VEHICLES.get(vehicle_id, VEHICLES["sedan"])
+    return profile.duplicate(true)
 
 static func get_vehicle_ids() -> Array[String]:
     var result: Array[String] = []
