@@ -9,7 +9,7 @@ signal map_tapped
 var map_data: Dictionary = {}
 var player_ref: Node3D
 var focus_position := Vector2.ZERO
-var zoom := 0.62
+var zoom := 1.0
 var selected_location: Dictionary = {}
 var destination_position := Vector3(INF, 0.0, INF)
 var route_path: Array[Vector3] = []
@@ -17,6 +17,7 @@ var search_filter := ""
 var _mouse_dragging := false
 var _last_pointer := Vector2.ZERO
 var _touches: Dictionary = {}
+var _touch_moved: Dictionary = {}
 var _pinch_start_distance := 0.0
 var _pinch_start_zoom := 1.0
 var _tap_origin := Vector2.ZERO
@@ -74,6 +75,7 @@ func _draw() -> void:
     var origin := size * 0.5 - focus_position * scale_factor
     _draw_grid(origin, scale_factor)
     _draw_districts(origin, scale_factor)
+    _draw_natural_features(origin, scale_factor)
     _draw_roads(origin, scale_factor)
     _draw_rail(origin, scale_factor)
     _draw_route(origin, scale_factor)
@@ -122,6 +124,17 @@ func _road_points(road: Dictionary) -> Array:
         return points
     return [road.get("from", Vector3.ZERO), road.get("to", Vector3.ZERO)]
 
+func _draw_natural_features(origin: Vector2, scale_factor: float) -> void:
+    for feature in map_data.get("natural_features", []):
+        var centre: Vector3 = feature.get("center",Vector3.ZERO)
+        var dimensions: Vector2 = feature.get("size",Vector2.ONE)
+        var top_left := _map_point(centre+Vector3(-dimensions.x*0.5,0.0,-dimensions.y*0.5),origin,scale_factor)
+        var rect_size := dimensions*scale_factor
+        var kind := str(feature.get("type",""))
+        var colour := Color(0.10,0.43,0.57,0.78) if kind == "river" else Color(0.12,0.30,0.31,0.62)
+        draw_rect(Rect2(top_left,rect_size),colour,true)
+        draw_rect(Rect2(top_left,rect_size),Color(0.36,0.70,0.76,0.75),false,1.0)
+
 func _draw_roads(origin: Vector2, scale_factor: float) -> void:
     var roads: Array = map_data.get("roads", [])
     for road in roads:
@@ -138,6 +151,10 @@ func _draw_roads(origin: Vector2, scale_factor: float) -> void:
         elif road_class in ["primary","secondary"]: width = maxf(1.8, float(road.get("width", 10.0)) * scale_factor * 0.24)
         else: width = maxf(1.0, float(road.get("width", 8.0)) * scale_factor * 0.20)
         draw_polyline(line, colour, width, true)
+        if zoom > 1.45 and road_class in ["highway","primary","secondary","flyover"]:
+            var middle: Vector3 = points[int(points.size()/2)]
+            var label_point := _map_point(middle,origin,scale_factor)
+            draw_string(ThemeDB.fallback_font,label_point+Vector2(4,-4),str(road.get("name","Road")),HORIZONTAL_ALIGNMENT_LEFT,170.0,9,Color(0.96,0.94,0.83,0.88))
     for junction in map_data.get("junctions", []):
         var p := _map_point(junction.get("position", Vector3.ZERO), origin, scale_factor)
         draw_circle(p, maxf(1.5, 2.4 * zoom), Color(0.82,0.80,0.62,0.72))
@@ -235,6 +252,9 @@ func _nearest_marker(screen_point: Vector2) -> Dictionary:
     var nearest: Dictionary = {}
     var best := 20.0
     for marker in map_data.get("landmarks", []):
+        var marker_name := str(marker.get("name","")).to_lower()
+        if not search_filter.is_empty() and not marker_name.contains(search_filter):
+            continue
         var point := _map_point(marker.get("position", Vector3.ZERO), origin, fit * zoom)
         var distance := point.distance_to(screen_point)
         if distance < best:
@@ -269,19 +289,23 @@ func _gui_input(event: InputEvent) -> void:
     elif event is InputEventScreenTouch:
         if event.pressed:
             _touches[event.index] = event.position
+            _touch_moved[event.index] = false
             _tap_origin = event.position
             if _touches.size() == 2:
                 var keys: Array = _touches.keys()
                 _pinch_start_distance = Vector2(_touches[keys[0]]).distance_to(Vector2(_touches[keys[1]]))
                 _pinch_start_zoom = zoom
         else:
-            if _touches.size() == 1 and Vector2(_touches.get(event.index, event.position)).distance_to(event.position) < 12.0:
+            if _touches.size() == 1 and not bool(_touch_moved.get(event.index,false)):
                 _handle_tap(event.position)
             _touches.erase(event.index)
+            _touch_moved.erase(event.index)
         accept_event()
     elif event is InputEventScreenDrag:
         if _touches.has(event.index):
             var previous: Vector2 = _touches[event.index]
+            if event.position.distance_to(previous) > 4.0:
+                _touch_moved[event.index] = true
             _touches[event.index] = event.position
             if _touches.size() >= 2:
                 var keys: Array = _touches.keys()
