@@ -499,7 +499,7 @@ func _run_tests() -> void:
         _fail("The two-finger pinch gesture did not zoom the map.")
         return
     map_hud.call("_close_world_map")
-    await process_frame
+    # Assert synchronously before the next unpaused physics tick can apply normal gravity.
     if root.get_tree().paused or player.global_position.distance_to(player_position_before_map) > 0.001:
         _fail("Closing the map did not restore the exact gameplay pause and player position state.")
         return
