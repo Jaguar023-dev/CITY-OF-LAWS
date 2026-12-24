@@ -8,8 +8,10 @@ class_name AmbientTrafficVehicle
 
 var current_speed: float = 7.0
 var blocked_timer: float = 0.0
+var forward_sensor: RayCast3D
 
 func _ready() -> void:
+    add_to_group("ambient_traffic_vehicle_actors")
     collision_layer = 2
     # Collide with the player and static world geometry, not with the other
     # 199 ambient cars. This avoids a costly traffic-pile-up simulation.
@@ -19,15 +21,28 @@ func _ready() -> void:
     safe_margin = 0.025
     max_slides = 4
     current_speed = cruise_speed
+    forward_sensor = RayCast3D.new()
+    forward_sensor.name = "TrafficFollowingSensor"
+    forward_sensor.position = Vector3(0.0, 0.78, 0.0)
+    forward_sensor.target_position = Vector3(0.0, 0.0, 10.0)
+    forward_sensor.collision_mask = 7
+    forward_sensor.collide_with_areas = false
+    forward_sensor.add_exception(self)
+    add_child(forward_sensor)
 
 func _physics_process(delta: float) -> void:
+    var signal_hold := false
     if route_points.size() < 2:
         velocity = Vector3.ZERO
         return
     var target := route_points[route_index % route_points.size()]
     var offset := target - global_position
     offset.y = 0.0
-    if offset.length() < 3.0:
+    if offset.length() < 5.0:
+        var signal_controller := get_tree().get_first_node_in_group("city_traffic_signals")
+        if signal_controller != null and not bool(signal_controller.call("is_green_for", travel_axis)):
+            signal_hold = true
+    if offset.length() < 3.0 and not signal_hold:
         route_index = (route_index + 1) % route_points.size()
         target = route_points[route_index]
         offset = target - global_position
@@ -39,7 +54,14 @@ func _physics_process(delta: float) -> void:
         blocked_timer = maxf(0.0, blocked_timer - delta)
         current_speed = move_toward(current_speed, 0.0, delta * 18.0)
     else:
-        current_speed = move_toward(current_speed, cruise_speed, delta * 2.0)
+        var desired_speed := 0.0 if signal_hold else cruise_speed
+        if forward_sensor != null:
+            forward_sensor.force_raycast_update()
+            if forward_sensor.is_colliding():
+                var obstacle_distance := global_position.distance_to(forward_sensor.get_collision_point())
+                desired_speed = minf(desired_speed, maxf(0.0, (obstacle_distance - 3.0) * 1.35))
+        var acceleration_rate := 11.0 if desired_speed < current_speed else 1.8
+        current_speed = move_toward(current_speed, desired_speed, delta * acceleration_rate)
     if not is_on_floor():
         velocity.y -= 22.0 * delta
     else:
