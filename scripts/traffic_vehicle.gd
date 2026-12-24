@@ -159,7 +159,7 @@ func _build_forward_sensor() -> void:
     forward_sensor = RayCast3D.new()
     forward_sensor.name = "TrafficFollowingSensor"
     forward_sensor.position = Vector3(0.0, 0.82, 0.0)
-    forward_sensor.target_position = Vector3(0.0, 0.0, -9.0)
+    forward_sensor.target_position = Vector3(0.0, 0.0, 9.0 if using_external_model else -9.0)
     forward_sensor.collision_mask = 7
     forward_sensor.collide_with_areas = false
     forward_sensor.add_exception(self)
@@ -206,6 +206,7 @@ func _spawn_npc_occupants() -> void:
     npc_driver.name = "NPCDriver" if not is_bike else "NPCRider"
     npc_driver.set_script(load("res://scripts/vehicle_occupant.gd"))
     npc_driver.set("two_wheeler", is_bike)
+    npc_driver.set("forward_axis_positive_z", using_external_model)
     npc_driver.set("appearance_seed", int(get_instance_id() % 4))
     body_root.add_child(npc_driver)
     set_meta("has_npc_driver", true)
