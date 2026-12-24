@@ -453,6 +453,20 @@ func _run_tests() -> void:
     root.add_child(world)
     await process_frame
     await physics_frame
+    var vehicle_fleet := world.get_node_or_null("PlayerVehicleFleet")
+    if vehicle_fleet == null or vehicle_fleet.get_spawned_vehicle_count() != 12:
+        _fail("The player vehicle fleet did not place twelve drivable vehicles at registered parking facilities.")
+        return
+    for parked_vehicle in vehicle_fleet.get_children():
+        if not parked_vehicle is VehicleBody3D or not parked_vehicle.has_method("enter_vehicle") or not parked_vehicle.has_method("exit_vehicle"):
+            _fail("A parked vehicle is not backed by the drivable VehicleBody3D controller.")
+            return
+        if parked_vehicle.find_children("*", "VehicleWheel3D", true, false).size() != 4:
+            _fail("A drivable vehicle is missing its four physical suspension/traction wheels: " + parked_vehicle.name)
+            return
+        if parked_vehicle.get("vehicle_model") == null or parked_vehicle.get_node_or_null("VehicleChassisCollision") == null:
+            _fail("A drivable vehicle is missing its imported model or chassis collision: " + parked_vehicle.name)
+            return
     var railway_system := world.get_node_or_null("MwangazaRailwaySystem")
     if railway_system == null or not railway_system.has_method("get_operational_status"):
         _fail("The live world is missing its persistent railway service.")
