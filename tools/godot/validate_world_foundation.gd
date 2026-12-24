@@ -4,6 +4,7 @@ extends SceneTree
 const Layout = preload("res://scripts/mwangaza_world_layout.gd")
 const TransportNetwork = preload("res://scripts/transport_network.gd")
 const MainScene = preload("res://scenes/main.tscn")
+const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 
 func _distance_to_path(point: Vector3, path: Array) -> float:
     var minimum_distance: float = INF
@@ -217,6 +218,68 @@ func _fail(message: String) -> void:
     push_error("WORLD FOUNDATION TEST FAILED: " + message)
     quit(1)
 
+func _validate_batch4_catalog() -> String:
+    var building_count := 0
+    var district_ids := {}
+    var occupied_cells := {}
+    var unique_building_names := {}
+    for district in Layout.get_districts():
+        var district_id := str(district.get("id", ""))
+        var grid: Vector2i = district.get("grid", Vector2i(99999, 99999))
+        if district_id == "" or district_ids.has(district_id):
+            return "Batch 4 catalog has a missing or duplicate district ID."
+        district_ids[district_id] = true
+        if occupied_cells.has(str(grid)):
+            return "Batch 4 catalog has two districts in grid cell %s." % str(grid)
+        occupied_cells[str(grid)] = true
+        for building in district.get("buildings", []):
+            building_count += 1
+            var label := str(building.get("name", ""))
+            var path := str(building.get("path", ""))
+            var height := float(building.get("height", 0.0))
+            var key := district_id + ":" + label
+            if label == "" or unique_building_names.has(key):
+                return "Batch 4 catalog has an unnamed or duplicate building in %s." % district_id
+            unique_building_names[key] = true
+            if height <= 0.0 or path == "" or not ResourceLoader.exists(path):
+                return "Building %s has invalid dimensions or a missing imported asset: %s." % [label, path]
+            var packed := ResourceLoader.load(path) as PackedScene
+            if packed == null:
+                return "Building %s did not import as a PackedScene: %s." % [label, path]
+            var model := packed.instantiate() as Node3D
+            if model == null:
+                return "Building %s does not have a Node3D model root." % label
+            var bounds: AABB = MeshBoundsUtils.get_local_bounds(model)
+            var meshes := model.find_children("*", "MeshInstance3D", true, false)
+            if model is MeshInstance3D:
+                meshes.append(model)
+            model.free()
+            if bounds.size.x <= 0.01 or bounds.size.y <= 0.01 or bounds.size.z <= 0.01 or meshes.is_empty():
+                return "Building %s has no usable 3D mesh bounds after import." % label
+    if district_ids.size() != 21 or building_count < 30:
+        return "Batch 4 catalog coverage is incomplete: districts=%d buildings=%d." % [district_ids.size(), building_count]
+
+    var touch_script := load("res://scripts/mobile_touch_controls.gd") as Script
+    if touch_script == null:
+        return "Android touch control script is missing or failed to import."
+    var touch_probe := Control.new()
+    touch_probe.set_script(touch_script)
+    touch_probe.size = Vector2(1280.0, 720.0)
+    if not InputMap.has_action("move_forward") or not InputMap.has_action("move_back") or not InputMap.has_action("move_left") or not InputMap.has_action("move_right") or not InputMap.has_action("jump") or not InputMap.has_action("interact") or not InputMap.has_action("sprint"):
+        touch_probe.free()
+        return "Android touch controls reference an undefined input action."
+    if str(touch_probe.call("_action_at", Vector2(1176.0, 608.0))) != "jump" or str(touch_probe.call("_action_at", Vector2(1056.0, 608.0))) != "interact" or str(touch_probe.call("_action_at", Vector2(1176.0, 484.0))) != "sprint":
+        touch_probe.free()
+        return "Android touch action hit targets do not match their visible controls."
+    touch_probe.set("joystick_origin", Vector2.ZERO)
+    touch_probe.call("_update_joystick", Vector2(76.0, 0.0))
+    var right_strength := Input.get_action_strength("move_right")
+    touch_probe.call("_release_movement")
+    touch_probe.free()
+    if right_strength < 0.9:
+        return "Android virtual joystick does not correctly drive the right movement action."
+    return ""
+
 func _run_tests() -> void:
     if Layout.get_district_count() != 21:
         _fail("Expected 21 named districts; found %d." % Layout.get_district_count())
@@ -247,6 +310,11 @@ func _run_tests() -> void:
                     _fail("District asset path is missing: " + path)
                     return
                 referenced_assets[path] = true
+
+    var batch4_catalog_error := _validate_batch4_catalog()
+    if batch4_catalog_error != "":
+        _fail(batch4_catalog_error)
+        return
 
     if Layout.get_road_corridors().size() < 6 or Layout.get_core_connectors().size() < 4:
         _fail("The city arterial corridors or core connectors are incomplete.")
