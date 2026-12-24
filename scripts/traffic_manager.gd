@@ -9,6 +9,9 @@ var player: Node3D
 func _ready() -> void:
     rng.seed = 20261222
     player = get_tree().get_first_node_in_group("player") as Node3D
+    var signal_controller := Node3D.new()
+    signal_controller.set_script(load("res://scripts/traffic_signal_controller.gd"))
+    add_child(signal_controller)
     _spawn_traffic()
 
 func _spawn_traffic() -> void:
