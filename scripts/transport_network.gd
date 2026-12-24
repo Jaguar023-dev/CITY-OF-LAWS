@@ -260,7 +260,7 @@ static func get_rail_stations() -> Array[Dictionary]:
     ]
 
 static func get_rail_tracks() -> Array[Dictionary]:
-    var path := get_rail_corridors()[0]["path"]
+    var path: Array = get_rail_corridors()[0]["path"]
     return [
         {"id":"mwangaza_southern_track_a","corridor_id":"mwangaza_southern_rail_reservation","track_index":0,"offset_m":-2.1,"gauge_m":1.435,"path":path,"status":"operational"},
         {"id":"mwangaza_southern_track_b","corridor_id":"mwangaza_southern_rail_reservation","track_index":1,"offset_m":2.1,"gauge_m":1.435,"path":path,"status":"operational"}
