@@ -107,6 +107,12 @@ func _ready() -> void:
     district_streamer.set_script(load("res://scripts/world_streamer.gd"))
     add_child(district_streamer)
 
+    # The railway is a persistent world system, independent of district streaming.
+    var railway_system := Node3D.new()
+    railway_system.name = "MwangazaRailwaySystem"
+    railway_system.set_script(load("res://scripts/railway_system.gd"))
+    add_child(railway_system)
+
 
 func get_transport_map_data() -> Dictionary:
     # Batch 3's map reads this exact registry used by the constructed world.
