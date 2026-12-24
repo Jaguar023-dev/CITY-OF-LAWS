@@ -217,25 +217,25 @@ func _build_station_platforms(station: Dictionary, station_index: int) -> void:
 func _build_level_crossings() -> void:
     for station_x in crossing_x_positions:
         for side in [-1.0, 1.0]:
-            var signal := Node3D.new()
-            signal.name = "RailLevelCrossingSignal"
-            signal.position = Vector3(station_x + side * 5.0, 0.0, 440.0)
-            signal.add_to_group("railway_crossing_signals")
-            signal.set_meta("crossing_x", station_x)
+            var crossing_signal := Node3D.new()
+            crossing_signal.name = "RailLevelCrossingSignal"
+            crossing_signal.position = Vector3(station_x + side * 5.0, 0.0, 440.0)
+            crossing_signal.add_to_group("railway_crossing_signals")
+            crossing_signal.set_meta("crossing_x", station_x)
             var post := MeshInstance3D.new()
             var post_mesh := BoxMesh.new()
             post_mesh.size = Vector3(0.18, 3.0, 0.18)
             post.mesh = post_mesh
             post.position.y = 1.5
             post.material_override = _rail_material(Color(0.14, 0.16, 0.16))
-            signal.add_child(post)
+            crossing_signal.add_child(post)
             var lamp := MeshInstance3D.new()
             var lamp_mesh := BoxMesh.new()
             lamp_mesh.size = Vector3(0.65, 0.65, 0.22)
             lamp.mesh = lamp_mesh
             lamp.position = Vector3(0.0, 2.65, 0.0)
             lamp.material_override = _rail_material(Color(0.78, 0.12, 0.08), 0.3)
-            signal.add_child(lamp)
+            crossing_signal.add_child(lamp)
             var arm := MeshInstance3D.new()
             var arm_mesh := BoxMesh.new()
             arm_mesh.size = Vector3(5.0, 0.14, 0.16)
@@ -244,8 +244,8 @@ func _build_level_crossings() -> void:
             arm.rotation.z = PI * 0.5
             arm.set_meta("barrier_arm", true)
             arm.material_override = _rail_material(Color(0.9, 0.86, 0.72))
-            signal.add_child(arm)
-            add_child(signal)
+            crossing_signal.add_child(arm)
+            add_child(crossing_signal)
 
 func _build_train(train_id: String, track_index: int, start_x: float, direction: float) -> void:
     if not ResourceLoader.exists(LOCOMOTIVE_ASSET) or not ResourceLoader.exists(COACH_ASSET):
