@@ -971,6 +971,7 @@ func _build_river_corridor() -> void:
     _road_visual(Vector3(0.0,0.08,61.5), Vector3(90.0,0.14,1.2), Color(0.36,0.39,0.31))
     _road_visual(Vector3(0.0,0.08,78.5), Vector3(90.0,0.14,1.2), Color(0.36,0.39,0.31))
     _build_pedestrian_bridge_over_river()
+    _build_vehicle_bridge_over_river()
 
 func _build_park_greenery() -> void:
     var tree_material := _material(Color(0.19,0.31,0.18))
@@ -1072,6 +1073,110 @@ func _build_pedestrian_bridge_over_river() -> void:
         support.add_child(support_collision)
         add_child(support)
     _add_ready_made_truss_bridge()
+
+func _build_vehicle_bridge_over_river() -> void:
+    # A separate two-way road bridge follows the north-south collector at
+    # local X=54. The shallow approaches land on the existing bank roads.
+    var south_bank := Vector3(54.0,0.0,55.0)
+    var south_deck := Vector3(54.0,0.6,63.5)
+    var north_deck := Vector3(54.0,0.6,76.5)
+    var north_bank := Vector3(54.0,0.0,85.0)
+    _vehicle_bridge_segment(south_bank,south_deck,"RiverVehicleBridgeSouthApproach")
+    _vehicle_bridge_segment(south_deck,north_deck,"RiverVehicleBridgeDeck")
+    _vehicle_bridge_segment(north_deck,north_bank,"RiverVehicleBridgeNorthApproach")
+    for segment in [[south_bank,south_deck],[south_deck,north_deck],[north_deck,north_bank]]:
+        var start: Vector3 = segment[0]
+        var finish: Vector3 = segment[1]
+        var delta := finish - start
+        var midpoint := (start + finish) * 0.5
+        for side in [-1.0,1.0]:
+            var rail := StaticBody3D.new()
+            rail.name = "RiverVehicleBridgeBarrier"
+            rail.position = midpoint + Vector3(side * 4.65,0.78,0.0)
+            rail.rotation.x = -atan2(delta.y,delta.z)
+            rail.collision_layer = 1
+            rail.collision_mask = 1
+            rail.add_to_group("transport_vehicle_bridge_barriers")
+            var rail_mesh := BoxMesh.new()
+            rail_mesh.size = Vector3(0.18,1.15,delta.length())
+            var rail_visual := MeshInstance3D.new()
+            rail_visual.mesh = rail_mesh
+            rail_visual.material_override = _material(Color(0.32,0.36,0.37))
+            rail.add_child(rail_visual)
+            var rail_collision := CollisionShape3D.new()
+            var rail_shape := BoxShape3D.new()
+            rail_shape.size = rail_mesh.size
+            rail_collision.shape = rail_shape
+            rail.add_child(rail_collision)
+            add_child(rail)
+    for z_value in [67.0,73.0]:
+        var pier := StaticBody3D.new()
+        pier.name = "RiverVehicleBridgePier"
+        pier.position = Vector3(54.0,0.25,z_value)
+        pier.collision_layer = 1
+        pier.collision_mask = 1
+        pier.add_to_group("transport_vehicle_bridge_supports")
+        var pier_mesh := BoxMesh.new()
+        pier_mesh.size = Vector3(0.9,0.5,0.9)
+        var pier_visual := MeshInstance3D.new()
+        pier_visual.mesh = pier_mesh
+        pier_visual.material_override = _material(Color(0.43,0.46,0.45))
+        pier.add_child(pier_visual)
+        var pier_collision := CollisionShape3D.new()
+        var pier_shape := BoxShape3D.new()
+        pier_shape.size = pier_mesh.size
+        pier_collision.shape = pier_shape
+        pier.add_child(pier_collision)
+        add_child(pier)
+    _add_ready_made_vehicle_bridge()
+
+func _vehicle_bridge_segment(start: Vector3, finish: Vector3, segment_name: String) -> void:
+    var delta := finish - start
+    var body := StaticBody3D.new()
+    body.name = segment_name
+    body.position = (start + finish) * 0.5
+    body.rotation.x = -atan2(delta.y,delta.z)
+    body.collision_layer = 1
+    body.collision_mask = 1
+    body.add_to_group("transport_vehicle_bridge_surfaces")
+    var mesh := BoxMesh.new()
+    mesh.size = Vector3(9.0,0.28,delta.length() + 0.2)
+    var visual := MeshInstance3D.new()
+    visual.mesh = mesh
+    visual.material_override = _material(Color(0.105,0.115,0.12))
+    body.add_child(visual)
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = mesh.size
+    collision.shape = shape
+    body.add_child(collision)
+    add_child(body)
+
+func _add_ready_made_vehicle_bridge() -> void:
+    var asset_path := "res://assets/external/roads/steel-truss-bridge.glb"
+    if not ResourceLoader.exists(asset_path):
+        return
+    var packed := load(asset_path) as PackedScene
+    if packed == null:
+        return
+    var model := packed.instantiate() as Node3D
+    if model == null:
+        return
+    var bounds: AABB = MeshBoundsUtils.get_local_bounds(model)
+    var horizontal_length := maxf(bounds.size.x,bounds.size.z)
+    if horizontal_length <= 0.1:
+        model.queue_free()
+        return
+    var yaw := PI * 0.5 if bounds.size.x > bounds.size.z else 0.0
+    var scale_factor := 13.0 / horizontal_length
+    model.rotation.y = yaw
+    model.scale = Vector3.ONE * scale_factor
+    var rotated_center: Vector3 = Basis(Vector3.UP,yaw) * bounds.get_center()
+    model.position = Vector3(54.0 - rotated_center.x * scale_factor,0.6 - bounds.position.y * scale_factor,-rotated_center.z * scale_factor + 70.0)
+    model.name = "ReadyMadeCC0RiverVehicleBridge"
+    model.add_to_group("transport_ready_made_road_assets")
+    model.set_meta("source_asset",asset_path)
+    add_child(model)
 
 func _bridge_segment(start: Vector3, finish: Vector3, segment_name: String) -> void:
     var delta := finish - start
