@@ -1128,6 +1128,7 @@ func _run_tests() -> void:
         return
 
     print("WORLD FOUNDATION TEST PASSED: 21 districts, %d unique asset paths, %d runtime asset instances across %d streamed districts, %d ready-made core interior assets, stable repeated refreshes, exact neighbourhood loading/unloading, return-to-city streaming, usable doors, stairs, entrance ramps, shop counters and 3-by-3 streaming." % [referenced_assets.size(), instantiated_total, tested_districts, core_ready_made_asset_count])
-    world.queue_free()
-    await process_frame
+    # Exit immediately after all assertions. Waiting for a frame after freeing
+    # the large streamed world can stall headless CI during deferred cleanup.
+    # SceneTree shutdown will release remaining nodes and resources.
     quit(0)
