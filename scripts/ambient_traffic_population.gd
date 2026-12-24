@@ -16,7 +16,7 @@ const VEHICLE_ASSETS: Array[String] = [
     "res://assets/external/vehicles/city-bus-01.glb",
     "res://assets/external/vehicles/police-car-01.glb",
     "res://assets/external/vehicles/motor-scooter-lod1.glb",
-    "res://assets/external/vehicles/road-motorcycle.glb"
+    "res://assets/external/security/police/police-motorcycle.glb"
 ]
 const VEHICLES_PER_DISTRICT: int = 8
 const EXTRA_CENTRAL_VEHICLES: int = 32
@@ -97,6 +97,15 @@ func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, d
     vehicle_root.set("route_points", route)
     vehicle_root.set("cruise_speed", rng.randf_range(5.0, 8.0))
     vehicle_root.add_child(model)
+    var occupant := Node3D.new()
+    occupant.name = "NPCDriver"
+    occupant.set_script(load("res://scripts/vehicle_occupant.gd"))
+    var two_wheeler := asset_path.contains("motorcycle") or asset_path.contains("scooter")
+    occupant.set("two_wheeler", two_wheeler)
+    occupant.set("appearance_seed", seed_index)
+    vehicle_root.add_child(occupant)
+    vehicle_root.set_meta("has_npc_driver", true)
+    vehicle_root.set_meta("npc_driver_kind", "rider" if two_wheeler else "driver")
     var collision := CollisionShape3D.new()
     collision.name = "AmbientVehicleCollision"
     var collision_box := BoxShape3D.new()
