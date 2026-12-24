@@ -837,7 +837,9 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
 func _interior_category(label: String) -> String:
     var value := label.to_lower()
     var district_kind := str(district_data.get("kind", "")).to_lower()
-    if value.contains("police") or value.contains("station") and district_kind == "emergency":
+    if value.contains("fire") or value.contains("rescue"):
+        return "emergency"
+    if value.contains("police") or district_kind == "emergency":
         return "police"
     if value.contains("military") or value.contains("defence") or value.contains("barrack") or district_kind == "military":
         return "military"
@@ -847,12 +849,14 @@ func _interior_category(label: String) -> String:
         return "education"
     if value.contains("hotel") or value.contains("lodge") or value.contains("guest") or value.contains("restaurant") or district_kind == "hospitality":
         return "hospitality"
+    if value.contains("barn") or value.contains("farm") or value.contains("factory") or value.contains("warehouse") or value.contains("workshop") or value.contains("motor") or value.contains("hangar") or district_kind in ["industrial", "logistics"]:
+        return "industrial"
     if value.contains("house") or value.contains("home") or value.contains("apartment") or district_kind in ["high_residential", "middle_residential", "informal", "rural", "outskirts"]:
         return "residential"
-    if value.contains("factory") or value.contains("warehouse") or value.contains("workshop") or value.contains("motor") or district_kind in ["industrial", "logistics"]:
-        return "industrial"
     if value.contains("terminal") or value.contains("airport") or district_kind in ["transport", "airport"]:
         return "transport"
+    if value.contains("arena") or value.contains("gymnasium") or value.contains("sports") or district_kind == "sports":
+        return "recreation"
     if value.contains("market") or value.contains("shop") or value.contains("store") or value.contains("grocery") or value.contains("supermarket") or value.contains("arcade") or district_kind == "market":
         return "retail"
     if value.contains("government") or value.contains("presidential") or value.contains("ministry") or value.contains("administration") or district_kind == "government":
@@ -865,6 +869,7 @@ func _room_names_for_category(category: String) -> Array[String]:
     match category:
         "government": return ["Public Reception", "Administrative Offices", "Records and Conference Room"]
         "police": return ["Police Reception", "Officer Workspace", "Interview and Processing Room"]
+        "emergency": return ["Fire Dispatch", "Crew and Welfare", "Appliance and Equipment Bay"]
         "military": return ["Command Briefing", "Barracks and Welfare", "Equipment Stores"]
         "health": return ["Patient Reception", "Consultation and Examination", "Ward and Nurses Station"]
         "education": return ["Classroom", "Learning Resource Library", "Staff and Laboratory Area"]
@@ -872,6 +877,7 @@ func _room_names_for_category(category: String) -> Array[String]:
         "residential": return ["Living Room", "Kitchen and Dining", "Bedroom and Bathroom"]
         "industrial": return ["Workshop Bay", "Parts and Storage", "Staff Office"]
         "transport": return ["Ticketing Hall", "Passenger Waiting", "Operations Office"]
+        "recreation": return ["Public Reception", "Sports Hall", "Changing and Welfare Rooms"]
         "retail": return ["Sales Floor", "Service Counter", "Stock Shelves"]
         "finance": return ["Banking Hall", "Customer Service", "Records Office"]
         _: return ["Reception", "Work Area", "Meeting and Records"]
@@ -881,7 +887,7 @@ func _add_category_specific_rooms(interior: Node3D, label: String, category: Str
     var floor_z := room_depth * 0.08
     # Two short partitions create distinct, navigable zones while preserving
     # a wide central circulation aisle from the entrance to the rear rooms.
-    if category in ["government", "police", "military", "health", "education", "finance", "office"]:
+    if category in ["government", "police", "emergency", "military", "health", "education", "finance", "office", "recreation"]:
         var partition_x := room_width * 0.22
         _interior_box(interior, "RoomDividerNorth", Vector3(partition_x, 1.55, -room_depth * 0.22), Vector3(0.18, 3.1, room_depth * 0.34), partition_color)
         _interior_box(interior, "RoomDividerSouth", Vector3(-partition_x, 1.55, room_depth * 0.27), Vector3(0.18, 3.1, room_depth * 0.32), partition_color)
@@ -896,6 +902,14 @@ func _add_category_specific_rooms(interior: Node3D, label: String, category: Str
             _interior_box(interior, "PublicReceptionCounter", Vector3(0.0, 0.58, -room_depth * 0.18), Vector3(4.2, 1.05, 0.85), Color(0.30, 0.24, 0.18))
             _interior_box(interior, "ConferenceTable", Vector3(0.0, 0.48, room_depth * 0.29), Vector3(4.8, 0.12, 1.8), Color(0.30, 0.22, 0.15))
             _interior_box(interior, "RecordsCabinet", Vector3(room_width * 0.36, 1.0, room_depth * 0.28), Vector3(0.75, 2.0, 2.4), Color(0.38, 0.34, 0.28))
+        "emergency":
+            _interior_box(interior, "FireDispatchCounter", Vector3(0.0, 0.58, -room_depth * 0.18), Vector3(3.6, 1.0, 0.9), Color(0.62, 0.24, 0.16))
+            _interior_box(interior, "FireCrewBench", Vector3(-room_width * 0.28, 0.48, room_depth * 0.25), Vector3(2.4, 0.16, 0.7), Color(0.28, 0.30, 0.29))
+            _interior_box(interior, "FireEquipmentRack", Vector3(room_width * 0.34, 1.1, room_depth * 0.22), Vector3(0.7, 2.2, 2.8), Color(0.60, 0.20, 0.14))
+        "recreation":
+            _interior_box(interior, "SportsReceptionCounter", Vector3(0.0, 0.58, -room_depth * 0.18), Vector3(3.8, 1.0, 0.9), Color(0.26, 0.34, 0.28))
+            _interior_box(interior, "SportsEquipmentStore", Vector3(room_width * 0.34, 1.0, room_depth * 0.24), Vector3(0.75, 2.0, 2.4), Color(0.34, 0.39, 0.31))
+            _interior_box(interior, "ChangingBench", Vector3(-room_width * 0.28, 0.45, room_depth * 0.26), Vector3(2.2, 0.12, 0.65), Color(0.34, 0.32, 0.28))
         "police":
             _interior_box(interior, "OfficerProcessingDesk", Vector3(0.0, 0.55, -room_depth * 0.16), Vector3(3.5, 1.0, 0.9), Color(0.22, 0.27, 0.29))
             _interior_box(interior, "InterviewTable", Vector3(-room_width * 0.27, 0.48, room_depth * 0.28), Vector3(2.1, 0.12, 1.2), Color(0.30, 0.26, 0.20))
@@ -972,6 +986,7 @@ func _add_facility_interaction(interior: Node3D, label: String, category: String
     match category:
         "government": role = "Records"
         "police", "military": role = "Briefing"
+        "emergency": role = "Dispatch"
         "health": role = "Consultation"
         "education": role = "Classroom"
         "hospitality": role = "GuestServices"
