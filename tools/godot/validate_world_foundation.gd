@@ -1501,7 +1501,10 @@ func _run_tests() -> void:
                     _fail("The outdoor camera boom collapsed into the player or produced an invalid transform at pitch %s degrees." % str(pitch_degrees))
                     return
                 if float(player.get_meta("camera_collision_fraction", -1.0)) < 0.0 or float(player.get_meta("camera_clearance_radius", 0.0)) < 0.17:
-                    _fail("The outdoor camera did not execute its volume-based collision sweep.")
+                    _fail("The outdoor camera did not report its five-ray near-plane clearance count.")
+                    return
+                if int(player.get_meta("camera_collision_rays", 0)) != 5:
+                    _fail("The outdoor camera did not execute all five near-plane clearance rays.")
                     return
             camera_pivot_node.rotation.x = 0.0
             player.call("_update_camera_collision")
