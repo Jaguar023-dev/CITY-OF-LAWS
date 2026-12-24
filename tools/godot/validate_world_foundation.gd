@@ -422,6 +422,30 @@ func _run_tests() -> void:
     if player == null or streamer == null:
         _fail("Existing player or district streamer is missing.")
         return
+    var map_hud := world.get_node_or_null("HUD")
+    if map_hud == null or not map_hud.has_method("_open_world_map") or not map_hud.has_method("_close_world_map"):
+        _fail("The HUD does not expose the connected full-screen map controls.")
+        return
+    var player_position_before_map := player.global_position
+    map_hud.call("_open_world_map")
+    await process_frame
+    if not root.get_tree().paused or not bool(map_hud.get("map_overlay").visible):
+        _fail("Opening the minimap's full-screen map did not suspend gameplay.")
+        return
+    var map_view_node := map_hud.get("map_view") as Control
+    if map_view_node == null or map_view_node.get("map_data").get("districts", []).size() != 21:
+        _fail("The full-screen map view is not connected to the authoritative 21-district registry.")
+        return
+    var zoom_before := float(map_view_node.get("zoom"))
+    map_view_node.call("zoom_by",1.25)
+    if float(map_view_node.get("zoom")) <= zoom_before:
+        _fail("The full-screen map zoom control did not change map scale.")
+        return
+    map_hud.call("_close_world_map")
+    await process_frame
+    if root.get_tree().paused or player.global_position.distance_to(player_position_before_map) > 0.001:
+        _fail("Closing the map did not restore the exact gameplay pause and player position state.")
+        return
     var jaguar_model_path := str(player.get_meta("jaguar_model_path", ""))
     if jaguar_model_path == "" or not ResourceLoader.exists(jaguar_model_path):
         _fail("Jaguar is missing its selected imported character model.")
