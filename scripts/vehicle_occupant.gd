@@ -13,6 +13,7 @@ const HUMAN_MODELS := [
 @export var two_wheeler: bool = false
 @export var passenger: bool = false
 @export var appearance_seed: int = 0
+@export var forward_axis_positive_z: bool = true
 
 var character: Node3D
 var helmet: MeshInstance3D
@@ -27,7 +28,7 @@ func _ready() -> void:
     if character == null:
         return
     character.name = "NPCVehicleOccupantModel"
-    character.rotation.y = PI
+    character.rotation.y = 0.0 if forward_axis_positive_z else PI
     var bounds: AABB = Bounds.get_local_bounds(character)
     if bounds.size.y > 0.01:
         var target_height := 1.68 if two_wheeler else 1.48
@@ -36,13 +37,13 @@ func _ready() -> void:
         character.position.y -= bounds.position.y * fit
     add_child(character)
     if two_wheeler:
-        position = Vector3(0.0, 0.12, -0.08)
+        position = Vector3(0.0, 0.12, 0.08 if forward_axis_positive_z else -0.08)
         _add_motorcycle_helmet()
     elif passenger:
-        position = Vector3(-0.38, 0.24, 0.55)
+        position = Vector3(-0.38, 0.24, 0.55 if forward_axis_positive_z else -0.55)
     else:
         # KENIYAA is right-hand traffic: driver sits on the vehicle's right.
-        position = Vector3(0.36, 0.24, -0.38)
+        position = Vector3(0.36, 0.24, 0.38 if forward_axis_positive_z else -0.38)
     for geometry_node in character.find_children("*", "GeometryInstance3D", true, false):
         (geometry_node as GeometryInstance3D).visibility_range_end = 190.0
 
