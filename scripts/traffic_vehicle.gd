@@ -16,6 +16,7 @@ var wheel_nodes: Array[Node3D] = []
 var using_external_model: bool = false
 var body_root: Node3D
 var engine_player: AudioStreamPlayer3D
+var npc_driver: Node3D
 var current_speed: float = 0.0
 var blocked_timer: float = 0.0
 var suspension_rays: Array[RayCast3D] = []
@@ -45,6 +46,7 @@ func _ready() -> void:
     current_speed = cruise_speed
     _build_vehicle()
     _add_vehicle_collision()
+    _spawn_npc_occupants()
     if not is_in_group("highway_ramp_traffic"):
         _build_suspension_rays()
         engine_player = AudioStreamPlayer3D.new()
@@ -170,11 +172,26 @@ func _loop_engine() -> void:
     if engine_player != null and engine_player.stream != null:
         engine_player.play()
 
+func _spawn_npc_occupants() -> void:
+    if body_root == null:
+        return
+    var is_bike := vehicle_kind.to_lower() in ["motorcycle", "scooter"]
+    npc_driver = Node3D.new()
+    npc_driver.name = "NPCDriver" if not is_bike else "NPCRider"
+    npc_driver.set_script(load("res://scripts/vehicle_occupant.gd"))
+    npc_driver.set("two_wheeler", is_bike)
+    npc_driver.set("appearance_seed", int(get_instance_id() % 4))
+    body_root.add_child(npc_driver)
+    set_meta("has_npc_driver", true)
+    set_meta("npc_driver_kind", "rider" if is_bike else "driver")
+
 func _add_vehicle_collision() -> void:
     var collision := CollisionShape3D.new()
     collision.name = "VehicleCollision"
     var shape := BoxShape3D.new()
-    if is_in_group("highway_ramp_traffic"):
+    if vehicle_kind.to_lower() in ["motorcycle", "scooter"]:
+        shape.size = Vector3(0.65, 1.25, 2.05)
+    elif is_in_group("highway_ramp_traffic"):
         # The interchange ramps have tight, collision-backed 45-degree bends.
         # A full-size 4.7 m traffic box clips the inside/outside guardrails
         # while the visual vehicle is turning. Use a compact low-speed
@@ -349,6 +366,22 @@ func _build_external_vehicle() -> bool:
                     return true
 
     var wanted := "sedan"
+    var kind := vehicle_kind.to_lower()
+    if kind in ["motorcycle", "scooter"]:
+        var bike_path := "res://assets/external/security/police/police-motorcycle.glb" if kind == "motorcycle" else "res://assets/external/vehicles/motor-scooter-lod1.glb"
+        if ResourceLoader.exists(bike_path):
+            var bike_scene := load(bike_path) as PackedScene
+            if bike_scene != null:
+                var bike_model := bike_scene.instantiate() as Node3D
+                if bike_model != null:
+                    body_root = Node3D.new()
+                    body_root.name = "MotorcycleTrafficModel"
+                    add_child(body_root)
+                    body_root.add_child(bike_model)
+                    _fit_vehicle_model(bike_model, 2.15)
+                    _collect_wheels(bike_model)
+                    using_external_model = true
+                    return true
     match vehicle_kind.to_lower():
         "taxi":
             wanted = "taxi"
@@ -433,12 +466,12 @@ func _add_police_lightbar() -> void:
         lamp.material_override = material
         body_root.add_child(lamp)
 
-func _fit_vehicle_model(model: Node3D) -> void:
+func _fit_vehicle_model(model: Node3D, target_length: float = 4.35) -> void:
     var bounds: AABB = MeshBoundsUtils.get_local_bounds(model)
     if bounds.size.y <= 0.01 or maxf(bounds.size.x, bounds.size.z) < 0.01:
         push_warning("Vehicle model has no measurable mesh bounds.")
         return
-    var factor := 4.35 / maxf(bounds.size.x, bounds.size.z)
+    var factor := target_length / maxf(bounds.size.x, bounds.size.z)
     model.scale *= factor
     model.position.y -= bounds.position.y * factor
 
