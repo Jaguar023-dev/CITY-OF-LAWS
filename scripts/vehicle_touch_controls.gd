@@ -10,7 +10,10 @@ var controls := {
     "vehicle_reverse": Rect2(-205, -95, 82, 72),
     "vehicle_handbrake": Rect2(-110, -95, 82, 72),
     "vehicle_horn": Rect2(-300, -95, 72, 72),
-    "vehicle_exit": Rect2(-300, -190, 72, 72)
+    "vehicle_exit": Rect2(-300, -190, 72, 72),
+    "vehicle_lights": Rect2(-205, -280, 82, 64),
+    "vehicle_indicator_left": Rect2(28, -280, 76, 64),
+    "vehicle_indicator_right": Rect2(116, -280, 76, 64)
 }
 
 func _ready() -> void:
@@ -44,7 +47,10 @@ func _action_at(point: Vector2) -> String:
         "vehicle_reverse": Vector2(w - 168, h - 52),
         "vehicle_handbrake": Vector2(w - 72, h - 52),
         "vehicle_horn": Vector2(w - 264, h - 52),
-        "vehicle_exit": Vector2(w - 264, h - 140)
+        "vehicle_exit": Vector2(w - 264, h - 140),
+        "vehicle_lights": Vector2(w - 72, h - 238),
+        "vehicle_indicator_left": Vector2(70, h - 238),
+        "vehicle_indicator_right": Vector2(158, h - 238)
     }
     for key in positions:
         if point.distance_to(positions[key]) <= 48.0:
@@ -62,6 +68,9 @@ func _draw() -> void:
     _button(Vector2(w - 72, h - 52), "HANDBRAKE")
     _button(Vector2(w - 264, h - 52), "HORN")
     _button(Vector2(w - 264, h - 140), "EXIT")
+    _button(Vector2(w - 72, h - 238), "LIGHTS")
+    _button(Vector2(70, h - 238), "LEFT IND")
+    _button(Vector2(158, h - 238), "RIGHT IND")
 
 func _button(center: Vector2, caption: String) -> void:
     draw_circle(center, 40.0, Color(0.04, 0.08, 0.09, 0.42))
