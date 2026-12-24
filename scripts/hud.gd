@@ -48,9 +48,20 @@ var objective_label: Label
 var dialogue_panel: PanelContainer
 var dialogue_label: Label
 var dialogue_close_button: Button
+var map_data: Dictionary = {}
+var map_overlay: Control
+var map_view: MwangazaWorldMapView
+var map_info_label: Label
+var map_search: LineEdit
+var map_destination := Vector3(INF,0.0,INF)
+var selected_map_location: Dictionary = {}
+var previous_mouse_mode := Input.MOUSE_MODE_VISIBLE
 
 func _ready() -> void:
+    process_mode = Node.PROCESS_MODE_ALWAYS
     add_to_group("game_hud")
+    var map_player := get_tree().get_first_node_in_group("player") as Node3D
+    map_data = preload("res://scripts/map_data.gd").build()
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -86,7 +97,7 @@ func _ready() -> void:
     minimap_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
     minimap_panel.position = Vector2(-212.0, 16.0)
     minimap_panel.custom_minimum_size = Vector2(196.0, 214.0)
-    minimap_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    minimap_panel.mouse_filter = Control.MOUSE_FILTER_STOP
     root.add_child(minimap_panel)
     var map_content := VBoxContainer.new()
     map_content.add_theme_constant_override("separation", 3)
@@ -99,8 +110,16 @@ func _ready() -> void:
     var minimap := CityMiniMap.new()
     minimap.custom_minimum_size = Vector2(180.0, 180.0)
     minimap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    minimap.player_ref = get_tree().get_first_node_in_group("player") as Node3D
+    minimap.player_ref = map_player
+    minimap.map_data = map_data
+    minimap.mouse_filter = Control.MOUSE_FILTER_STOP
+    minimap.map_requested.connect(_open_world_map)
     map_content.add_child(minimap)
+    var open_map_button := Button.new()
+    open_map_button.text = "OPEN FULL WORLD MAP"
+    open_map_button.custom_minimum_size = Vector2(180.0,36.0)
+    open_map_button.pressed.connect(_open_world_map)
+    map_content.add_child(open_map_button)
 
     var controls := Label.new()
     controls.text = "WASD move  •  SHIFT sprint  •  SPACE jump  •  E interact  •  Drag to look"
@@ -134,6 +153,8 @@ func _ready() -> void:
         controls.visible = false
         _add_touch_controls(root)
 
+    _build_world_map_overlay(root,map_player)
+
     var mission_state: Node = get_node_or_null("/root/MissionState")
     if mission_state != null:
         var objective_signal: Signal = mission_state.get("objective_changed")
@@ -141,6 +162,157 @@ func _ready() -> void:
         objective_signal.connect(_on_objective_changed)
         dialogue_signal.connect(_on_dialogue_requested)
         _on_objective_changed(str(mission_state.get("current_objective")))
+
+
+func _build_world_map_overlay(root: Control, map_player: Node3D) -> void:
+    map_overlay = Control.new()
+    map_overlay.name = "FullScreenWorldMap"
+    map_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    map_overlay.visible = false
+    map_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+    map_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+    root.add_child(map_overlay)
+    var background := ColorRect.new()
+    background.color = Color(0.025,0.045,0.05,0.98)
+    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    map_overlay.add_child(background)
+    map_view = preload("res://scripts/world_map_view.gd").new() as MwangazaWorldMapView
+    map_view.name = "AuthoritativeMapCanvas"
+    map_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    map_view.offset_top = 72.0
+    map_view.offset_bottom = -104.0
+    map_view.mouse_filter = Control.MOUSE_FILTER_STOP
+    map_view.configure(map_data,map_player)
+    map_view.location_selected.connect(_on_map_location_selected)
+    map_view.destination_selected.connect(_on_map_destination_selected)
+    map_overlay.add_child(map_view)
+    var top := PanelContainer.new()
+    top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+    top.offset_left = 10.0
+    top.offset_top = 8.0
+    top.offset_right = -10.0
+    top.offset_bottom = 64.0
+    map_overlay.add_child(top)
+    var top_row := HBoxContainer.new()
+    top_row.add_theme_constant_override("separation",8)
+    top.add_child(top_row)
+    var back := Button.new()
+    back.text = "BACK"
+    back.custom_minimum_size = Vector2(82,42)
+    back.pressed.connect(_close_world_map)
+    top_row.add_child(back)
+    var map_title := Label.new()
+    map_title.text = "MWANGAZA CITY  •  WORLD MAP"
+    map_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    map_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    map_title.add_theme_font_size_override("font_size",16)
+    top_row.add_child(map_title)
+    map_search = LineEdit.new()
+    map_search.placeholder_text = "Search locations"
+    map_search.custom_minimum_size = Vector2(150,40)
+    map_search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    map_search.text_changed.connect(func(value: String): map_view.set_search_filter(value))
+    top_row.add_child(map_search)
+    var zoom_out := Button.new()
+    zoom_out.text = "−"
+    zoom_out.custom_minimum_size = Vector2(42,42)
+    zoom_out.pressed.connect(func(): map_view.zoom_by(0.78))
+    top_row.add_child(zoom_out)
+    var zoom_in := Button.new()
+    zoom_in.text = "+"
+    zoom_in.custom_minimum_size = Vector2(42,42)
+    zoom_in.pressed.connect(func(): map_view.zoom_by(1.28))
+    top_row.add_child(zoom_in)
+    var bottom := PanelContainer.new()
+    bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    bottom.offset_left = 10.0
+    bottom.offset_top = -96.0
+    bottom.offset_right = -10.0
+    bottom.offset_bottom = -8.0
+    map_overlay.add_child(bottom)
+    var bottom_row := HBoxContainer.new()
+    bottom_row.add_theme_constant_override("separation",8)
+    bottom.add_child(bottom_row)
+    map_info_label = Label.new()
+    map_info_label.text = "Tap a marker for details or an open map area to choose a destination."
+    map_info_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    map_info_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    map_info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    map_info_label.add_theme_font_size_override("font_size",12)
+    bottom_row.add_child(map_info_label)
+    var current_button := Button.new()
+    current_button.text = "MY LOCATION"
+    current_button.custom_minimum_size = Vector2(104,42)
+    current_button.pressed.connect(map_view.focus_player)
+    bottom_row.add_child(current_button)
+    var route_button := Button.new()
+    route_button.text = "ROUTE"
+    route_button.custom_minimum_size = Vector2(82,42)
+    route_button.pressed.connect(_request_map_route)
+    bottom_row.add_child(route_button)
+    var clear_button := Button.new()
+    clear_button.text = "CLEAR"
+    clear_button.custom_minimum_size = Vector2(72,42)
+    clear_button.pressed.connect(_clear_map_route)
+    bottom_row.add_child(clear_button)
+
+func _open_world_map() -> void:
+    if map_overlay == null or map_view == null:
+        return
+    previous_mouse_mode = Input.mouse_mode
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    map_overlay.visible = true
+    map_view.focus_player()
+    map_info_label.text = "Tap a marker for details or an open map area to choose a destination."
+    get_tree().paused = true
+
+func _close_world_map() -> void:
+    if map_overlay == null:
+        return
+    map_overlay.visible = false
+    get_tree().paused = false
+    if not DisplayServer.is_touchscreen_available():
+        Input.mouse_mode = previous_mouse_mode
+
+func _on_map_location_selected(location: Dictionary) -> void:
+    selected_map_location = location
+    map_destination = location.get("position",Vector3.ZERO)
+    var access_text := " • Enterable interior" if bool(location.get("accessible",false)) else " • Exterior location"
+    map_info_label.text = str(location.get("name","Location")) + " | " + str(location.get("category","landmark")) + access_text
+
+func _on_map_destination_selected(position: Vector3) -> void:
+    map_destination = position
+    selected_map_location = {}
+    map_info_label.text = "Destination selected at X %.0f, Z %.0f. Press ROUTE." % [position.x,position.z]
+
+func _request_map_route() -> void:
+    var players := get_tree().get_nodes_in_group("player")
+    if players.is_empty() or not is_instance_valid(players[0]):
+        map_info_label.text = "Route unavailable: player position is missing."
+        return
+    if is_inf(map_destination.x) or is_inf(map_destination.z):
+        map_info_label.text = "Select a destination marker or tap the map first."
+        return
+    var result: Dictionary = preload("res://scripts/map_data.gd").find_route(players[0].global_position,map_destination,map_data.get("roads",[]))
+    if not bool(result.get("ok",false)):
+        map_view.clear_route()
+        map_info_label.text = "No route: " + str(result.get("error","road graph disconnected"))
+        return
+    var path: Array[Vector3] = []
+    for point in result.get("path",[]):
+        path.append(point)
+    map_view.set_route(path)
+    map_info_label.text = "Route ready | %.0f m | %d route points" % [float(result.get("distance_m",0.0)),path.size()]
+
+func _clear_map_route() -> void:
+    map_destination = Vector3(INF,0.0,INF)
+    selected_map_location = {}
+    if map_view != null:
+        map_view.clear_route()
+    if map_info_label != null:
+        map_info_label.text = "Route cleared. Choose another destination."
+
 
 func _add_touch_controls(root: Control) -> void:
     _make_action_button(root, "↑", "move_forward", Vector2(94.0, -190.0), Vector2(62.0, 62.0))
