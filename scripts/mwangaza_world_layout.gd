@@ -105,7 +105,8 @@ const DISTRICTS := [
     ]},
     {"id":"hotels_hospitality","name":"Hotels & Hospitality District","grid":Vector2i(2,0),"kind":"hospitality","ground":Color(0.37,0.35,0.32),"landmark":"Mwangaza Hotel Quarter","buildings":[
         {"path":"res://assets/external/buildings/modern-commercial-building.glb","name":"Mwangaza Grand Hotel","position":Vector3(-68,0,-68),"height":21.0},
-        {"path":"res://assets/external/buildings/small-apartment-building.glb","name":"Airport View Lodge","position":Vector3(68,0,68),"height":14.0}
+        {"path":"res://assets/external/buildings/small-apartment-building.glb","name":"Airport View Lodge","position":Vector3(68,0,68),"height":14.0},
+        {"path":"res://assets/external/buildings/modern-commercial-building.glb","name":"Mwangaza City Restaurant and Grill","position":Vector3(-68,0,68),"height":12.0}
     ],"props":[
         {"path":"res://assets/external/packs/voxel-city-districts/voxel-city-districts-hotel-canopy-f40fc7a4.glb","name":"Hotel Entrance Canopy","position":Vector3(-68,0,-38),"scale":1.2}
     ]},
@@ -118,7 +119,8 @@ const DISTRICTS := [
     {"id":"rural_settlements_agriculture","name":"Rural Settlements & Agricultural Surroundings","grid":Vector2i(-2,1),"kind":"rural","ground":Color(0.38,0.37,0.27),"landmark":"Kijiji Cha Mwangaza Rural Belt","buildings":[
         {"path":"res://assets/external/buildings/african-village-house.glb","name":"Rural Homestead One","position":Vector3(-68,0,-68),"height":9.0},
         {"path":"res://assets/external/buildings/african-village-house.glb","name":"Rural Homestead Two","position":Vector3(68,0,68),"height":9.0},
-        {"path":"res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-barn-mansard-roof-34cb3c49.glb","name":"Village Farm Barn","position":Vector3(68,0,-68),"height":10.0}
+        {"path":"res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-barn-mansard-roof-34cb3c49.glb","name":"Village Farm Barn","position":Vector3(68,0,-68),"height":10.0},
+        {"path":"res://assets/external/buildings/corner-grocery-store.glb","name":"Kijiji Community Co-operative Shop","position":Vector3(-68,0,68),"height":9.0}
     ],"props":[
         {"path":"res://assets/external/packs/rural-scavenging-settlements/rural-scavenging-settlements-hand-pump-well-head-3d244b64.glb","name":"Village Water Well","position":Vector3(-68,0,68),"scale":1.3}
     ]},
