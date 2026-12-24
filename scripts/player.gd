@@ -237,6 +237,14 @@ func _update_camera_collision() -> void:
         var hit_normal: Vector3 = hit.get("normal", Vector3.UP)
         camera.global_position = hit_position + hit_normal.normalized() * 0.22
         camera.force_update_transform()
+    # A final height guard protects against gaps in collision coverage and
+    # keeps the camera above the floor even at the maximum upward pitch.
+    var safe_camera_height := global_position.y - 0.25
+    if camera.global_position.y < safe_camera_height:
+        var safe_camera_position := camera.global_position
+        safe_camera_position.y = safe_camera_height
+        camera.global_position = safe_camera_position
+        camera.force_update_transform()
 
 func _physics_process(delta: float) -> void:
     # Small jump buffer and coyote window make touch controls forgiving without
