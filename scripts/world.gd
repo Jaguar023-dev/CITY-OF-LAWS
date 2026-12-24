@@ -991,6 +991,7 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     room_label.pixel_size = 0.006
     room_label.modulate = Color(0.96, 0.91, 0.78)
     room.add_child(room_label)
+    _add_core_category_layout(room, label)
 
     # A collision-backed incline with visible treads gives the upper level a
     # continuous walkable route; a separate low-gradient porch ramp serves the
@@ -1072,6 +1073,114 @@ func _add_accessible_interior(label: String, outside_origin: Vector3, building_s
     var inside_pos := room_origin + Vector3(0.0, 0.96, 2.4)
     _make_building_door(outside_origin + Vector3(0.0, 1.1, -building_size.z * 0.5 - 0.32), label, outside_pos, inside_pos, false)
     _make_building_door(room_origin + Vector3(0.0, 1.1, 4.15), label, outside_pos, inside_pos, true)
+
+func _core_interior_category(label: String) -> String:
+    var value := label.to_lower()
+    if value.contains("police"): return "police"
+    if value.contains("fire") or value.contains("rescue"): return "emergency"
+    if value.contains("bus") or value.contains("terminal"): return "transport"
+    if value.contains("market") or value.contains("shop"): return "retail"
+    if value.contains("clinic") or value.contains("hospital"): return "health"
+    if value.contains("school") or value.contains("college") or value.contains("university"): return "education"
+    if value.contains("motor") or value.contains("works"): return "industrial"
+    if value.contains("military") or value.contains("defence") or value.contains("barrack"): return "military"
+    return "office"
+
+func _add_core_category_layout(room: StaticBody3D, label: String) -> void:
+    var category := _core_interior_category(label)
+    room.set_meta("building_label", label)
+    room.set_meta("facility_category", category)
+    room.set_meta("category_layout_complete", true)
+    room.set_meta("room_names", [])
+    var room_names: Array[String] = []
+    match category:
+        "transport":
+            room_names = ["Ticketing Hall", "Passenger Waiting", "Operations Office"]
+            _interior_box(room, "CoreTicketCounter", Vector3(0.0, 0.58, -1.0), Vector3(3.8, 1.0, 0.85), _material(Color(0.24, 0.32, 0.34)), true)
+            _interior_box(room, "CorePassengerBench", Vector3(-2.7, 0.48, 1.5), Vector3(2.0, 0.16, 0.7), _material(Color(0.29, 0.33, 0.35)), true)
+            _interior_box(room, "CoreDepartureBoard", Vector3(2.7, 2.0, -3.2), Vector3(1.8, 1.0, 0.08), _material(Color(0.10, 0.18, 0.22)), false)
+        "retail":
+            room_names = ["Market Sales Floor", "Service Counter", "Stock and Shelving"]
+            _interior_box(room, "CoreMarketStockIsland", Vector3(-2.5, 0.95, 1.0), Vector3(0.65, 1.8, 2.8), _material(Color(0.43, 0.36, 0.25)), true)
+            _interior_box(room, "CoreMarketProduceCounter", Vector3(-1.0, 0.58, 2.4), Vector3(2.5, 1.0, 0.8), _material(Color(0.39, 0.27, 0.17)), true)
+        "health":
+            room_names = ["Patient Reception", "Consultation and Examination", "Ward and Nurses Station"]
+            _interior_box(room, "CoreNursesStation", Vector3(0.0, 0.58, -1.0), Vector3(2.8, 1.0, 0.85), _material(Color(0.77, 0.79, 0.75)), true)
+            _interior_box(room, "CoreExaminationBed", Vector3(2.7, 0.38, 1.4), Vector3(1.25, 0.55, 2.25), _material(Color(0.82, 0.84, 0.81)), true)
+            _interior_box(room, "CoreMedicalCabinet", Vector3(-3.2, 1.0, -2.6), Vector3(0.72, 2.0, 1.8), _material(Color(0.78, 0.80, 0.76)), true)
+        "education":
+            room_names = ["Classroom", "Learning Resource Library", "Staff and Laboratory Area"]
+            for row_index in range(2):
+                for seat_index in range(2):
+                    _interior_box(room, "CoreClassroomDesk_%d_%d" % [row_index, seat_index], Vector3(-1.8 + float(seat_index) * 3.4, 0.48, -0.6 + float(row_index) * 1.8), Vector3(1.2, 0.12, 0.62), _material(Color(0.43, 0.31, 0.20)), true)
+            _interior_box(room, "CoreClassroomBoard", Vector3(0.0, 1.8, -3.8), Vector3(3.5, 1.1, 0.08), _material(Color(0.12, 0.20, 0.17)), false)
+        "industrial":
+            room_names = ["Workshop Bay", "Parts and Storage", "Staff Office"]
+            _interior_box(room, "CoreWorkshopBench", Vector3(0.0, 0.62, -1.0), Vector3(3.4, 1.2, 0.9), _material(Color(0.34, 0.30, 0.23)), true)
+            _interior_box(room, "CorePartsRack", Vector3(3.2, 1.1, 1.8), Vector3(0.65, 2.2, 2.6), _material(Color(0.33, 0.37, 0.36)), true)
+        "police":
+            room_names = ["Police Reception", "Officer Workspace", "Interview and Processing"]
+            _interior_box(room, "CorePoliceProcessingDesk", Vector3(0.0, 0.58, -1.0), Vector3(3.2, 1.0, 0.85), _material(Color(0.22, 0.27, 0.29)), true)
+            _interior_box(room, "CorePoliceInterviewTable", Vector3(-2.7, 0.48, 1.8), Vector3(1.8, 0.12, 1.0), _material(Color(0.30, 0.26, 0.20)), true)
+        "emergency":
+            room_names = ["Fire Dispatch", "Crew and Welfare", "Appliance and Equipment Bay"]
+            _interior_box(room, "CoreFireDispatchCounter", Vector3(0.0, 0.58, -1.0), Vector3(3.2, 1.0, 0.85), _material(Color(0.62, 0.24, 0.16)), true)
+            _interior_box(room, "CoreFireEquipmentRack", Vector3(3.2, 1.0, 1.8), Vector3(0.65, 2.0, 2.4), _material(Color(0.60, 0.20, 0.14)), true)
+        "military":
+            room_names = ["Command Briefing", "Barracks and Welfare", "Equipment Stores"]
+            _interior_box(room, "CoreMilitaryBriefingTable", Vector3(0.0, 0.52, -1.0), Vector3(3.6, 0.14, 1.4), _material(Color(0.24, 0.28, 0.22)), true)
+            _interior_box(room, "CoreMilitaryEquipmentLocker", Vector3(3.2, 1.0, 1.8), Vector3(0.8, 2.0, 2.0), _material(Color(0.26, 0.31, 0.27)), true)
+        _:
+            room_names = ["Public Reception", "Administrative Offices", "Records and Conference Room"]
+            _interior_box(room, "CoreConferenceTable", Vector3(0.0, 0.48, 1.8), Vector3(3.6, 0.12, 1.5), _material(Color(0.30, 0.22, 0.15)), true)
+            _interior_box(room, "CoreRecordsCabinet", Vector3(3.2, 1.0, 1.8), Vector3(0.75, 2.0, 1.8), _material(Color(0.38, 0.34, 0.28)), true)
+    room.set_meta("room_names", room_names)
+    var category_sign := Label3D.new()
+    category_sign.name = "CoreRoomCategorySign"
+    category_sign.text = room_names[0].to_upper()
+    category_sign.position = Vector3(0.0, 3.1, 3.7)
+    category_sign.font_size = 22
+    category_sign.pixel_size = 0.009
+    category_sign.modulate = Color(0.95, 0.90, 0.75)
+    room.add_child(category_sign)
+    var service_point := Area3D.new()
+    service_point.name = "CoreFacilityServiceInteraction"
+    service_point.set_script(load("res://scripts/facility_interaction.gd"))
+    service_point.set("facility_name", label)
+    var role := "Reception"
+    match category:
+        "transport": role = "Ticketing"
+        "retail": role = "ShopCounter"
+        "health": role = "Consultation"
+        "education": role = "Classroom"
+        "industrial": role = "Workshop"
+        "police", "military": role = "Briefing"
+        "emergency": role = "Dispatch"
+    service_point.set("interaction_role", role)
+    service_point.add_to_group("facility_interaction_points")
+    service_point.collision_layer = 8
+    service_point.collision_mask = 0
+    service_point.position = Vector3(-2.0, 1.0, 1.6)
+    var service_shape := CollisionShape3D.new()
+    var service_box := BoxShape3D.new()
+    service_box.size = Vector3(1.8, 2.0, 1.8)
+    service_shape.shape = service_box
+    service_point.add_child(service_shape)
+    if category != "retail":
+        room.add_child(service_point)
+    var room_light := OmniLight3D.new()
+    room_light.name = "CoreInteriorCeilingLight"
+    room_light.position = Vector3(0.0, 3.0, 0.0)
+    room_light.light_energy = 1.0
+    room_light.omni_range = 11.0
+    room_light.shadow_enabled = false
+    room.add_child(room_light)
+    for index in range(3):
+        var nav_point := Marker3D.new()
+        nav_point.name = "CoreFacilityNavigationPoint_%02d" % index
+        nav_point.position = [Vector3(0.0, 0.1, -2.8), Vector3(2.4, 0.1, 0.0), Vector3(-2.4, 0.1, 2.8)][index]
+        nav_point.add_to_group("facility_npc_navigation_points")
+        room.add_child(nav_point)
 
 func _make_building_door(position: Vector3, label: String, outside_pos: Vector3, inside_pos: Vector3, is_inside: bool) -> void:
     var door := StaticBody3D.new()
