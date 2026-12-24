@@ -52,6 +52,9 @@ func _ready() -> void:
             global_position = Vector3(float(position_data.x), float(position_data.y), float(position_data.z))
         if save_manager != null:
             save_manager.call("apply_saved_mission", saved)
+    camera.near = 0.08
+    camera.far = 1800.0
+    _update_camera_collision()
     if not DisplayServer.is_touchscreen_available():
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -211,6 +214,31 @@ func _look(delta: Vector2, sensitivity: float) -> void:
     rotate_y(-delta.x * sensitivity)
     look_pitch = clampf(look_pitch - delta.y * sensitivity, deg_to_rad(-35.0), deg_to_rad(55.0))
     camera_pivot.rotation.x = look_pitch
+    _update_camera_collision()
+
+func _update_camera_collision() -> void:
+    if camera == null or camera_pivot == null or not is_inside_tree():
+        return
+    # Restore the authored third-person offset before each sweep so a previous
+    # wall hit cannot permanently shorten the camera boom.
+    camera.position = Vector3(0.0, 2.4, 5.4)
+    camera.force_update_transform()
+    camera_pivot.force_update_transform()
+    var origin := camera_pivot.global_position
+    var desired := camera.global_position
+    if origin.distance_to(desired) < 0.2:
+        return
+    var query := PhysicsRayQueryParameters3D.create(origin, desired)
+    query.collision_mask = 1
+    query.collide_with_areas = false
+    query.collide_with_bodies = true
+    query.exclude = [get_rid()]
+    var hit := get_world_3d().direct_space_state.intersect_ray(query)
+    if not hit.is_empty():
+        var hit_position: Vector3 = hit.get("position", origin)
+        var hit_normal: Vector3 = hit.get("normal", Vector3.UP)
+        camera.global_position = hit_position + hit_normal.normalized() * 0.22
+        camera.force_update_transform()
 
 func _physics_process(delta: float) -> void:
     # Small jump buffer and coyote window make touch controls forgiving without
@@ -247,6 +275,7 @@ func _physics_process(delta: float) -> void:
         velocity.z = move_toward(velocity.z, 0.0, braking * delta)
 
     move_and_slide()
+    _update_camera_collision()
 
     # Remove tiny residual vertical velocity after landing to avoid floor jitter.
     if is_on_floor() and velocity.y < 0.0:
