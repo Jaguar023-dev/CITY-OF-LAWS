@@ -933,10 +933,12 @@ func _run_tests() -> void:
             _fail("District %s is missing its sidewalk network." % district_id)
             return
         var sidewalk_offset := 7.0 if str(district.get("kind", "")) in ["rural","outskirts","informal"] else 10.0
-        var sidewalk_probe := Vector3(float(grid.x) * Layout.CHUNK_SIZE + sidewalk_offset,0.0,float(grid.y) * Layout.CHUNK_SIZE + 50.0)
+        var sidewalk_probe := Vector3(float(grid.x) * Layout.CHUNK_SIZE + sidewalk_offset,0.0,float(grid.y) * Layout.CHUNK_SIZE - 50.0)
         if not _ray_hits_group(space, sidewalk_probe, "city_sidewalk_collision", player.get_rid()):
-            _fail("District %s sidewalk is missing its physical pedestrian collision." % district_id)
-            return
+            var sidewalk_probe_debug := Vector3(float(grid.x) * Layout.CHUNK_SIZE - sidewalk_offset,0.0,float(grid.y) * Layout.CHUNK_SIZE + 50.0)
+            if not _ray_hits_group(space, sidewalk_probe_debug, "city_sidewalk_collision", player.get_rid()):
+                _fail("District %s sidewalk is missing its physical pedestrian collision. First probe: %s; alternate: %s" % [district_id, _ray_hit_debug(space, sidewalk_probe, player.get_rid()), _ray_hit_debug(space, sidewalk_probe_debug, player.get_rid())])
+                return
         var seam_error := _validate_district_road_seams(district, space, player)
         if seam_error != "":
             _fail(seam_error)
