@@ -587,7 +587,11 @@ func _run_tests() -> void:
         if core_interior.find_children("*", "Marker3D", true, false).size() < 3 or core_interior.find_children("*", "Label3D", true, false).size() < 2:
             _fail("Core building %s is missing NPC navigation anchors or room signage." % core_interior.name)
             return
-        if core_category != "retail" and core_interior.find_children("*", "Area3D", true, false).filter(func(point): return point.is_in_group("facility_interaction_points") and point.has_method("interact")).is_empty():
+        var has_core_service := core_category == "retail"
+        for core_service_point in core_interior.find_children("*", "Area3D", true, false):
+            if core_service_point.is_in_group("facility_interaction_points") and core_service_point.has_method("interact"):
+                has_core_service = true
+        if not has_core_service:
             _fail("Core building %s has no functional facility service interaction." % core_interior.name)
             return
         core_ready_made_asset_count += assets_in_room
