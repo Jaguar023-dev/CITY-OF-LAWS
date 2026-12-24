@@ -902,7 +902,7 @@ func _run_tests() -> void:
             if vehicle_bridge_surfaces.size() < 3 or vehicle_bridge_barriers.size() < 6 or vehicle_bridge_supports.size() != 2:
                 _fail("The river vehicle bridge is missing collision-backed deck approaches, barriers or piers.")
                 return
-            if not _ray_hits_group(space, Vector3(54.0,0.0,-570.0), "transport_vehicle_bridge_surfaces", player.get_rid()):
+            if not _ray_hits_group(space, Vector3(18.0,0.0,-570.0), "transport_vehicle_bridge_surfaces", player.get_rid()):
                 _fail("The vehicle bridge deck does not provide a live collision surface across the river.")
                 return
             if district_chunk.find_child("ReadyMadeCC0RiverVehicleBridge", true, false) == null:
