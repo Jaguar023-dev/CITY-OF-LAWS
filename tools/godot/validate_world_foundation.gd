@@ -461,8 +461,10 @@ func _run_tests() -> void:
         if not parked_vehicle is VehicleBody3D or not parked_vehicle.has_method("enter_vehicle") or not parked_vehicle.has_method("exit_vehicle"):
             _fail("A parked vehicle is not backed by the drivable VehicleBody3D controller.")
             return
-        if parked_vehicle.find_children("*", "VehicleWheel3D", true, false).size() != 4:
-            _fail("A drivable vehicle is missing its four physical suspension/traction wheels: " + parked_vehicle.name)
+        var parked_vehicle_id := str(parked_vehicle.get("vehicle_id"))
+        var expected_wheel_count := 2 if parked_vehicle_id in ["motorcycle", "scooter"] else 4
+        if parked_vehicle.find_children("*", "VehicleWheel3D", true, false).size() != expected_wheel_count:
+            _fail("Drivable vehicle %s has the wrong physical wheel count for %s." % [parked_vehicle.name, parked_vehicle_id])
             return
         if parked_vehicle.get("vehicle_model") == null or parked_vehicle.get_node_or_null("VehicleChassisCollision") == null:
             _fail("A drivable vehicle is missing its imported model or chassis collision: " + parked_vehicle.name)
@@ -918,6 +920,32 @@ func _run_tests() -> void:
     if traffic == null or traffic.get_child_count() < 40:
         _fail("Expected the live city traffic fleet to be present.")
         return
+    var signal_controller := traffic.get_node_or_null("CityTrafficSignals")
+    if signal_controller == null or not signal_controller.has_method("is_green_for") or not signal_controller.has_method("get_phase_name"):
+        _fail("City traffic is missing its live junction signal controller.")
+        return
+    signal_controller.set("cycle_clock", 0.0)
+    if not bool(signal_controller.call("is_green_for", Vector3(0.0, 0.0, 1.0))) or bool(signal_controller.call("is_green_for", Vector3(1.0, 0.0, 0.0))):
+        _fail("Traffic signals do not separate north/south and east/west green phases.")
+        return
+    signal_controller.set("cycle_clock", 10.0)
+    if not bool(signal_controller.call("is_green_for", Vector3(1.0, 0.0, 0.0))) or bool(signal_controller.call("is_green_for", Vector3(0.0, 0.0, 1.0))):
+        _fail("Traffic signal phase transition does not release the opposing traffic axis.")
+        return
+    var ai_traffic := world.get_tree().get_nodes_in_group("ai_traffic_vehicles")
+    if ai_traffic.size() != 40:
+        _fail("Expected 24 city, eight expressway and eight ramp AI vehicles; found %d." % ai_traffic.size())
+        return
+    var ai_rider_count := 0
+    for ai_vehicle in ai_traffic:
+        if not bool(ai_vehicle.get_meta("has_npc_driver", false)) or ai_vehicle.find_child("NPCDriver", true, false) == null and ai_vehicle.find_child("NPCRider", true, false) == null:
+            _fail("AI traffic vehicle %s has no visible NPC driver or rider." % ai_vehicle.name)
+            return
+        if str(ai_vehicle.get_meta("npc_driver_kind", "")) == "rider":
+            ai_rider_count += 1
+    if ai_rider_count < 2:
+        _fail("AI city traffic does not include NPC motorcycle and scooter riders.")
+        return
     var highway_vehicles := world.get_tree().get_nodes_in_group("highway_traffic")
     if highway_vehicles.size() != 8:
         _fail("Expected eight live vehicles routed on expressway carriageways; found %d." % highway_vehicles.size())
@@ -926,7 +954,12 @@ func _run_tests() -> void:
     if ambient_traffic.size() != 200:
         _fail("Expected 200 ready-made ambient vehicles across the 21 districts; found %d." % ambient_traffic.size())
         return
+    var ambient_driver_count := 0
     for ambient_vehicle in ambient_traffic:
+        if not bool(ambient_vehicle.get_meta("has_npc_driver", false)):
+            _fail("Ambient traffic vehicle %s has no NPC driver or rider." % ambient_vehicle.name)
+            return
+        ambient_driver_count += 1
         if not (ambient_vehicle is CharacterBody3D):
             _fail("Ambient vehicle %s is not a physics body." % ambient_vehicle.name)
             return
