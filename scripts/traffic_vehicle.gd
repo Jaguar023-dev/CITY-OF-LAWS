@@ -93,7 +93,7 @@ func _physics_process(delta: float) -> void:
         var waypoint_tolerance: float = 2.4
         if is_in_group("highway_ramp_traffic"):
             waypoint_tolerance = 0.45
-        if offset.length() < 5.0 and not is_in_group("highway_ramp_traffic") and not is_in_group("highway_traffic"):
+        if offset.length() < 12.0 and not is_in_group("highway_ramp_traffic") and not is_in_group("highway_traffic"):
             var signal_controller := get_tree().get_first_node_in_group("city_traffic_signals")
             if signal_controller != null and not bool(signal_controller.call("is_green_for", travel_axis)):
                 signal_hold = true
