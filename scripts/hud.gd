@@ -1,48 +1,47 @@
 extends CanvasLayer
 
 class CityMiniMap extends Control:
+    signal map_requested
     var player_ref: Node3D
-
+    var map_data: Dictionary = {}
     func _process(_delta: float) -> void:
         queue_redraw()
-
     func _draw() -> void:
-        var map_size := size
-        draw_rect(Rect2(Vector2.ZERO, map_size), Color(0.035, 0.055, 0.065, 0.94), true)
-        var scale_factor := minf(map_size.x, map_size.y) / 180.0
-        var centre := map_size * 0.5
-        # The map mirrors the actual 180 m city grid and its seven-by-seven roads.
-        for index in range(-3, 4):
-            var road_x := centre.x + float(index) * 18.0 * scale_factor
-            var road_y := centre.y + float(index) * 18.0 * scale_factor
-            draw_rect(Rect2(Vector2(road_x - 4.0 * scale_factor, 0.0), Vector2(8.0 * scale_factor, map_size.y)), Color(0.20, 0.23, 0.24), true)
-            draw_rect(Rect2(Vector2(0.0, road_y - 4.0 * scale_factor), Vector2(map_size.x, 8.0 * scale_factor)), Color(0.20, 0.23, 0.24), true)
-        # Civic destinations and the opening mission's guest house.
-        _point(Vector3(9.0, 0.0, -9.0), centre, scale_factor, Color(0.35, 0.72, 0.95), 4.0)
-        _point(Vector3(27.0, 0.0, 27.0), centre, scale_factor, Color(0.35, 0.72, 0.95), 4.0)
-        _point(Vector3(-27.0, 0.0, 27.0), centre, scale_factor, Color(0.35, 0.72, 0.95), 4.0)
-        _point(Vector3(45.0, 0.0, 45.0), centre, scale_factor, Color(1.0, 0.78, 0.25), 5.0)
-        _point(Vector3(-27.0, 0.0, 9.0), centre, scale_factor, Color(0.95, 0.66, 0.28), 4.0)
-        _point(Vector3(-9.0, 0.0, 45.0), centre, scale_factor, Color(0.35, 0.80, 0.72), 4.0)
-        _point(Vector3(9.0, 0.0, -27.0), centre, scale_factor, Color(0.88, 0.82, 0.48), 4.0)
-        _point(Vector3(45.0, 0.0, 9.0), centre, scale_factor, Color(0.70, 0.72, 0.76), 4.0)
+        draw_rect(Rect2(Vector2.ZERO,size),Color(0.035,0.055,0.065,0.96),true)
         if player_ref == null or not is_instance_valid(player_ref):
             return
-        for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
-            if citizen is Node3D:
-                _point(citizen.global_position, centre, scale_factor, Color(0.42, 0.82, 0.62), 2.0)
-        var player_point := _map_position(player_ref.global_position, centre, scale_factor)
-        draw_circle(player_point, 6.0, Color(1.0, 1.0, 1.0))
+        var centre := size * 0.5
+        var scale_factor := minf(size.x,size.y) / 190.0
+        var player_position := player_ref.global_position
+        for road in map_data.get("roads",[]):
+            var points: Array = road.get("path",[road.get("from",Vector3.ZERO),road.get("to",Vector3.ZERO)])
+            if points.size() < 2:
+                continue
+            var line := PackedVector2Array()
+            for point in points:
+                if Vector2(point.x-player_position.x,point.z-player_position.z).length() < 125.0:
+                    line.append(centre+Vector2(point.x-player_position.x,point.z-player_position.z)*scale_factor)
+            if line.size() >= 2:
+                var road_class := str(road.get("class","local"))
+                var colour := Color(0.85,0.65,0.30) if road_class in ["highway","highway_ramp","flyover"] else Color(0.39,0.52,0.54)
+                draw_polyline(line,colour,2.0 if road_class in ["highway","primary"] else 1.1,true)
+        for marker in map_data.get("landmarks",[]):
+            var position: Vector3 = marker.get("position",Vector3.ZERO)
+            var offset := Vector2(position.x-player_position.x,position.z-player_position.z)
+            if offset.length() < 88.0:
+                draw_circle(centre+offset*scale_factor,2.3,Color(0.95,0.77,0.36))
         var forward := -player_ref.global_transform.basis.z
-        var direction := Vector2(forward.x, forward.z).normalized()
-        draw_line(player_point, player_point + direction * 13.0, Color(1.0, 0.88, 0.48), 3.0)
-        draw_rect(Rect2(Vector2.ZERO, map_size), Color(0.65, 0.72, 0.70, 0.85), false, 2.0)
-
-    func _map_position(world_position: Vector3, centre: Vector2, scale_factor: float) -> Vector2:
-        return centre + Vector2(world_position.x, world_position.z) * scale_factor
-
-    func _point(world_position: Vector3, centre: Vector2, scale_factor: float, colour: Color, radius: float) -> void:
-        draw_circle(_map_position(world_position, centre, scale_factor), radius, colour)
+        var direction := Vector2(forward.x,forward.z).normalized()
+        draw_line(centre,centre+direction*13.0,Color(1.0,0.88,0.48),3.0)
+        draw_circle(centre,5.5,Color(0.10,0.78,1.0))
+        draw_rect(Rect2(Vector2.ZERO,size),Color(0.65,0.72,0.70,0.85),false,2.0)
+    func _gui_input(event: InputEvent) -> void:
+        if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+            map_requested.emit()
+            accept_event()
+        elif event is InputEventScreenTouch and event.pressed:
+            map_requested.emit()
+            accept_event()
 
 
 var objective_label: Label
