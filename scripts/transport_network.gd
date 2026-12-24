@@ -83,11 +83,14 @@ static func get_road_segments() -> Array[Dictionary]:
             "speed_limit_kph":30, "surface":"asphalt", "collision_group":"highway_ramp_surfaces"
         })
     for bridge in get_bridges():
+        var vehicle_bridge := str(bridge.get("type", "")) == "vehicle_bridge"
         result.append({
-            "id":str(bridge["id"]), "name":str(bridge["name"]), "class":"pedestrian_bridge",
+            "id":str(bridge["id"]), "name":str(bridge["name"]), "class":"vehicle_bridge" if vehicle_bridge else "pedestrian_bridge",
             "from":bridge["from"], "to":bridge["to"], "path":bridge["path"],
-            "width":float(bridge["width"]), "lanes":1, "lane_width":2.0,
-            "speed_limit_kph":5, "surface":"bridge_deck", "collision_group":"transport_bridge_surfaces"
+            "width":float(bridge["width"]), "lanes":int(bridge.get("lanes", 0)),
+            "lane_width":float(bridge.get("lane_width", 2.0)),
+            "speed_limit_kph":int(bridge.get("speed_limit_kph", 5)), "surface":"bridge_deck",
+            "collision_group":str(bridge["collision_group"])
         })
     for flyover in get_flyover_data():
         result.append({
@@ -190,17 +193,63 @@ static func get_ramp_routes() -> Array[Array]:
     return result
 
 static func get_bridges() -> Array[Dictionary]:
+    return [
+        {
+            "id":"mwangaza_river_pedestrian_bridge",
+            "name":"Mwangaza River Walk Footbridge",
+            "type":"pedestrian_bridge",
+            "district_id":"parks_recreation",
+            "from":Vector3(0.0,0.0,-585.0),
+            "to":Vector3(0.0,0.0,-555.0),
+            "path":[Vector3(0.0,0.0,-585.0),Vector3(0.0,0.6,-576.5),Vector3(0.0,0.6,-563.5),Vector3(0.0,0.0,-555.0)],
+            "width":4.0,
+            "lanes":0,
+            "collision_group":"transport_bridge_surfaces"
+        },
+        {
+            "id":"mwangaza_river_vehicle_bridge",
+            "name":"Mwangaza River Road Bridge",
+            "type":"vehicle_bridge",
+            "district_id":"parks_recreation",
+            "from":Vector3(54.0,0.0,-585.0),
+            "to":Vector3(54.0,0.0,-555.0),
+            "path":[Vector3(54.0,0.0,-585.0),Vector3(54.0,0.6,-576.5),Vector3(54.0,0.6,-563.5),Vector3(54.0,0.0,-555.0)],
+            "width":9.0,
+            "lanes":2,
+            "lane_width":3.5,
+            "speed_limit_kph":40,
+            "collision_group":"transport_vehicle_bridge_surfaces",
+            "approach_connection":"parks_recreation_north_south_collector"
+        }
+    ]
+
+static func get_rail_corridors() -> Array[Dictionary]:
+    # Reserved double-track freight/passenger spine through the southern
+    # industrial belt. Planning data only; rails and train service are deferred.
     return [{
-        "id":"mwangaza_river_pedestrian_bridge",
-        "name":"Mwangaza River Walk Footbridge",
-        "type":"pedestrian_bridge",
-        "district_id":"parks_recreation",
-        "from":Vector3(0.0,0.0,-585.0),
-        "to":Vector3(0.0,0.0,-555.0),
-        "path":[Vector3(0.0,0.0,-585.0),Vector3(0.0,0.6,-576.5),Vector3(0.0,0.6,-563.5),Vector3(0.0,0.0,-555.0)],
-        "width":4.0,
-        "collision_group":"transport_bridge_surfaces"
+        "id":"mwangaza_southern_rail_reservation",
+        "name":"Mwangaza Southern Rail and Freight Corridor",
+        "type":"reserved_double_track_railway",
+        "status":"right_of_way_reserved",
+        "from":Vector3(-760.0,0.0,440.0),
+        "to":Vector3(760.0,0.0,440.0),
+        "path":[Vector3(-760.0,0.0,440.0),Vector3(-320.0,0.0,440.0),Vector3(0.0,0.0,440.0),Vector3(320.0,0.0,440.0),Vector3(640.0,0.0,440.0),Vector3(760.0,0.0,440.0)],
+        "right_of_way_width":18.0,
+        "track_count":2,
+        "track_gauge_m":1.435,
+        "track_spacing_m":4.2,
+        "electrification":"future_option",
+        "service":"freight_and_passenger",
+        "crossing_policy":"protected_grade_crossings_or_future_grade_separation",
+        "districts":["rural_settlements_agriculture","police_emergency_services","educational_district","industrial_manufacturing","warehouses_logistics"]
     }]
+
+static func get_rail_stations() -> Array[Dictionary]:
+    return [
+        {"id":"mwangaza_education_rail_stop","name":"Mwangaza Education Rail Stop","type":"passenger_interchange_reservation","position":Vector3(0.0,0.0,440.0),"district_id":"educational_district","corridor_id":"mwangaza_southern_rail_reservation"},
+        {"id":"mwangaza_industrial_freight_terminal","name":"Mwangaza Industrial Freight Terminal","type":"freight_terminal_reservation","position":Vector3(320.0,0.0,440.0),"district_id":"industrial_manufacturing","corridor_id":"mwangaza_southern_rail_reservation"},
+        {"id":"mwangaza_logistics_rail_terminal","name":"Mwangaza Logistics Rail Terminal","type":"freight_interchange_reservation","position":Vector3(640.0,0.0,440.0),"district_id":"warehouses_logistics","corridor_id":"mwangaza_southern_rail_reservation"}
+    ]
 
 static func get_roundabouts() -> Array[Dictionary]:
     return [{"id":"industrial_district_roundabout","name":"Mwangaza Industrial District Roundabout","position":Vector3(320.0,0.0,320.0),"outer_radius":12.0,"island_radius":4.5,"circulation":"clockwise","priority":"yield"}]
@@ -279,7 +328,8 @@ static func get_map_data() -> Dictionary:
         "parking_facilities": get_parking_facilities(),
         "pedestrian_routes": get_pedestrian_routes(),
         "transport_facilities": get_transport_facilities(),
-        "rail_corridors": []
+        "rail_corridors": get_rail_corridors(),
+        "rail_stations": get_rail_stations()
     }
 
 static func validate_network() -> Dictionary:
@@ -312,12 +362,24 @@ static func validate_network() -> Dictionary:
                 queue.append(neighbour)
     if visited.size() != nodes.size():
         return {"ok":false,"error":"District road graph is disconnected (%d/%d)." % [visited.size(), nodes.size()]}
-    if get_highway_routes().size() != 8 or get_ramp_routes().size() != 8 or get_roundabouts().size() != 1 or get_bridges().size() != 1 or get_bus_stops().size() < 6 or get_parking_facilities().size() < 6 or get_pedestrian_routes().size() != 42:
-        return {"ok":false,"error":"Highway, ramp or roundabout route data is incomplete."}
+    if get_highway_routes().size() != 8 or get_ramp_routes().size() != 8 or get_roundabouts().size() != 1 or get_bridges().size() != 2 or get_bus_stops().size() < 6 or get_parking_facilities().size() < 6 or get_pedestrian_routes().size() != 42:
+        return {"ok":false,"error":"Highway, ramp, bridge or roundabout route data is incomplete."}
+    var rail_corridors := get_rail_corridors()
+    var rail_stations := get_rail_stations()
+    if rail_corridors.size() != 1 or rail_stations.size() < 3:
+        return {"ok":false,"error":"The reserved rail corridor or its station reservations are missing."}
+    var rail: Dictionary = rail_corridors[0]
+    var rail_path: Array = rail.get("path", [])
+    if rail_path.size() < 3 or float(rail.get("right_of_way_width", 0.0)) < 15.0 or int(rail.get("track_count", 0)) != 2 or absf(float(rail.get("track_gauge_m", 0.0)) - 1.435) > 0.001:
+        return {"ok":false,"error":"The rail corridor geometry, double-track reservation or standard gauge is invalid."}
+    for station in rail_stations:
+        if str(station.get("corridor_id", "")) != str(rail.get("id", "")) or not rail.get("districts", []).has(str(station.get("district_id", ""))):
+            return {"ok":false,"error":"A rail station reservation is not attached to its corridor district."}
     for segment in get_road_segments():
         var segment_from: Vector3 = segment["from"]
         var segment_to: Vector3 = segment["to"]
-        var minimum_width := 3.5 if str(segment.get("class", "")) == "pedestrian_bridge" else 5.0
+        var segment_class := str(segment.get("class", ""))
+        var minimum_width := 3.5 if segment_class == "pedestrian_bridge" else (8.5 if segment_class == "vehicle_bridge" else 5.0)
         if str(segment.get("id", "")).is_empty() or segment_from.distance_to(segment_to) < 1.0 or float(segment.get("width", 0.0)) < minimum_width:
             return {"ok":false,"error":"Invalid road segment geometry: " + str(segment.get("id", ""))}
-    return {"ok":true,"district_count":nodes.size(),"connection_count":connections.size(),"road_count":get_road_segments().size(),"junction_count":get_junctions().size(),"map_ready":true}
+    return {"ok":true,"district_count":nodes.size(),"connection_count":connections.size(),"road_count":get_road_segments().size(),"junction_count":get_junctions().size(),"rail_corridor_count":get_rail_corridors().size(),"rail_station_count":get_rail_stations().size(),"vehicle_bridge_count":1,"map_ready":true}
