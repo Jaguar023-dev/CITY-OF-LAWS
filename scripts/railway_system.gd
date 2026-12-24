@@ -279,7 +279,8 @@ func _build_train(train_id: String, track_index: int, start_x: float, direction:
         if coach_model != null:
             coach_model.name = "ReadyMadeCC0PassengerCoachWithSeatedSaloon"
             coach_model.add_to_group("railway_ready_made_assets")
-        _add_coach_walkable_interior(coach_pivot)
+        var platform_side := -1.0 if track_index == 0 else 1.0
+        _add_coach_walkable_interior(coach_pivot, platform_side * direction)
         coaches.append(coach_pivot)
 
     trains.append({
@@ -316,7 +317,7 @@ func _instantiate_rail_asset(path: String, parent: Node3D, local_position: Vecto
     model.set_meta("source_asset", path)
     return model
 
-func _add_coach_walkable_interior(coach: Node3D) -> void:
+func _add_coach_walkable_interior(coach: Node3D, local_platform_side: float) -> void:
     # The ready-made coach already includes its seated passenger saloon. These
     # low-cost colliders provide a continuous walkable aisle without replacing it.
     var floor_body := StaticBody3D.new()
@@ -344,6 +345,27 @@ func _add_coach_walkable_interior(coach: Node3D) -> void:
         wall_collision.shape = wall_shape
         wall.add_child(wall_collision)
         coach.add_child(wall)
+
+    var boarding_ramp := StaticBody3D.new()
+    boarding_ramp.name = "PassengerBoardingRamp"
+    boarding_ramp.position = Vector3(local_platform_side * 2.15, 0.405, 0.0)
+    boarding_ramp.rotation.z = -local_platform_side * atan2(0.31, 1.5)
+    boarding_ramp.visible = false
+    boarding_ramp.collision_layer = 0
+    boarding_ramp.collision_mask = 1
+    boarding_ramp.add_to_group("railway_train_boarding_ramps")
+    var ramp_mesh := BoxMesh.new()
+    ramp_mesh.size = Vector3(1.5, 0.10, 1.4)
+    var ramp_visual := MeshInstance3D.new()
+    ramp_visual.mesh = ramp_mesh
+    ramp_visual.material_override = _rail_material(Color(0.48, 0.49, 0.47))
+    boarding_ramp.add_child(ramp_visual)
+    var ramp_collision := CollisionShape3D.new()
+    var ramp_shape := BoxShape3D.new()
+    ramp_shape.size = ramp_mesh.size
+    ramp_collision.shape = ramp_shape
+    boarding_ramp.add_child(ramp_collision)
+    coach.add_child(boarding_ramp)
 
 func _update_trains(delta: float) -> void:
     for train in trains:
@@ -386,6 +408,10 @@ func _set_train_doors(train: Dictionary, open_doors: bool) -> void:
     for coach in train.get("coaches", []):
         if not is_instance_valid(coach):
             continue
+        var boarding_ramp := coach.get_node_or_null("PassengerBoardingRamp") as StaticBody3D
+        if boarding_ramp != null:
+            boarding_ramp.visible = open_doors
+            boarding_ramp.collision_layer = 1 if open_doors else 0
         for door_node in coach.find_children("*", "Node3D", true, false):
             var door_name := str(door_node.name).to_lower()
             if door_name.contains("door"):
