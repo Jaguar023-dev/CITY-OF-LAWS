@@ -1077,10 +1077,10 @@ func _build_pedestrian_bridge_over_river() -> void:
 func _build_vehicle_bridge_over_river() -> void:
     # A separate two-way road bridge follows the north-south collector at
     # local X=54. The shallow approaches land on the existing bank roads.
-    var south_bank := Vector3(54.0,0.0,55.0)
-    var south_deck := Vector3(54.0,0.6,63.5)
-    var north_deck := Vector3(54.0,0.6,76.5)
-    var north_bank := Vector3(54.0,0.0,85.0)
+    var south_bank := Vector3(18.0,0.0,55.0)
+    var south_deck := Vector3(18.0,0.6,63.5)
+    var north_deck := Vector3(18.0,0.6,76.5)
+    var north_bank := Vector3(18.0,0.0,85.0)
     _vehicle_bridge_segment(south_bank,south_deck,"RiverVehicleBridgeSouthApproach")
     _vehicle_bridge_segment(south_deck,north_deck,"RiverVehicleBridgeDeck")
     _vehicle_bridge_segment(north_deck,north_bank,"RiverVehicleBridgeNorthApproach")
@@ -1112,7 +1112,7 @@ func _build_vehicle_bridge_over_river() -> void:
     for z_value in [67.0,73.0]:
         var pier := StaticBody3D.new()
         pier.name = "RiverVehicleBridgePier"
-        pier.position = Vector3(54.0,0.25,z_value)
+        pier.position = Vector3(18.0,0.25,z_value)
         pier.collision_layer = 1
         pier.collision_mask = 1
         pier.add_to_group("transport_vehicle_bridge_supports")
@@ -1172,7 +1172,7 @@ func _add_ready_made_vehicle_bridge() -> void:
     model.rotation.y = yaw
     model.scale = Vector3.ONE * scale_factor
     var rotated_center: Vector3 = Basis(Vector3.UP,yaw) * bounds.get_center()
-    model.position = Vector3(54.0 - rotated_center.x * scale_factor,0.6 - bounds.position.y * scale_factor,-rotated_center.z * scale_factor + 70.0)
+    model.position = Vector3(18.0 - rotated_center.x * scale_factor,0.6 - bounds.position.y * scale_factor,-rotated_center.z * scale_factor + 70.0)
     model.name = "ReadyMadeCC0RiverVehicleBridge"
     model.add_to_group("transport_ready_made_road_assets")
     model.set_meta("source_asset",asset_path)
