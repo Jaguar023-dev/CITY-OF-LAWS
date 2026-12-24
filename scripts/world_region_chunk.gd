@@ -519,11 +519,16 @@ func _add_streamed_sidewalk_segment(body: StaticBody3D, multimesh: MultiMesh, in
     var dimensions := Vector3(2.6,0.12,length) if vertical else Vector3(length,0.12,2.6)
     var offset := Vector3(0.0,0.07,center) if vertical else Vector3(center,0.07,0.0)
     multimesh.set_instance_transform(instance_index,Transform3D(Basis.from_scale(dimensions),offset))
+    # The walkable collision follows the visible paving but has a small
+    # vertical tolerance above uneven rural height-map interpolation. This
+    # prevents terrain triangles from masking the pedestrian surface.
+    var collision_dimensions := Vector3(dimensions.x,0.30,dimensions.z)
+    var collision_offset := offset + Vector3(0.0,0.16,0.0)
     var collision := CollisionShape3D.new()
     var shape := BoxShape3D.new()
-    shape.size = dimensions
+    shape.size = collision_dimensions
     collision.shape = shape
-    collision.position = offset
+    collision.position = collision_offset
     body.add_child(collision)
 
 
