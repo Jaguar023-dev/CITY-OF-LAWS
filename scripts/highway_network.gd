@@ -99,10 +99,19 @@ func _add_ramp_markings(midpoint: Vector3, length: float, yaw: float) -> void:
 
 func _add_guardrails(midpoint: Vector3, length: float, yaw: float, direction: Vector3, ramp_index: int, segment_index: int) -> void:
     var side_vector := Vector3(direction.z, 0.0, -direction.x)
+    # The first ramp segment meets the CBD street at its start point. Keep a
+    # deliberate vehicle-clearance opening at that merge: a full-length rail
+    # here projects into the perpendicular city lane and blocks through traffic.
+    # The remaining rail still protects the ramp immediately beyond the merge.
+    var rail_midpoint := midpoint
+    var rail_length: float = length * 0.78
+    if segment_index == 0:
+        rail_length = minf(rail_length, length * 0.35)
+        rail_midpoint += direction * (length * 0.30)
     for side in [-1.0, 1.0]:
         var rail := StaticBody3D.new()
         rail.name = "HighwayRampGuardrail"
-        rail.position = midpoint + side_vector * side * (RAMP_WIDTH * 0.5 + 0.55)
+        rail.position = rail_midpoint + side_vector * side * (RAMP_WIDTH * 0.5 + 0.55)
         rail.position.y = 0.42
         rail.rotation.y = yaw
         rail.collision_layer = 1
@@ -110,7 +119,7 @@ func _add_guardrails(midpoint: Vector3, length: float, yaw: float, direction: Ve
         rail.add_to_group("highway_ramp_barriers")
         var rail_mesh := MeshInstance3D.new()
         var rail_box := BoxMesh.new()
-        rail_box.size = Vector3(0.20, 0.68, length * 0.78)
+        rail_box.size = Vector3(0.20, 0.68, rail_length)
         rail_mesh.mesh = rail_box
         rail_mesh.material_override = _material(RAIL_COLOR)
         rail.add_child(rail_mesh)
