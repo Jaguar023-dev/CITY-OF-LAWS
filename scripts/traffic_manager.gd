@@ -28,7 +28,11 @@ func _spawn_traffic() -> void:
         vehicle.set("cruise_speed", rng.randf_range(6.5, 13.5))
         vehicle.set("paint", palette[index % palette.size()])
         var kind := "Sedan"
-        match index % 12:
+        match index % 14:
+            12:
+                kind = "Motorcycle"
+            13:
+                kind = "Scooter"
             0, 7:
                 kind = "Taxi"
             1:
