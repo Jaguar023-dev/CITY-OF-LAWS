@@ -1367,6 +1367,16 @@ func _run_tests() -> void:
             if bool(portal.get("is_inside")) or interior_root.visible or not exterior_root.visible or perimeter.collision_layer != 1 or stair_collision.collision_layer != 0:
                 _fail("Building entrance in %s failed to exit through its usable door and restore exterior collision." % district_id)
                 return
+            await physics_frame
+            for pitch_degrees in [-35.0, 55.0]:
+                camera_pivot_node.rotation.x = deg_to_rad(pitch_degrees)
+                player.call("_update_camera_collision")
+                camera_node.force_update_transform()
+                if camera_node.global_position.y < -0.05:
+                    _fail("The camera can move below the outdoor ground plane at pitch %s degrees." % str(pitch_degrees))
+                    return
+            camera_pivot_node.rotation.x = 0.0
+            player.call("_update_camera_collision")
         if interiors.size() != expected_building_colliders or stair_bodies.size() != expected_building_colliders or stair_treads != expected_building_colliders * 10 or shop_counters.size() != expected_shop_count or ready_made_interior_asset_count < expected_building_colliders * 4:
             _fail("District %s lazy interior acceptance failed: built=%d/%d stairs=%d treads=%d shops=%d/%d ready-made assets=%d." % [district_id, interiors.size(), expected_building_colliders, stair_bodies.size(), stair_treads, shop_counters.size(), expected_shop_count, ready_made_interior_asset_count])
             return
