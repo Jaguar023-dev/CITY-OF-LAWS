@@ -187,13 +187,29 @@ func _category_colour(category: String) -> Color:
         "government": return Color(0.77,0.82,0.91)
         "hospital","health": return Color(0.96,0.39,0.44)
         "school","education": return Color(0.96,0.78,0.31)
-        "commercial","market","industrial": return Color(0.96,0.60,0.27)
+        "commercial","market","industrial","hospitality": return Color(0.96,0.60,0.27)
         "residential": return Color(0.78,0.77,0.64)
         "airport": return Color(0.52,0.77,0.95)
         "transport","bus_terminal","bus_depot","taxi_rank","bus_stop","rail_station": return Color(0.35,0.85,0.79)
         "recreation","park": return Color(0.38,0.82,0.47)
         "parking": return Color(0.68,0.72,0.77)
         _: return Color(0.96,0.91,0.65)
+
+func _category_glyph(category: String) -> String:
+    match category:
+        "police","emergency": return "P"
+        "military": return "M"
+        "government": return "G"
+        "hospital","health": return "+"
+        "school","education": return "S"
+        "commercial","market","hospitality": return "C"
+        "residential": return "R"
+        "airport": return "A"
+        "transport","bus_terminal","bus_depot","taxi_rank","bus_stop","rail_station": return "T"
+        "recreation","park": return "N"
+        "parking": return "Pk"
+        "industrial": return "I"
+        _: return "•"
 
 func _draw_landmarks(origin: Vector2, scale_factor: float) -> void:
     for marker in map_data.get("landmarks", []):
@@ -209,6 +225,8 @@ func _draw_landmarks(origin: Vector2, scale_factor: float) -> void:
             draw_circle(point, radius + 5.0, Color(1,1,1,0.22))
         draw_circle(point, radius + 1.2, Color(0.025,0.04,0.04))
         draw_circle(point, radius, colour)
+        if zoom > 0.72:
+            draw_string(ThemeDB.fallback_font,point+Vector2(-3.0,3.0),_category_glyph(str(marker.get("category",""))),HORIZONTAL_ALIGNMENT_CENTER,-1,8,Color(0.025,0.04,0.04))
         if zoom > 0.9:
             draw_string(ThemeDB.fallback_font, point + Vector2(7,-5), name, HORIZONTAL_ALIGNMENT_LEFT, 190.0, 10, Color(0.93,0.95,0.88))
 
