@@ -481,7 +481,9 @@ func _build_streamed_sidewalk_line(vertical: bool, fixed_position: float, crossi
     var body := StaticBody3D.new()
     body.name = "DistrictSidewalkCollision"
     body.position = Vector3(fixed_position,0.0,0.0) if vertical else Vector3(0.0,0.0,fixed_position)
-    body.collision_layer = 1
+    # Layer 2 lets validation query the walkable surface independently of terrain.
+    # Keep layer 1 as well so the normal player collision mask still sees sidewalks.
+    body.collision_layer = 3
     body.collision_mask = 1
     body.add_to_group("city_sidewalk_collision")
     var multimesh := MultiMesh.new()
