@@ -11,6 +11,8 @@ var profile: Dictionary = {}
 var driver: Node3D
 var vehicle_model: Node3D
 var visual_wheels: Array[Node3D] = []
+var brake_lamps: Array[MeshInstance3D] = []
+var indicator_lamps: Array[OmniLight3D] = []
 var wheel_physics: Array[VehicleWheel3D] = []
 var driving_camera: Camera3D
 var engine_audio: AudioStreamPlayer3D
@@ -165,6 +167,7 @@ func _physics_process(delta: float) -> void:
     if not engine_running or health <= 0.0:
         effective_brake = maxf(effective_brake, 3.0)
     brake = effective_brake
+    _set_brake_lamps(effective_brake > 0.5)
     var steer_limit := float(profile.get("steer", 0.45))
     var speed_factor := clampf(1.0 - speed / 58.0, 0.34, 1.0)
     steering = move_toward(steering, steer_input * steer_limit * speed_factor, delta * 2.6)
@@ -246,8 +249,6 @@ func _animate_wheels(delta: float) -> void:
         wheel.rotate_x(wheel_spin * (-1.0 if linear_velocity.dot(global_transform.basis.z) > 0.0 else 1.0))
         if str(wheel.name).to_lower().contains("fl") or str(wheel.name).to_lower().contains("fr"):
             wheel.rotation.y = steering
-    for wheel in wheel_physics:
-        wheel.steering = steering if wheel.use_as_steering else 0.0
 
 func _build_lights() -> void:
     for side in [-1.0, 1.0]:
@@ -272,19 +273,33 @@ func _build_lights() -> void:
         mat.emission = Color(0.8, 0.015, 0.01)
         tail.material_override = mat
         add_child(tail)
+        brake_lamps.append(tail)
+        var indicator := OmniLight3D.new()
+        indicator.name = "Indicator_" + str(side)
+        indicator.position = Vector3(side * 0.72, 0.2, -float(profile.get("length", 4.4)) * 0.46)
+        indicator.light_color = Color(1.0, 0.42, 0.025)
+        indicator.light_energy = 0.8
+        indicator.omni_range = 2.8
+        indicator.visible = false
+        add_child(indicator)
+        indicator_lamps.append(indicator)
 
 func _set_headlights(enabled: bool) -> void:
     for light in find_children("Headlight_*", "SpotLight3D", true, false):
         (light as SpotLight3D).visible = enabled
 
 func _set_indicator_lamps(enabled: bool) -> void:
-    for lamp in find_children("Indicator_*", "OmniLight3D", true, false):
-        (lamp as OmniLight3D).visible = enabled
+    for lamp in indicator_lamps:
+        lamp.visible = enabled
 
 func _indicator_lamps_on() -> bool:
-    for lamp in find_children("Indicator_*", "OmniLight3D", true, false):
-        return (lamp as OmniLight3D).visible
-    return false
+    return not indicator_lamps.is_empty() and indicator_lamps[0].visible
+
+func _set_brake_lamps(enabled: bool) -> void:
+    for lamp in brake_lamps:
+        var material := lamp.material_override as StandardMaterial3D
+        if material != null:
+            material.emission_energy_multiplier = 2.4 if enabled else 0.8
 
 func _build_audio() -> void:
     engine_audio = AudioStreamPlayer3D.new()
