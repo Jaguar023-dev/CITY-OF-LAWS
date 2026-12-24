@@ -1086,6 +1086,21 @@ func _place_interior_asset(parent: Node3D, path: String, label: String, local_po
         failed_asset_paths.append(path)
         model_root.queue_free()
         return false
+    var material_surface_count := 0
+    var imported_meshes := model_root.find_children("*", "MeshInstance3D", true, false)
+    if model_root is MeshInstance3D:
+        imported_meshes.append(model_root)
+    for imported_mesh_candidate in imported_meshes:
+        var imported_mesh := imported_mesh_candidate as MeshInstance3D
+        if imported_mesh.mesh == null:
+            continue
+        for surface_index in range(imported_mesh.mesh.get_surface_count()):
+            if imported_mesh.get_active_material(surface_index) != null:
+                material_surface_count += 1
+    if material_surface_count == 0:
+        failed_asset_paths.append(path)
+        model_root.queue_free()
+        return false
     var horizontal_size := maxf(bounds.size.x, bounds.size.z)
     var scale_factor := minf(target_height / bounds.size.y, max_horizontal / maxf(horizontal_size, 0.01))
     model_root.name = label
