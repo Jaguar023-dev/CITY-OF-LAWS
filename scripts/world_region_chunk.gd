@@ -193,6 +193,14 @@ func _build_local_roads() -> void:
         road_width = 10.0
     if str(district_data.get("kind", "")) == "industrial":
         _build_industrial_roundabout(road_width)
+    elif str(district_data.get("kind", "")) == "park":
+        # Leave the river channel open. Traffic uses the collision-backed
+        # vehicle bridge at local X=18 rather than driving through the water.
+        _road(Vector3(0.0,0.055,-52.5), Vector3(road_width,0.16,215.0), Color(0.075,0.085,0.092))
+        _road(Vector3(0.0,0.055,122.5), Vector3(road_width,0.16,75.0), Color(0.075,0.085,0.092))
+        _road(Vector3(9.0,0.055,55.0), Vector3(18.0,0.16,road_width), Color(0.075,0.085,0.092))
+        _road(Vector3(9.0,0.055,85.0), Vector3(18.0,0.16,road_width), Color(0.075,0.085,0.092))
+        _road(Vector3(0.0,0.055,0.0), Vector3(Layout.CHUNK_SIZE,0.16,road_width), Color(0.075,0.085,0.092))
     else:
         _road(Vector3(0.0,0.055,0.0), Vector3(road_width,0.16,Layout.CHUNK_SIZE), Color(0.075,0.085,0.092))
         _road(Vector3(0.0,0.055,0.0), Vector3(Layout.CHUNK_SIZE,0.16,road_width), Color(0.075,0.085,0.092))
