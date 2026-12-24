@@ -227,6 +227,7 @@ func _draw_player(origin: Vector2, scale_factor: float) -> void:
 func _draw_compass() -> void:
     draw_string(ThemeDB.fallback_font, Vector2(size.x - 28.0, 30.0), "N", HORIZONTAL_ALIGNMENT_CENTER, -1, 16, Color(0.95,0.96,0.88))
     draw_line(Vector2(size.x - 28.0, 38.0), Vector2(size.x - 28.0, 56.0), Color(0.95,0.96,0.88), 2.0)
+    draw_string(ThemeDB.fallback_font, Vector2(16.0,22.0), "KEY  •  AMBER EXPRESSWAY  •  PALE ARTERIAL  •  TEAL LOCAL  •  PURPLE RAIL  •  BLUE WATER", HORIZONTAL_ALIGNMENT_LEFT, size.x - 80.0, 10, Color(0.90,0.93,0.86,0.88))
 
 func _draw_scale(scale_factor: float) -> void:
     var metres := 100.0
