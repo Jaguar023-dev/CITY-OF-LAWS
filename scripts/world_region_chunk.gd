@@ -829,6 +829,7 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
         if _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-sofa-two-seat-904fa140.glb", "ReadyMadeSofa", Vector3(sofa_position.x, 0.0, sofa_position.z), 1.0, 2.4):
             _hide_interior_placeholder(sofa_body)
     _add_category_specific_rooms(interior, label, category, room_width, room_depth)
+    _add_category_ready_made_assets(interior, category, room_width, room_depth)
     _add_interior_lighting(interior, category)
     _add_facility_interaction(interior, label, category, room_width, room_depth)
     _add_facility_navigation_points(interior, room_width, room_depth)
@@ -959,6 +960,39 @@ func _add_category_specific_rooms(interior: Node3D, label: String, category: Str
             _interior_box(interior, "CustomerQueueDivider", Vector3(0.0, 0.55, room_depth * 0.12), Vector3(2.8, 0.9, 0.10), Color(0.36, 0.39, 0.37))
         _room_sign(interior, _room_names_for_category(category)[0], Vector3(0.0, 3.05, -room_depth * 0.42))
     interior.set_meta("category_layout_complete", true)
+
+func _add_category_ready_made_assets(interior: Node3D, category: String, room_width: float, room_depth: float) -> void:
+    # The imported CC0 collections below are real GLBs with Godot import
+    # sidecars; these are additional to the four shared core furniture models.
+    match category:
+        "residential":
+            _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-double-bed-upholster-4c7d1e0e.glb", "ReadyMadeResidentialBed", Vector3(room_width * 0.28, 0.0, room_depth * 0.30), 1.1, 2.8)
+            _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-wardrobe-2-door-de288b64.glb", "ReadyMadeResidentialWardrobe", Vector3(-room_width * 0.34, 0.0, room_depth * 0.30), 2.0, 1.5)
+            _place_interior_asset(interior, "res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-base-800-853beeb9.glb", "ReadyMadeResidentialKitchenUnit", Vector3(-room_width * 0.30, 0.0, -room_depth * 0.28), 1.0, 2.8)
+            _place_interior_asset(interior, "res://assets/external/packs/fitted-kitchen-and-bathroom-builder/fitted-kitchen-and-bathroom-builder-wc-unit-60520db4.glb", "ReadyMadeResidentialBathroomFixture", Vector3(room_width * 0.34, 0.0, -room_depth * 0.28), 0.9, 1.2)
+        "hospitality":
+            _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-double-bed-upholster-4c7d1e0e.glb", "ReadyMadeGuestBed", Vector3(room_width * 0.28, 0.0, room_depth * 0.28), 1.1, 2.8)
+            _place_interior_asset(interior, "res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-service-counter-77fd2e19.glb", "ReadyMadeHotelServiceCounter", Vector3(0.0, 0.0, -room_depth * 0.25), 1.1, 3.4)
+            _place_interior_asset(interior, "res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-side-chair-634bf42c.glb", "ReadyMadeDiningChair", Vector3(-room_width * 0.30, 0.0, room_depth * 0.28), 0.9, 1.1)
+        "military":
+            _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-bunk-bed-twin-1f611645.glb", "ReadyMadeBarracksBunk", Vector3(room_width * 0.30, 0.0, room_depth * 0.28), 1.9, 2.8)
+            _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-wardrobe-2-door-de288b64.glb", "ReadyMadeBarracksLocker", Vector3(-room_width * 0.34, 0.0, room_depth * 0.28), 2.0, 1.5)
+        "health":
+            _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-single-bed-timber-bf8bfbfb.glb", "ReadyMadePatientBed", Vector3(room_width * 0.30, 0.0, room_depth * 0.25), 1.0, 2.6)
+            _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-armchair-b7009456.glb", "ReadyMadeClinicWaitingChair", Vector3(-room_width * 0.30, 0.0, room_depth * 0.25), 1.0, 1.3)
+        "government", "police", "emergency", "finance", "office":
+            _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-armchair-b7009456.glb", "ReadyMadePublicWaitingChair", Vector3(-room_width * 0.30, 0.0, room_depth * 0.28), 1.0, 1.3)
+            _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-magazine-rack-e7ba6895.glb", "ReadyMadePublicInformationRack", Vector3(room_width * 0.34, 0.0, room_depth * 0.28), 1.6, 1.2)
+        "education":
+            _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-canteen-bench-90709384.glb", "ReadyMadeSchoolCommonBench", Vector3(-room_width * 0.30, 0.0, room_depth * 0.28), 0.8, 2.8)
+            _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-desk-writing-2f6be817.glb", "ReadyMadeTeacherDesk", Vector3(room_width * 0.30, 0.0, room_depth * 0.28), 0.9, 2.8)
+        "transport":
+            _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-tripod-turnstile-fbbdb7fc.glb", "ReadyMadePassengerTurnstile", Vector3(room_width * 0.30, 0.0, -room_depth * 0.12), 1.2, 1.5)
+            _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-queue-post-belt-3388b708.glb", "ReadyMadePassengerQueuePost", Vector3(-room_width * 0.30, 0.0, -room_depth * 0.12), 1.0, 1.0)
+        "industrial":
+            _place_interior_asset(interior, "res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-prep-table-21e16598.glb", "ReadyMadeWorkshopPreparationBench", Vector3(0.0, 0.0, room_depth * 0.30), 1.0, 3.0)
+        "recreation":
+            _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-armchair-b7009456.glb", "ReadyMadeSportsReceptionChair", Vector3(-room_width * 0.30, 0.0, room_depth * 0.28), 1.0, 1.3)
 
 func _room_sign(parent: Node3D, text_value: String, at: Vector3) -> void:
     var sign := Label3D.new()
