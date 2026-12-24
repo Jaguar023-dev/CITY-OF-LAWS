@@ -51,6 +51,7 @@ func _ready() -> void:
     _build_audio()
     _build_camera()
     _build_hud()
+    hud_layer.visible = false
     body_entered.connect(_on_body_entered)
     if parked:
         engine_running = false
@@ -70,6 +71,8 @@ func enter_vehicle(actor: Node3D) -> bool:
     driver = actor
     sleeping = false
     engine_running = true
+    if engine_audio != null and engine_audio.stream != null:
+        engine_audio.play()
     actor.set_meta("driving_vehicle", self)
     saved_player_collision = true
     var player_collision := actor.get_node_or_null("CollisionShape3D") as CollisionShape3D
@@ -89,6 +92,7 @@ func enter_vehicle(actor: Node3D) -> bool:
         driving_camera.current = true
     if hud_layer != null:
         hud_layer.visible = true
+    _update_hud()
     set_physics_process(true)
     set_process(true)
     return true
@@ -100,6 +104,8 @@ func exit_vehicle() -> void:
     var actor := driver
     driver = null
     engine_running = false
+    if engine_audio != null:
+        engine_audio.stop()
     engine_force = 0.0
     brake = 12.0
     steering = 0.0
@@ -173,6 +179,8 @@ func _physics_process(delta: float) -> void:
     steering = move_toward(steering, steer_input * steer_limit * speed_factor, delta * 2.6)
     if speed > float(profile.get("max_speed", 50.0)) / 3.6 and accelerate > 0.0:
         engine_force *= 0.25
+    if engine_audio != null and engine_audio.playing:
+        engine_audio.pitch_scale = clampf(0.82 + speed * 0.018 + accelerate * 0.16, 0.8, 1.65)
     if indicator_mode != 0:
         indicator_clock += delta
         if indicator_clock >= 0.45:
