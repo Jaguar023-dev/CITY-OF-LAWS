@@ -457,6 +457,11 @@ func _run_tests() -> void:
     if vehicle_fleet == null or vehicle_fleet.get_spawned_vehicle_count() != 12:
         _fail("The player vehicle fleet did not place twelve drivable vehicles at registered parking facilities.")
         return
+    var vehicle_test_player := world.get_tree().get_first_node_in_group("player") as Node3D
+    if vehicle_test_player == null:
+        _fail("The player actor is missing for vehicle entry/exit acceptance.")
+        return
+    var tested_motorcycle := false
     for parked_vehicle in vehicle_fleet.get_children():
         if not parked_vehicle is VehicleBody3D or not parked_vehicle.has_method("enter_vehicle") or not parked_vehicle.has_method("exit_vehicle"):
             _fail("A parked vehicle is not backed by the drivable VehicleBody3D controller.")
@@ -469,6 +474,18 @@ func _run_tests() -> void:
         if parked_vehicle.get("vehicle_model") == null or parked_vehicle.get_node_or_null("VehicleChassisCollision") == null:
             _fail("A drivable vehicle is missing its imported model or chassis collision: " + parked_vehicle.name)
             return
+        if parked_vehicle_id == "motorcycle":
+            if not parked_vehicle.call("enter_vehicle", vehicle_test_player) or parked_vehicle.get("driver") != vehicle_test_player or vehicle_test_player.visible:
+                _fail("The player could not enter the dedicated two-wheel motorcycle controller.")
+                return
+            parked_vehicle.call("exit_vehicle")
+            if parked_vehicle.get("driver") != null or not vehicle_test_player.visible or vehicle_test_player.get_meta("driving_vehicle", null) != null:
+                _fail("Motorcycle exit did not restore the player and on-foot controls.")
+                return
+            tested_motorcycle = true
+    if not tested_motorcycle:
+        _fail("The parked drivable fleet did not include a dedicated motorcycle for entry/exit testing.")
+        return
     var railway_system := world.get_node_or_null("MwangazaRailwaySystem")
     if railway_system == null or not railway_system.has_method("get_operational_status"):
         _fail("The live world is missing its persistent railway service.")
@@ -941,6 +958,12 @@ func _run_tests() -> void:
         if not bool(ai_vehicle.get_meta("has_npc_driver", false)) or ai_vehicle.find_child("NPCDriver", true, false) == null and ai_vehicle.find_child("NPCRider", true, false) == null:
             _fail("AI traffic vehicle %s has no visible NPC driver or rider." % ai_vehicle.name)
             return
+        if ai_vehicle.get_node_or_null("TrafficFollowingSensor") == null:
+            _fail("AI traffic vehicle %s is missing its forward obstacle/following sensor." % ai_vehicle.name)
+            return
+        if false:
+            _fail("AI traffic vehicle %s has no visible NPC driver or rider." % ai_vehicle.name)
+            return
         if str(ai_vehicle.get_meta("npc_driver_kind", "")) == "rider":
             ai_rider_count += 1
     if ai_rider_count < 2:
@@ -956,8 +979,8 @@ func _run_tests() -> void:
         return
     var ambient_driver_count := 0
     for ambient_vehicle in ambient_traffic:
-        if not bool(ambient_vehicle.get_meta("has_npc_driver", false)):
-            _fail("Ambient traffic vehicle %s has no NPC driver or rider." % ambient_vehicle.name)
+        if not bool(ambient_vehicle.get_meta("has_npc_driver", false)) or ambient_vehicle.find_child("NPCDriver", true, false) == null:
+            _fail("Ambient traffic vehicle %s has no visible NPC driver or rider." % ambient_vehicle.name)
             return
         ambient_driver_count += 1
         if not (ambient_vehicle is CharacterBody3D):
