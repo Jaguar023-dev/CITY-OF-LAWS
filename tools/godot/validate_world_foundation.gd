@@ -131,7 +131,10 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
     var stayed_on_route: bool = is_instance_valid(tracked_vehicle) and _distance_to_path(tracked_vehicle.global_position, tracked_route) <= 0.25
     player.global_position = saved_player_position
     if not moved:
-        return "Ambient vehicles in %s are not moving when the player is nearby." % district_id
+        var diagnostic_vehicle := tracked_vehicle as CharacterBody3D
+        var diagnostic_target: Vector3 = tracked_route[int(diagnostic_vehicle.get("route_index")) % tracked_route.size()] if is_instance_valid(diagnostic_vehicle) and not tracked_route.is_empty() else Vector3.ZERO
+        var diagnostic_offset: Vector3 = diagnostic_target - diagnostic_vehicle.global_position if is_instance_valid(diagnostic_vehicle) else Vector3.ZERO
+        return "Ambient vehicles in %s are not moving when the player is nearby (delta=%.3f, physics=%s, velocity=%s, route_index=%d, target_distance=%.2f, y=%.2f, slides=%d, floor=%s)." % [district_id, tracked_vehicle.global_position.distance_to(start_position) if is_instance_valid(tracked_vehicle) else -1.0, str(diagnostic_vehicle.is_physics_processing()) if is_instance_valid(diagnostic_vehicle) else "freed", str(diagnostic_vehicle.velocity) if is_instance_valid(diagnostic_vehicle) else "n/a", int(diagnostic_vehicle.get("route_index")) if is_instance_valid(diagnostic_vehicle) else -1, diagnostic_offset.length(), diagnostic_vehicle.global_position.y if is_instance_valid(diagnostic_vehicle) else -1.0, diagnostic_vehicle.get_slide_collision_count() if is_instance_valid(diagnostic_vehicle) else -1, str(diagnostic_vehicle.is_on_floor()) if is_instance_valid(diagnostic_vehicle) else "n/a"]
     if not stayed_on_route:
         return "Ambient vehicle in %s left its actual street route." % district_id
     return ""
