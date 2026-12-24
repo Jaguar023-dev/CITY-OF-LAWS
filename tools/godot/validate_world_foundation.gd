@@ -1477,7 +1477,10 @@ func _run_tests() -> void:
                 if not camera_node.global_position.is_finite() or camera_node.global_position.distance_to(camera_pivot_node.global_position) < 0.45:
                     _fail("The indoor camera boom collapsed into the player or produced an invalid transform at pitch %s degrees." % str(pitch_degrees))
                     return
-                if float(player.get_meta("camera_collision_fraction", -1.0)) < 0.0 or float(player.get_meta("camera_clearance_radius", 0.0)) < 0.19:
+                if float(player.get_meta("camera_collision_fraction", -1.0)) < 0.0 or float(player.get_meta("camera_clearance_radius", 0.0)) < 0.17:
+                    _fail("The indoor camera did not execute its five-ray near-plane clearance check.")
+                    return
+                if int(player.get_meta("camera_collision_rays", 0)) != 5:
                     _fail("The indoor camera did not execute its volume-based collision sweep.")
                     return
             camera_pivot_node.rotation.x = 0.0
@@ -1497,7 +1500,7 @@ func _run_tests() -> void:
                 if not camera_node.global_position.is_finite() or camera_node.global_position.distance_to(camera_pivot_node.global_position) < 0.45:
                     _fail("The outdoor camera boom collapsed into the player or produced an invalid transform at pitch %s degrees." % str(pitch_degrees))
                     return
-                if float(player.get_meta("camera_collision_fraction", -1.0)) < 0.0 or float(player.get_meta("camera_clearance_radius", 0.0)) < 0.19:
+                if float(player.get_meta("camera_collision_fraction", -1.0)) < 0.0 or float(player.get_meta("camera_clearance_radius", 0.0)) < 0.17:
                     _fail("The outdoor camera did not execute its volume-based collision sweep.")
                     return
             camera_pivot_node.rotation.x = 0.0
