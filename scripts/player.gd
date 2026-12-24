@@ -54,7 +54,16 @@ func _ready() -> void:
             save_manager.call("apply_saved_mission", saved)
     camera.near = 0.08
     camera.far = 1800.0
-    if not DisplayServer.is_touchscreen_available():
+    if DisplayServer.is_touchscreen_available():
+        var touch_layer := CanvasLayer.new()
+        touch_layer.name = "MobileTouchLayer"
+        touch_layer.layer = 20
+        add_child(touch_layer)
+        var touch_controls := Control.new()
+        touch_controls.set_script(load("res://scripts/mobile_touch_controls.gd"))
+        touch_layer.add_child(touch_controls)
+        set_meta("mobile_touch_controls", touch_controls)
+    else:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _build_jaguar_character() -> void:
