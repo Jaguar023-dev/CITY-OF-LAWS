@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
     var target := route_points[route_index % route_points.size()]
     var offset := target - global_position
     offset.y = 0.0
-    if offset.length() < 5.0:
+    if global_position.length() < 150.0 and offset.length() < 5.0:
         var signal_controller := get_tree().get_first_node_in_group("city_traffic_signals")
         if signal_controller != null and not bool(signal_controller.call("is_green_for", travel_axis)):
             signal_hold = true
