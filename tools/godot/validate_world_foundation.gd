@@ -312,6 +312,13 @@ func _validate_batch5_vehicle_catalog() -> String:
     for action in ["vehicle_accelerate","vehicle_brake","vehicle_steer_left","vehicle_steer_right","vehicle_reverse","vehicle_handbrake","vehicle_engine","vehicle_lights","vehicle_indicator_left","vehicle_indicator_right","vehicle_horn","vehicle_exit"]:
         if not InputMap.has_action(action):
             return "Vehicle control action is missing from InputMap: " + action
+    var vehicle_touch_probe := Control.new()
+    vehicle_touch_probe.set_script(touch_script)
+    vehicle_touch_probe.size = Vector2(800.0, 600.0)
+    if str(vehicle_touch_probe.call("_action_at", Vector2(728.0, 362.0))) != "vehicle_lights" or str(vehicle_touch_probe.call("_action_at", Vector2(70.0, 362.0))) != "vehicle_indicator_left" or str(vehicle_touch_probe.call("_action_at", Vector2(158.0, 362.0))) != "vehicle_indicator_right":
+        vehicle_touch_probe.free()
+        return "Android vehicle touch controls are missing working headlight and turn-indicator hit targets."
+    vehicle_touch_probe.free()
     return ""
 
 func _run_tests() -> void:
@@ -481,6 +488,12 @@ func _run_tests() -> void:
             parked_vehicle.call("exit_vehicle")
             if parked_vehicle.get("driver") != null or not vehicle_test_player.visible or vehicle_test_player.get_meta("driving_vehicle", null) != null:
                 _fail("Motorcycle exit did not restore the player and on-foot controls.")
+                return
+            parked_vehicle.set("health", 20.0)
+            parked_vehicle.set("engine_health", 0.0)
+            parked_vehicle.call("repair", 100.0)
+            if float(parked_vehicle.get("health")) < 99.0 or float(parked_vehicle.get("engine_health")) < 99.0 or not bool(parked_vehicle.get("engine_running")):
+                _fail("Vehicle workshop repair did not restore chassis condition and engine operation.")
                 return
             tested_motorcycle = true
     if not tested_motorcycle:
@@ -963,6 +976,9 @@ func _run_tests() -> void:
             return
         if str(ai_vehicle.get_meta("npc_driver_kind", "")) == "rider":
             ai_rider_count += 1
+        if str(ai_vehicle.get("vehicle_kind")) == "Bus" and ai_vehicle.find_children("NPCPassenger_*", "Node3D", true, false).size() < 3:
+            _fail("A city bus is missing its visible NPC passengers.")
+            return
     if ai_rider_count < 2:
         _fail("AI city traffic does not include NPC motorcycle and scooter riders.")
         return
