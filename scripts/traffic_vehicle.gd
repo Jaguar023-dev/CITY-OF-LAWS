@@ -27,6 +27,7 @@ var last_blocker_groups: Array[String] = []
 var last_blocker_normal: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
+    add_to_group("ai_traffic_vehicles")
     travel_axis = travel_axis.normalized()
     collision_layer = 2
     # Highway and ramp lanes are independently routed on a grade-level
