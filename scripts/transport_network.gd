@@ -211,8 +211,8 @@ static func get_bridges() -> Array[Dictionary]:
             "name":"Mwangaza River Road Bridge",
             "type":"vehicle_bridge",
             "district_id":"parks_recreation",
-            "from":Vector3(18.0,0.0,-585.0),
-            "to":Vector3(18.0,0.0,-555.0),
+            "from":Vector3(54.0,0.0,-585.0),
+            "to":Vector3(54.0,0.0,-555.0),
             "path":[Vector3(54.0,0.0,-585.0),Vector3(18.0,0.6,-576.5),Vector3(18.0,0.6,-563.5),Vector3(54.0,0.0,-555.0)],
             "width":9.0,
             "lanes":2,
@@ -400,6 +400,16 @@ static func validate_network() -> Dictionary:
             return {"ok":false,"error":"A rail station reservation is not attached to its corridor district."}
     if get_rail_tracks().size() != 2 or get_rail_services().size() != 2:
         return {"ok":false,"error":"The operational double-track railway or passenger timetable is incomplete."}
+    for bridge in get_bridges():
+        var bridge_path: Array = bridge.get("path", [])
+        if bridge_path.size() < 2:
+            return {"ok":false,"error":"Bridge route has fewer than two path points: " + str(bridge.get("id", ""))}
+        var bridge_from: Vector3 = bridge["from"]
+        var bridge_to: Vector3 = bridge["to"]
+        var bridge_path_start: Vector3 = bridge_path[0]
+        var bridge_path_end: Vector3 = bridge_path[bridge_path.size() - 1]
+        if bridge_from.distance_to(bridge_path_start) > 0.1 or bridge_to.distance_to(bridge_path_end) > 0.1:
+            return {"ok":false,"error":"Bridge endpoints do not match route geometry: " + str(bridge.get("id", ""))}
     for segment in get_road_segments():
         var segment_from: Vector3 = segment["from"]
         var segment_to: Vector3 = segment["to"]
