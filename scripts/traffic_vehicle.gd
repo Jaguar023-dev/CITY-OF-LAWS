@@ -209,6 +209,15 @@ func _spawn_npc_occupants() -> void:
     body_root.add_child(npc_driver)
     set_meta("has_npc_driver", true)
     set_meta("npc_driver_kind", "rider" if is_bike else "driver")
+    if vehicle_kind.to_lower() == "bus":
+        for passenger_index in range(3):
+            var passenger := Node3D.new()
+            passenger.name = "NPCPassenger_%02d" % passenger_index
+            passenger.set_script(load("res://scripts/vehicle_occupant.gd"))
+            passenger.set("passenger", true)
+            passenger.set("appearance_seed", passenger_index + 1)
+            body_root.add_child(passenger)
+            passenger.position = Vector3(-0.38 if passenger_index % 2 == 0 else 0.38, 0.28, 0.55 + float(passenger_index / 2) * 0.7)
 
 func _add_vehicle_collision() -> void:
     var collision := CollisionShape3D.new()
@@ -491,7 +500,19 @@ func _add_police_lightbar() -> void:
         lamp.material_override = material
         body_root.add_child(lamp)
 
-func _fit_vehicle_model(model: Node3D, target_length: float = 4.35) -> void:
+func _fit_vehicle_model(model: Node3D, target_length: float = -1.0) -> void:
+    if target_length <= 0.0:
+        match vehicle_kind.to_lower():
+            "bus":
+                target_length = 9.0
+            "truck":
+                target_length = 6.8
+            "van":
+                target_length = 5.1
+            "pickup":
+                target_length = 5.0
+            _:
+                target_length = 4.35
     var bounds: AABB = MeshBoundsUtils.get_local_bounds(model)
     if bounds.size.y <= 0.01 or maxf(bounds.size.x, bounds.size.z) < 0.01:
         push_warning("Vehicle model has no measurable mesh bounds.")
