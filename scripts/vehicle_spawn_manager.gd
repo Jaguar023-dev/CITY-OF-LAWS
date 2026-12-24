@@ -12,7 +12,7 @@ func _ready() -> void:
 
 func _spawn_parking_fleet() -> void:
     var lots: Array = Transport.get_parking_facilities()
-    var fleet := ["sedan", "taxi", "suv", "pickup", "van", "police", "bus", "truck", "sports", "compact", "luxury", "scooter"]
+    var fleet := ["sedan", "taxi", "suv", "pickup", "van", "police", "bus", "truck", "sports", "compact", "motorcycle", "scooter"]
     var slot := 0
     for lot_index in range(lots.size()):
         var lot: Dictionary = lots[lot_index]
