@@ -17,7 +17,7 @@ static func build() -> Dictionary:
         var origin := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
         for building in district.get("buildings", []):
             var p: Vector3 = origin + building.get("position", Vector3.ZERO)
-            landmarks.append(_marker(str(district["id"]) + "_" + str(building.get("name", "building")).to_snake_case(), str(building.get("name", "Building")), _category_for_district(str(district.get("kind", ""))), p, str(district["id"]), false, str(building.get("path", ""))))
+            landmarks.append(_marker(str(district["id"]) + "_" + str(building.get("name", "building")).to_snake_case(), str(building.get("name", "Building")), _category_for_district(str(district.get("kind", ""))), p, str(district["id"]), true, str(building.get("path", ""))))
         for prop in district.get("props", []):
             var prop_name := str(prop.get("name", ""))
             if prop_name.to_lower().contains("runway") or prop_name.to_lower().contains("terminal") or prop_name.to_lower().contains("bus"):
@@ -31,6 +31,15 @@ static func build() -> Dictionary:
         landmarks.append(_marker(str(station.get("id", "")), str(station.get("name", "Rail Station")), "rail_station", station.get("position", Vector3.ZERO), str(station.get("district_id", "")), true, ""))
     for parking in transport.get("parking_facilities", []):
         landmarks.append(_marker(str(parking.get("id", "")), str(parking.get("name", "Parking")), "parking", parking.get("position", Vector3.ZERO), str(parking.get("district_id", "")), false, ""))
+    var natural_features: Array[Dictionary] = []
+    for district in districts:
+        var grid: Vector2i = district["grid"]
+        var origin := Vector3(float(grid.x) * Layout.CHUNK_SIZE,0.0,float(grid.y) * Layout.CHUNK_SIZE)
+        var kind := str(district.get("kind", ""))
+        if kind == "park":
+            natural_features.append({"id":"mwangaza_river_greenbelt","name":"Mwangaza River Greenbelt","type":"river","center":origin+Vector3(0.0,0.0,70.0),"size":Vector2(90.0,13.0)})
+        elif kind in ["rural","outskirts","industrial","logistics"]:
+            natural_features.append({"id":str(district["id"])+"_drainage_corridor","name":str(district["name"])+" Drainage Corridor","type":"drainage","center":origin+Vector3(0.0,0.0,-120.0),"size":Vector2(90.0,5.0)})
     for roundabout in transport.get("roundabouts", []):
         landmarks.append(_marker(str(roundabout.get("id", "")), str(roundabout.get("name", "Roundabout")), "roundabout", roundabout.get("position", Vector3.ZERO), "industrial_manufacturing", false, ""))
     return {
@@ -47,6 +56,7 @@ static func build() -> Dictionary:
         "rail_corridors": transport.get("rail_corridors", []),
         "rail_tracks": transport.get("rail_tracks", []),
         "landmarks": landmarks,
+        "natural_features": natural_features,
         "source": "MwangazaWorldLayout + MwangazaTransportNetwork"
     }
 
