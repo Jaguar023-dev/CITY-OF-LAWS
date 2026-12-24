@@ -119,8 +119,12 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
     # genuinely active, then wait for physics ticks (not only render frames).
     var saved_player_position: Vector3 = player.global_position
     player.global_position = tracked_vehicle.global_position + Vector3(0.0, 0.0, 4.0)
+    # Let the population manager observe the new player position and activate
+    # this vehicle before measuring its physics movement.
+    await process_frame
+    tracked_vehicle.set_physics_process(true)
     var start_position: Vector3 = tracked_vehicle.global_position
-    for frame_index in range(12):
+    for frame_index in range(24):
         await physics_frame
     var moved: bool = is_instance_valid(tracked_vehicle) and tracked_vehicle.global_position.distance_to(start_position) >= 0.15
     var tracked_route: Array = tracked_vehicle.get_meta("route_points", []) if is_instance_valid(tracked_vehicle) else []
