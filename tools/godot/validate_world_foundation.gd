@@ -32,6 +32,19 @@ func _ray_hits_group(space: PhysicsDirectSpaceState3D, position_value: Vector3, 
     return collider is Node and (collider as Node).is_in_group(group_name)
 
 
+func _ray_hits_sidewalk_group(space: PhysicsDirectSpaceState3D, position_value: Vector3, excluded_rid: RID) -> bool:
+    var query := PhysicsRayQueryParameters3D.create(
+        position_value + Vector3(0.0, 5.0, 0.0),
+        position_value + Vector3(0.0, -2.0, 0.0)
+    )
+    # District sidewalk bodies are also on layer 2; terrain remains on layer 1.
+    query.collision_mask = 2
+    query.exclude = [excluded_rid]
+    var hit: Dictionary = space.intersect_ray(query)
+    var collider: Object = hit.get("collider")
+    return collider is Node and (collider as Node).is_in_group("city_sidewalk_collision")
+
+
 func _ray_hit_debug(space: PhysicsDirectSpaceState3D, position_value: Vector3, excluded_rid: RID) -> String:
     var query := PhysicsRayQueryParameters3D.create(position_value + Vector3(0.0,5.0,0.0),position_value + Vector3(0.0,-2.0,0.0))
     query.collision_mask = 1
@@ -934,9 +947,9 @@ func _run_tests() -> void:
             return
         var sidewalk_offset := 7.0 if str(district.get("kind", "")) in ["rural","outskirts","informal"] else 10.0
         var sidewalk_probe := Vector3(float(grid.x) * Layout.CHUNK_SIZE + sidewalk_offset,0.0,float(grid.y) * Layout.CHUNK_SIZE - 50.0)
-        if not _ray_hits_group(space, sidewalk_probe, "city_sidewalk_collision", player.get_rid()):
+        if not _ray_hits_sidewalk_group(space, sidewalk_probe, player.get_rid()):
             var sidewalk_probe_debug := Vector3(float(grid.x) * Layout.CHUNK_SIZE - sidewalk_offset,0.0,float(grid.y) * Layout.CHUNK_SIZE + 50.0)
-            if not _ray_hits_group(space, sidewalk_probe_debug, "city_sidewalk_collision", player.get_rid()):
+            if not _ray_hits_sidewalk_group(space, sidewalk_probe_debug, player.get_rid()):
                 _fail("District %s sidewalk is missing its physical pedestrian collision. First probe: %s; alternate: %s" % [district_id, _ray_hit_debug(space, sidewalk_probe, player.get_rid()), _ray_hit_debug(space, sidewalk_probe_debug, player.get_rid())])
                 return
         var seam_error := _validate_district_road_seams(district, space, player)
