@@ -344,7 +344,7 @@ func _run_tests() -> void:
     if not is_instance_valid(eastbound_train) or eastbound_train.global_position.distance_to(train_start) < 0.15:
         _fail("The scheduled passenger train is not moving along the railway.")
         return
-    if world.get_tree().get_nodes_in_group("railway_track_surfaces").size() < 6 or world.get_tree().get_nodes_in_group("railway_station_platforms").size() != 10 or world.get_tree().get_nodes_in_group("railway_accessible_coaches").size() != 4:
+    if world.get_tree().get_nodes_in_group("railway_track_surfaces").size() < 6 or world.get_tree().get_nodes_in_group("railway_station_platforms").size() != 10 or world.get_tree().get_nodes_in_group("railway_accessible_coaches").size() != 4 or world.get_tree().get_nodes_in_group("railway_train_boarding_ramps").size() != 4:
         _fail("The railway is missing physical track surfaces, platforms or walk-in passenger coaches.")
         return
     var rail_player := world.get_node_or_null("Player") as CharacterBody3D
@@ -354,10 +354,15 @@ func _run_tests() -> void:
     boarding_root.position.x = -577.0
     boarding_train["dwell"] = 8.0
     boarding_train["station_id"] = "mwangaza_station_00"
+    railway_system.call("_set_train_doors", boarding_train, true)
     var boarding_coaches: Array = boarding_train["coaches"]
     var boarding_coach: Node3D = boarding_coaches[0]
     if rail_player == null or boarding_coach.get_node_or_null("ReadyMadeCC0PassengerCoachWithSeatedSaloon") == null:
         _fail("The ready-made passenger coach saloon interior is not present for boarding.")
+        return
+    var boarding_ramp := boarding_coach.get_node_or_null("PassengerBoardingRamp") as StaticBody3D
+    if boarding_ramp == null or not boarding_ramp.visible or boarding_ramp.collision_layer != 1:
+        _fail("The train did not deploy its collision-backed accessible boarding ramp at the station.")
         return
     rail_player.global_position = boarding_coach.global_position + Vector3(0.0, 1.55, -2.6)
     rail_player.velocity = Vector3.ZERO
