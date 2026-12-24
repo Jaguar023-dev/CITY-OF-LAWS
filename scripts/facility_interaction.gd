@@ -31,4 +31,5 @@ func _message_for_role() -> String:
         "GuestServices": return "Guest services: visitors can ask about rooms and hotel facilities here."
         "Residential": return "Home notice point: this is the shared living area."
         "Banking": return "Banking service desk: customers can ask about accounts, deposits and counter services here."
+        "SportsServices": return "Sports arena reception: visitors can ask about court bookings, events, changing rooms and facility access here."
         _: return "Facility service point: this area is ready for staff and visitor interactions."
