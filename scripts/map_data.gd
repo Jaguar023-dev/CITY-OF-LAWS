@@ -137,6 +137,7 @@ static func _interaction_roles_for_category(category: String) -> Array[String]:
     match category:
         "government": return ["Records"]
         "police", "military": return ["Briefing"]
+        "emergency": return ["Dispatch"]
         "hospital": return ["Consultation"]
         "school": return ["Classroom"]
         "hospitality": return ["GuestServices"]
