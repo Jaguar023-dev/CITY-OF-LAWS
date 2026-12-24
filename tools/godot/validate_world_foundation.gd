@@ -566,6 +566,10 @@ func _run_tests() -> void:
     var core_stairs: Array = world.get_tree().get_nodes_in_group("core_building_stairs")
     var core_ramps: Array = world.get_tree().get_nodes_in_group("core_building_access_ramps")
     var core_shop_counters: Array = world.get_tree().get_nodes_in_group("shop_counters")
+    var guest_house_interior := world.get_node_or_null("SunriseGuestHouseInterior") as Node3D
+    if guest_house_interior == null or not guest_house_interior.is_in_group("facility_interiors") or not bool(guest_house_interior.get_meta("category_layout_complete", false)) or guest_house_interior.find_children("*", "Marker3D", true, false).size() < 3 or guest_house_interior.find_children("*", "Area3D", true, false).is_empty():
+        _fail("Sunrise Guest House is missing its live guest-service interaction or navigation anchors.")
+        return
     if core_interiors.is_empty() or core_doors.size() != core_interiors.size() * 2 or core_stairs.size() != core_interiors.size() or core_ramps.size() != core_interiors.size():
         _fail("Core buildings are missing paired usable doors, stairways or accessible entrance ramps.")
         return
