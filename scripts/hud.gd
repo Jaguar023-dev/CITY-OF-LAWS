@@ -4,6 +4,7 @@ class CityMiniMap extends Control:
     signal map_requested
     var player_ref: Node3D
     var map_data: Dictionary = {}
+    var route_path: Array[Vector3] = []
     func _process(_delta: float) -> void:
         queue_redraw()
     func _draw() -> void:
@@ -19,12 +20,16 @@ class CityMiniMap extends Control:
                 continue
             var line := PackedVector2Array()
             for point in points:
-                if Vector2(point.x-player_position.x,point.z-player_position.z).length() < 125.0:
-                    line.append(centre+Vector2(point.x-player_position.x,point.z-player_position.z)*scale_factor)
+                line.append(centre+Vector2(point.x-player_position.x,point.z-player_position.z)*scale_factor)
             if line.size() >= 2:
                 var road_class := str(road.get("class","local"))
                 var colour := Color(0.85,0.65,0.30) if road_class in ["highway","highway_ramp","flyover"] else Color(0.39,0.52,0.54)
                 draw_polyline(line,colour,2.0 if road_class in ["highway","primary"] else 1.1,true)
+        if route_path.size() >= 2:
+            var route_line := PackedVector2Array()
+            for route_point in route_path:
+                route_line.append(centre+Vector2(route_point.x-player_position.x,route_point.z-player_position.z)*scale_factor)
+            draw_polyline(route_line,Color(0.12,1.0,0.76),3.0,true)
         for marker in map_data.get("landmarks",[]):
             var position: Vector3 = marker.get("position",Vector3.ZERO)
             var offset := Vector2(position.x-player_position.x,position.z-player_position.z)
@@ -56,6 +61,7 @@ var map_search: LineEdit
 var map_destination := Vector3(INF,0.0,INF)
 var selected_map_location: Dictionary = {}
 var previous_mouse_mode := Input.MOUSE_MODE_VISIBLE
+var minimap_view: CityMiniMap
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -108,6 +114,7 @@ func _ready() -> void:
     map_title.add_theme_font_size_override("font_size", 12)
     map_content.add_child(map_title)
     var minimap := CityMiniMap.new()
+    minimap_view = minimap
     minimap.custom_minimum_size = Vector2(180.0, 180.0)
     minimap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     minimap.player_ref = map_player
@@ -310,6 +317,8 @@ func _request_map_route() -> void:
     for point in result.get("path",[]):
         path.append(point)
     map_view.set_route(path)
+    if minimap_view != null:
+        minimap_view.route_path = path
     map_info_label.text = "Route ready | %.0f m | %d route points" % [float(result.get("distance_m",0.0)),path.size()]
 
 func _clear_map_route() -> void:
@@ -317,6 +326,8 @@ func _clear_map_route() -> void:
     selected_map_location = {}
     if map_view != null:
         map_view.clear_route()
+    if minimap_view != null:
+        minimap_view.route_path.clear()
     if map_info_label != null:
         map_info_label.text = "Route cleared. Choose another destination."
 
