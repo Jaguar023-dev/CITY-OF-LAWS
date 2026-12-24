@@ -1301,6 +1301,9 @@ func _run_tests() -> void:
             if not bool(portal.get("is_inside")) or interior_root == null or not interior_root.visible or exterior_root.visible or perimeter.collision_layer != 0:
                 _fail("Building entrance in %s failed to lazily construct its interior and enter through the usable door." % district_id)
                 return
+            # Let the physics server register the newly enabled interior collision
+            # before testing the camera boom and walkable room surfaces.
+            await physics_frame
             interiors.append(interior_root)
             var category := str(interior_root.get_meta("facility_category", ""))
             if not bool(interior_root.get_meta("category_layout_complete", false)) or category == "" or interior_root.get_meta("room_names", []).is_empty():
