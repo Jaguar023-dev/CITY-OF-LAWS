@@ -244,17 +244,20 @@ func _run_tests() -> void:
         return
     var rail_corridors: Array = transport_map.get("rail_corridors", [])
     var rail_stations: Array = transport_map.get("rail_stations", [])
-    if rail_corridors.size() != 1 or rail_stations.size() != 3:
+    if rail_corridors.size() != 1 or rail_stations.size() != 5:
         _fail("The map registry is missing the prepared rail corridor or its three station/interchange reservations.")
         return
     var rail_corridor: Dictionary = rail_corridors[0]
     var rail_path: Array = rail_corridor.get("path", [])
-    if str(rail_corridor.get("status", "")) != "right_of_way_reserved" or int(rail_corridor.get("track_count", 0)) != 2 or absf(float(rail_corridor.get("track_gauge_m", 0.0)) - 1.435) > 0.001 or float(rail_corridor.get("right_of_way_width", 0.0)) < 15.0 or rail_path.size() < 3:
+    if str(rail_corridor.get("status", "")) != "operational" or int(rail_corridor.get("track_count", 0)) != 2 or absf(float(rail_corridor.get("track_gauge_m", 0.0)) - 1.435) > 0.001 or float(rail_corridor.get("right_of_way_width", 0.0)) < 15.0 or rail_path.size() < 3:
         _fail("The reserved rail alignment lacks valid double-track geometry, gauge or right-of-way metadata.")
+        return
+    if transport_map.get("rail_tracks", []).size() != 2 or transport_map.get("rail_services", []).size() != 2:
+        _fail("The operational railway map is missing its two tracks or scheduled passenger services.")
         return
     for station in rail_stations:
         if str(station.get("corridor_id", "")) != str(rail_corridor.get("id", "")):
-            _fail("A reserved rail station is not linked to the registered rail corridor.")
+            _fail("An operational rail station is not linked to the registered rail corridor.")
             return
     var registered_highway_routes: Array = transport_map.get("highways", [])
     for pair_start_value in [0,2,4,6]:
@@ -319,6 +322,31 @@ func _run_tests() -> void:
     root.add_child(world)
     await process_frame
     await physics_frame
+    var railway_system := world.get_node_or_null("MwangazaRailwaySystem")
+    if railway_system == null or not railway_system.has_method("get_operational_status"):
+        _fail("The live world is missing its persistent railway service.")
+        return
+    var railway_status: Dictionary = railway_system.call("get_operational_status")
+    if not bool(railway_status.get("operational", false)) or int(railway_status.get("train_count", 0)) != 2 or int(railway_status.get("station_count", 0)) != 5 or int(railway_status.get("accessible_coach_count", 0)) != 4:
+        _fail("The live railway does not have two moving passenger trains, five stations and four accessible saloons.")
+        return
+    for railway_asset in ["res://assets/external/vehicles/diesel-locomotive-lod1.glb", "res://assets/external/vehicles/passenger-coach-lod1.glb", "res://assets/external/roads/rail-track-straight-lod2.glb", "res://assets/external/buildings/railway-station-lod2.glb"]:
+        if not ResourceLoader.exists(railway_asset):
+            _fail("A ready-made railway asset is missing: " + railway_asset)
+            return
+    var eastbound_train := world.get_node_or_null("MwangazaRailwaySystem/mwangaza_commuter_eastbound") as Node3D
+    if eastbound_train == null:
+        _fail("The eastbound commuter train scene was not instantiated.")
+        return
+    var train_start := eastbound_train.global_position
+    for frame_index in range(12):
+        await process_frame
+    if not is_instance_valid(eastbound_train) or eastbound_train.global_position.distance_to(train_start) < 0.15:
+        _fail("The scheduled passenger train is not moving along the railway.")
+        return
+    if world.get_tree().get_nodes_in_group("railway_track_surfaces").size() < 8 or world.get_tree().get_nodes_in_group("railway_station_platforms").size() != 10 or world.get_tree().get_nodes_in_group("railway_accessible_coaches").size() != 4:
+        _fail("The railway is missing physical track surfaces, platforms or walk-in passenger coaches.")
+        return
     if not world.has_method("get_transport_map_data"):
         _fail("The live world does not expose its constructed transport data to the future map.")
         return
