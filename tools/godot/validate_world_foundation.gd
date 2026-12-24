@@ -1304,6 +1304,20 @@ func _run_tests() -> void:
             # Let the physics server register the newly enabled interior collision
             # before testing the camera boom and walkable room surfaces.
             await physics_frame
+            var interior_floor := interior_root.get_node_or_null("InteriorFloor") as StaticBody3D
+            if interior_floor == null or interior_floor.collision_layer != 1:
+                _fail("Building %s has no active ground-floor collision." % str(interior_root.get_meta("building_label", interior_root.name)))
+                return
+            var floor_probe := PhysicsRayQueryParameters3D.create(
+                interior_root.to_global(Vector3(-3.5, 3.0, -3.5)),
+                interior_root.to_global(Vector3(-3.5, -1.0, -3.5))
+            )
+            floor_probe.collision_mask = 1
+            floor_probe.exclude = [player.get_rid()]
+            var floor_hit: Dictionary = space.intersect_ray(floor_probe)
+            if floor_hit.get("collider") != interior_floor:
+                _fail("Building %s does not support the player across its accessible floor area." % str(interior_root.get_meta("building_label", interior_root.name)))
+                return
             interiors.append(interior_root)
             var category := str(interior_root.get_meta("facility_category", ""))
             if not bool(interior_root.get_meta("category_layout_complete", false)) or category == "" or interior_root.get_meta("room_names", []).is_empty():
@@ -1341,6 +1355,16 @@ func _run_tests() -> void:
             var mezzanine_floor := interior_root.find_child("UpperMezzanineFloor", true, false) as StaticBody3D
             if mezzanine_floor == null or mezzanine_floor.collision_layer != 1 or mezzanine_floor.find_children("*", "CollisionShape3D", true, false).is_empty():
                 _fail("Building %s has no collision-backed upper floor connected to its stairs." % str(interior_root.get_meta("building_label", interior_root.name)))
+                return
+            var mezzanine_probe := PhysicsRayQueryParameters3D.create(
+                mezzanine_floor.global_position + Vector3(0.0, 3.0, 0.0),
+                mezzanine_floor.global_position + Vector3(0.0, -2.0, 0.0)
+            )
+            mezzanine_probe.collision_mask = 1
+            mezzanine_probe.exclude = [player.get_rid()]
+            var mezzanine_hit: Dictionary = space.intersect_ray(mezzanine_probe)
+            if mezzanine_hit.get("collider") != mezzanine_floor:
+                _fail("Building %s upper floor is not physically walkable." % str(interior_root.get_meta("building_label", interior_root.name)))
                 return
             stair_bodies.append(stair_collision)
             for tread_candidate in interior_root.find_children("*", "MeshInstance3D", true, false):
