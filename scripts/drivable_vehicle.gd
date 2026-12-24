@@ -234,7 +234,6 @@ func _build_wheels() -> void:
             wheel.position = Vector3(side * track * 0.5, -0.30, -wheelbase * 0.5 if axle == 0 else wheelbase * 0.5)
             wheel.wheel_radius = radius
             wheel.wheel_rest_length = 0.16 if vehicle_id in ["motorcycle", "scooter"] else 0.22
-            wheel.wheel_travel = 0.18
             wheel.suspension_stiffness = suspension
             wheel.damping_compression = 0.45
             wheel.damping_relaxation = 0.65
@@ -332,10 +331,10 @@ func _build_camera() -> void:
     driving_camera = Camera3D.new()
     driving_camera.name = "DrivingCamera"
     driving_camera.position = Vector3(0.0, 3.0, float(profile.get("length", 4.4)) * 1.45)
-    driving_camera.look_at(Vector3(0.0, 0.8, 0.0), Vector3.UP)
     driving_camera.near = 0.08
     driving_camera.far = 1500.0
     pivot.add_child(driving_camera)
+    driving_camera.look_at(Vector3(0.0, 0.8, 0.0), Vector3.UP)
 
 func _build_hud() -> void:
     hud_layer = CanvasLayer.new()
