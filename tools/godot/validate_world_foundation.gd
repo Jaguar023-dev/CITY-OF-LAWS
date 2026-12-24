@@ -1611,6 +1611,30 @@ func _run_tests() -> void:
                         _fail("Building %s did not emit service dialogue and persist its interaction." % facility_name)
                         return
                     has_functional_service = true
+                    if expected_role == "Workshop":
+                        var repair_bike: Node3D = null
+                        for candidate_vehicle in root.get_tree().get_nodes_in_group("drivable_vehicles"):
+                            if str(candidate_vehicle.get("vehicle_id")) == "motorcycle":
+                                repair_bike = candidate_vehicle as Node3D
+                                break
+                        if repair_bike == null:
+                            _fail("City Motor Works has no available motorcycle for its workshop repair test.")
+                            return
+                        var saved_service_player_position := player.global_position
+                        var saved_service_bike_position := repair_bike.global_position
+                        var saved_service_bike_rotation := repair_bike.global_rotation
+                        repair_bike.global_position = service_point.global_position + Vector3(2.0, 0.0, 0.0)
+                        player.global_position = service_point.global_position
+                        repair_bike.set("health", 12.0)
+                        repair_bike.set("engine_health", 0.0)
+                        repair_bike.set("engine_running", false)
+                        service_point.call("interact", player)
+                        if float(repair_bike.get("health")) < 99.0 or float(repair_bike.get("engine_health")) < 99.0 or not bool(repair_bike.get("engine_running")) or not str(service_point.get("last_interaction_message")).contains("repaired"):
+                            _fail("City Motor Works workshop did not repair a nearby damaged vehicle.")
+                            return
+                        repair_bike.global_position = saved_service_bike_position
+                        repair_bike.global_rotation = saved_service_bike_rotation
+                        player.global_position = saved_service_player_position
                 if service_point.name == "ShopCounterInteraction":
                     shop_counters.append(service_point)
                     if not service_point.has_method("interact"):
