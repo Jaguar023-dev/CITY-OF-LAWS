@@ -405,6 +405,17 @@ func _run_tests() -> void:
     if live_transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)):
         _fail("The live world map API does not expose the authoritative road registry.")
         return
+    var authoritative_map: Dictionary = preload("res://scripts/map_data.gd").build()
+    if authoritative_map.get("districts", []).size() != 21 or authoritative_map.get("roads", []).size() != live_transport_map.get("roads", []).size():
+        _fail("The full map registry does not match the 21-district live world and authoritative road source.")
+        return
+    if authoritative_map.get("landmarks", []).size() < 45:
+        _fail("The full map is missing building and facility location records.")
+        return
+    var map_route: Dictionary = preload("res://scripts/map_data.gd").find_route(Vector3(0.0,0.0,0.0),Vector3(0.0,0.0,320.0),authoritative_map.get("roads", []))
+    if not bool(map_route.get("ok",false)) or float(map_route.get("distance_m",0.0)) <= 0.0 or map_route.get("path", []).size() < 3:
+        _fail("The map navigation graph cannot calculate a route along the connected city road network: " + str(map_route.get("error","unknown route error")))
+        return
 
     var player := world.get_node_or_null("Player") as CharacterBody3D
     var streamer := world.get_node_or_null("WorldDistrictStreamer")
