@@ -1051,6 +1051,7 @@ func _add_facility_interaction(interior: Node3D, label: String, category: String
         "industrial": role = "Workshop"
         "transport": role = "Ticketing"
         "finance": role = "Banking"
+        "recreation": role = "SportsServices"
     var point := Area3D.new()
     point.name = "FacilityServiceInteraction"
     point.set_script(load("res://scripts/facility_interaction.gd"))
