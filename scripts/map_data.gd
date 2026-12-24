@@ -28,7 +28,7 @@ static func build() -> Dictionary:
     for stop in transport.get("bus_stops", []):
         landmarks.append(_marker(str(stop.get("id", "")), str(stop.get("name", "Bus Stop")), "bus_stop", stop.get("position", Vector3.ZERO), str(stop.get("district_id", "")), false, ""))
     for station in transport.get("rail_stations", []):
-        landmarks.append(_marker(str(station.get("id", "")), str(station.get("name", "Rail Station")), "rail_station", station.get("position", Vector3.ZERO), str(station.get("district_id", "")), true, ""))
+        landmarks.append(_marker(str(station.get("id", "")), str(station.get("name", "Rail Station")), "rail_station", station.get("position", Vector3.ZERO), str(station.get("district_id", "")), false, ""))
     for parking in transport.get("parking_facilities", []):
         landmarks.append(_marker(str(parking.get("id", "")), str(parking.get("name", "Parking")), "parking", parking.get("position", Vector3.ZERO), str(parking.get("district_id", "")), false, ""))
     var natural_features: Array[Dictionary] = []
