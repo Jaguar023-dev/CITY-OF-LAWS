@@ -37,6 +37,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
     _update_trains(delta)
+    _update_crossing_gates()
     if Input.is_action_just_pressed("interact"):
         _handle_player_interaction()
 
@@ -218,6 +219,8 @@ func _build_level_crossings() -> void:
             var signal := Node3D.new()
             signal.name = "RailLevelCrossingSignal"
             signal.position = Vector3(station_x + side * 5.0, 0.0, 440.0)
+            signal.add_to_group("railway_crossing_signals")
+            signal.set_meta("crossing_x", station_x)
             var post := MeshInstance3D.new()
             var post_mesh := BoxMesh.new()
             post_mesh.size = Vector3(0.18, 3.0, 0.18)
@@ -237,6 +240,8 @@ func _build_level_crossings() -> void:
             arm_mesh.size = Vector3(5.0, 0.14, 0.16)
             arm.mesh = arm_mesh
             arm.position = Vector3(side * 2.0, 1.1, 0.0)
+            arm.rotation.z = PI * 0.5
+            arm.set_meta("barrier_arm", true)
             arm.material_override = _rail_material(Color(0.9, 0.86, 0.72))
             signal.add_child(arm)
             add_child(signal)
@@ -350,6 +355,7 @@ func _update_trains(delta: float) -> void:
             train["dwell"] = dwell
             if dwell == 0.0:
                 train["station_id"] = ""
+                _set_train_doors(train, false)
             continue
         var direction: float = float(train["direction"])
         var next_x: float = train_root.position.x + direction * TRAIN_SPEED * delta
@@ -370,8 +376,32 @@ func _update_trains(delta: float) -> void:
                 next_x = stop_x
                 train["dwell"] = STATION_DWELL_SECONDS
                 train["station_id"] = str(stations[station_index]["id"])
+                _set_train_doors(train, true)
                 train["next_station_index"] = station_index + int(direction)
         train_root.position.x = next_x
+
+
+func _set_train_doors(train: Dictionary, open_doors: bool) -> void:
+    for coach in train.get("coaches", []):
+        if not is_instance_valid(coach):
+            continue
+        for door_node in coach.find_children("*", "Node3D", true, false):
+            var door_name := str(door_node.name).to_lower()
+            if door_name.contains("door"):
+                door_node.visible = not open_doors
+
+func _update_crossing_gates() -> void:
+    for signal in get_tree().get_nodes_in_group("railway_crossing_signals"):
+        var crossing_x := float(signal.get_meta("crossing_x", 0.0))
+        var train_approaching := false
+        for train in trains:
+            var root: Node3D = train.get("root")
+            if is_instance_valid(root) and absf(root.global_position.x - crossing_x) < 28.0:
+                train_approaching = true
+                break
+        for child in signal.get_children():
+            if child is MeshInstance3D and child.has_meta("barrier_arm"):
+                (child as MeshInstance3D).rotation.z = 0.0 if train_approaching else PI * 0.5
 
 func _rotate_train_coaches(train_root: Node3D, yaw: float) -> void:
     var locomotive := train_root.get_node_or_null("ReadyMadeCC0DieselLocomotive") as Node3D
