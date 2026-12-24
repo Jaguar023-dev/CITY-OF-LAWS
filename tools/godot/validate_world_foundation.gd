@@ -974,6 +974,9 @@ func _run_tests() -> void:
         if not bool(ai_vehicle.get_meta("has_npc_driver", false)) or ai_vehicle.find_child("NPCDriver", true, false) == null and ai_vehicle.find_child("NPCRider", true, false) == null:
             _fail("AI traffic vehicle %s has no visible NPC driver or rider." % ai_vehicle.name)
             return
+        if ai_vehicle.find_child("NPCVehicleOccupantModel", true, false) == null:
+            _fail("AI traffic vehicle %s has an occupant slot but no imported human driver/rider model." % ai_vehicle.name)
+            return
         if ai_vehicle.get_node_or_null("TrafficFollowingSensor") == null:
             _fail("AI traffic vehicle %s is missing its forward obstacle/following sensor." % ai_vehicle.name)
             return
@@ -995,8 +998,8 @@ func _run_tests() -> void:
         return
     var ambient_driver_count := 0
     for ambient_vehicle in ambient_traffic:
-        if not bool(ambient_vehicle.get_meta("has_npc_driver", false)) or ambient_vehicle.find_child("NPCDriver", true, false) == null:
-            _fail("Ambient traffic vehicle %s has no visible NPC driver or rider." % ambient_vehicle.name)
+        if not bool(ambient_vehicle.get_meta("has_npc_driver", false)) or ambient_vehicle.find_child("NPCDriver", true, false) == null or ambient_vehicle.find_child("NPCVehicleOccupantModel", true, false) == null:
+            _fail("Ambient traffic vehicle %s has no imported visible NPC driver or rider model." % ambient_vehicle.name)
             return
         ambient_driver_count += 1
         if not (ambient_vehicle is CharacterBody3D):
