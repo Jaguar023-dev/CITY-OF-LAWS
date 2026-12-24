@@ -286,11 +286,12 @@ func _validate_batch5_vehicle_catalog() -> String:
     var touch_script := load("res://scripts/vehicle_touch_controls.gd") as Script
     if catalog_script == null or vehicle_script == null or touch_script == null:
         return "Batch 5 vehicle catalog, physics controller or touch-control script failed to load."
-    var ids: Array = catalog_script.get_script_constant_map().get("VEHICLES", {}).keys()
+    var vehicles: Dictionary = catalog_script.get_script_constant_map().get("VEHICLES", {})
+    var ids: Array = vehicles.keys()
     if ids.size() < 12:
         return "Batch 5 vehicle catalog has fewer than twelve distinct handling profiles."
     for vehicle_id in ids:
-        var profile: Dictionary = catalog_script.call("get_profile", str(vehicle_id))
+        var profile: Dictionary = vehicles[str(vehicle_id)].duplicate(true)
         var model_path := str(profile.get("model_path", ""))
         if model_path == "" or not ResourceLoader.exists(model_path):
             return "Drivable vehicle %s references a missing model: %s." % [str(vehicle_id), model_path]
