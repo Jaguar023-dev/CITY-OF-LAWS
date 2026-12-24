@@ -52,6 +52,20 @@ jobs:
           curl --fail --location --retry 3 https://cdn.mint.gg/owned-artifacts/7bb6ac39d3e3faa586c098049f726c9bb68d7b20c6752b9408778dbd246dd9c9 -o assets/external/rural/animals/belted-galloway-cow.glb
           curl --fail --location --retry 3 https://cdn.mint.gg/owned-artifacts/4b70685d7395397a9a9a4c813f28b95c7a01769929e6bf21a43057bb02ed8004 -o assets/external/rural/animals/farm-chicken.glb
 
+      - name: Download ready-made offline railway assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/external/vehicles assets/external/buildings assets/external/roads
+          curl --fail --location --retry 3 https://tevy.dev/models/diesel-locomotive/v1/lod1.glb -o assets/external/vehicles/diesel-locomotive-lod1.glb
+          curl --fail --location --retry 3 https://tevy.dev/models/passenger-coach/v1/lod1.glb -o assets/external/vehicles/passenger-coach-lod1.glb
+          curl --fail --location --retry 3 https://tevy.dev/models/rail-track-straight/v1/lod2.glb -o assets/external/roads/rail-track-straight-lod2.glb
+          curl --fail --location --retry 3 https://tevy.dev/models/railway-station/v2/lod2.glb -o assets/external/buildings/railway-station-lod2.glb
+          for asset in assets/external/vehicles/diesel-locomotive-lod1.glb assets/external/vehicles/passenger-coach-lod1.glb assets/external/roads/rail-track-straight-lod2.glb assets/external/buildings/railway-station-lod2.glb; do
+            test -s "$asset"
+            head -c 4 "$asset" | grep -q 'glTF'
+          done
+
       - name: Normalize compressed GLBs for Godot 4.3
         shell: bash
         run: |
@@ -114,6 +128,10 @@ jobs:
             assets/external/packs/voxel-city-districts/voxel-city-districts-clinic-cross-ea2616a4.glb
             assets/external/packs/voxel-city-districts/voxel-city-districts-arcade-market-80e7a9d7.glb
             assets/external/vehicles/city-bus-01.glb
+            assets/external/vehicles/diesel-locomotive-lod1.glb
+            assets/external/vehicles/passenger-coach-lod1.glb
+            assets/external/roads/rail-track-straight-lod2.glb
+            assets/external/buildings/railway-station-lod2.glb
             assets/external/security/recovery/tow-truck-lod1.glb
             assets/external/rural/animals/nubian-goat.glb
             assets/external/rural/animals/belted-galloway-cow.glb
