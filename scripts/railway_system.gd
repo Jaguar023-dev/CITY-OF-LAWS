@@ -249,12 +249,13 @@ func _build_train(train_id: String, track_index: int, start_x: float, direction:
     var train_root := Node3D.new()
     train_root.name = train_id
     train_root.position = Vector3(start_x, 0.0, track_z)
-    train_root.rotation.y = PI * 0.5 if direction > 0.0 else -PI * 0.5
+    train_root.rotation.y = 0.0
     train_root.add_to_group("mwangaza_operational_trains")
     train_root.set_meta("train_id", train_id)
     add_child(train_root)
 
-    var locomotive := _instantiate_rail_asset(LOCOMOTIVE_ASSET, train_root, Vector3.ZERO, train_root.rotation.y)
+    var train_yaw := -PI * 0.5 if direction > 0.0 else PI * 0.5
+    var locomotive := _instantiate_rail_asset(LOCOMOTIVE_ASSET, train_root, Vector3.ZERO, train_yaw)
     if locomotive != null:
         locomotive.name = "ReadyMadeCC0DieselLocomotive"
         locomotive.add_to_group("railway_ready_made_assets")
@@ -264,7 +265,7 @@ func _build_train(train_id: String, track_index: int, start_x: float, direction:
         var coach_pivot := Node3D.new()
         coach_pivot.name = "PassengerCoachInterior_%d" % coach_index
         coach_pivot.position = Vector3(0.0, 0.0, COACH_OFFSET + float(coach_index) * 28.0)
-        coach_pivot.rotation.y = train_root.rotation.y
+        coach_pivot.rotation.y = train_yaw
         coach_pivot.add_to_group("railway_accessible_coaches")
         coach_pivot.set_meta("train_id", train_id)
         train_root.add_child(coach_pivot)
@@ -356,14 +357,12 @@ func _update_trains(delta: float) -> void:
             direction = -1.0
             train["direction"] = direction
             train["next_station_index"] = station_x_positions.size() - 1
-            train_root.rotation.y = -PI * 0.5
-            _rotate_train_coaches(train_root, -PI * 0.5)
+            _rotate_train_coaches(train_root, PI * 0.5)
         elif direction < 0.0 and next_x <= ROUTE_MIN_X:
             direction = 1.0
             train["direction"] = direction
             train["next_station_index"] = 0
-            train_root.rotation.y = PI * 0.5
-            _rotate_train_coaches(train_root, PI * 0.5)
+            _rotate_train_coaches(train_root, -PI * 0.5)
         var station_index: int = int(train["next_station_index"])
         if station_index >= 0 and station_index < station_x_positions.size():
             var stop_x := station_x_positions[station_index] + direction * COACH_OFFSET
@@ -375,6 +374,9 @@ func _update_trains(delta: float) -> void:
         train_root.position.x = next_x
 
 func _rotate_train_coaches(train_root: Node3D, yaw: float) -> void:
+    var locomotive := train_root.get_node_or_null("ReadyMadeCC0DieselLocomotive") as Node3D
+    if locomotive != null:
+        locomotive.rotation.y = yaw
     for coach in train_root.get_children():
         if coach is Node3D and coach.is_in_group("railway_accessible_coaches"):
             (coach as Node3D).rotation.y = yaw
