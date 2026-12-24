@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bn8kdeh3jnxst"
+path="res://.godot/imported/railway-station-lod2_low_rough.png-68e6b1d1e3f54c0b566d1dc44de73a0f.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "63b508b101f8d9d6c81dc340a8fc0d4a"
+}
+
+[deps]
+
+source_file="res://assets/external/buildings/railway-station-lod2_low_rough.png"
+dest_files=["res://.godot/imported/railway-station-lod2_low_rough.png-68e6b1d1e3f54c0b566d1dc44de73a0f.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
