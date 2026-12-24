@@ -12,6 +12,21 @@ func interact(_player: Node3D) -> void:
     if mission_state == null:
         return
     last_interaction_message = _message_for_role()
+    if interaction_role == "Workshop" and _player != null:
+        var nearest_vehicle: Node3D = null
+        var nearest_distance := 24.0
+        for candidate in get_tree().get_nodes_in_group("drivable_vehicles"):
+            if not (candidate is Node3D) or not candidate.has_method("repair"):
+                continue
+            var distance := _player.global_position.distance_to((candidate as Node3D).global_position)
+            if distance <= nearest_distance:
+                nearest_distance = distance
+                nearest_vehicle = candidate as Node3D
+        if nearest_vehicle != null:
+            nearest_vehicle.call("repair", 100.0)
+            last_interaction_message = "Mechanic service completed: %s has been inspected, repaired and returned to working condition." % nearest_vehicle.name
+        else:
+            last_interaction_message = "Workshop service: park a drivable vehicle within 24 metres of this service point for inspection and repairs."
     interaction_count += 1
     mission_state.call("record_interaction", "facility:" + facility_name + ":" + interaction_role)
     var signal_value: Signal = mission_state.get("dialogue_requested")
