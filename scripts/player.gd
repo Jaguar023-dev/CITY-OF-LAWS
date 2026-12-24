@@ -217,34 +217,52 @@ func _look(delta: Vector2, sensitivity: float) -> void:
 func _update_camera_collision() -> void:
     if camera == null or camera_pivot == null or not is_inside_tree():
         return
-    # Restore the authored third-person offset before each sweep so a previous
-    # wall hit cannot permanently shorten the camera boom.
+    # Always rebuild the authored boom from its pivot. Never accumulate a
+    # shortened local offset after the player leaves a wall or doorway.
     camera.position = Vector3(0.0, 2.4, 5.4)
-    camera.force_update_transform()
     camera_pivot.force_update_transform()
-    var origin := camera_pivot.global_position
-    var desired := camera.global_position
-    if origin.distance_to(desired) < 0.2:
+    camera.force_update_transform()
+    var origin: Vector3 = camera_pivot.global_position
+    var desired: Vector3 = camera.global_position
+    var boom: Vector3 = desired - origin
+    var boom_length: float = boom.length()
+    if boom_length < 0.25:
         return
-    var query := PhysicsRayQueryParameters3D.create(origin, desired)
-    query.collision_mask = 1
-    query.collide_with_areas = false
-    query.collide_with_bodies = true
-    query.exclude = [get_rid()]
-    var hit := get_world_3d().direct_space_state.intersect_ray(query)
-    if not hit.is_empty():
-        var hit_position: Vector3 = hit.get("position", origin)
-        var hit_normal: Vector3 = hit.get("normal", Vector3.UP)
-        camera.global_position = hit_position + hit_normal.normalized() * 0.22
-        camera.force_update_transform()
-    # A final height guard protects against gaps in collision coverage and
-    # keeps the camera above the floor even at the maximum upward pitch.
-    var safe_camera_height := global_position.y - 0.25
+
+    # A ray only protects the camera centre. The camera's near plane can still
+    # intersect a wall/floor edge and fill the screen with clipped geometry.
+    # Sweep a small sphere along the whole boom to reserve clearance around
+    # the near plane on mobile as well as desktop.
+    var clearance := SphereShape3D.new()
+    clearance.radius = 0.20
+    var sweep := PhysicsShapeQueryParameters3D.new()
+    sweep.shape = clearance
+    sweep.transform = Transform3D(Basis.IDENTITY, origin)
+    sweep.motion = boom
+    sweep.collision_mask = 1
+    sweep.collide_with_areas = false
+    sweep.collide_with_bodies = true
+    sweep.exclude = [get_rid()]
+    var fractions: PackedFloat32Array = get_world_3d().direct_space_state.cast_motion(sweep)
+    var safe_fraction: float = 1.0
+    if fractions.size() >= 2 and fractions[0] < 1.0:
+        # Stop before contact by a fixed world-space margin, not at the
+        # collision surface where the near clip plane could still penetrate.
+        safe_fraction = clampf(fractions[0] - (0.12 / boom_length), 0.0, 1.0)
+    camera.global_position = origin + boom * safe_fraction
+    camera.force_update_transform()
+
+    # Keep the camera above the player's capsule centre as a final fallback
+    # for small gaps in streamed collision. The shape sweep handles real
+    # floors, walls and ceilings; this is only a last-resort height guard.
+    var safe_camera_height: float = global_position.y - 0.25
     if camera.global_position.y < safe_camera_height:
-        var safe_camera_position := camera.global_position
-        safe_camera_position.y = safe_camera_height
-        camera.global_position = safe_camera_position
+        var safe_position: Vector3 = camera.global_position
+        safe_position.y = safe_camera_height
+        camera.global_position = safe_position
         camera.force_update_transform()
+    set_meta("camera_collision_fraction", safe_fraction)
+    set_meta("camera_clearance_radius", clearance.radius)
 
 func _physics_process(delta: float) -> void:
     # Small jump buffer and coyote window make touch controls forgiving without
