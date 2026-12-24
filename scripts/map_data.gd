@@ -1,0 +1,202 @@
+extends RefCounted
+class_name MwangazaMapData
+## Lightweight map registry composed from the same layout and transport registries
+## used to build the streamed city. Coordinates are world metres (X east, Z south).
+
+const Layout = preload("res://scripts/mwangaza_world_layout.gd")
+const Transport = preload("res://scripts/transport_network.gd")
+
+static func build() -> Dictionary:
+    var districts: Array[Dictionary] = Layout.get_districts()
+    var transport: Dictionary = Transport.get_map_data()
+    var landmarks: Array[Dictionary] = []
+    for item in Layout.get_landmarks():
+        landmarks.append(_marker(item.get("id", ""), item.get("name", ""), str(item.get("category", "landmark")), item.get("position", Vector3.ZERO), str(item.get("district_id", "")), false, ""))
+    for district in districts:
+        var grid: Vector2i = district["grid"]
+        var origin := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
+        for building in district.get("buildings", []):
+            var p: Vector3 = origin + building.get("position", Vector3.ZERO)
+            landmarks.append(_marker(str(district["id"]) + "_" + str(building.get("name", "building")).to_snake_case(), str(building.get("name", "Building")), _category_for_district(str(district.get("kind", ""))), p, str(district["id"]), false, str(building.get("path", ""))))
+        for prop in district.get("props", []):
+            var prop_name := str(prop.get("name", ""))
+            if prop_name.to_lower().contains("runway") or prop_name.to_lower().contains("terminal") or prop_name.to_lower().contains("bus"):
+                var pp: Vector3 = origin + prop.get("position", Vector3.ZERO)
+                landmarks.append(_marker(str(district["id"]) + "_" + prop_name.to_snake_case(), prop_name, "airport" if prop_name.to_lower().contains("runway") else "transport", pp, str(district["id"]), false, str(prop.get("path", ""))))
+    for facility in transport.get("transport_facilities", []):
+        landmarks.append(_marker(str(facility.get("id", "")), str(facility.get("name", "")), str(facility.get("type", "transport")), facility.get("position", Vector3.ZERO), str(facility.get("district_id", "")), false, ""))
+    for stop in transport.get("bus_stops", []):
+        landmarks.append(_marker(str(stop.get("id", "")), str(stop.get("name", "Bus Stop")), "bus_stop", stop.get("position", Vector3.ZERO), str(stop.get("district_id", "")), false, ""))
+    for station in transport.get("rail_stations", []):
+        landmarks.append(_marker(str(station.get("id", "")), str(station.get("name", "Rail Station")), "rail_station", station.get("position", Vector3.ZERO), str(station.get("district_id", "")), true, ""))
+    for parking in transport.get("parking_facilities", []):
+        landmarks.append(_marker(str(parking.get("id", "")), str(parking.get("name", "Parking")), "parking", parking.get("position", Vector3.ZERO), str(parking.get("district_id", "")), false, ""))
+    for roundabout in transport.get("roundabouts", []):
+        landmarks.append(_marker(str(roundabout.get("id", "")), str(roundabout.get("name", "Roundabout")), "roundabout", roundabout.get("position", Vector3.ZERO), "industrial_manufacturing", false, ""))
+    return {
+        "world_bounds": Layout.get_world_bounds(),
+        "chunk_size": Layout.CHUNK_SIZE,
+        "districts": districts,
+        "roads": transport.get("roads", []),
+        "junctions": transport.get("junctions", []),
+        "district_connections": transport.get("district_connections", []),
+        "bridges": transport.get("bridges", []),
+        "flyovers": transport.get("flyovers", []),
+        "ramps": transport.get("ramps", []),
+        "roundabouts": transport.get("roundabouts", []),
+        "rail_corridors": transport.get("rail_corridors", []),
+        "rail_tracks": transport.get("rail_tracks", []),
+        "landmarks": landmarks,
+        "source": "MwangazaWorldLayout + MwangazaTransportNetwork"
+    }
+
+static func _marker(id: String, title: String, category: String, position: Vector3, district_id: String, accessible: bool, asset_path: String) -> Dictionary:
+    return {"id":id,"name":title,"category":category,"position":position,"district_id":district_id,"accessible":accessible,"asset_path":asset_path}
+
+static func _category_for_district(kind: String) -> String:
+    match kind:
+        "government": return "government"
+        "military": return "military"
+        "health": return "hospital"
+        "emergency": return "police"
+        "education": return "school"
+        "finance", "market", "hospitality": return "commercial"
+        "industrial", "logistics": return "industrial"
+        "transport": return "transport"
+        "airport": return "airport"
+        "park", "sports": return "recreation"
+        "high_residential", "middle_residential", "informal": return "residential"
+        "rural": return "rural"
+        _: return "landmark"
+
+static func find_route(start: Vector3, destination: Vector3, road_segments: Array = []) -> Dictionary:
+    var roads: Array = road_segments if not road_segments.is_empty() else Transport.get_road_segments()
+    var graph: Dictionary = {}
+    var edge_count := 0
+    var geometries: Array[Dictionary] = []
+    for road in roads:
+        var points: Array = road.get("path", [road.get("from", Vector3.ZERO), road.get("to", Vector3.ZERO)])
+        if points.size() < 2:
+            continue
+        var split_points: Array = []
+        for point_index in range(points.size() - 1):
+            split_points.append([points[point_index], points[point_index + 1]])
+        geometries.append({"road":road,"points":points,"splits":split_points})
+    for a in range(geometries.size()):
+        for b in range(a + 1, geometries.size()):
+            var ga: Dictionary = geometries[a]
+            var gb: Dictionary = geometries[b]
+            for ai in range(ga["points"].size() - 1):
+                for bi in range(gb["points"].size() - 1):
+                    var pa: Vector3 = ga["points"][ai]
+                    var qa: Vector3 = ga["points"][ai + 1]
+                    var pb: Vector3 = gb["points"][bi]
+                    var qb: Vector3 = gb["points"][bi + 1]
+                    if absf(pa.y - pb.y) > 2.0:
+                        continue
+                    var intersection := _segment_intersection(pa, qa, pb, qb)
+                    if not intersection.is_empty():
+                        ga["splits"][ai].append(intersection["point"])
+                        gb["splits"][bi].append(intersection["point"])
+    for geometry in geometries:
+        var road: Dictionary = geometry["road"]
+        var one_way := str(road.get("class", "")) in ["highway"] or bool(road.get("one_way", false))
+        for segment_splits in geometry["splits"]:
+            var ordered: Array[Vector3] = []
+            for point in segment_splits:
+                ordered.append(point)
+            var origin: Vector3 = ordered[0]
+            var direction := Vector2(ordered[1].x - origin.x, ordered[1].z - origin.z)
+            ordered.sort_custom(func(p1: Vector3, p2: Vector3) -> bool:
+                return Vector2(p1.x - origin.x, p1.z - origin.z).dot(direction) < Vector2(p2.x - origin.x, p2.z - origin.z).dot(direction)
+            )
+            for index in range(ordered.size() - 1):
+                var from_point: Vector3 = ordered[index]
+                var to_point: Vector3 = ordered[index + 1]
+                if from_point.distance_to(to_point) < 0.1:
+                    continue
+                var from_key := _node_key(from_point)
+                var to_key := _node_key(to_point)
+                if not graph.has(from_key): graph[from_key] = []
+                if not graph.has(to_key): graph[to_key] = []
+                var weight := from_point.distance_to(to_point)
+                graph[from_key].append({"to":to_key,"point":to_point,"weight":weight,"road":str(road.get("id", ""))})
+                if not one_way:
+                    graph[to_key].append({"to":from_key,"point":from_point,"weight":weight,"road":str(road.get("id", ""))})
+                edge_count += 1
+    if graph.is_empty():
+        return {"ok":false,"error":"No routable road edges are registered."}
+    var start_key := _nearest_node_key(start, graph)
+    var goal_key := _nearest_node_key(destination, graph)
+    if start_key == "" or goal_key == "":
+        return {"ok":false,"error":"Could not attach the selected positions to the road graph."}
+    var distances := {}
+    var previous := {}
+    var visited := {}
+    for key in graph.keys(): distances[key] = INF
+    distances[start_key] = 0.0
+    while true:
+        var current := ""
+        var best := INF
+        for key in distances.keys():
+            if not visited.has(key) and float(distances[key]) < best:
+                best = float(distances[key])
+                current = str(key)
+        if current == "" or current == goal_key:
+            break
+        visited[current] = true
+        for edge in graph[current]:
+            var next_key := str(edge["to"])
+            var candidate := best + float(edge["weight"])
+            if candidate < float(distances.get(next_key, INF)):
+                distances[next_key] = candidate
+                previous[next_key] = current
+    if not previous.has(goal_key) and goal_key != start_key:
+        return {"ok":false,"error":"No connected, directionally valid road route reaches that destination."}
+    var keys: Array[String] = [goal_key]
+    while keys[0] != start_key:
+        var parent := str(previous.get(keys[0], ""))
+        if parent == "":
+            return {"ok":false,"error":"Route reconstruction failed because the road graph is incomplete."}
+        keys.push_front(parent)
+    var route: Array[Vector3] = [start]
+    for key in keys:
+        route.append(_key_to_point(key))
+    route.append(destination)
+    var simplified: Array[Vector3] = []
+    for point in route:
+        if simplified.is_empty() or simplified[-1].distance_to(point) > 0.25:
+            simplified.append(point)
+    return {"ok":true,"path":simplified,"distance_m":float(distances[goal_key]) + start.distance_to(_key_to_point(start_key)) + destination.distance_to(_key_to_point(goal_key)),"road_edges":edge_count}
+
+static func _node_key(point: Vector3) -> String:
+    return "%.1f:%.1f:%.1f" % [point.x, point.y, point.z]
+
+static func _key_to_point(key: String) -> Vector3:
+    var parts := key.split(":")
+    return Vector3(float(parts[0]), float(parts[1]), float(parts[2]))
+
+static func _nearest_node_key(point: Vector3, graph: Dictionary) -> String:
+    var nearest := ""
+    var best := INF
+    for key in graph.keys():
+        var candidate := _key_to_point(str(key))
+        var distance := Vector2(candidate.x - point.x, candidate.z - point.z).length()
+        if distance < best:
+            best = distance
+            nearest = str(key)
+    return nearest
+
+static func _segment_intersection(a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> Dictionary:
+    var r := Vector2(b.x - a.x, b.z - a.z)
+    var s := Vector2(d.x - c.x, d.z - c.z)
+    var denominator := r.x * s.y - r.y * s.x
+    if absf(denominator) < 0.0001:
+        return {}
+    var delta := Vector2(c.x - a.x, c.z - a.z)
+    var t := (delta.x * s.y - delta.y * s.x) / denominator
+    var u := (delta.x * r.y - delta.y * r.x) / denominator
+    if t < 0.001 or t > 0.999 or u < 0.001 or u > 0.999:
+        return {}
+    var y := lerpf(a.y, b.y, t)
+    return {"point":Vector3(a.x + r.x * t, y, a.z + r.y * t)}
