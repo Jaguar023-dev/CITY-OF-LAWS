@@ -1335,8 +1335,35 @@ func _build_sunrise_guest_house() -> void:
 func _build_guest_house_interior() -> void:
     var room := Node3D.new()
     room.name = "SunriseGuestHouseInterior"
+    room.add_to_group("facility_interiors")
     room.position = Vector3(240.0, 0.0, 0.0)
+    room.set_meta("building_id", "core_sunrise_guest_house")
+    room.set_meta("building_label", "Sunrise Guest House")
+    room.set_meta("facility_category", "hospitality")
+    room.set_meta("category_layout_complete", true)
+    room.set_meta("room_names", ["Guest Reception", "Lounge and Dining", "Guest Room"])
     add_child(room)
+    var guest_service := Area3D.new()
+    guest_service.name = "GuestHouseServiceInteraction"
+    guest_service.set_script(load("res://scripts/facility_interaction.gd"))
+    guest_service.set("facility_name", "Sunrise Guest House")
+    guest_service.set("interaction_role", "GuestServices")
+    guest_service.add_to_group("facility_interaction_points")
+    guest_service.collision_layer = 8
+    guest_service.collision_mask = 0
+    guest_service.position = Vector3(3.0, 1.0, -3.0)
+    var guest_service_shape := CollisionShape3D.new()
+    var guest_service_box := BoxShape3D.new()
+    guest_service_box.size = Vector3(2.0, 2.0, 2.0)
+    guest_service_shape.shape = guest_service_box
+    guest_service.add_child(guest_service_shape)
+    room.add_child(guest_service)
+    for index in range(3):
+        var guest_nav := Marker3D.new()
+        guest_nav.name = "GuestHouseNavigationPoint_%02d" % index
+        guest_nav.position = [Vector3(-3.5, 0.1, -2.5), Vector3(2.8, 0.1, 1.0), Vector3(0.0, 0.1, 4.0)][index]
+        guest_nav.add_to_group("facility_npc_navigation_points")
+        room.add_child(guest_nav)
 
     var wall_color := Color(0.78, 0.72, 0.60)
     var wood := Color(0.25, 0.16, 0.10)
