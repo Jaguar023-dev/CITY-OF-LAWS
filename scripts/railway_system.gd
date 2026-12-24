@@ -423,7 +423,14 @@ func _update_crossing_gates() -> void:
         var train_approaching := false
         for train in trains:
             var root: Node3D = train.get("root")
-            if is_instance_valid(root) and absf(root.global_position.x - crossing_x) < 28.0:
+            if not is_instance_valid(root):
+                continue
+            var direction := float(train.get("direction", 1.0))
+            var leading_end := root.global_position.x + direction * 10.0
+            var trailing_end := root.global_position.x - direction * 64.0
+            var train_min_x := minf(leading_end, trailing_end)
+            var train_max_x := maxf(leading_end, trailing_end)
+            if crossing_x >= train_min_x - 25.0 and crossing_x <= train_max_x + 25.0:
                 train_approaching = true
                 break
         for child in signal.get_children():
