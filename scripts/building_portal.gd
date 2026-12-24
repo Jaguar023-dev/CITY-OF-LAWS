@@ -10,8 +10,9 @@ var inside_position: Vector3 = Vector3.ZERO
 var outside_position: Vector3 = Vector3.ZERO
 var building_label: String = "Building"
 var is_inside: bool = false
+var interior_builder: Callable
 
-func configure(exterior: Node3D, perimeter: StaticBody3D, interior: Node3D, inside_pos: Vector3, outside_pos: Vector3, door: Node3D, label: String) -> void:
+func configure(exterior: Node3D, perimeter: StaticBody3D, interior: Node3D, inside_pos: Vector3, outside_pos: Vector3, door: Node3D, label: String, builder: Callable = Callable()) -> void:
     exterior_model = exterior
     perimeter_collision = perimeter
     interior_root = interior
@@ -19,9 +20,14 @@ func configure(exterior: Node3D, perimeter: StaticBody3D, interior: Node3D, insi
     outside_position = outside_pos
     door_leaf = door
     building_label = label
+    interior_builder = builder
 
 func interact(player: Node3D) -> void:
-    if player == null or not is_instance_valid(player) or interior_root == null:
+    if player == null or not is_instance_valid(player):
+        return
+    if not is_inside and interior_root == null and interior_builder.is_valid():
+        interior_root = interior_builder.call() as Node3D
+    if interior_root == null:
         return
     var host := get_parent() as Node3D
     if host == null:
