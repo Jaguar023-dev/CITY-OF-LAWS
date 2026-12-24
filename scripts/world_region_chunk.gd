@@ -649,9 +649,9 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
     _add_building_collision_piece(collider, "NorthWallRight", Vector3((doorway_width + segment_width) * 0.5, wall_height * 0.5, front_z), Vector3(segment_width, wall_height, wall_thickness))
     add_child(collider)
 
-    # Every streamed building gets a compact interior, usable door and a
-    # collision-backed accessible approach. The imported GLB remains its facade.
-    var interior_root := _build_building_interior(label, local_position, footprint_width, footprint_depth, doorway_width)
+    # Interiors are built on first entry, not when a district chunk streams in.
+    # The portal retains a lightweight callable and creates the interior on demand.
+    var interior_builder := Callable(self, "_build_building_interior").bind(label, local_position, footprint_width, footprint_depth, doorway_width)
     var entrance_z := local_position.z - footprint_depth * 0.5
 
     var door_pivot := Node3D.new()
@@ -682,11 +682,12 @@ func _place_building(path: String, label: String, local_position: Vector3, targe
         "configure",
         model_root,
         collider,
-        interior_root,
+        null,
         Vector3(local_position.x, 0.98, entrance_z + 2.25),
         Vector3(local_position.x, 0.98, entrance_z - 1.8),
         door_pivot,
-        label
+        label,
+        interior_builder
     )
     _build_accessibility_ramp(label, local_position.x, entrance_z, doorway_width)
 
