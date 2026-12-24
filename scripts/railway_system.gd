@@ -174,8 +174,8 @@ func _build_station_platforms(station: Dictionary, station_index: int) -> void:
         for ramp_direction in [-1.0, 1.0]:
             var ramp := StaticBody3D.new()
             ramp.name = "AccessiblePlatformRamp"
-            ramp.position = Vector3(station_x + ramp_direction * 40.0, 0.24, platform_z)
-            ramp.rotation.z = -ramp_direction * atan2(0.48, 8.0)
+            ramp.position = Vector3(station_x + ramp_direction * 40.0, 0.36, platform_z)
+            ramp.rotation.z = -ramp_direction * atan2(0.72, 8.0)
             ramp.collision_layer = 1
             ramp.collision_mask = 1
             ramp.add_to_group("railway_accessible_ramps")
@@ -349,7 +349,7 @@ func _add_coach_walkable_interior(coach: Node3D, local_platform_side: float) -> 
     var boarding_ramp := StaticBody3D.new()
     boarding_ramp.name = "PassengerBoardingRamp"
     boarding_ramp.position = Vector3(local_platform_side * 2.15, 0.405, 0.0)
-    boarding_ramp.rotation.z = -local_platform_side * atan2(0.31, 1.5)
+    boarding_ramp.rotation.z = -local_platform_side * atan2(0.39, 1.5)
     boarding_ramp.visible = false
     boarding_ramp.collision_layer = 0
     boarding_ramp.collision_mask = 1
