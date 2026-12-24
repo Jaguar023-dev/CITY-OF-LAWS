@@ -227,7 +227,7 @@ func _draw_landmarks(origin: Vector2, scale_factor: float) -> void:
         draw_circle(point, radius, colour)
         if zoom > 0.72:
             draw_string(ThemeDB.fallback_font,point+Vector2(-3.0,3.0),_category_glyph(str(marker.get("category",""))),HORIZONTAL_ALIGNMENT_CENTER,-1,8,Color(0.025,0.04,0.04))
-        if zoom > 0.9:
+        if zoom > 1.55 or str(marker.get("id","")) == str(selected_location.get("id","")):
             draw_string(ThemeDB.fallback_font, point + Vector2(7,-5), name, HORIZONTAL_ALIGNMENT_LEFT, 190.0, 10, Color(0.93,0.95,0.88))
 
 func _draw_player(origin: Vector2, scale_factor: float) -> void:
