@@ -54,7 +54,6 @@ func _ready() -> void:
             save_manager.call("apply_saved_mission", saved)
     camera.near = 0.08
     camera.far = 1800.0
-    _update_camera_collision()
     if not DisplayServer.is_touchscreen_available():
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -214,7 +213,6 @@ func _look(delta: Vector2, sensitivity: float) -> void:
     rotate_y(-delta.x * sensitivity)
     look_pitch = clampf(look_pitch - delta.y * sensitivity, deg_to_rad(-35.0), deg_to_rad(55.0))
     camera_pivot.rotation.x = look_pitch
-    _update_camera_collision()
 
 func _update_camera_collision() -> void:
     if camera == null or camera_pivot == null or not is_inside_tree():
