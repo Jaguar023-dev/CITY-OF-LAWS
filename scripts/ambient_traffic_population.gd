@@ -103,6 +103,7 @@ func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, d
     occupant.set_script(load("res://scripts/vehicle_occupant.gd"))
     var two_wheeler := asset_path.contains("motorcycle") or asset_path.contains("scooter")
     occupant.set("two_wheeler", two_wheeler)
+    occupant.set("forward_axis_positive_z", true)
     occupant.set("appearance_seed", seed_index)
     vehicle_root.add_child(occupant)
     vehicle_root.set_meta("has_npc_driver", true)
