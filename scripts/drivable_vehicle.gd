@@ -37,10 +37,10 @@ func _ready() -> void:
     collision_mask = 3
     mass = float(profile.get("mass", 1400.0))
     center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
-    center_of_mass = Vector3(0.0, -0.42, 0.08)
+    center_of_mass = Vector3(0.0, -0.52 if vehicle_id in ["motorcycle", "scooter"] else -0.42, 0.08)
     gravity_scale = 1.0
     linear_damp = 0.12
-    angular_damp = 1.8
+    angular_damp = 3.2 if vehicle_id in ["motorcycle", "scooter"] else 1.8
     continuous_cd = true
     contact_monitor = true
     max_contacts_reported = 8
@@ -177,6 +177,12 @@ func _physics_process(delta: float) -> void:
     var steer_limit := float(profile.get("steer", 0.45))
     var speed_factor := clampf(1.0 - speed / 58.0, 0.34, 1.0)
     steering = move_toward(steering, steer_input * steer_limit * speed_factor, delta * 2.6)
+    if vehicle_id in ["motorcycle", "scooter"]:
+        # Two in-line wheels need active roll stabilization; lean gently into
+        # turns at speed rather than using a four-wheel car's wide-track setup.
+        var target_lean := -steering * clampf(speed / 10.0, 0.0, 1.0) * 0.16
+        var roll_torque := (target_lean - rotation.z) * mass * 11.0 - angular_velocity.z * mass * 3.2
+        apply_torque(Vector3(0.0, 0.0, roll_torque))
     if speed > float(profile.get("max_speed", 50.0)) / 3.6 and accelerate > 0.0:
         engine_force *= 0.25
     if engine_audio != null and engine_audio.playing:
@@ -200,7 +206,10 @@ func _build_vehicle_body() -> void:
     var collision := CollisionShape3D.new()
     collision.name = "VehicleChassisCollision"
     var shape := BoxShape3D.new()
-    shape.size = Vector3(float(profile.get("width", 1.85)) * 0.92, float(profile.get("height", 1.5)) * 0.58, float(profile.get("length", 4.4)) * 0.82)
+    if vehicle_id in ["motorcycle", "scooter"]:
+        shape.size = Vector3(0.58, 0.82, float(profile.get("length", 2.1)) * 0.72)
+    else:
+        shape.size = Vector3(float(profile.get("width", 1.85)) * 0.92, float(profile.get("height", 1.5)) * 0.58, float(profile.get("length", 4.4)) * 0.82)
     collision.shape = shape
     collision.position.y = 0.0
     add_child(collision)
@@ -227,18 +236,20 @@ func _build_wheels() -> void:
     var radius := float(profile.get("wheel_radius", 0.34))
     var suspension := float(profile.get("suspension", 28.0))
     var drive := str(profile.get("drive", "rear"))
+    var two_wheeler := vehicle_id in ["motorcycle", "scooter"]
+    var wheel_sides: Array[float] = [0.0] if two_wheeler else [-1.0, 1.0]
     for axle in range(2):
-        for side in [-1.0, 1.0]:
+        for side in wheel_sides:
             var wheel := VehicleWheel3D.new()
             wheel.name = ("Front" if axle == 0 else "Rear") + ("Left" if side < 0.0 else "Right") + "WheelPhysics"
-            wheel.position = Vector3(side * track * 0.5, -0.30, -wheelbase * 0.5 if axle == 0 else wheelbase * 0.5)
+            wheel.position = Vector3(0.0 if two_wheeler else side * track * 0.5, -0.30, -wheelbase * 0.5 if axle == 0 else wheelbase * 0.5)
             wheel.wheel_radius = radius
             wheel.wheel_rest_length = 0.16 if vehicle_id in ["motorcycle", "scooter"] else 0.22
             wheel.suspension_stiffness = suspension
             wheel.damping_compression = 0.45
             wheel.damping_relaxation = 0.65
             wheel.wheel_friction_slip = float(profile.get("friction", 2.0))
-            wheel.wheel_roll_influence = 0.12 if vehicle_id in ["motorcycle", "scooter"] else 0.08
+            wheel.wheel_roll_influence = 0.92 if two_wheeler else 0.08
             wheel.use_as_steering = axle == 0
             wheel.use_as_traction = (drive == "all" or (drive == "front" and axle == 0) or (drive == "rear" and axle == 1))
             add_child(wheel)
