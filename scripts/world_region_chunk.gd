@@ -967,7 +967,7 @@ func _add_category_specific_rooms(interior: Node3D, label: String, category: Str
         "finance":
             _interior_box(interior, "BankTellerCounter", Vector3(0.0, 0.62, -room_depth * 0.18), Vector3(4.4, 1.1, 0.9), Color(0.27, 0.32, 0.31))
             _interior_box(interior, "CustomerQueueDivider", Vector3(0.0, 0.55, room_depth * 0.12), Vector3(2.8, 0.9, 0.10), Color(0.36, 0.39, 0.37))
-        _room_sign(interior, _room_names_for_category(category)[0], Vector3(0.0, 3.05, -room_depth * 0.42))
+    _room_sign(interior, _room_names_for_category(category)[0], Vector3(0.0, 3.05, -room_depth * 0.42))
     interior.set_meta("category_layout_complete", true)
 
 func _add_category_ready_made_assets(interior: Node3D, category: String, room_width: float, room_depth: float) -> void:
