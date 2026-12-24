@@ -580,6 +580,16 @@ func _run_tests() -> void:
         if assets_in_room != 4:
             _fail("Core building %s has %d/4 ready-made interior furniture assets." % [core_interior.name, assets_in_room])
             return
+        var core_category := str(core_interior.get_meta("facility_category", ""))
+        if not bool(core_interior.get_meta("category_layout_complete", false)) or core_category == "" or core_interior.get_meta("room_names", []).is_empty():
+            _fail("Core building %s has no purpose-specific interior room plan." % core_interior.name)
+            return
+        if core_interior.find_children("*", "Marker3D", true, false).size() < 3 or core_interior.find_children("*", "Label3D", true, false).size() < 2:
+            _fail("Core building %s is missing NPC navigation anchors or room signage." % core_interior.name)
+            return
+        if core_category != "retail" and core_interior.find_children("*", "Area3D", true, false).filter(func(point): return point.is_in_group("facility_interaction_points") and point.has_method("interact")).is_empty():
+            _fail("Core building %s has no functional facility service interaction." % core_interior.name)
+            return
         core_ready_made_asset_count += assets_in_room
     for core_ramp_candidate in core_ramps:
         var core_ramp := core_ramp_candidate as StaticBody3D
