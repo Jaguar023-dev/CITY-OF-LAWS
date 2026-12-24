@@ -11,7 +11,7 @@ static func build() -> Dictionary:
     var transport: Dictionary = Transport.get_map_data()
     var landmarks: Array[Dictionary] = []
     for item in Layout.get_landmarks():
-        landmarks.append(_marker(item.get("id", ""), item.get("name", ""), str(item.get("category", "landmark")), item.get("position", Vector3.ZERO), str(item.get("district_id", "")), false, ""))
+        landmarks.append(_marker(item.get("id", ""), item.get("name", ""), str(item.get("category", "landmark")), item.get("position", Vector3.ZERO), str(item.get("district_id", "")), bool(item.get("accessible",false)), ""))
     for district in districts:
         var grid: Vector2i = district["grid"]
         var origin := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
