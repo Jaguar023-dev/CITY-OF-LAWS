@@ -83,14 +83,16 @@ static func _marker(id: String, title: String, category: String, position: Vecto
 
 static func _category_for_building(label: String, district_kind: String) -> String:
     var value := label.to_lower()
+    if value.contains("fire") or value.contains("rescue"): return "emergency"
     if value.contains("police") or district_kind == "emergency": return "police"
     if value.contains("military") or value.contains("defence") or value.contains("barrack") or district_kind == "military": return "military"
     if value.contains("hospital") or value.contains("clinic") or value.contains("medical") or district_kind == "health": return "hospital"
     if value.contains("school") or value.contains("college") or value.contains("university") or district_kind == "education": return "school"
     if value.contains("hotel") or value.contains("lodge") or value.contains("guest") or value.contains("restaurant") or district_kind == "hospitality": return "hospitality"
+    if value.contains("barn") or value.contains("farm") or value.contains("factory") or value.contains("warehouse") or value.contains("workshop") or value.contains("motor") or value.contains("hangar") or district_kind in ["industrial","logistics"]: return "industrial"
     if value.contains("house") or value.contains("home") or value.contains("apartment") or district_kind in ["high_residential","middle_residential","informal","rural","outskirts"]: return "residential"
-    if value.contains("factory") or value.contains("warehouse") or value.contains("workshop") or value.contains("motor") or district_kind in ["industrial","logistics"]: return "industrial"
     if value.contains("terminal") or value.contains("airport") or district_kind in ["transport","airport"]: return "transport"
+    if value.contains("arena") or value.contains("gymnasium") or value.contains("sports") or district_kind == "sports": return "recreation"
     if value.contains("market") or value.contains("shop") or value.contains("store") or value.contains("grocery") or value.contains("supermarket") or value.contains("arcade") or district_kind == "market": return "retail"
     if value.contains("bank") or district_kind == "finance": return "finance"
     if value.contains("government") or value.contains("presidential") or value.contains("ministry") or value.contains("administration") or district_kind == "government": return "government"
