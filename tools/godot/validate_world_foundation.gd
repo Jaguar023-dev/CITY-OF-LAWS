@@ -1264,6 +1264,13 @@ func _run_tests() -> void:
             if not bool(interior_node.get_meta("category_layout_complete", false)) or category == "" or interior_node.get_meta("room_names", []).is_empty():
                 _fail("Building %s is missing its purpose-specific room layout." % str(interior_node.get_meta("building_label", interior_node.name)))
                 return
+            var room_asset_count := 0
+            for room_asset in interior_node.find_children("*", "Node3D", true, false):
+                if room_asset.is_in_group("interior_ready_made_assets"):
+                    room_asset_count += 1
+            if room_asset_count < 4:
+                _fail("Building %s has only %d imported ready-made interior assets." % [str(interior_node.get_meta("building_label", interior_node.name)), room_asset_count])
+                return
             facility_categories[category] = int(facility_categories.get(category, 0)) + 1
             if interior_node.find_children("*", "Label3D", true, false).is_empty():
                 _fail("Building %s has no interior room signage." % str(interior_node.get_meta("building_label", interior_node.name)))
@@ -1304,7 +1311,7 @@ func _run_tests() -> void:
             var building_label := str(building_entry.get("name", "")).to_lower()
             if building_label.contains("market") or building_label.contains("shop") or building_label.contains("store") or building_label.contains("grocery") or building_label.contains("supermarket") or building_label.contains("arcade"):
                 expected_shop_count += 1
-        if portals.size() != expected_building_colliders or interiors.size() != expected_building_colliders or access_ramps.size() != expected_building_colliders or stair_bodies.size() != expected_building_colliders or stair_treads != expected_building_colliders * 10 or shop_counters.size() != expected_shop_count or ready_made_interior_asset_count != expected_building_colliders * 4:
+        if portals.size() != expected_building_colliders or interiors.size() != expected_building_colliders or access_ramps.size() != expected_building_colliders or stair_bodies.size() != expected_building_colliders or stair_treads != expected_building_colliders * 10 or shop_counters.size() != expected_shop_count or ready_made_interior_asset_count < expected_building_colliders * 4:
             _fail("District %s has incomplete usable interiors: portals=%d interiors=%d ramps=%d stairs=%d treads=%d shops=%d ready-made furniture=%d (expected %d buildings, %d shops and %d furniture assets)." % [district_id, portals.size(), interiors.size(), access_ramps.size(), stair_bodies.size(), stair_treads, shop_counters.size(), ready_made_interior_asset_count, expected_building_colliders, expected_shop_count, expected_building_colliders * 4])
             return
         for ramp_candidate in access_ramps:
