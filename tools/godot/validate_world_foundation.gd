@@ -498,6 +498,35 @@ func _run_tests() -> void:
     if float(map_view_node.get("zoom")) <= pinch_zoom_before:
         _fail("The two-finger pinch gesture did not zoom the map.")
         return
+    if map_view_node.get("player_ref") != player:
+        _fail("The full map player marker is not bound to the live player node.")
+        return
+    var fire_marker: Dictionary = {}
+    for marker in map_view_node.get("map_data").get("landmarks",[]):
+        if str(marker.get("id","")) == "mwangaza_fire_station_core":
+            fire_marker = marker
+            break
+    if fire_marker.is_empty():
+        _fail("The actual core fire station is missing from the map landmark registry.")
+        return
+    var fire_position: Vector3 = fire_marker.get("position",Vector3.ZERO)
+    var map_scale := minf(map_view_node.size.x/1600.0,map_view_node.size.y/1600.0)*float(map_view_node.get("zoom"))
+    var map_origin := map_view_node.size*0.5-Vector2(map_view_node.get("focus_position"))*map_scale
+    var fire_screen := map_origin+Vector2(fire_position.x,fire_position.z)*map_scale
+    map_view_node.call("_handle_tap",fire_screen)
+    if str(map_hud.get("selected_map_location").get("id","")) != "mwangaza_fire_station_core":
+        _fail("Tapping a landmark did not select its correct location information.")
+        return
+    map_hud.call("_on_map_destination_selected",Vector3(0.0,0.0,320.0))
+    map_hud.call("_request_map_route")
+    var ui_route: Array = map_view_node.get("route_path")
+    if ui_route.size() < 2 or minimap_node.get("route_path").size() < 2:
+        _fail("The destination and route controls did not draw the calculated route on both maps.")
+        return
+    map_hud.call("_clear_map_route")
+    if not map_view_node.get("route_path").is_empty() or not minimap_node.get("route_path").is_empty():
+        _fail("Clearing the destination did not clear the full map and minimap route.")
+        return
     map_hud.call("_close_world_map")
     # Assert synchronously before the next unpaused physics tick can apply normal gravity.
     if root.get_tree().paused or player.global_position.distance_to(player_position_before_map) > 0.001:
