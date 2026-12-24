@@ -85,6 +85,8 @@ static func find_route(start: Vector3, destination: Vector3, road_segments: Arra
     var edge_count := 0
     var geometries: Array[Dictionary] = []
     for road in roads:
+        if str(road.get("class","")) == "pedestrian_bridge":
+            continue # The footbridge is displayed, but vehicle navigation must use the road bridge.
         var points: Array = road.get("path", [road.get("from", Vector3.ZERO), road.get("to", Vector3.ZERO)])
         if points.size() < 2:
             continue
