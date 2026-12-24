@@ -1398,6 +1398,7 @@ func _run_tests() -> void:
                 "transport": expected_role = "Ticketing"
                 "finance": expected_role = "Banking"
                 "recreation": expected_role = "SportsServices"
+                "office": expected_role = "Reception"
             for service_point in interior_root.find_children("*", "Area3D", true, false):
                 if service_point.is_in_group("facility_interaction_points"):
                     if not service_point.has_method("interact"):
