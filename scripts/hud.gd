@@ -164,6 +164,13 @@ func _ready() -> void:
         _on_objective_changed(str(mission_state.get("current_objective")))
 
 
+
+func _input(event: InputEvent) -> void:
+    if map_overlay != null and map_overlay.visible and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+        _close_world_map()
+        get_viewport().set_input_as_handled()
+
+
 func _build_world_map_overlay(root: Control, map_player: Node3D) -> void:
     map_overlay = Control.new()
     map_overlay.name = "FullScreenWorldMap"
@@ -326,7 +333,7 @@ func _add_touch_controls(root: Control) -> void:
     save_button.text = "SAVE GAME"
     save_button.custom_minimum_size = Vector2(112.0, 48.0)
     save_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-    save_button.position = Vector2(-130.0, 18.0)
+    save_button.position = Vector2(-130.0, 258.0)
     save_button.pressed.connect(_save_local_game)
     root.add_child(save_button)
 
