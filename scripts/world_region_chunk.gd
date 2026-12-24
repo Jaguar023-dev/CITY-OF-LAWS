@@ -967,6 +967,8 @@ func _add_category_specific_rooms(interior: Node3D, label: String, category: Str
         "finance":
             _interior_box(interior, "BankTellerCounter", Vector3(0.0, 0.62, -room_depth * 0.18), Vector3(4.4, 1.1, 0.9), Color(0.27, 0.32, 0.31))
             _interior_box(interior, "CustomerQueueDivider", Vector3(0.0, 0.55, room_depth * 0.12), Vector3(2.8, 0.9, 0.10), Color(0.36, 0.39, 0.37))
+            _interior_box(interior, "BankRecordsCabinet", Vector3(room_width * 0.34, 1.0, room_depth * 0.28), Vector3(0.75, 2.0, 2.2), Color(0.32, 0.36, 0.35))
+            _interior_box(interior, "BankCustomerWritingDesk", Vector3(-room_width * 0.30, 0.58, room_depth * 0.28), Vector3(2.4, 0.9, 0.85), Color(0.30, 0.34, 0.33))
     _room_sign(interior, _room_names_for_category(category)[0], Vector3(0.0, 3.05, -room_depth * 0.42))
     interior.set_meta("category_layout_complete", true)
 
@@ -1005,6 +1007,10 @@ func _add_category_ready_made_assets(interior: Node3D, category: String, room_wi
             _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-queue-post-belt-3388b708.glb", "ReadyMadePassengerQueuePost", Vector3(-room_width * 0.30, 0.0, -room_depth * 0.12), 1.0, 1.0)
         "industrial":
             _place_interior_asset(interior, "res://assets/external/packs/restaurant-kitchen-and-dining/restaurant-kitchen-and-dining-prep-table-21e16598.glb", "ReadyMadeWorkshopPreparationBench", Vector3(0.0, 0.0, room_depth * 0.30), 1.0, 3.0)
+        "finance":
+            _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-desk-writing-2f6be817.glb", "ReadyMadeBankCustomerDesk", Vector3(-room_width * 0.30, 0.0, room_depth * 0.28), 0.9, 2.4)
+            _place_interior_asset(interior, "res://assets/external/packs/bedroom-and-living-room-furniture/bedroom-and-living-room-furniture-desk-task-chair-e1320da0.glb", "ReadyMadeBankCustomerChair", Vector3(-room_width * 0.30, 0.0, room_depth * 0.36), 1.0, 0.95)
+            _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-magazine-rack-e7ba6895.glb", "ReadyMadeBankFormsRack", Vector3(room_width * 0.34, 0.0, room_depth * 0.28), 1.6, 1.2)
         "recreation":
             _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-armchair-b7009456.glb", "ReadyMadeSportsReceptionChair", Vector3(-room_width * 0.30, 0.0, room_depth * 0.28), 1.0, 1.3)
 
@@ -1035,7 +1041,8 @@ func _add_facility_interaction(interior: Node3D, label: String, category: String
     var role := "Reception"
     match category:
         "government": role = "Records"
-        "police", "military": role = "Briefing"
+        "police": role = "Processing"
+        "military": role = "Briefing"
         "emergency": role = "Dispatch"
         "health": role = "Consultation"
         "education": role = "Classroom"
@@ -1043,6 +1050,7 @@ func _add_facility_interaction(interior: Node3D, label: String, category: String
         "residential": role = "Residential"
         "industrial": role = "Workshop"
         "transport": role = "Ticketing"
+        "finance": role = "Banking"
     var point := Area3D.new()
     point.name = "FacilityServiceInteraction"
     point.set_script(load("res://scripts/facility_interaction.gd"))
