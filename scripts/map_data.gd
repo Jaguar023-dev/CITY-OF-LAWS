@@ -12,7 +12,25 @@ static func build() -> Dictionary:
     var transport: Dictionary = Transport.get_map_data()
     var landmarks: Array[Dictionary] = []
     for item in Layout.get_landmarks():
-        landmarks.append(_marker(item.get("id", ""), item.get("name", ""), str(item.get("category", "landmark")), item.get("position", Vector3.ZERO), str(item.get("district_id", "")), bool(item.get("accessible",false)), ""))
+        var core_marker := _marker(item.get("id", ""), item.get("name", ""), str(item.get("category", "landmark")), item.get("position", Vector3.ZERO), str(item.get("district_id", "city_core")), bool(item.get("accessible",false)), "")
+        if item.has("building_id"):
+            var core_position: Vector3 = item.get("position", Vector3.ZERO)
+            var core_size: Vector3 = item.get("building_size", Vector3.ZERO)
+            var core_id := str(item.get("building_id", ""))
+            core_marker["building_id"] = core_id
+            core_marker["district_id"] = "city_core"
+            core_marker["accessibility_status"] = "Enterable" if bool(item.get("accessible", false)) else "Exterior only"
+            core_marker["interior_scene_ref"] = str(item.get("interior_scene_ref", "runtime://core/" + core_id))
+            core_marker["interaction_points"] = item.get("interaction_points", _interaction_roles_for_category(str(item.get("category", "office"))))
+            if item.has("entrance_position"):
+                core_marker["entrance_position"] = item.get("entrance_position")
+                core_marker["interior_entry_position"] = item.get("interior_entry_position", Vector3.ZERO)
+                core_marker["exterior_exit_position"] = item.get("exterior_exit_position", Vector3.ZERO)
+            elif core_size.z > 0.0:
+                core_marker["entrance_position"] = core_position + Vector3(0.0, 0.0, -core_size.z * 0.5)
+                core_marker["interior_entry_position"] = core_position + Vector3(230.0, -23.04, 2.4)
+                core_marker["exterior_exit_position"] = core_position + Vector3(0.0, 0.96, -core_size.z * 0.5 - 2.0)
+        landmarks.append(core_marker)
     for district in districts:
         var grid: Vector2i = district["grid"]
         var origin := Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
