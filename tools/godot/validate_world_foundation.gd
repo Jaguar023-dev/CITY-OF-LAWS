@@ -441,10 +441,15 @@ func _run_tests() -> void:
         _fail("The HUD does not expose the connected full-screen map controls.")
         return
     var player_position_before_map := player.global_position
-    map_hud.call("_open_world_map")
+    var minimap_node := map_hud.get("minimap_view") as Control
+    if minimap_node == null or minimap_node.get("map_data").get("roads", []).size() != live_transport_map.get("roads", []).size():
+        _fail("The minimap is not using the same authoritative road registry as the full map.")
+        return
+    minimap_node.emit_signal("map_requested")
     await process_frame
-    if not root.get_tree().paused or not bool(map_hud.get("map_overlay").visible):
-        _fail("Opening the minimap's full-screen map did not suspend gameplay.")
+    var map_overlay_node := map_hud.get("map_overlay") as Control
+    if not root.get_tree().paused or map_overlay_node == null or not map_overlay_node.visible:
+        _fail("Tapping the minimap did not open the full-screen map and suspend gameplay.")
         return
     var map_view_node := map_hud.get("map_view") as Control
     if map_view_node == null or map_view_node.get("map_data").get("districts", []).size() != 21:
@@ -454,6 +459,44 @@ func _run_tests() -> void:
     map_view_node.call("zoom_by",1.25)
     if float(map_view_node.get("zoom")) <= zoom_before:
         _fail("The full-screen map zoom control did not change map scale.")
+        return
+    var focus_before: Vector2 = map_view_node.get("focus_position")
+    map_view_node.set("_mouse_dragging",true)
+    map_view_node.set("_last_pointer",Vector2(30,30))
+    var pan_event := InputEventMouseMotion.new()
+    pan_event.position = Vector2(70,55)
+    map_view_node.call("_gui_input",pan_event)
+    map_view_node.set("_mouse_dragging",false)
+    if Vector2(map_view_node.get("focus_position")).distance_to(focus_before) < 0.1:
+        _fail("The map pan gesture did not move the map viewport.")
+        return
+    var pinch_zoom_before := float(map_view_node.get("zoom"))
+    var touch_a := InputEventScreenTouch.new()
+    touch_a.index = 0
+    touch_a.pressed = true
+    touch_a.position = Vector2(100,100)
+    map_view_node.call("_gui_input",touch_a)
+    var touch_b := InputEventScreenTouch.new()
+    touch_b.index = 1
+    touch_b.pressed = true
+    touch_b.position = Vector2(200,100)
+    map_view_node.call("_gui_input",touch_b)
+    var pinch_drag := InputEventScreenDrag.new()
+    pinch_drag.index = 1
+    pinch_drag.position = Vector2(250,100)
+    map_view_node.call("_gui_input",pinch_drag)
+    var touch_release_b := InputEventScreenTouch.new()
+    touch_release_b.index = 1
+    touch_release_b.pressed = false
+    touch_release_b.position = Vector2(250,100)
+    map_view_node.call("_gui_input",touch_release_b)
+    var touch_release_a := InputEventScreenTouch.new()
+    touch_release_a.index = 0
+    touch_release_a.pressed = false
+    touch_release_a.position = Vector2(100,100)
+    map_view_node.call("_gui_input",touch_release_a)
+    if float(map_view_node.get("zoom")) <= pinch_zoom_before:
+        _fail("The two-finger pinch gesture did not zoom the map.")
         return
     map_hud.call("_close_world_map")
     await process_frame
