@@ -1,21 +1,27 @@
 extends Area3D
 class_name FacilityInteraction
-## Small, explicit interaction point for the primary service station in a facility.
+## Functional offline service point for a named city facility.
 
 @export var facility_name: String = "City Facility"
 @export var interaction_role: String = "Reception"
+var interaction_count: int = 0
+var last_interaction_message: String = ""
 
 func interact(_player: Node3D) -> void:
     var mission_state: Node = get_node_or_null("/root/MissionState")
     if mission_state == null:
         return
+    last_interaction_message = _message_for_role()
+    interaction_count += 1
+    mission_state.call("record_interaction", "facility:" + facility_name + ":" + interaction_role)
     var signal_value: Signal = mission_state.get("dialogue_requested")
-    signal_value.emit(facility_name, _message_for_role())
+    signal_value.emit(facility_name, last_interaction_message)
 
 func _message_for_role() -> String:
     match interaction_role:
         "Reception": return "Reception desk: visitor enquiries, appointments and directions are handled here."
         "Records": return "Records office: staff manage files, registers and official documents here."
+        "Processing": return "Police processing desk: visitors are received and case paperwork is handled here."
         "Briefing": return "Briefing point: staff coordinate assignments and daily operations here."
         "Dispatch": return "Fire dispatch: crews receive emergency calls and coordinate response from this station."
         "Consultation": return "Consultation room: patients meet clinical staff here."
@@ -24,4 +30,5 @@ func _message_for_role() -> String:
         "Workshop": return "Workshop station: maintenance and repair work is organised here."
         "GuestServices": return "Guest services: visitors can ask about rooms and hotel facilities here."
         "Residential": return "Home notice point: this is the shared living area."
+        "Banking": return "Banking service desk: customers can ask about accounts, deposits and counter services here."
         _: return "Facility service point: this area is ready for staff and visitor interactions."
