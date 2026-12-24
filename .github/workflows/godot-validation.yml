@@ -286,6 +286,22 @@ jobs:
           test -s assets/audio/vehicle_engine.wav
           test -s assets/audio/npc_morning.wav
 
+      - name: Download ready-made offline railway assets
+        run: |
+          set -euxo pipefail
+          mkdir -p assets/external/vehicles assets/external/buildings assets/external/roads
+          # CC0 Tevy diesel locomotive and passenger coach with a seated saloon interior.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/diesel-locomotive/v1/lod1.glb --output assets/external/vehicles/diesel-locomotive-lod1.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/passenger-coach/v1/lod1.glb --output assets/external/vehicles/passenger-coach-lod1.glb
+          # CC0 standard-gauge track and station building; LOD2 keeps Android memory and triangle budgets low.
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/rail-track-straight/v1/lod2.glb --output assets/external/roads/rail-track-straight-lod2.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/railway-station/v2/lod2.glb --output assets/external/buildings/railway-station-lod2.glb
+          for asset in assets/external/vehicles/diesel-locomotive-lod1.glb assets/external/vehicles/passenger-coach-lod1.glb assets/external/roads/rail-track-straight-lod2.glb assets/external/buildings/railway-station-lod2.glb; do
+            test -s "$asset"
+            head -c 4 "$asset" | grep -q 'glTF'
+          done
+          echo "Ready-made CC0 railway rolling stock, seated passenger saloon, track and station imported."
+
       - name: Normalize compressed GLBs for Godot 4.3
         shell: bash
         run: |
