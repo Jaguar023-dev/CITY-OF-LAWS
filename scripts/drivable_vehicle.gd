@@ -28,6 +28,7 @@ var indicator_clock: float = 0.0
 var last_speed: float = 0.0
 var impact_cooldown: float = 0.0
 var saved_player_collision: bool = true
+var damage_smoke: GPUParticles3D
 
 func _ready() -> void:
     profile = Catalog.get_profile(vehicle_id)
@@ -49,6 +50,7 @@ func _ready() -> void:
     _build_wheels()
     _build_lights()
     _build_audio()
+    _build_damage_effect()
     _build_camera()
     _build_hud()
     hud_layer.visible = false
@@ -334,6 +336,29 @@ func _build_audio() -> void:
         horn_audio.stream = load("res://assets/audio/vehicle_horn.wav")
     add_child(horn_audio)
 
+func _build_damage_effect() -> void:
+    damage_smoke = GPUParticles3D.new()
+    damage_smoke.name = "EngineDamageSmoke"
+    damage_smoke.amount = 14
+    damage_smoke.lifetime = 1.4
+    damage_smoke.emitting = false
+    damage_smoke.position = Vector3(0.0, float(profile.get("height", 1.5)) * 0.58, 0.35)
+    var particle_material := ParticleProcessMaterial.new()
+    particle_material.direction = Vector3(0.0, 1.0, 0.0)
+    particle_material.spread = 24.0
+    particle_material.initial_velocity_min = 0.35
+    particle_material.initial_velocity_max = 1.1
+    particle_material.gravity = Vector3(0.0, 0.55, 0.0)
+    particle_material.scale_min = 0.35
+    particle_material.scale_max = 0.9
+    particle_material.color = Color(0.18, 0.19, 0.2, 0.48)
+    damage_smoke.process_material = particle_material
+    var particle_mesh := SphereMesh.new()
+    particle_mesh.radius = 0.075
+    particle_mesh.height = 0.15
+    damage_smoke.draw_pass_1 = particle_mesh
+    add_child(damage_smoke)
+
 func _build_camera() -> void:
     var pivot := Node3D.new()
     pivot.name = "DrivingCameraPivot"
@@ -383,9 +408,16 @@ func _on_body_entered(body: Node) -> void:
         if health <= 0.0:
             engine_health = 0.0
             engine_running = false
+        if damage_smoke != null:
+            damage_smoke.emitting = health <= 35.0 or engine_health <= 0.0
         if driver != null:
             _update_hud()
 
 func repair(amount: float = 100.0) -> void:
     health = minf(100.0, health + amount)
     engine_health = minf(100.0, engine_health + amount)
+    if damage_smoke != null:
+        damage_smoke.emitting = health <= 35.0 or engine_health <= 0.0
+    if health > 0.0 and engine_health > 0.0:
+        engine_running = true
+    _update_hud()
