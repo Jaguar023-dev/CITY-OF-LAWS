@@ -17,6 +17,7 @@ func _message_for_role() -> String:
         "Reception": return "Reception desk: visitor enquiries, appointments and directions are handled here."
         "Records": return "Records office: staff manage files, registers and official documents here."
         "Briefing": return "Briefing point: staff coordinate assignments and daily operations here."
+        "Dispatch": return "Fire dispatch: crews receive emergency calls and coordinate response from this station."
         "Consultation": return "Consultation room: patients meet clinical staff here."
         "Classroom": return "Classroom: lessons and practical instruction take place here."
         "Ticketing": return "Ticket office: passengers can ask about routes and departures here."
