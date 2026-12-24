@@ -224,13 +224,13 @@ static func get_bridges() -> Array[Dictionary]:
     ]
 
 static func get_rail_corridors() -> Array[Dictionary]:
-    # Reserved double-track freight/passenger spine through the southern
-    # industrial belt. Planning data only; rails and train service are deferred.
+    # Operational double-track standard-gauge route; the runtime system builds
+    # track, crossings, platforms, passenger services and accessible rolling stock.
     return [{
         "id":"mwangaza_southern_rail_reservation",
-        "name":"Mwangaza Southern Rail and Freight Corridor",
-        "type":"reserved_double_track_railway",
-        "status":"right_of_way_reserved",
+        "name":"Mwangaza Southern Passenger and Freight Railway",
+        "type":"operational_double_track_standard_gauge_railway",
+        "status":"operational",
         "from":Vector3(-760.0,0.0,440.0),
         "to":Vector3(760.0,0.0,440.0),
         "path":[Vector3(-760.0,0.0,440.0),Vector3(-320.0,0.0,440.0),Vector3(0.0,0.0,440.0),Vector3(320.0,0.0,440.0),Vector3(640.0,0.0,440.0),Vector3(760.0,0.0,440.0)],
@@ -238,17 +238,37 @@ static func get_rail_corridors() -> Array[Dictionary]:
         "track_count":2,
         "track_gauge_m":1.435,
         "track_spacing_m":4.2,
-        "electrification":"future_option",
-        "service":"freight_and_passenger",
-        "crossing_policy":"protected_grade_crossings_or_future_grade_separation",
-        "districts":["rural_settlements_agriculture","police_emergency_services","educational_district","industrial_manufacturing","warehouses_logistics"]
+        "electrification":"diesel_operated",
+        "service":"scheduled_passenger_and_freight",
+        "maximum_service_speed_kph":65,
+        "crossing_policy":"protected_level_crossings",
+        "districts":["rural_settlements_agriculture","police_emergency_services","educational_district","industrial_manufacturing","warehouses_logistics"],
+        "rolling_stock_assets":["res://assets/external/vehicles/diesel-locomotive-lod1.glb","res://assets/external/vehicles/passenger-coach-lod1.glb"],
+        "track_asset":"res://assets/external/roads/rail-track-straight-lod2.glb",
+        "station_asset":"res://assets/external/buildings/railway-station-lod2.glb"
     }]
 
 static func get_rail_stations() -> Array[Dictionary]:
+    var corridor_id := "mwangaza_southern_rail_reservation"
     return [
-        {"id":"mwangaza_education_rail_stop","name":"Mwangaza Education Rail Stop","type":"passenger_interchange_reservation","position":Vector3(0.0,0.0,440.0),"district_id":"educational_district","corridor_id":"mwangaza_southern_rail_reservation"},
-        {"id":"mwangaza_industrial_freight_terminal","name":"Mwangaza Industrial Freight Terminal","type":"freight_terminal_reservation","position":Vector3(320.0,0.0,440.0),"district_id":"industrial_manufacturing","corridor_id":"mwangaza_southern_rail_reservation"},
-        {"id":"mwangaza_logistics_rail_terminal","name":"Mwangaza Logistics Rail Terminal","type":"freight_interchange_reservation","position":Vector3(640.0,0.0,440.0),"district_id":"warehouses_logistics","corridor_id":"mwangaza_southern_rail_reservation"}
+        {"id":"mwangaza_station_00","name":"Kijiji Rural Railway Station","type":"passenger_station","position":Vector3(-640.0,0.0,440.0),"district_id":"rural_settlements_agriculture","corridor_id":corridor_id},
+        {"id":"mwangaza_station_01","name":"Mwangaza West Junction","type":"passenger_station","position":Vector3(-320.0,0.0,440.0),"district_id":"police_emergency_services","corridor_id":corridor_id},
+        {"id":"mwangaza_station_02","name":"Mwangaza Education Central","type":"passenger_interchange","position":Vector3(0.0,0.0,440.0),"district_id":"educational_district","corridor_id":corridor_id},
+        {"id":"mwangaza_station_03","name":"Mwangaza Industrial Terminal","type":"passenger_freight_station","position":Vector3(320.0,0.0,440.0),"district_id":"industrial_manufacturing","corridor_id":corridor_id},
+        {"id":"mwangaza_station_04","name":"Mwangaza Logistics Rail Terminal","type":"passenger_freight_terminal","position":Vector3(640.0,0.0,440.0),"district_id":"warehouses_logistics","corridor_id":corridor_id}
+    ]
+
+static func get_rail_tracks() -> Array[Dictionary]:
+    var path := get_rail_corridors()[0]["path"]
+    return [
+        {"id":"mwangaza_southern_track_a","corridor_id":"mwangaza_southern_rail_reservation","track_index":0,"offset_m":-2.1,"gauge_m":1.435,"path":path,"status":"operational"},
+        {"id":"mwangaza_southern_track_b","corridor_id":"mwangaza_southern_rail_reservation","track_index":1,"offset_m":2.1,"gauge_m":1.435,"path":path,"status":"operational"}
+    ]
+
+static func get_rail_services() -> Array[Dictionary]:
+    return [
+        {"id":"mwangaza_commuter_eastbound","name":"Mwangaza Commuter Eastbound","service_type":"passenger","track_index":0,"direction":"eastbound","status":"scheduled","speed_kph":65,"stops":["mwangaza_station_00","mwangaza_station_01","mwangaza_station_02","mwangaza_station_03","mwangaza_station_04"]},
+        {"id":"mwangaza_commuter_westbound","name":"Mwangaza Commuter Westbound","service_type":"passenger","track_index":1,"direction":"westbound","status":"scheduled","speed_kph":65,"stops":["mwangaza_station_04","mwangaza_station_03","mwangaza_station_02","mwangaza_station_01","mwangaza_station_00"]}
     ]
 
 static func get_roundabouts() -> Array[Dictionary]:
@@ -329,7 +349,9 @@ static func get_map_data() -> Dictionary:
         "pedestrian_routes": get_pedestrian_routes(),
         "transport_facilities": get_transport_facilities(),
         "rail_corridors": get_rail_corridors(),
-        "rail_stations": get_rail_stations()
+        "rail_stations": get_rail_stations(),
+        "rail_tracks": get_rail_tracks(),
+        "rail_services": get_rail_services()
     }
 
 static func validate_network() -> Dictionary:
@@ -366,15 +388,17 @@ static func validate_network() -> Dictionary:
         return {"ok":false,"error":"Highway, ramp, bridge or roundabout route data is incomplete."}
     var rail_corridors := get_rail_corridors()
     var rail_stations := get_rail_stations()
-    if rail_corridors.size() != 1 or rail_stations.size() < 3:
+    if rail_corridors.size() != 1 or rail_stations.size() != 5:
         return {"ok":false,"error":"The reserved rail corridor or its station reservations are missing."}
     var rail: Dictionary = rail_corridors[0]
     var rail_path: Array = rail.get("path", [])
-    if rail_path.size() < 3 or float(rail.get("right_of_way_width", 0.0)) < 15.0 or int(rail.get("track_count", 0)) != 2 or absf(float(rail.get("track_gauge_m", 0.0)) - 1.435) > 0.001:
+    if rail_path.size() < 3 or float(rail.get("right_of_way_width", 0.0)) < 15.0 or int(rail.get("track_count", 0)) != 2 or absf(float(rail.get("track_gauge_m", 0.0)) - 1.435) > 0.001 or str(rail.get("status", "")) != "operational":
         return {"ok":false,"error":"The rail corridor geometry, double-track reservation or standard gauge is invalid."}
     for station in rail_stations:
         if str(station.get("corridor_id", "")) != str(rail.get("id", "")) or not rail.get("districts", []).has(str(station.get("district_id", ""))):
             return {"ok":false,"error":"A rail station reservation is not attached to its corridor district."}
+    if get_rail_tracks().size() != 2 or get_rail_services().size() != 2:
+        return {"ok":false,"error":"The operational double-track railway or passenger timetable is incomplete."}
     for segment in get_road_segments():
         var segment_from: Vector3 = segment["from"]
         var segment_to: Vector3 = segment["to"]
@@ -382,4 +406,4 @@ static func validate_network() -> Dictionary:
         var minimum_width := 3.5 if segment_class == "pedestrian_bridge" else (8.5 if segment_class == "vehicle_bridge" else 5.0)
         if str(segment.get("id", "")).is_empty() or segment_from.distance_to(segment_to) < 1.0 or float(segment.get("width", 0.0)) < minimum_width:
             return {"ok":false,"error":"Invalid road segment geometry: " + str(segment.get("id", ""))}
-    return {"ok":true,"district_count":nodes.size(),"connection_count":connections.size(),"road_count":get_road_segments().size(),"junction_count":get_junctions().size(),"rail_corridor_count":get_rail_corridors().size(),"rail_station_count":get_rail_stations().size(),"vehicle_bridge_count":1,"map_ready":true}
+    return {"ok":true,"district_count":nodes.size(),"connection_count":connections.size(),"road_count":get_road_segments().size(),"junction_count":get_junctions().size(),"rail_corridor_count":get_rail_corridors().size(),"rail_station_count":get_rail_stations().size(),"rail_track_count":get_rail_tracks().size(),"rail_service_count":get_rail_services().size(),"vehicle_bridge_count":1,"map_ready":true}
