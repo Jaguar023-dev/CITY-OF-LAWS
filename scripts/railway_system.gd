@@ -254,7 +254,7 @@ func _build_train(train_id: String, track_index: int, start_x: float, direction:
     var track_z := 440.0 + (float(track_index) - 0.5) * TRACK_SPACING
     var train_root := Node3D.new()
     train_root.name = train_id
-    train_root.position = Vector3(start_x, 0.0, track_z)
+    train_root.position = Vector3(start_x, 0.47, track_z)
     train_root.rotation.y = 0.0
     train_root.add_to_group("mwangaza_operational_trains")
     train_root.set_meta("train_id", train_id)
@@ -454,7 +454,7 @@ func _try_exit_train() -> void:
             return
         var coaches: Array = train["coaches"]
         var coach := coaches[0] as Node3D
-        var exit_position := coach.global_position + Vector3(0.0, 1.42, float(train["platform_side"]) * 4.5)
+        var exit_position := coach.global_position + Vector3(0.0, 1.15, float(train["platform_side"]) * 4.5)
         var destination: Node = get_tree().current_scene
         if destination == null:
             destination = get_parent()
