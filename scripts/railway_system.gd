@@ -274,6 +274,7 @@ func _build_train(train_id: String, track_index: int, start_x: float, direction:
         coach_pivot.rotation.y = train_yaw
         coach_pivot.add_to_group("railway_accessible_coaches")
         coach_pivot.set_meta("train_id", train_id)
+        coach_pivot.set_meta("platform_side", -1.0 if track_index == 0 else 1.0)
         train_root.add_child(coach_pivot)
         var coach_model := _instantiate_rail_asset(COACH_ASSET, coach_pivot, Vector3.ZERO, 0.0)
         if coach_model != null:
@@ -443,7 +444,14 @@ func _rotate_train_coaches(train_root: Node3D, yaw: float) -> void:
         locomotive.rotation.y = yaw
     for coach in train_root.get_children():
         if coach is Node3D and coach.is_in_group("railway_accessible_coaches"):
-            (coach as Node3D).rotation.y = yaw
+            var coach_node := coach as Node3D
+            coach_node.rotation.y = yaw
+            var direction := -1.0 if yaw > 0.0 else 1.0
+            var local_side := float(coach_node.get_meta("platform_side", -1.0)) * direction
+            var boarding_ramp := coach_node.get_node_or_null("PassengerBoardingRamp") as StaticBody3D
+            if boarding_ramp != null:
+                boarding_ramp.position.x = local_side * 2.15
+                boarding_ramp.rotation.z = -local_side * atan2(0.39, 1.5)
 
 func _handle_player_interaction() -> void:
     if player == null or not is_instance_valid(player):
