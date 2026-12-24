@@ -416,6 +416,20 @@ func _run_tests() -> void:
     if not bool(map_route.get("ok",false)) or float(map_route.get("distance_m",0.0)) <= 0.0 or map_route.get("path", []).size() < 3:
         _fail("The map navigation graph cannot calculate a route along the connected city road network: " + str(map_route.get("error","unknown route error")))
         return
+    var river_route: Dictionary = preload("res://scripts/map_data.gd").find_route(Vector3(0.0,0.0,-600.0),Vector3(0.0,0.0,-540.0),authoritative_map.get("roads", []))
+    if not bool(river_route.get("ok",false)):
+        _fail("The vehicle navigation graph cannot cross Mwangaza River using the actual road bridge: " + str(river_route.get("error","unknown route error")))
+        return
+    var route_uses_vehicle_bridge := false
+    for route_point in river_route.get("path",[]):
+        if absf(route_point.x-18.0) < 0.2 and route_point.z > -585.1 and route_point.z < -554.9:
+            route_uses_vehicle_bridge = true
+        if absf(route_point.x) < 0.2 and route_point.z > -585.1 and route_point.z < -554.9:
+            _fail("The vehicle route incorrectly uses the pedestrian bridge or river channel.")
+            return
+    if not route_uses_vehicle_bridge:
+        _fail("The river route did not use the collision-backed vehicle bridge at X=18.")
+        return
 
     var player := world.get_node_or_null("Player") as CharacterBody3D
     var streamer := world.get_node_or_null("WorldDistrictStreamer")
