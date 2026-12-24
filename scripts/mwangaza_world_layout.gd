@@ -135,7 +135,16 @@ const CORE_LANDMARKS := [
     {"id":"defence_command","name":"Republic of KENIYAA Defence Command","position":Vector3(78.0,0.0,43.0),"category":"military"},
     {"id":"engineering_yard","name":"Defence Engineering and Recovery Yard","position":Vector3(78.0,0.0,66.0),"category":"industrial"},
     {"id":"kijiji_settlement","name":"Kijiji Cha Mwangaza","position":Vector3(118.0,0.0,8.0),"category":"rural"},
-    {"id":"civic_transport_market","name":"Mwangaza Public Transport and Market District","position":Vector3(-82.0,0.0,82.0),"category":"market"}
+    {"id":"civic_transport_market","name":"Mwangaza Public Transport and Market District","position":Vector3(-82.0,0.0,82.0),"category":"market"},
+    {"id":"mwangaza_market","name":"Mwangaza Market","position":Vector3(-27.0,0.0,9.0),"category":"commercial"},
+    {"id":"mwangaza_clinic","name":"Mwangaza Clinic","position":Vector3(-9.0,0.0,45.0),"category":"hospital"},
+    {"id":"mwangaza_primary_school","name":"Mwangaza Primary School","position":Vector3(9.0,0.0,-27.0),"category":"school"},
+    {"id":"city_motor_works","name":"City Motor Works","position":Vector3(45.0,0.0,9.0),"category":"industrial"},
+    {"id":"sunrise_guest_house","name":"Sunrise Guest House","position":Vector3(45.0,0.0,45.0),"category":"hospitality","accessible":true},
+    {"id":"mwangaza_fire_station_core","name":"Mwangaza Fire and Rescue Station","position":Vector3(-120.0,0.0,120.0),"category":"emergency"},
+    {"id":"defence_force_compound_core","name":"Republic Defence Force Compound","position":Vector3(62.0,0.0,62.0),"category":"military"},
+    {"id":"defence_force_barracks_core","name":"Republic Defence Force Barracks","position":Vector3(55.0,0.0,42.0),"category":"military"},
+    {"id":"defence_guard_tower_core","name":"Defence Perimeter Guard Tower","position":Vector3(66.0,0.0,-66.0),"category":"military"}
 ]
 
 const ROAD_CORRIDORS := [
