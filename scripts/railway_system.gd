@@ -20,7 +20,8 @@ const COACH_OFFSET := 23.0
 var player: CharacterBody3D
 var trains: Array[Dictionary] = []
 var stations: Array[Dictionary] = []
-var station_x_positions: Array[float] = [-640.0, -320.0, 0.0, 320.0, 640.0]
+var station_x_positions: Array[float] = [-600.0, -280.0, 40.0, 360.0, 680.0]
+var crossing_x_positions: Array[float] = [-640.0, -320.0, 0.0, 320.0, 640.0]
 var _interior_player: CharacterBody3D
 var _aboard_train_id := ""
 
@@ -214,7 +215,7 @@ func _build_station_platforms(station: Dictionary, station_index: int) -> void:
                 add_child(building)
 
 func _build_level_crossings() -> void:
-    for station_x in station_x_positions:
+    for station_x in crossing_x_positions:
         for side in [-1.0, 1.0]:
             var signal := Node3D.new()
             signal.name = "RailLevelCrossingSignal"
