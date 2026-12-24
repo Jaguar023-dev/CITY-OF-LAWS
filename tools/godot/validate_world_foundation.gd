@@ -412,6 +412,24 @@ func _run_tests() -> void:
     if authoritative_map.get("landmarks", []).size() < 45:
         _fail("The full map is missing building and facility location records.")
         return
+    var mapped_building_ids: Dictionary = {}
+    var enterable_map_buildings := 0
+    for map_marker in authoritative_map.get("landmarks", []):
+        if not map_marker.has("building_id"):
+            continue
+        var building_id := str(map_marker.get("building_id", ""))
+        if building_id == "" or mapped_building_ids.has(building_id):
+            _fail("The building map contains a missing or duplicate building ID: " + building_id)
+            return
+        mapped_building_ids[building_id] = true
+        if bool(map_marker.get("accessible", false)):
+            enterable_map_buildings += 1
+            if str(map_marker.get("interior_scene_ref", "")).is_empty() or not map_marker.has("entrance_position") or not map_marker.has("interior_entry_position") or not map_marker.has("exterior_exit_position"):
+                _fail("An enterable building map record is missing its runtime interior or entrance/exit coordinates: " + building_id)
+                return
+    if enterable_map_buildings < 5:
+        _fail("The map does not expose enough verified enterable building records.")
+        return
     var map_route: Dictionary = preload("res://scripts/map_data.gd").find_route(Vector3(0.0,0.0,0.0),Vector3(0.0,0.0,320.0),authoritative_map.get("roads", []))
     if not bool(map_route.get("ok",false)) or float(map_route.get("distance_m",0.0)) <= 0.0 or map_route.get("path", []).size() < 3:
         _fail("The map navigation graph cannot calculate a route along the connected city road network: " + str(map_route.get("error","unknown route error")))
@@ -1236,9 +1254,31 @@ func _run_tests() -> void:
             if portal_candidate.is_in_group("building_interactables"):
                 portals.append(portal_candidate)
         var interiors: Array = []
+        var facility_categories: Dictionary = {}
         for interior_candidate in district_chunk.find_children("*", "Node3D", true, false):
-            if interior_candidate.is_in_group("building_interiors"):
-                interiors.append(interior_candidate)
+            if not interior_candidate.is_in_group("building_interiors"):
+                continue
+            interiors.append(interior_candidate)
+            var interior_node := interior_candidate as Node3D
+            var category := str(interior_node.get_meta("facility_category", ""))
+            if not bool(interior_node.get_meta("category_layout_complete", false)) or category == "" or interior_node.get_meta("room_names", []).is_empty():
+                _fail("Building %s is missing its purpose-specific room layout." % str(interior_node.get_meta("building_label", interior_node.name)))
+                return
+            facility_categories[category] = int(facility_categories.get(category, 0)) + 1
+            if interior_node.find_children("*", "Label3D", true, false).is_empty():
+                _fail("Building %s has no interior room signage." % str(interior_node.get_meta("building_label", interior_node.name)))
+                return
+            if interior_node.find_children("*", "Marker3D", true, false).size() < 3:
+                _fail("Building %s is missing its NPC navigation anchor points." % str(interior_node.get_meta("building_label", interior_node.name)))
+                return
+            if category != "retail":
+                var has_functional_service := false
+                for service_point in interior_node.find_children("*", "Area3D", true, false):
+                    if service_point.is_in_group("facility_interaction_points") and service_point.has_method("interact"):
+                        has_functional_service = true
+                if not has_functional_service:
+                    _fail("Building %s has no working category-specific service interaction." % str(interior_node.get_meta("building_label", interior_node.name)))
+                    return
         var access_ramps: Array = []
         var stair_bodies: Array = []
         var stair_treads := 0
@@ -1302,6 +1342,20 @@ func _run_tests() -> void:
             if not bool(portal.get("is_inside")) or not interior_root.visible or exterior_root.visible or perimeter.collision_layer != 0 or stair_collision.collision_layer != 1:
                 _fail("Building entrance in %s failed to enter through its usable door and enable interior collision." % district_id)
                 return
+            var camera_node := player.get_node_or_null("CameraPivot/Camera3D") as Camera3D
+            var camera_pivot_node := player.get_node_or_null("CameraPivot") as Node3D
+            if camera_node == null or camera_pivot_node == null or camera_node.near > 0.1 or camera_node.far < 1000.0:
+                _fail("The third-person camera has unsafe clipping-plane settings.")
+                return
+            for pitch_degrees in [-35.0, 55.0]:
+                camera_pivot_node.rotation.x = deg_to_rad(pitch_degrees)
+                player.call("_update_camera_collision")
+                camera_node.force_update_transform()
+                if camera_node.global_position.y < -0.05:
+                    _fail("The camera can move below the indoor floor plane at pitch %s degrees." % str(pitch_degrees))
+                    return
+            camera_pivot_node.rotation.x = 0.0
+            player.call("_update_camera_collision")
             player.call("_try_interact")
             if bool(portal.get("is_inside")) or interior_root.visible or not exterior_root.visible or perimeter.collision_layer != 1 or stair_collision.collision_layer != 0:
                 _fail("Building entrance in %s failed to exit through its usable door and restore exterior collision." % district_id)
