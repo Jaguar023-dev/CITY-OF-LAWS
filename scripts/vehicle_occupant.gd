@@ -19,7 +19,7 @@ var character: Node3D
 var helmet: MeshInstance3D
 
 func _ready() -> void:
-    var index := posmod(appearance_seed, HUMAN_MODELS.size())
+    var index := appearance_seed % HUMAN_MODELS.size()
     var packed := load(HUMAN_MODELS[index]) as PackedScene
     if packed == null:
         push_warning("Vehicle occupant model could not be loaded: " + HUMAN_MODELS[index])
