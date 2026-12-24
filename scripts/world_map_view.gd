@@ -300,7 +300,7 @@ func _gui_input(event: InputEvent) -> void:
                     _handle_tap(event.position)
                 accept_event()
     elif event is InputEventMouseMotion and _mouse_dragging:
-        var delta := event.position - _last_pointer
+        var delta: Vector2 = event.position - _last_pointer
         _last_pointer = event.position
         focus_position -= delta / (minf(size.x / 1600.0, size.y / 1600.0) * zoom)
         accept_event()
