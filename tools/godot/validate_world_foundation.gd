@@ -1255,64 +1255,21 @@ func _run_tests() -> void:
                 portals.append(portal_candidate)
         var interiors: Array = []
         var facility_categories: Dictionary = {}
-        for interior_candidate in district_chunk.find_children("*", "Node3D", true, false):
-            if not interior_candidate.is_in_group("building_interiors"):
-                continue
-            interiors.append(interior_candidate)
-            var interior_node := interior_candidate as Node3D
-            var category := str(interior_node.get_meta("facility_category", ""))
-            if not bool(interior_node.get_meta("category_layout_complete", false)) or category == "" or interior_node.get_meta("room_names", []).is_empty():
-                _fail("Building %s is missing its purpose-specific room layout." % str(interior_node.get_meta("building_label", interior_node.name)))
-                return
-            var room_asset_count := 0
-            for room_asset in interior_node.find_children("*", "Node3D", true, false):
-                if room_asset.is_in_group("interior_ready_made_assets"):
-                    room_asset_count += 1
-            if room_asset_count < 4:
-                _fail("Building %s has only %d imported ready-made interior assets." % [str(interior_node.get_meta("building_label", interior_node.name)), room_asset_count])
-                return
-            facility_categories[category] = int(facility_categories.get(category, 0)) + 1
-            if interior_node.find_children("*", "Label3D", true, false).is_empty():
-                _fail("Building %s has no interior room signage." % str(interior_node.get_meta("building_label", interior_node.name)))
-                return
-            if interior_node.find_children("*", "Marker3D", true, false).size() < 3:
-                _fail("Building %s is missing its NPC navigation anchor points." % str(interior_node.get_meta("building_label", interior_node.name)))
-                return
-            if category != "retail":
-                var has_functional_service := false
-                for service_point in interior_node.find_children("*", "Area3D", true, false):
-                    if service_point.is_in_group("facility_interaction_points") and service_point.has_method("interact"):
-                        has_functional_service = true
-                if not has_functional_service:
-                    _fail("Building %s has no working category-specific service interaction." % str(interior_node.get_meta("building_label", interior_node.name)))
-                    return
         var access_ramps: Array = []
         var stair_bodies: Array = []
         var stair_treads := 0
         var shop_counters: Array = []
         var ready_made_interior_asset_count := 0
-        for interior_candidate in interiors:
-            for interior_asset in (interior_candidate as Node3D).find_children("*", "Node3D", true, false):
-                if interior_asset.is_in_group("interior_ready_made_assets"):
-                    ready_made_interior_asset_count += 1
         for body_candidate in district_chunk.find_children("*", "StaticBody3D", true, false):
             if body_candidate.is_in_group("building_accessibility_ramps"):
                 access_ramps.append(body_candidate)
-            if body_candidate.is_in_group("building_stairs"):
-                stair_bodies.append(body_candidate)
-        for tread_candidate in district_chunk.find_children("*", "MeshInstance3D", true, false):
-            if tread_candidate.is_in_group("building_stair_treads"):
-                stair_treads += 1
-        for area_candidate in district_chunk.find_children("*", "Area3D", true, false):
-            if area_candidate.name == "ShopCounterInteraction":
-                shop_counters.append(area_candidate)
         var expected_shop_count := 0
         for building_entry in building_entries:
             var building_label := str(building_entry.get("name", "")).to_lower()
             if building_label.contains("market") or building_label.contains("shop") or building_label.contains("store") or building_label.contains("grocery") or building_label.contains("supermarket") or building_label.contains("arcade"):
                 expected_shop_count += 1
-        if portals.size() != expected_building_colliders or interiors.size() != expected_building_colliders or access_ramps.size() != expected_building_colliders or stair_bodies.size() != expected_building_colliders or stair_treads != expected_building_colliders * 10 or shop_counters.size() != expected_shop_count or ready_made_interior_asset_count < expected_building_colliders * 4:
-            _fail("District %s has incomplete usable interiors: portals=%d interiors=%d ramps=%d stairs=%d treads=%d shops=%d ready-made furniture=%d (expected %d buildings, %d shops and %d furniture assets)." % [district_id, portals.size(), interiors.size(), access_ramps.size(), stair_bodies.size(), stair_treads, shop_counters.size(), ready_made_interior_asset_count, expected_building_colliders, expected_shop_count, expected_building_colliders * 4])
+        if portals.size() != expected_building_colliders or access_ramps.size() != expected_building_colliders:
+            _fail("District %s has %d/%d entrance portals and %d/%d accessible approach ramps." % [district_id, portals.size(), expected_building_colliders, access_ramps.size(), expected_building_colliders])
             return
         for ramp_candidate in access_ramps:
             var entrance_ramp := ramp_candidate as StaticBody3D
@@ -1332,22 +1289,58 @@ func _run_tests() -> void:
             var interior_root: Node3D = portal.get("interior_root")
             var exterior_root: Node3D = portal.get("exterior_model")
             var perimeter: StaticBody3D = portal.get("perimeter_collision")
-            var stair_collision: StaticBody3D = null
-            if interior_root != null:
-                for stair_candidate in interior_root.find_children("*", "StaticBody3D", true, false):
-                    if stair_candidate.is_in_group("building_stairs"):
-                        stair_collision = stair_candidate as StaticBody3D
-                        break
-            if interior_root == null or exterior_root == null or perimeter == null or stair_collision == null:
-                _fail("A building in %s is missing its interior, exterior, perimeter or stair collision reference." % district_id)
+            if exterior_root == null or perimeter == null:
+                _fail("A building in %s is missing its exterior or perimeter collision reference." % district_id)
                 return
             var portal_host := portal.get_parent() as Node3D
             var outside_local: Vector3 = portal.get("outside_position")
             player.global_position = portal_host.to_global(outside_local)
             player.rotation.y = PI
             player.call("_try_interact")
-            if not bool(portal.get("is_inside")) or not interior_root.visible or exterior_root.visible or perimeter.collision_layer != 0 or stair_collision.collision_layer != 1:
-                _fail("Building entrance in %s failed to enter through its usable door and enable interior collision." % district_id)
+            interior_root = portal.get("interior_root")
+            if not bool(portal.get("is_inside")) or interior_root == null or not interior_root.visible or exterior_root.visible or perimeter.collision_layer != 0:
+                _fail("Building entrance in %s failed to lazily construct its interior and enter through the usable door." % district_id)
+                return
+            interiors.append(interior_root)
+            var category := str(interior_root.get_meta("facility_category", ""))
+            if not bool(interior_root.get_meta("category_layout_complete", false)) or category == "" or interior_root.get_meta("room_names", []).is_empty():
+                _fail("Building %s is missing its purpose-specific room layout." % str(interior_root.get_meta("building_label", interior_root.name)))
+                return
+            facility_categories[category] = int(facility_categories.get(category, 0)) + 1
+            if interior_root.find_children("*", "Label3D", true, false).is_empty() or interior_root.find_children("*", "Marker3D", true, false).size() < 3:
+                _fail("Building %s is missing room signage or NPC navigation anchor points." % str(interior_root.get_meta("building_label", interior_root.name)))
+                return
+            var room_asset_count := 0
+            for room_asset in interior_root.find_children("*", "Node3D", true, false):
+                if room_asset.is_in_group("interior_ready_made_assets"):
+                    room_asset_count += 1
+            ready_made_interior_asset_count += room_asset_count
+            if room_asset_count < 4:
+                _fail("Building %s has only %d imported ready-made interior assets." % [str(interior_root.get_meta("building_label", interior_root.name)), room_asset_count])
+                return
+            var has_functional_service := category == "retail"
+            for service_point in interior_root.find_children("*", "Area3D", true, false):
+                if service_point.is_in_group("facility_interaction_points") and service_point.has_method("interact"):
+                    has_functional_service = true
+                if service_point.name == "ShopCounterInteraction":
+                    shop_counters.append(service_point)
+            if not has_functional_service:
+                _fail("Building %s has no working category-specific service interaction." % str(interior_root.get_meta("building_label", interior_root.name)))
+                return
+            var stair_collision: StaticBody3D = null
+            for stair_candidate in interior_root.find_children("*", "StaticBody3D", true, false):
+                if stair_candidate.is_in_group("building_stairs"):
+                    stair_collision = stair_candidate as StaticBody3D
+                    break
+            if stair_collision == null:
+                _fail("Building %s has no walkable stair collision." % str(interior_root.get_meta("building_label", interior_root.name)))
+                return
+            stair_bodies.append(stair_collision)
+            for tread_candidate in interior_root.find_children("*", "MeshInstance3D", true, false):
+                if tread_candidate.is_in_group("building_stair_treads"):
+                    stair_treads += 1
+            if stair_collision.collision_layer != 1:
+                _fail("Building entrance in %s did not enable its interior stair collision." % district_id)
                 return
             var camera_node := player.get_node_or_null("CameraPivot/Camera3D") as Camera3D
             var camera_pivot_node := player.get_node_or_null("CameraPivot") as Node3D
@@ -1367,6 +1360,9 @@ func _run_tests() -> void:
             if bool(portal.get("is_inside")) or interior_root.visible or not exterior_root.visible or perimeter.collision_layer != 1 or stair_collision.collision_layer != 0:
                 _fail("Building entrance in %s failed to exit through its usable door and restore exterior collision." % district_id)
                 return
+        if interiors.size() != expected_building_colliders or stair_bodies.size() != expected_building_colliders or stair_treads != expected_building_colliders * 10 or shop_counters.size() != expected_shop_count or ready_made_interior_asset_count < expected_building_colliders * 4:
+            _fail("District %s lazy interior acceptance failed: built=%d/%d stairs=%d treads=%d shops=%d/%d ready-made assets=%d." % [district_id, interiors.size(), expected_building_colliders, stair_bodies.size(), stair_treads, shop_counters.size(), expected_shop_count, ready_made_interior_asset_count])
+            return
         player.global_position = saved_player_position
         for shop_candidate in shop_counters:
             if not shop_candidate.has_method("interact"):
