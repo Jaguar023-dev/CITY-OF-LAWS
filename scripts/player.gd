@@ -232,7 +232,7 @@ func _physics_process(delta: float) -> void:
         coyote_time_left = 0.0
 
     var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-    var direction := (transform.basis * Vector3(input_2d.x, 0.0, input_2d.y)).normalized()
+    var direction := (global_transform.basis * Vector3(input_2d.x, 0.0, input_2d.y)).normalized()
     var speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
     var target_x := direction.x * speed
     var target_z := direction.z * speed
