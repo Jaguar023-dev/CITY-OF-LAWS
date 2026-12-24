@@ -1338,6 +1338,10 @@ func _run_tests() -> void:
             if stair_collision == null:
                 _fail("Building %s has no walkable stair collision." % str(interior_root.get_meta("building_label", interior_root.name)))
                 return
+            var mezzanine_floor := interior_root.find_child("UpperMezzanineFloor", true, false) as StaticBody3D
+            if mezzanine_floor == null or mezzanine_floor.collision_layer != 1 or mezzanine_floor.find_children("*", "CollisionShape3D", true, false).is_empty():
+                _fail("Building %s has no collision-backed upper floor connected to its stairs." % str(interior_root.get_meta("building_label", interior_root.name)))
+                return
             stair_bodies.append(stair_collision)
             for tread_candidate in interior_root.find_children("*", "MeshInstance3D", true, false):
                 if tread_candidate.is_in_group("building_stair_treads"):
