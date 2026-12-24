@@ -1307,6 +1307,9 @@ func _run_tests() -> void:
             var interior_root: Node3D = portal.get("interior_root")
             var exterior_root: Node3D = portal.get("exterior_model")
             var perimeter: StaticBody3D = portal.get("perimeter_collision")
+            if interior_root != null:
+                _fail("Building %s loaded its interior before the player entered." % str(portal.get("building_label")))
+                return
             if exterior_root == null or perimeter == null:
                 _fail("A building in %s is missing its exterior or perimeter collision reference." % district_id)
                 return
