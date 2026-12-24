@@ -82,7 +82,8 @@ func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, d
         model.free()
         push_warning("Ambient traffic model has no measurable geometry: " + asset_path)
         return
-    var fit_scale: float = 4.2 / maxf(bounds.size.x, bounds.size.z)
+    var is_two_wheeler := asset_path.contains("motorcycle") or asset_path.contains("scooter")
+    var fit_scale: float = (2.15 if is_two_wheeler else 4.2) / maxf(bounds.size.x, bounds.size.z)
     model.scale = Vector3.ONE * fit_scale
     model.position.y = -bounds.position.y * fit_scale
     for geometry_node in model.find_children("*", "GeometryInstance3D", true, false):
@@ -109,7 +110,7 @@ func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, d
     var collision := CollisionShape3D.new()
     collision.name = "AmbientVehicleCollision"
     var collision_box := BoxShape3D.new()
-    collision_box.size = Vector3(2.0, 1.6, 4.2)
+    collision_box.size = Vector3(0.65, 1.25, 2.05) if is_two_wheeler else Vector3(2.0, 1.6, 4.2)
     collision.shape = collision_box
     collision.position.y = 0.8
     vehicle_root.add_child(collision)
