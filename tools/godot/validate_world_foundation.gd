@@ -1357,8 +1357,8 @@ func _run_tests() -> void:
                 _fail("Building %s has no collision-backed upper floor connected to its stairs." % str(interior_root.get_meta("building_label", interior_root.name)))
                 return
             var mezzanine_probe := PhysicsRayQueryParameters3D.create(
-                mezzanine_floor.global_position + Vector3(0.0, 3.0, 0.0),
-                mezzanine_floor.global_position + Vector3(0.0, -2.0, 0.0)
+                mezzanine_floor.global_position + Vector3(1.6, 3.0, 0.0),
+                mezzanine_floor.global_position + Vector3(1.6, -2.0, 0.0)
             )
             mezzanine_probe.collision_mask = 1
             mezzanine_probe.exclude = [player.get_rid()]
