@@ -51,6 +51,7 @@ var dialogue_label: Label
 var dialogue_close_button: Button
 
 func _ready() -> void:
+    add_to_group("game_hud")
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -192,3 +193,6 @@ func _on_objective_changed(objective: String) -> void:
 func _on_dialogue_requested(speaker: String, line: String) -> void:
     dialogue_label.text = speaker + "\n" + line
     dialogue_panel.visible = true
+
+func show_world_message(speaker: String, line: String) -> void:
+    _on_dialogue_requested(speaker, line)
