@@ -239,9 +239,23 @@ func _run_tests() -> void:
         _fail("Road, junction or map-ready transport data is incomplete.")
         return
     var transport_map: Dictionary = TransportNetwork.get_map_data()
-    if transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)) or transport_map.get("highways", []).size() != 8 or transport_map.get("ramps", []).size() != 8 or transport_map.get("flyovers", []).size() != 1 or transport_map.get("roundabouts", []).size() != 1 or transport_map.get("bridges", []).size() != 1 or transport_map.get("bus_stops", []).size() < 6 or transport_map.get("parking_facilities", []).size() < 6 or transport_map.get("pedestrian_routes", []).size() != 42:
-        _fail("The map data does not describe the constructed highway, ramps, flyover and roundabout network.")
+    if transport_map.get("roads", []).size() != int(transport_audit.get("road_count", 0)) or transport_map.get("highways", []).size() != 8 or transport_map.get("ramps", []).size() != 8 or transport_map.get("flyovers", []).size() != 1 or transport_map.get("roundabouts", []).size() != 1 or transport_map.get("bridges", []).size() != 2 or transport_map.get("bus_stops", []).size() < 6 or transport_map.get("parking_facilities", []).size() < 6 or transport_map.get("pedestrian_routes", []).size() != 42:
+        _fail("The map data does not describe the constructed highway, ramps, flyover, roundabout and both river bridges.")
         return
+    var rail_corridors: Array = transport_map.get("rail_corridors", [])
+    var rail_stations: Array = transport_map.get("rail_stations", [])
+    if rail_corridors.size() != 1 or rail_stations.size() != 3:
+        _fail("The map registry is missing the prepared rail corridor or its three station/interchange reservations.")
+        return
+    var rail_corridor: Dictionary = rail_corridors[0]
+    var rail_path: Array = rail_corridor.get("path", [])
+    if str(rail_corridor.get("status", "")) != "right_of_way_reserved" or int(rail_corridor.get("track_count", 0)) != 2 or absf(float(rail_corridor.get("track_gauge_m", 0.0)) - 1.435) > 0.001 or float(rail_corridor.get("right_of_way_width", 0.0)) < 15.0 or rail_path.size() < 3:
+        _fail("The reserved rail alignment lacks valid double-track geometry, gauge or right-of-way metadata.")
+        return
+    for station in rail_stations:
+        if str(station.get("corridor_id", "")) != str(rail_corridor.get("id", "")):
+            _fail("A reserved rail station is not linked to the registered rail corridor.")
+            return
     var registered_highway_routes: Array = transport_map.get("highways", [])
     for pair_start_value in [0,2,4,6]:
         var pair_start: int = int(pair_start_value)
@@ -881,6 +895,18 @@ func _run_tests() -> void:
                 return
             if district_chunk.find_child("ReadyMadeCC0RiverTrussBridge", true, false) == null:
                 _fail("The river crossing is missing its ready-made truss bridge asset.")
+                return
+            var vehicle_bridge_surfaces := district_chunk.get_tree().get_nodes_in_group("transport_vehicle_bridge_surfaces")
+            var vehicle_bridge_barriers := district_chunk.get_tree().get_nodes_in_group("transport_vehicle_bridge_barriers")
+            var vehicle_bridge_supports := district_chunk.get_tree().get_nodes_in_group("transport_vehicle_bridge_supports")
+            if vehicle_bridge_surfaces.size() < 3 or vehicle_bridge_barriers.size() < 6 or vehicle_bridge_supports.size() != 2:
+                _fail("The river vehicle bridge is missing collision-backed deck approaches, barriers or piers.")
+                return
+            if not _ray_hits_group(space, Vector3(54.0,0.0,-570.0), "transport_vehicle_bridge_surfaces", player.get_rid()):
+                _fail("The vehicle bridge deck does not provide a live collision surface across the river.")
+                return
+            if district_chunk.find_child("ReadyMadeCC0RiverVehicleBridge", true, false) == null:
+                _fail("The vehicle bridge is missing its ready-made truss bridge asset.")
                 return
         if str(district.get("kind", "")) == "rural" or str(district.get("kind", "")) == "outskirts":
             var terrain_node := district_chunk.get_node_or_null("DistrictTerrain") as MeshInstance3D
