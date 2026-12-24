@@ -455,7 +455,10 @@ func _try_exit_train() -> void:
         var coaches: Array = train["coaches"]
         var coach := coaches[0] as Node3D
         var exit_position := coach.global_position + Vector3(0.0, 1.42, float(train["platform_side"]) * 4.5)
-        _interior_player.reparent(get_tree().current_scene, true)
+        var destination: Node = get_tree().current_scene
+        if destination == null:
+            destination = get_parent()
+        _interior_player.reparent(destination, true)
         _interior_player.global_position = exit_position
         _interior_player.velocity = Vector3.ZERO
         _interior_player.remove_meta("aboard_train")
