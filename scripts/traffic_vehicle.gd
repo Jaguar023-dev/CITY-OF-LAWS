@@ -17,6 +17,7 @@ var using_external_model: bool = false
 var body_root: Node3D
 var engine_player: AudioStreamPlayer3D
 var npc_driver: Node3D
+var forward_sensor: RayCast3D
 var current_speed: float = 0.0
 var blocked_timer: float = 0.0
 var suspension_rays: Array[RayCast3D] = []
@@ -47,6 +48,7 @@ func _ready() -> void:
     _build_vehicle()
     _add_vehicle_collision()
     _spawn_npc_occupants()
+    _build_forward_sensor()
     if not is_in_group("highway_ramp_traffic"):
         _build_suspension_rays()
         engine_player = AudioStreamPlayer3D.new()
@@ -80,6 +82,7 @@ func _ready() -> void:
             rotation.y = 0.0
 
 func _physics_process(delta: float) -> void:
+    var signal_hold := false
     if route_points.size() >= 2 and blocked_timer <= 0.0:
         var target := route_points[route_index % route_points.size()]
         var offset := target - global_position
@@ -89,7 +92,11 @@ func _physics_process(delta: float) -> void:
         var waypoint_tolerance: float = 2.4
         if is_in_group("highway_ramp_traffic"):
             waypoint_tolerance = 0.45
-        if offset.length() < waypoint_tolerance:
+        if offset.length() < 5.0 and not is_in_group("highway_ramp_traffic") and not is_in_group("highway_traffic"):
+            var signal_controller := get_tree().get_first_node_in_group("city_traffic_signals")
+            if signal_controller != null and not bool(signal_controller.call("is_green_for", travel_axis)):
+                signal_hold = true
+        if offset.length() < waypoint_tolerance and not signal_hold:
             route_index = (route_index + 1) % route_points.size()
             target = route_points[route_index]
             offset = target - global_position
@@ -104,7 +111,14 @@ func _physics_process(delta: float) -> void:
         # blindly sent cars backwards across junctions and sidewalks.
         current_speed = move_toward(current_speed, 0.0, delta * 18.0)
     else:
-        current_speed = move_toward(current_speed, cruise_speed, delta * 2.0)
+        var desired_speed := 0.0 if signal_hold else cruise_speed
+        if forward_sensor != null:
+            forward_sensor.force_raycast_update()
+            if forward_sensor.is_colliding():
+                var obstacle_distance := global_position.distance_to(forward_sensor.get_collision_point())
+                desired_speed = minf(desired_speed, maxf(0.0, (obstacle_distance - 3.0) * 1.45))
+        var acceleration_rate := 12.0 if desired_speed < current_speed else 2.0
+        current_speed = move_toward(current_speed, desired_speed, delta * acceleration_rate)
 
     if not is_on_floor():
         velocity.y -= 22.0 * delta
@@ -139,6 +153,17 @@ func _physics_process(delta: float) -> void:
     _update_suspension(delta)
     for wheel in wheel_nodes:
         wheel.rotate_x(delta * current_speed / 0.32)
+
+func _build_forward_sensor() -> void:
+    forward_sensor = RayCast3D.new()
+    forward_sensor.name = "TrafficFollowingSensor"
+    forward_sensor.position = Vector3(0.0, 0.82, 0.0)
+    forward_sensor.target_position = Vector3(0.0, 0.0, -9.0)
+    forward_sensor.collision_mask = 7
+    forward_sensor.collide_with_areas = false
+    forward_sensor.add_exception(self)
+    forward_sensor.enabled = true
+    add_child(forward_sensor)
 
 func _build_suspension_rays() -> void:
     for x in [-0.78, 0.78]:
