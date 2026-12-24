@@ -251,11 +251,11 @@ static func get_rail_corridors() -> Array[Dictionary]:
 static func get_rail_stations() -> Array[Dictionary]:
     var corridor_id := "mwangaza_southern_rail_reservation"
     return [
-        {"id":"mwangaza_station_00","name":"Kijiji Rural Railway Station","type":"passenger_station","position":Vector3(-640.0,0.0,440.0),"district_id":"rural_settlements_agriculture","corridor_id":corridor_id},
-        {"id":"mwangaza_station_01","name":"Mwangaza West Junction","type":"passenger_station","position":Vector3(-320.0,0.0,440.0),"district_id":"police_emergency_services","corridor_id":corridor_id},
-        {"id":"mwangaza_station_02","name":"Mwangaza Education Central","type":"passenger_interchange","position":Vector3(0.0,0.0,440.0),"district_id":"educational_district","corridor_id":corridor_id},
-        {"id":"mwangaza_station_03","name":"Mwangaza Industrial Terminal","type":"passenger_freight_station","position":Vector3(320.0,0.0,440.0),"district_id":"industrial_manufacturing","corridor_id":corridor_id},
-        {"id":"mwangaza_station_04","name":"Mwangaza Logistics Rail Terminal","type":"passenger_freight_terminal","position":Vector3(640.0,0.0,440.0),"district_id":"warehouses_logistics","corridor_id":corridor_id}
+        {"id":"mwangaza_station_00","name":"Kijiji Rural Railway Station","type":"passenger_station","position":Vector3(-600.0,0.0,440.0),"district_id":"rural_settlements_agriculture","corridor_id":corridor_id},
+        {"id":"mwangaza_station_01","name":"Mwangaza West Junction","type":"passenger_station","position":Vector3(-280.0,0.0,440.0),"district_id":"police_emergency_services","corridor_id":corridor_id},
+        {"id":"mwangaza_station_02","name":"Mwangaza Education Central","type":"passenger_interchange","position":Vector3(40.0,0.0,440.0),"district_id":"educational_district","corridor_id":corridor_id},
+        {"id":"mwangaza_station_03","name":"Mwangaza Industrial Terminal","type":"passenger_freight_station","position":Vector3(360.0,0.0,440.0),"district_id":"industrial_manufacturing","corridor_id":corridor_id},
+        {"id":"mwangaza_station_04","name":"Mwangaza Logistics Rail Terminal","type":"passenger_freight_terminal","position":Vector3(680.0,0.0,440.0),"district_id":"warehouses_logistics","corridor_id":corridor_id}
     ]
 
 static func get_rail_tracks() -> Array[Dictionary]:
