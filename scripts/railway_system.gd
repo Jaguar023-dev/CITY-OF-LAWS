@@ -419,8 +419,8 @@ func _set_train_doors(train: Dictionary, open_doors: bool) -> void:
                 door_node.visible = not open_doors
 
 func _update_crossing_gates() -> void:
-    for signal in get_tree().get_nodes_in_group("railway_crossing_signals"):
-        var crossing_x := float(signal.get_meta("crossing_x", 0.0))
+    for crossing_signal in get_tree().get_nodes_in_group("railway_crossing_signals"):
+        var crossing_x := float(crossing_signal.get_meta("crossing_x", 0.0))
         var train_approaching := false
         for train in trains:
             var root: Node3D = train.get("root")
@@ -434,7 +434,7 @@ func _update_crossing_gates() -> void:
             if crossing_x >= train_min_x - 25.0 and crossing_x <= train_max_x + 25.0:
                 train_approaching = true
                 break
-        for child in signal.get_children():
+        for child in crossing_signal.get_children():
             if child is MeshInstance3D and child.has_meta("barrier_arm"):
                 (child as MeshInstance3D).rotation.z = 0.0 if train_approaching else PI * 0.5
 
