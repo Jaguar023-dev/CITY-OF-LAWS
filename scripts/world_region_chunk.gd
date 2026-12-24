@@ -776,6 +776,14 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
         tread.add_to_group("building_stair_treads")
         interior.add_child(tread)
     _interior_box(interior, "UpperFloorLanding", Vector3(-room_width * 0.22, 1.67, stair_center_z + 2.7), Vector3(3.6, 0.2, 1.2), Color(0.43, 0.39, 0.33))
+    # A compact mezzanine platform makes the stairway genuinely traversable
+    # instead of ending at a decorative floating landing.
+    var mezzanine_center := Vector3(-room_width * 0.18, 1.67, stair_center_z + 3.45)
+    _interior_box(interior, "UpperMezzanineFloor", mezzanine_center, Vector3(4.4, 0.2, 3.8), Color(0.43, 0.39, 0.33))
+    _interior_box(interior, "UpperMezzanineGuardrailNorth", mezzanine_center + Vector3(0.0, 0.65, 1.82), Vector3(4.4, 1.1, 0.12), Color(0.22, 0.25, 0.25))
+    _interior_box(interior, "UpperMezzanineGuardrailWest", mezzanine_center + Vector3(-2.12, 0.65, 0.0), Vector3(0.12, 1.1, 3.8), Color(0.22, 0.25, 0.25))
+    _interior_box(interior, "UpperMezzanineGuardrailEast", mezzanine_center + Vector3(2.12, 0.65, 0.0), Vector3(0.12, 1.1, 3.8), Color(0.22, 0.25, 0.25))
+    _room_sign(interior, "Upper Level", mezzanine_center + Vector3(0.0, 1.2, 1.65))
     for side in [-1.0, 1.0]:
         var rail := MeshInstance3D.new()
         var rail_mesh := BoxMesh.new()
