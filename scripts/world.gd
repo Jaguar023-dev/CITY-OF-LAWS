@@ -91,6 +91,7 @@ func _ready() -> void:
     _spawn_terminal_attendant()
     _spawn_ambient_population()
     _spawn_city_traffic()
+    _spawn_player_vehicle_fleet()
     _create_population_simulation()
     _build_sunrise_guest_house()
     var six_category_layer := Node3D.new()
@@ -139,6 +140,12 @@ func _spawn_city_traffic() -> void:
     traffic.name = "CityTraffic"
     traffic.set_script(load("res://scripts/traffic_manager.gd"))
     add_child(traffic)
+
+func _spawn_player_vehicle_fleet() -> void:
+    var fleet := Node3D.new()
+    fleet.name = "PlayerVehicleFleet"
+    fleet.set_script(load("res://scripts/vehicle_spawn_manager.gd"))
+    add_child(fleet)
 
 func _spawn_ambient_population() -> void:
     var citizen_script: Script = load("res://scripts/ambient_citizen.gd")
