@@ -1356,14 +1356,80 @@ func _run_tests() -> void:
             if room_asset_count < 4:
                 _fail("Building %s has only %d imported ready-made interior assets." % [str(interior_root.get_meta("building_label", interior_root.name)), room_asset_count])
                 return
-            var has_functional_service := category == "retail"
+            # Assert category-specific furnishings exist as actual scene nodes.
+            var required_furnishings: Array[String] = []
+            match category:
+                "government": required_furnishings = ["PublicReceptionCounter", "ConferenceTable", "RecordsCabinet"]
+                "police": required_furnishings = ["OfficerProcessingDesk", "InterviewTable", "HoldingCellHeader"]
+                "emergency": required_furnishings = ["FireDispatchCounter", "FireCrewBench", "FireEquipmentRack"]
+                "military": required_furnishings = ["CommandBriefingTable", "BarracksBunk_0", "EquipmentLocker"]
+                "health": required_furnishings = ["NursesStation", "ExaminationBed_0", "MedicalSupplyCabinet"]
+                "education": required_furnishings = ["ClassroomDesk_0_0", "TeacherBoard", "LibraryShelving"]
+                "hospitality": required_furnishings = ["HotelReceptionDesk", "DiningTable", "GuestBed"]
+                "residential": required_furnishings = ["LivingRoomCoffeeTable", "BedroomBed", "KitchenWorktop", "BathroomFixture"]
+                "industrial": required_furnishings = ["WorkshopWorkBench", "PartsStorageRack", "LoadingBayMarking"]
+                "transport": required_furnishings = ["TicketCounter", "PassengerBench_0", "OperationsBoard"]
+                "retail": required_furnishings = ["ShopCounterVisual", "ShopShelf_00", "ShopShelf_01", "ShopShelf_02"]
+                "finance": required_furnishings = ["BankTellerCounter", "CustomerQueueDivider", "BankRecordsCabinet", "BankCustomerWritingDesk"]
+            for furnishing_name in required_furnishings:
+                if interior_root.find_child(furnishing_name, true, false) == null:
+                    _fail("Building %s is missing required %s furnishing for category %s." % [str(interior_root.get_meta("building_label", interior_root.name)), furnishing_name, category])
+                    return
+
+            # Exercise each service point and require a dialogue event plus a
+            # persistent MissionState interaction record.
+            var mission_state := root.get_node_or_null("MissionState")
+            if mission_state == null:
+                _fail("MissionState autoload is unavailable for facility interaction acceptance.")
+                return
+            var dialogue_signal: Signal = mission_state.get("dialogue_requested")
+            var has_functional_service := false
+            var expected_role := ""
+            match category:
+                "government": expected_role = "Records"
+                "police": expected_role = "Processing"
+                "emergency": expected_role = "Dispatch"
+                "military": expected_role = "Briefing"
+                "health": expected_role = "Consultation"
+                "education": expected_role = "Classroom"
+                "hospitality": expected_role = "GuestServices"
+                "residential": expected_role = "Residential"
+                "industrial": expected_role = "Workshop"
+                "transport": expected_role = "Ticketing"
+                "finance": expected_role = "Banking"
             for service_point in interior_root.find_children("*", "Area3D", true, false):
-                if service_point.is_in_group("facility_interaction_points") and service_point.has_method("interact"):
+                if service_point.is_in_group("facility_interaction_points"):
+                    if not service_point.has_method("interact"):
+                        _fail("Building %s has a non-callable facility service point." % str(interior_root.get_meta("building_label", interior_root.name)))
+                        return
+                    var dialogue_events: Array[Dictionary] = []
+                    var dialogue_capture := func(speaker, line): dialogue_events.append({"speaker": str(speaker), "line": str(line)})
+                    dialogue_signal.connect(dialogue_capture)
+                    service_point.call("interact", player)
+                    dialogue_signal.disconnect(dialogue_capture)
+                    var facility_name := str(interior_root.get_meta("building_label", interior_root.name))
+                    var interaction_id := "facility:" + facility_name + ":" + expected_role
+                    if dialogue_events.size() != 1 or str(dialogue_events[0].get("speaker", "")) != facility_name or str(dialogue_events[0].get("line", "")).is_empty() or int(service_point.get("interaction_count")) < 1 or not bool(mission_state.call("has_interacted", interaction_id)):
+                        _fail("Building %s did not emit service dialogue and persist its interaction." % facility_name)
+                        return
                     has_functional_service = true
                 if service_point.name == "ShopCounterInteraction":
                     shop_counters.append(service_point)
+                    if not service_point.has_method("interact"):
+                        _fail("Shop counter in %s is not callable." % str(interior_root.get_meta("building_label", interior_root.name)))
+                        return
+                    var shop_events: Array[Dictionary] = []
+                    var shop_capture := func(speaker, line): shop_events.append({"speaker": str(speaker), "line": str(line)})
+                    dialogue_signal.connect(shop_capture)
+                    service_point.call("interact", player)
+                    dialogue_signal.disconnect(shop_capture)
+                    var shop_name := str(interior_root.get_meta("building_label", interior_root.name))
+                    if shop_events.size() != 1 or str(shop_events[0].get("speaker", "")) != shop_name or str(shop_events[0].get("line", "")).is_empty() or int(service_point.get("interaction_count")) < 1 or not bool(mission_state.call("has_interacted", "shop:" + shop_name)):
+                        _fail("Shop %s did not emit dialogue and persist its counter interaction." % shop_name)
+                        return
+                    has_functional_service = true
             if not has_functional_service:
-                _fail("Building %s has no working category-specific service interaction." % str(interior_root.get_meta("building_label", interior_root.name)))
+                _fail("Building %s has no exercised category-specific service interaction." % str(interior_root.get_meta("building_label", interior_root.name)))
                 return
             var stair_collision: StaticBody3D = null
             for stair_candidate in interior_root.find_children("*", "StaticBody3D", true, false):
