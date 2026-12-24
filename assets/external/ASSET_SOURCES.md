@@ -177,3 +177,12 @@ Both are placed as static exterior models in the outer defence district by `scri
 - **Riot Shield** by 3DAssets.dev: CC0 1.0, 964 triangles, static shield with vision port and rear grip. Source: https://3dassets.dev/assets/tactical-shooter-hill-town-riot-shield-dbe37eaa. Direct model: https://cdn.3dassets.dev/assets/27562/v1/model.glb. Stored as `assets/external/security/police/equipment/riot-shield.glb`.
 
 These are static visual models, not rigged/animated personnel. The existing rigged character library remains the source for walking NPCs; tactical models need rigging/animation or should be used as scene props until that work is done. The limousine needs a driveable vehicle controller, door/seat interactions, collision and convoy AI before it can function as a playable motorcade.
+
+
+## Operational Mwangaza railway (CC0 1.0)
+
+- **Diesel Locomotive** by Tevy: standard-gauge 20 m road-switcher, named bogies/wheelsets and cab doors; LOD1 GLB (21,272 triangles). Source: https://tevy.dev/models/diesel-locomotive. Pinned download: https://tevy.dev/models/diesel-locomotive/v1/lod1.glb. Bundled at `assets/external/vehicles/diesel-locomotive-lod1.glb`.
+- **Passenger Coach** by Tevy: standard-gauge 26 m passenger coach with a seated saloon interior, named bogies/wheelsets and passenger doors; LOD1 GLB (24,552 triangles). Source: https://tevy.dev/models/passenger-coach. Pinned download: https://tevy.dev/models/passenger-coach/v1/lod1.glb. Bundled at `assets/external/vehicles/passenger-coach-lod1.glb`.
+- **Railway Track, Straight** by Tevy: standard-gauge track on concrete sleepers and ballast; LOD2 GLB (308 triangles). Source: https://tevy.dev/models/rail-track-straight. Pinned download: https://tevy.dev/models/rail-track-straight/v1/lod2.glb. Bundled at `assets/external/roads/rail-track-straight-lod2.glb`.
+- **Country Railway Station** by Tevy: brick station with waiting room, benches, ticket window, canopy and named door components; LOD2 GLB (5,176 triangles). Source: https://tevy.dev/models/railway-station. Pinned download: https://tevy.dev/models/railway-station/v2/lod2.glb. Bundled at `assets/external/buildings/railway-station-lod2.glb`.
+- All four assets are CC0 1.0 Universal. CI downloads and validates them into the local project; gameplay has no runtime network dependency. The passenger coach's authored seated saloon is used as the walk-in interior, with a collision-backed aisle and player boarding/exit interaction.
