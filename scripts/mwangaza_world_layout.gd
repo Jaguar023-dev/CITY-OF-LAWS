@@ -71,7 +71,7 @@ const DISTRICTS := [
         {"path":"res://assets/external/security/military/armored-personnel-carrier.glb","name":"Defence Campus Armoured Carrier","position":Vector3(0,0,70),"scale":0.85}
     ]},
     {"id":"airport_aviation","name":"Airport & Aviation District","grid":Vector2i(2,-1),"kind":"airport","ground":Color(0.38,0.40,0.35),"landmark":"Mwangaza International Airport","buildings":[
-        {"path":"res://assets/external/buildings/airport-terminal-innerscene.glb","name":"Mwangaza International Airport Terminal","position":Vector3(-68,0,68),"height":17.0},
+        {"path":"res://assets/external/packs/airport-terminal-and-ground-operations/starter-scene.glb","name":"Mwangaza International Airport Terminal","position":Vector3(-68,0,68),"height":17.0},
         {"path":"res://assets/external/buildings/airport-control-tower.glb","name":"Airport Air Traffic Control Tower","position":Vector3(68,0,68),"height":22.0},
         {"path":"res://assets/external/buildings/aircraft-hangar.glb","name":"Airport Maintenance Hangar","position":Vector3(68,0,-68),"height":15.0}
     ],"props":[
