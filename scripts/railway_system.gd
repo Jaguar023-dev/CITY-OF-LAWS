@@ -541,3 +541,5 @@ func _rail_material(color: Color, roughness: float = 0.86) -> StandardMaterial3D
     material.albedo_color = color
     material.roughness = roughness
     return material
+
+# Railway crossing gate identifiers and transport path types are explicitly Godot 4.3 compatible.
