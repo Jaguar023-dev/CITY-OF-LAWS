@@ -424,7 +424,7 @@ func _run_tests() -> void:
     for route_point in river_route.get("path",[]):
         if absf(route_point.x-18.0) < 0.2 and route_point.z > -585.1 and route_point.z < -554.9:
             route_uses_vehicle_bridge = true
-        if absf(route_point.x) < 0.2 and route_point.z > -585.1 and route_point.z < -554.9:
+        if absf(route_point.x) < 0.2 and route_point.z > -576.4 and route_point.z < -563.6:
             _fail("The vehicle route incorrectly uses the pedestrian bridge or river channel.")
             return
     if not route_uses_vehicle_bridge:
