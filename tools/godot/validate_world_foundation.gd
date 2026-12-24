@@ -961,9 +961,6 @@ func _run_tests() -> void:
         if ai_vehicle.get_node_or_null("TrafficFollowingSensor") == null:
             _fail("AI traffic vehicle %s is missing its forward obstacle/following sensor." % ai_vehicle.name)
             return
-        if false:
-            _fail("AI traffic vehicle %s has no visible NPC driver or rider." % ai_vehicle.name)
-            return
         if str(ai_vehicle.get_meta("npc_driver_kind", "")) == "rider":
             ai_rider_count += 1
     if ai_rider_count < 2:
