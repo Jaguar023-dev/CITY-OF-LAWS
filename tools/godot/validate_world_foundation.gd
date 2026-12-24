@@ -469,6 +469,7 @@ func _run_tests() -> void:
         _fail("The player actor is missing for vehicle entry/exit acceptance.")
         return
     var tested_motorcycle := false
+    var saved_vehicle_test_position := vehicle_test_player.global_position
     for parked_vehicle in vehicle_fleet.get_children():
         if not parked_vehicle is VehicleBody3D or not parked_vehicle.has_method("enter_vehicle") or not parked_vehicle.has_method("exit_vehicle"):
             _fail("A parked vehicle is not backed by the drivable VehicleBody3D controller.")
@@ -499,6 +500,8 @@ func _run_tests() -> void:
     if not tested_motorcycle:
         _fail("The parked drivable fleet did not include a dedicated motorcycle for entry/exit testing.")
         return
+    vehicle_test_player.global_position = saved_vehicle_test_position
+    await physics_frame
     var railway_system := world.get_node_or_null("MwangazaRailwaySystem")
     if railway_system == null or not railway_system.has_method("get_operational_status"):
         _fail("The live world is missing its persistent railway service.")
