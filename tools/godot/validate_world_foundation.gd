@@ -1005,6 +1005,9 @@ func _run_tests() -> void:
         if ambient_vehicle.get_node_or_null("AmbientVehicleCollision") == null:
             _fail("Ambient vehicle %s has no physical collision shape." % ambient_vehicle.name)
             return
+        if ambient_vehicle.get_node_or_null("TrafficFollowingSensor") == null:
+            _fail("Ambient vehicle %s has no traffic-signal/following sensor." % ambient_vehicle.name)
+            return
         if (ambient_vehicle.collision_mask & 1) == 0 or ambient_vehicle.collision_layer != 2:
             _fail("Ambient vehicle %s is not configured to collide with the world and player." % ambient_vehicle.name)
             return
