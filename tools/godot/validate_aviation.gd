@@ -210,7 +210,6 @@ func _run() -> void:
         _fail("Modern fighter model hierarchy did not expose any animated control surfaces.")
         return
 
-    var player := scene.get_node_or_null("Player") as Node3D
     if player == null:
         _fail("Player is missing for flight acceptance.")
         return
