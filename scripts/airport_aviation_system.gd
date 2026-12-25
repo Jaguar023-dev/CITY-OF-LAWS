@@ -6,8 +6,8 @@ class_name AirportAviationSystem
 const Catalog = preload("res://scripts/aircraft_catalog.gd")
 const AircraftScript = preload("res://scripts/aircraft_controller.gd")
 const AIRPORT_CENTER := Vector3(640.0, 0.0, -320.0)
-const RUNWAY_CENTER := Vector3(640.0, 0.08, -440.0)
-const RUNWAY_LENGTH := 420.0
+const RUNWAY_CENTER := Vector3(620.0, 0.08, -440.0)
+const RUNWAY_LENGTH := 360.0
 const RUNWAY_WIDTH := 42.0
 const APRON_CENTER := Vector3(640.0, 0.06, -350.0)
 
@@ -35,8 +35,8 @@ func _ready() -> void:
 func _build_airfield_surfaces() -> void:
     _static_surface("MainRunwaySurface", RUNWAY_CENTER, Vector3(RUNWAY_LENGTH, 0.16, RUNWAY_WIDTH), Color(0.075, 0.082, 0.09), "airport_runway")
     _static_surface("MainApronSurface", APRON_CENTER, Vector3(178.0, 0.16, 64.0), Color(0.15, 0.16, 0.17), "airport_apron")
-    _static_surface("TaxiwayBravoSurface", Vector3(640.0, 0.07, -395.0), Vector3(18.0, 0.14, 82.0), Color(0.105, 0.115, 0.12), "airport_taxiway")
-    _static_surface("TaxiwayApronConnector", Vector3(640.0, 0.07, -375.0), Vector3(28.0, 0.14, 34.0), Color(0.105, 0.115, 0.12), "airport_taxiway")
+    _static_surface("TaxiwayBravoSurface", Vector3(620.0, 0.07, -395.0), Vector3(18.0, 0.14, 82.0), Color(0.105, 0.115, 0.12), "airport_taxiway")
+    _static_surface("TaxiwayApronConnector", Vector3(620.0, 0.07, -375.0), Vector3(28.0, 0.14, 34.0), Color(0.105, 0.115, 0.12), "airport_taxiway")
     _static_surface("CargoApronSurface", Vector3(755.0, 0.06, -365.0), Vector3(54.0, 0.14, 54.0), Color(0.14, 0.15, 0.16), "airport_apron")
     _static_surface("HangarServiceRoad", Vector3(710.0, 0.045, -410.0), Vector3(16.0, 0.10, 54.0), Color(0.075, 0.082, 0.09), "airport_service_road")
 
@@ -112,13 +112,13 @@ func _build_taxiways_and_apron() -> void:
         stand_id.modulate = Color(0.98, 0.95, 0.78)
         add_child(stand_id)
     for index in range(11):
-        _paint_box("TaxiwayCentreline_%02d" % index, Vector3(640.0, 0.16, -420.0 + float(index) * 4.0), Vector3(0.35, 0.025, 3.4), Color(0.98, 0.78, 0.12))
+        _paint_box("TaxiwayCentreline_%02d" % index, Vector3(620.0, 0.16, -420.0 + float(index) * 4.0), Vector3(0.35, 0.025, 3.4), Color(0.98, 0.78, 0.12))
     var hold_sign := Label3D.new()
     hold_sign.name = "TaxiwayHoldShort"
     hold_sign.text = "A  |  HOLD SHORT"
     hold_sign.font_size = 32
     hold_sign.pixel_size = 0.014
-    hold_sign.position = Vector3(654.0, 1.4, -420.0)
+    hold_sign.position = Vector3(634.0, 1.4, -420.0)
     hold_sign.rotation.y = PI * 0.5
     hold_sign.modulate = Color(1.0, 0.85, 0.12)
     add_child(hold_sign)
@@ -130,12 +130,12 @@ func _build_airport_perimeter() -> void:
     if ResourceLoader.exists(fence_path):
         var packed := load(fence_path) as PackedScene
         if packed != null:
-            for index in range(28):
+            for index in range(24):
                 var fence := packed.instantiate() as Node3D
                 if fence == null:
                     continue
                 fence.name = "AirportPerimeterFence_%02d" % index
-                fence.position = Vector3(440.0 + float(index) * 14.0, 0.0, -485.0)
+                fence.position = Vector3(450.0 + float(index) * 14.0, 0.0, -485.0)
                 fence.scale = Vector3.ONE * 0.9
                 add_child(fence)
     _static_surface("AirportPerimeterGatePad", Vector3(640.0, 0.03, -220.0), Vector3(24.0, 0.08, 12.0), Color(0.18, 0.19, 0.18), "airport_access_gate")
