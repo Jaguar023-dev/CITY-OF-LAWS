@@ -87,7 +87,7 @@ func enter_vehicle(actor: Node3D) -> bool:
     var player_camera := actor.get_node_or_null("CameraPivot/Camera3D") as Camera3D
     if player_camera != null:
         player_camera.current = false
-    var touch_controls: Control = actor.get_meta("mobile_touch_controls", null) as Control
+    var touch_controls: Control = actor.get_meta("mobile_touch_controls") as Control if actor.has_meta("mobile_touch_controls") else null
     if touch_controls != null:
         touch_controls.visible = false
     if driving_camera != null:
