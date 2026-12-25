@@ -13,6 +13,7 @@ const AIRCRAFT := {
         "lift_coefficient": 1.05, "drag_coefficient": 0.035,
         "max_speed": 78.0, "stall_speed": 25.0, "turn_rate": 0.72,
         "gear": true, "flaps": true, "helicopter": false, "scale": 1.0
+        "propeller_count": 1,
     },
     "regional_turboprop": {
         "display_name": "Regional Turboprop",
@@ -23,6 +24,7 @@ const AIRCRAFT := {
         "lift_coefficient": 1.15, "drag_coefficient": 0.042,
         "max_speed": 145.0, "stall_speed": 34.0, "turn_rate": 0.34,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.72
+        "propeller_count": 2,
     },
     "airliner": {
         "display_name": "Narrowbody Passenger Jet",
@@ -63,6 +65,7 @@ const AIRCRAFT := {
         "lift_coefficient": 1.12, "drag_coefficient": 0.039,
         "max_speed": 112.0, "stall_speed": 32.0, "turn_rate": 0.52,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.9
+        "propeller_count": 2,
     },
     "jet_trainer": {
         "display_name": "Jet Training Aircraft",
@@ -103,6 +106,7 @@ const AIRCRAFT := {
         "lift_coefficient": 1.12, "drag_coefficient": 0.044,
         "max_speed": 150.0, "stall_speed": 40.0, "turn_rate": 0.32,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.78
+        "propeller_count": 2,
     },
     "modern_fighter": {
         "display_name": "Modern Stealth Fighter",
@@ -134,6 +138,7 @@ const AIRCRAFT := {
         "lift_coefficient": 1.15, "drag_coefficient": 0.041,
         "max_speed": 138.0, "stall_speed": 36.0, "turn_rate": 0.34,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.82
+        "propeller_count": 2,
     },
     "government_transport": {
         "display_name": "Government Utility Transport",
@@ -144,6 +149,7 @@ const AIRCRAFT := {
         "lift_coefficient": 1.18, "drag_coefficient": 0.047,
         "max_speed": 180.0, "stall_speed": 45.0, "turn_rate": 0.28,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.78
+        "propeller_count": 2,
     },
     "tiltrotor_transport": {
         "display_name": "Tiltrotor Utility Transport",
@@ -153,7 +159,7 @@ const AIRCRAFT := {
         "mass": 11500.0, "max_thrust": 150000.0, "wing_area": 58.0,
         "lift_coefficient": 1.08, "drag_coefficient": 0.052,
         "max_speed": 190.0, "stall_speed": 48.0, "turn_rate": 0.30,
-        "gear": true, "flaps": true, "helicopter": false, "scale": 0.82
+        "gear": true, "flaps": true, "helicopter": true, "rotor_blade_count": 4, "rotor_diameter": 9.0, "scale": 0.82
     },
     "single_turboprop": {
         "display_name": "Single-engine Turboprop",
@@ -164,6 +170,7 @@ const AIRCRAFT := {
         "lift_coefficient": 1.12, "drag_coefficient": 0.04,
         "max_speed": 130.0, "stall_speed": 31.0, "turn_rate": 0.48,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.9
+        "propeller_count": 1,
     },
 }
 
