@@ -68,11 +68,25 @@ jobs:
           curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip --output "$RUNNER_TEMP/godot/godot.zip"
           unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
           chmod +x "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64"
-          "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64" --headless --editor --import --path . --quit 2>&1 | tee /tmp/aviation-import.log
+          IMPORT_PROJECT="$RUNNER_TEMP/aviation-import-project"
+          mkdir -p "$IMPORT_PROJECT/assets/external/aviation"
+          cp assets/external/aviation/*.glb "$IMPORT_PROJECT/assets/external/aviation/"
+          cat > "$IMPORT_PROJECT/project.godot" <<'EOF'
+          config_version=5
+          [application]
+          config/name="CITY OF LAWS Aviation Asset Import"
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          EOF
+          "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64" --headless --editor --import --path "$IMPORT_PROJECT" --quit 2>&1 | tee /tmp/aviation-import.log
           if grep -E "SCRIPT ERROR|Parse Error|ERROR: GLTF:|ERROR: Failed loading resource|Error importing" /tmp/aviation-import.log; then
             exit 1
           fi
-          for asset in assets/external/aviation/*.glb; do test -s "$asset.import"; done
+          for asset in assets/external/aviation/*.glb; do
+            sidecar="$IMPORT_PROJECT/assets/external/aviation/$(basename "$asset").import"
+            test -s "$sidecar"
+            cp "$sidecar" "$asset.import"
+          done
       - name: Commit verified aviation source files and import metadata
         run: |
           set -euxo pipefail
