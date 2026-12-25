@@ -283,8 +283,16 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     body.set("engine_running", false)
     body.set("throttle", 0.0)
     body.set("brake_applied", true)
-    for _frame in range(30):
+    for ground_frame in range(30):
         await physics_frame
+        if ground_frame < 8 or ground_frame % 10 == 9:
+            var contact_names: Array[String] = []
+            for collider in body.get_colliding_bodies():
+                contact_names.append(str(collider.name))
+            print("[AVIATION CONTACT TRACE] %s frame=%d pos=%s vel=%s angular=%s contacts=%d colliders=%s sleeping=%s" % [
+                profile_id, ground_frame + 1, str(body.global_position), str(body.linear_velocity),
+                str(body.angular_velocity), body.get_contact_count(), str(contact_names), str(body.sleeping)
+            ])
     var unpowered_speed := Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
     var unpowered_drift := Vector2(body.global_position.x - runway_start.x, body.global_position.z - runway_start.z).length()
     print("[AVIATION DIAGNOSTIC] %s unpowered-ground-test pos=%s velocity=%s horizontal_speed=%.3f drift=%.3f angular=%s contacts=%d ground=%s" % [
