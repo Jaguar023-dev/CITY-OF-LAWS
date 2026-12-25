@@ -169,7 +169,9 @@ func _build_airframe() -> void:
         wing_collision.shape = wing_box
         wing_collision.position = Vector3(0.0, -0.05, 0.35)
         add_child(wing_collision)
-    if not bool(profile.get("helicopter", false)) and _gear_visual == null:
+    if bool(profile.get("helicopter", false)) and _gear_visual == null:
+        _build_helicopter_skids()
+    elif not bool(profile.get("helicopter", false)) and _gear_visual == null:
         _build_landing_gear_visual()
     if model_root == null:
         var placeholder := MeshInstance3D.new()
@@ -321,6 +323,49 @@ func _build_landing_gear_visual() -> void:
         _gear_collision_shapes.append(wheel_collision)
     _gear_visual.visible = gear_down
 
+
+func _build_helicopter_skids() -> void:
+    _gear_visual = Node3D.new()
+    _gear_visual.name = "ProceduralHelicopterSkids"
+    add_child(_gear_visual)
+    var hull_radius := float(profile.get("hull_radius", 1.8))
+    var hull_length := float(profile.get("hull_length", 12.0))
+    var skid_x := maxf(0.9, hull_radius * 0.72)
+    var skid_y := -hull_radius - 0.02
+    var skid_length := hull_length * 0.78
+    for side in [-1.0, 1.0]:
+        var rail := MeshInstance3D.new()
+        rail.layers = 2
+        var rail_mesh := CylinderMesh.new()
+        rail_mesh.top_radius = 0.085
+        rail_mesh.bottom_radius = 0.085
+        rail_mesh.height = skid_length
+        rail.mesh = rail_mesh
+        rail.rotation.x = PI * 0.5
+        rail.position = Vector3(side * skid_x, skid_y, 0.0)
+        rail.material_override = _gear_material(Color(0.12, 0.14, 0.16))
+        _gear_visual.add_child(rail)
+        var skid_collision := CollisionShape3D.new()
+        skid_collision.name = "HelicopterSkidCollision"
+        var skid_box := BoxShape3D.new()
+        skid_box.size = Vector3(0.17, 0.12, skid_length)
+        skid_collision.shape = skid_box
+        skid_collision.position = Vector3(side * skid_x, skid_y, 0.0)
+        skid_collision.disabled = not gear_down
+        add_child(skid_collision)
+        _gear_collision_shapes.append(skid_collision)
+        for fore_aft in [-1.0, 1.0]:
+            var support := MeshInstance3D.new()
+            support.layers = 2
+            var support_mesh := CylinderMesh.new()
+            support_mesh.top_radius = 0.055
+            support_mesh.bottom_radius = 0.055
+            support_mesh.height = maxf(0.45, hull_radius * 0.72)
+            support.mesh = support_mesh
+            support.position = Vector3(side * skid_x, -hull_radius * 0.52, fore_aft * hull_length * 0.23)
+            support.material_override = _gear_material(Color(0.18, 0.20, 0.22))
+            _gear_visual.add_child(support)
+    _gear_visual.visible = gear_down
 
 func _gear_material(tint: Color) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
