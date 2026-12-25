@@ -376,7 +376,7 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         elif actor.has_meta("driving_vehicle") and actor.get_meta("driving_vehicle") != null:
             failure = "exit left a stale driving_vehicle reference"
         elif actor.global_position.distance_to(vehicle.global_position) < 1.5:
-            failure = "exit position overlaps the vehicle"
+            failure = "exit position overlaps the vehicle (player=%s vehicle=%s distance=%.3f parent=%s)" % [str(actor.global_position), str(vehicle.global_position), actor.global_position.distance_to(vehicle.global_position), str(actor.get_parent())]
 
     _release_vehicle_test_inputs()
     actor.global_position = original_actor_position
