@@ -1,0 +1,33 @@
+{
+  "title": "CITY OF LAWS — Batch 6 Aviation Asset Manifest",
+  "branch": "Repo",
+  "asset_audit": {
+    "aircraft_fleet_pack_glbs_tracked": 87,
+    "airport_ground_operations_pack_glbs_tracked": 63,
+    "matching_import_sidecars": "Present for the listed pack assets in the repository tree audit; Godot runtime import still requires CI verification.",
+    "license_status": "Source-folder attribution/licence files were not found during the repository tree audit. Do not infer a licence from the model name. Existing tracked assets are reused pending provenance confirmation."
+  },
+  "playable_profiles": [
+    {"id":"light_trainer","asset":"aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb","category":"training","status":"configured; pending physics acceptance"},
+    {"id":"regional_turboprop","asset":"aircraft-fleet-and-airfield-regional-turboprop-357cfb0a.glb","category":"regional passenger","status":"configured; pending physics acceptance"},
+    {"id":"airliner","asset":"aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb","category":"passenger jet","status":"configured; pending physics acceptance; spawned as static scenery"},
+    {"id":"business_jet","asset":"aircraft-fleet-and-airfield-midsize-business-jet-eb74e396.glb","category":"business aviation","status":"configured; not yet spawned"},
+    {"id":"cargo","asset":"aircraft-fleet-and-airfield-freighter-conversion-6c986288.glb","category":"cargo","status":"configured; pending physics acceptance; spawned as static scenery"},
+    {"id":"utility_twin","asset":"aircraft-fleet-and-airfield-twin-piston-be652abb.glb","category":"utility / patrol candidate","status":"configured; not yet spawned"},
+    {"id":"jet_trainer","asset":"aircraft-fleet-and-airfield-jet-trainer-e5ce1a6e.glb","category":"jet training","status":"configured; not yet spawned"},
+    {"id":"light_helicopter","asset":"aircraft-fleet-and-airfield-light-piston-helicopter-829e9bcf.glb","category":"utility helicopter","status":"configured; pending helicopter acceptance"},
+    {"id":"rescue_helicopter","asset":"aircraft-fleet-and-airfield-heavy-lift-helicopter-b2f9f0bb.glb","category":"rescue helicopter","status":"configured; not yet spawned"},
+    {"id":"patrol_twin","asset":"aircraft-fleet-and-airfield-twin-turboprop-survey-32d32e92.glb","category":"survey / patrol candidate","status":"configured; not a dedicated military patrol aircraft"}
+  ],
+  "not_secured": [
+    {"category":"modern fighter","source_register":"assets/catalogs/military_facilities/EXTERNAL_AIRCRAFT_SOURCE_REGISTER.md","status":"source candidate only; binary not committed"},
+    {"category":"dedicated maritime patrol aircraft","source_register":"assets/catalogs/military_facilities/EXTERNAL_AIRCRAFT_SOURCE_REGISTER.md","status":"source candidate only; binary not committed"}
+  ],
+  "verification": {
+    "cockpit_entry_exit": "not yet validated",
+    "taxi_takeoff_flight_landing": "not yet validated",
+    "helicopter_physics": "not yet validated",
+    "android_device": "not tested",
+    "materials_and_node_hierarchies": "requires Godot import/runtime inspection"
+  }
+}
