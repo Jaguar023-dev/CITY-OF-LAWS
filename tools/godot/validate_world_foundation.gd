@@ -32,6 +32,24 @@ func _distance_to_path(point: Vector3, path: Array) -> float:
     return minimum_distance
 
 
+func _road_registry_matches(candidate_roads: Array, authoritative_roads: Array) -> bool:
+    if candidate_roads.size() != authoritative_roads.size():
+        return false
+    var expected_ids: Dictionary = {}
+    for road in authoritative_roads:
+        var road_id := str(road.get("id", ""))
+        if road_id.is_empty() or expected_ids.has(road_id):
+            return false
+        expected_ids[road_id] = true
+    var observed_ids: Dictionary = {}
+    for road in candidate_roads:
+        var road_id := str(road.get("id", ""))
+        if road_id.is_empty() or observed_ids.has(road_id) or not expected_ids.has(road_id):
+            return false
+        observed_ids[road_id] = true
+    return observed_ids.size() == expected_ids.size()
+
+
 func _ray_hits_group(space: PhysicsDirectSpaceState3D, position_value: Vector3, group_name: String, excluded_rid: RID) -> bool:
     var query := PhysicsRayQueryParameters3D.create(
         position_value + Vector3(0.0, 5.0, 0.0),
@@ -914,8 +932,12 @@ func _run_tests() -> void:
         return
     var player_position_before_map := player.global_position
     var minimap_node := map_hud.get("minimap_view") as Control
-    if minimap_node == null or minimap_node.get("map_data").get("roads", []).size() != live_transport_map.get("roads", []).size():
-        _fail("The minimap is not using the same authoritative road registry as the full map.")
+    if minimap_node == null:
+        _fail("The HUD minimap control is missing.")
+        return
+    var minimap_map_data: Dictionary = minimap_node.get("map_data")
+    if not _road_registry_matches(minimap_map_data.get("roads", []), mapped_roads):
+        _fail("The minimap road IDs do not exactly match the expanded authoritative city-and-airport map registry.")
         return
     minimap_node.emit_signal("map_requested")
     await process_frame
@@ -924,8 +946,15 @@ func _run_tests() -> void:
         _fail("Tapping the minimap did not open the full-screen map and suspend gameplay.")
         return
     var map_view_node := map_hud.get("map_view") as Control
-    if map_view_node == null or map_view_node.get("map_data").get("districts", []).size() != 21:
+    if map_view_node == null:
+        _fail("The full-screen map view is missing.")
+        return
+    var full_map_data: Dictionary = map_view_node.get("map_data")
+    if full_map_data.get("districts", []).size() != 21:
         _fail("The full-screen map view is not connected to the authoritative 21-district registry.")
+        return
+    if not _road_registry_matches(full_map_data.get("roads", []), mapped_roads):
+        _fail("The full-screen map road IDs do not exactly match the expanded authoritative city-and-airport map registry.")
         return
     var zoom_before := float(map_view_node.get("zoom"))
     map_view_node.call("zoom_by",1.25)
