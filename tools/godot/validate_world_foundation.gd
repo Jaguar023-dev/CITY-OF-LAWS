@@ -315,17 +315,23 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         vehicle.sleeping = false
         await physics_frame
         var reverse_start := vehicle.global_position
+        # VehicleBody3D's reverse direction is the vehicle's local +Z axis.
+        # Capture it after the suspension has settled, rather than assuming a
+        # world-space direction that can be wrong if the body has yawed.
+        var reverse_axis := vehicle.global_basis.z.normalized()
         Input.action_press("vehicle_reverse", 1.0)
         Input.action_press("vehicle_accelerate", 1.0)
         for frame_index in range(75):
             await physics_frame
         var reverse_force := float(vehicle.get("engine_force"))
         var reverse_displacement := vehicle.global_position - reverse_start
+        var reverse_distance := reverse_displacement.dot(reverse_axis)
+        var reverse_velocity := vehicle.linear_velocity.dot(reverse_axis)
         Input.action_release("vehicle_accelerate")
         Input.action_release("vehicle_reverse")
         await physics_frame
-        if reverse_force >= -0.1 or reverse_displacement.dot(Vector3.BACK) < 0.12:
-            failure = "reverse input did not produce reverse physics movement"
+        if reverse_force >= -0.1 or reverse_distance < 0.12 or reverse_velocity < 0.1:
+            failure = "reverse input did not produce reverse physics movement (force=%.2f, local_displacement=%.3f, local_velocity=%.3f)" % [reverse_force, reverse_distance, reverse_velocity]
 
     if failure == "":
         Input.action_press("vehicle_brake", 1.0)
