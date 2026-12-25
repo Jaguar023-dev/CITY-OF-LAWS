@@ -129,7 +129,7 @@ func exit_vehicle() -> void:
     var player_camera := actor.get_node_or_null("CameraPivot/Camera3D") as Camera3D
     if player_camera != null:
         player_camera.current = true
-    var touch_controls: Control = actor.get_meta("mobile_touch_controls", null) as Control
+    var touch_controls: Control = actor.get_meta("mobile_touch_controls") as Control if actor.has_meta("mobile_touch_controls") else null
     if touch_controls != null:
         touch_controls.visible = true
     if DisplayServer.is_touchscreen_available() and hud_layer != null:
