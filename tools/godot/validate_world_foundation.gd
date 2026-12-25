@@ -277,10 +277,20 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         var forward_force := float(vehicle.get("engine_force"))
         var forward_speed := vehicle.linear_velocity.length()
         var forward_distance := vehicle.global_position.distance_to(acceleration_start)
+        var contacting_wheels := 0
+        var wheel_report: Array[String] = []
+        for test_wheel in vehicle.get("wheel_physics"):
+            var in_contact := test_wheel.is_in_contact()
+            if in_contact:
+                contacting_wheels += 1
+            wheel_report.append("%s=%s" % [test_wheel.name, str(in_contact)])
+        var applied_acceleration_brake := float(vehicle.get("brake"))
         Input.action_release("vehicle_accelerate")
         await physics_frame
         if forward_force <= 0.0 or forward_speed < 0.25 or forward_distance < 0.12:
-            failure = "throttle did not produce forward physics movement"
+            failure = "throttle did not produce forward physics movement (force=%.1f speed=%.3f distance=%.3f brake=%.1f contacts=%d/%d wheels=[%s] mass=%.1f position=%s velocity=%s)" % [forward_force, forward_speed, forward_distance, applied_acceleration_brake, contacting_wheels, vehicle.get("wheel_physics").size(), ", ".join(wheel_report), vehicle.mass, vehicle.global_position, vehicle.linear_velocity]
+        elif contacting_wheels < 2:
+            failure = "fewer than two tyres maintained road contact under acceleration (contacts=%d/%d wheels=[%s])" % [contacting_wheels, vehicle.get("wheel_physics").size(), ", ".join(wheel_report)]
 
     if failure == "":
         Input.action_press("vehicle_steer_right", 1.0)
@@ -463,8 +473,8 @@ func _validate_batch5_vehicle_catalog() -> String:
         return "Batch 5 vehicle catalog, physics controller or touch-control script failed to load."
     var vehicles: Dictionary = catalog_script.get_script_constant_map().get("VEHICLES", {})
     var ids: Array = vehicles.keys()
-    if ids.size() < 12:
-        return "Batch 5 vehicle catalog has fewer than twelve distinct handling profiles."
+    if ids.size() < 13:
+        return "Batch 5 vehicle catalog has fewer than thirteen distinct handling profiles."
     for vehicle_id in ids:
         var profile: Dictionary = vehicles[str(vehicle_id)].duplicate(true)
         var model_path := str(profile.get("model_path", ""))
@@ -674,8 +684,27 @@ func _run_tests() -> void:
                 _fail("Vehicle workshop repair did not restore chassis condition and engine operation.")
                 return
             tested_motorcycle = true
-    if tested_vehicle_ids.size() != 12:
-        _fail("The player driving acceptance sequence covered %d vehicle profiles; expected all 12." % tested_vehicle_ids.size())
+    # The parking fleet has twelve real spaces. Exercise the thirteenth
+    # catalogue profile (luxury fastback) as a temporary full physics vehicle
+    # on the same road test area so every available model is acceptance-tested.
+    var luxury_test_vehicle := VehicleBody3D.new()
+    luxury_test_vehicle.set_script(load("res://scripts/drivable_vehicle.gd"))
+    luxury_test_vehicle.set("vehicle_id", "luxury")
+    luxury_test_vehicle.set("parked", true)
+    vehicle_fleet.add_child(luxury_test_vehicle)
+    await process_frame
+    if luxury_test_vehicle.get("vehicle_model") == null or luxury_test_vehicle.get_node_or_null("VehicleChassisCollision") == null or luxury_test_vehicle.find_children("*", "VehicleWheel3D", true, false).size() != 4:
+        _fail("The unparked catalogue profile luxury is missing its imported model, chassis or four physical wheels.")
+        return
+    var luxury_driving_error := await _exercise_vehicle_driving_sequence(luxury_test_vehicle, vehicle_test_player)
+    if luxury_driving_error != "":
+        _fail("Player driving acceptance failed for luxury: %s." % luxury_driving_error)
+        return
+    tested_vehicle_ids["luxury"] = true
+    luxury_test_vehicle.queue_free()
+    await process_frame
+    if tested_vehicle_ids.size() != 13:
+        _fail("The player driving acceptance sequence covered %d vehicle profiles; expected all 13 catalogue models." % tested_vehicle_ids.size())
         return
     if not tested_motorcycle:
         _fail("The parked drivable fleet did not include a dedicated motorcycle for driving acceptance.")
