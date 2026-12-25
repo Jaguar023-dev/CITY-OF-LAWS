@@ -72,7 +72,7 @@ func _has_active_pilot() -> bool:
 
 func _build_airfield_surfaces() -> void:
     _static_surface("MainRunwaySurface", RUNWAY_CENTER, Vector3(RUNWAY_LENGTH, 0.16, RUNWAY_WIDTH), Color(0.075, 0.082, 0.09), "airport_runway")
-    _static_surface("MainApronSurface", APRON_CENTER, Vector3(320.0, 0.16, 50.0), Color(0.15, 0.16, 0.17), "airport_apron")
+    _static_surface("MainApronSurface", APRON_CENTER, Vector3(380.0, 0.16, 50.0), Color(0.15, 0.16, 0.17), "airport_apron")
     _static_surface("TaxiwayBravoSurface", Vector3(620.0, 0.07, -395.0), Vector3(18.0, 0.14, 82.0), Color(0.105, 0.115, 0.12), "airport_taxiway")
     _static_surface("TaxiwayApronConnector", Vector3(620.0, 0.07, -375.0), Vector3(28.0, 0.14, 34.0), Color(0.105, 0.115, 0.12), "airport_taxiway")
     _static_surface("CargoApronSurface", Vector3(755.0, 0.06, -365.0), Vector3(54.0, 0.14, 54.0), Color(0.14, 0.15, 0.16), "airport_apron")
@@ -140,7 +140,7 @@ func _runway_light(at: Vector3, tint: Color) -> void:
 
 func _build_taxiways_and_apron() -> void:
     for index in range(8):
-        var stand_x := 570.0 + float(index) * 20.0
+        var stand_x := 500.0 + float(index) * 40.0
         _paint_box("AircraftStandLeadLine_%02d" % index, Vector3(stand_x, 0.16, -350.0), Vector3(0.22, 0.025, 25.0), Color(0.96, 0.78, 0.12))
         var stand_id := Label3D.new()
         stand_id.text = "STAND %02d" % (index + 1)
@@ -187,13 +187,13 @@ func _build_helipad() -> void:
     _paint_box("GovernmentHelipadHStem", Vector3(500.0, 0.18, -260.0), Vector3(1.3, 0.04, 9.0), Color(0.96, 0.96, 0.92))
 
 func _spawn_aircraft_fleet() -> void:
-    _spawn_aircraft("maritime_patrol", Vector3(480.0, 2.0, -350.0), true, 0.0)
-    _spawn_aircraft("military_cargo", Vector3(480.0, 2.0, -300.0), true, 0.0)
-    _spawn_aircraft("airliner", Vector3(540.0, 1.8, -350.0), true, 0.0)
-    _spawn_aircraft("light_trainer", Vector3(592.0, 1.5, -350.0), true, 0.0)
-    _spawn_aircraft("regional_turboprop", Vector3(650.0, 1.5, -350.0), true, 0.0)
-    _spawn_aircraft("modern_fighter", Vector3(710.0, 1.8, -350.0), true, 0.0)
-    _spawn_aircraft("cargo", Vector3(770.0, 1.8, -350.0), true, 0.0)
+    _spawn_aircraft("maritime_patrol", Vector3(500.0, 2.0, -350.0), true, 0.0)
+    _spawn_aircraft("military_cargo", Vector3(550.0, 2.0, -350.0), true, 0.0)
+    _spawn_aircraft("airliner", Vector3(600.0, 1.8, -350.0), true, 0.0)
+    _spawn_aircraft("light_trainer", Vector3(650.0, 1.5, -350.0), true, 0.0)
+    _spawn_aircraft("regional_turboprop", Vector3(700.0, 1.5, -350.0), true, 0.0)
+    _spawn_aircraft("modern_fighter", Vector3(750.0, 1.8, -350.0), true, 0.0)
+    _spawn_aircraft("cargo", Vector3(800.0, 1.8, -350.0), true, 0.0)
     _spawn_aircraft("light_helicopter", Vector3(748.0, 2.0, -290.0), true, 0.0)
     _spawn_aircraft("military_transport_helicopter", Vector3(500.0, 2.4, -260.0), true, 0.0)
 
