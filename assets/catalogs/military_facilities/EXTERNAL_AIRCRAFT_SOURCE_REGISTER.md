@@ -1,22 +1,35 @@
-# External aircraft source register — KENIYAA military
+# External aircraft source register — KENIYAA military and government aviation
 
-These are ready-made external sources identified for the fictional Republic of KENIYAA. They are source candidates, not yet imported repository assets. Do not reference them from a Godot scene until their GLB files are downloaded, checked into Git and imported by Godot.
+The sources below were downloaded, normalized for Godot 4.3 where required, imported, and committed under `assets/external/aviation/`. Imported assets are not yet considered flight-physics or Android-rendering accepted until the aviation acceptance suite passes.
 
-## Modern fighter — Stealth Fighter
-- [Source page](https://tevy.dev/models/stealth-fighter)
-- [LOD0 GLB](https://tevy.dev/models/stealth-fighter/v1/lod0.glb) · [LOD1 GLB](https://tevy.dev/models/stealth-fighter/v1/lod1.glb) · [LOD2 GLB](https://tevy.dev/models/stealth-fighter/v1/lod2.glb)
-- License: CC0 1.0.
-- Published specs: LOD0 40,467 triangles / 1.7 MB; LOD1 13,269 triangles / 617 KB; LOD2 3,976 triangles / 224 KB.
-- Listed moving parts: canopy, flaps, ailerons, rudder, stabilators and landing gear.
-- Android recommendation: retain all three LODs; use LOD2 at distance and LOD1 at medium distance, subject to visual testing.
+## Modern fighter — Tevy Stealth Fighter
+- Source: https://tevy.dev/models/stealth-fighter
+- Downloaded: LOD0 and LOD2 GLBs.
+- Committed: `stealth-fighter-lod0.glb`, `stealth-fighter-lod2.glb`, matching import sidecars and embedded texture maps.
+- Licence: CC0 1.0 Universal, as recorded by the source register.
+- Published source hierarchy includes canopy, flaps, ailerons, rudder, stabilators and landing gear. The game searches for these moving-part nodes; exact imported node names and animation response remain subject to runtime acceptance.
+- LOD1 was not downloaded. Current implementation uses LOD0 near and LOD2 at distance; the range transition still requires visual/device testing.
 
-## Dedicated patrol aircraft — Maritime Patrol Plane
-- [Source page and GLB download](https://mint.gg/free-3d-models/maritime-patrol-plane?download=glb)
-- License: CC0 1.0.
-- Published specs: 19,910 triangles, 1.7 MB, one mesh, one material and three embedded textures.
-- Static mesh: no skeleton or animation clips. Intended as a fictional KENIYAA maritime/coastal patrol aircraft.
+## Dedicated maritime patrol — Mint Maritime Patrol Plane
+- Source: https://mint.gg/free-3d-models/maritime-patrol-plane
+- Committed: `maritime-patrol-plane.glb`, matching import sidecar and three embedded texture maps.
+- Licence: CC0 1.0 Universal.
+- Published source: 19,910 triangles, one mesh, one material and three textures. It is a static mesh without a source rig or animation clips. The game adds four procedural propeller assemblies; no source-animated surfaces are claimed.
 
-## Acquisition state
-**Not yet imported.** The execution environment could not retrieve the external binary GLB payloads from their hosts, so no downloaded model files are represented as committed. Existing in-repository jet trainer and radial warbird remain trainer/historical candidates, not replacements for a modern fighter.
+## Military transport — Mint Military Cargo Plane
+- Source: https://mint.gg/free-3d-models/military-cargo-plane
+- Committed: `military-cargo-plane.glb` and matching import sidecar.
+- Licence: CC0 1.0 Universal.
+- Static source mesh. The game adds four procedural propeller assemblies and a separate flight-physics profile; no source rig or moving parts are claimed.
 
-Acceptance steps: download the GLBs; verify file signatures and sizes; inspect mesh/material/texture/node counts; preserve license records; commit binaries; generate matching `.glb.import` sidecars through Godot 4; run headless import validation.
+## Military transport helicopter — Mint Military Transport Helicopter
+- Source: https://mint.gg/free-3d-models/military-transport-helicopter
+- Committed: `military-transport-helicopter.glb` and matching import sidecar.
+- Licence: CC0 1.0 Universal.
+- Static source mesh. The game adds procedural main/tail rotor visuals and physical skid collision; no source rotor rig or animation clips are claimed.
+
+## Import and verification state
+- The four source categories above are represented by five committed GLB files (fighter LOD0/LOD2 plus patrol, military cargo and military transport helicopter).
+- Godot 4.3 generated matching import sidecars in an isolated import project. The main project CI and runtime asset-capability tests are still required before calling the imports fully accepted.
+- Asset commit: `1a3ec04` (specialist models and import metadata).
+- The source models are now secured in the repository; cockpit, flight, landing, collision, material appearance and Android performance remain separate acceptance items.
