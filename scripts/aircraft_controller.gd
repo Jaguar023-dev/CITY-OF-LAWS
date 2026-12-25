@@ -591,6 +591,15 @@ func _physics_process(delta: float) -> void:
         ground_contact = _has_landing_gear_ground_contact()
     _read_pilot_controls(delta)
     _apply_flight_forces(delta)
+    if bool(get_meta("aviation_validation_trace", false)):
+        var trace_frame := int(get_meta("aviation_trace_frame", 0)) + 1
+        set_meta("aviation_trace_frame", trace_frame)
+        if trace_frame <= 3 or trace_frame % 30 == 0:
+            print("[AVIATION PROPULSION TRACE] frame=%d profile=%s pilot=%s engine=%s throttle=%.3f brake=%s ground=%s freeze=%s mass=%.1f thrust=%.1f vel=%s" % [
+                trace_frame, profile_id, str(pilot != null), str(engine_running), throttle,
+                str(brake_applied), str(ground_contact), str(freeze), mass,
+                float(profile.get("max_thrust", 0.0)), str(linear_velocity)
+            ])
     _update_flight_instruments(delta)
 
 
