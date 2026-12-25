@@ -56,6 +56,10 @@ jobs:
               exit 1
             fi
           done
+      - name: Rebase to latest Repo project before importing
+        run: |
+          set -euxo pipefail
+          git pull --rebase origin Repo
       - name: Install Godot 4.3 and import aircraft
         shell: bash
         run: |
