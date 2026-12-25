@@ -60,11 +60,10 @@ static func build() -> Dictionary:
                 var pp: Vector3 = origin + prop.get("position", Vector3.ZERO)
                 landmarks.append(_marker(str(district["id"]) + "_" + prop_name.to_snake_case(), prop_name, "airport" if prop_name.to_lower().contains("runway") else "transport", pp, str(district["id"]), false, str(prop.get("path", ""))))
     # Airport geometry is registered in the same coordinates as AirportAviationSystem.
-    var airport_center := Vector3(640.0, 0.0, -320.0)
     var aviation_markers := [
         ["mwangaza_airport_runway", "Mwangaza Airport Runway 09/27", "airport", Vector3(640.0,0.0,-440.0)],
-        ["mwangaza_airport_threshold_09", "Runway Threshold 09", "airport", Vector3(430.0,0.0,-440.0)],
-        ["mwangaza_airport_threshold_27", "Runway Threshold 27", "airport", Vector3(850.0,0.0,-440.0)],
+        ["mwangaza_airport_threshold_09", "Runway Threshold 09", "airport", Vector3(440.0,0.0,-440.0)],
+        ["mwangaza_airport_threshold_27", "Runway Threshold 27", "airport", Vector3(800.0,0.0,-440.0)],
         ["mwangaza_airport_taxiway", "Taxiway Bravo", "airport", Vector3(640.0,0.0,-395.0)],
         ["mwangaza_airport_terminal", "International Passenger Terminal", "airport", Vector3(572.0,0.0,-252.0)],
         ["mwangaza_airport_control_tower", "Airport Air Traffic Control Tower", "airport", Vector3(708.0,0.0,-252.0)],
@@ -78,7 +77,7 @@ static func build() -> Dictionary:
 
     var aviation_roads: Array = transport.get("roads", []).duplicate(true)
     aviation_roads.append({"id":"airport_runway_09_27","name":"Airport Runway 09/27","class":"airport_runway","from":Vector3(430.0,0.0,-440.0),"to":Vector3(850.0,0.0,-440.0),"path":[Vector3(430.0,0.0,-440.0),Vector3(850.0,0.0,-440.0)],"width":42.0})
-    aviation_roads.append({"id":"airport_taxiway_bravo","name":"Taxiway Bravo","class":"airport_taxiway","from":Vector3(640.0,0.0,-440.0),"to":Vector3(640.0,0.0,-354.0),"path":[Vector3(640.0,0.0,-440.0),Vector3(640.0,0.0,-354.0)],"width":18.0})
+    aviation_roads.append({"id":"airport_taxiway_bravo","name":"Taxiway Bravo","class":"airport_taxiway","from":Vector3(620.0,0.0,-440.0),"to":Vector3(620.0,0.0,-354.0),"path":[Vector3(620.0,0.0,-440.0),Vector3(620.0,0.0,-354.0)],"width":18.0})
     aviation_roads.append({"id":"airport_apron","name":"Passenger Apron","class":"airport_apron","from":Vector3(551.0,0.0,-350.0),"to":Vector3(729.0,0.0,-350.0),"path":[Vector3(551.0,0.0,-350.0),Vector3(729.0,0.0,-350.0)],"width":64.0})
     for facility in transport.get("transport_facilities", []):
         landmarks.append(_marker(str(facility.get("id", "")), str(facility.get("name", "")), str(facility.get("type", "transport")), facility.get("position", Vector3.ZERO), str(facility.get("district_id", "")), false, ""))
