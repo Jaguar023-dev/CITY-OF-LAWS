@@ -76,7 +76,7 @@ static func build() -> Dictionary:
         landmarks.append(_marker(str(marker_data[0]), str(marker_data[1]), str(marker_data[2]), marker_data[3], "airport_aviation", false, ""))
 
     var aviation_roads: Array = transport.get("roads", []).duplicate(true)
-    aviation_roads.append({"id":"airport_runway_09_27","name":"Airport Runway 09/27","class":"airport_runway","from":Vector3(430.0,0.0,-440.0),"to":Vector3(850.0,0.0,-440.0),"path":[Vector3(430.0,0.0,-440.0),Vector3(850.0,0.0,-440.0)],"width":42.0})
+    aviation_roads.append({"id":"airport_runway_09_27","name":"Airport Runway 09/27","class":"airport_runway","from":Vector3(440.0,0.0,-440.0),"to":Vector3(800.0,0.0,-440.0),"path":[Vector3(430.0,0.0,-440.0),Vector3(850.0,0.0,-440.0)],"width":42.0})
     aviation_roads.append({"id":"airport_taxiway_bravo","name":"Taxiway Bravo","class":"airport_taxiway","from":Vector3(620.0,0.0,-440.0),"to":Vector3(620.0,0.0,-354.0),"path":[Vector3(620.0,0.0,-440.0),Vector3(620.0,0.0,-354.0)],"width":18.0})
     aviation_roads.append({"id":"airport_apron","name":"Passenger Apron","class":"airport_apron","from":Vector3(551.0,0.0,-350.0),"to":Vector3(729.0,0.0,-350.0),"path":[Vector3(551.0,0.0,-350.0),Vector3(729.0,0.0,-350.0)],"width":64.0})
     for facility in transport.get("transport_facilities", []):
