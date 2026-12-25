@@ -60,6 +60,7 @@ func _ready() -> void:
     voice_player.volume_db = -6.0
     voice_player.max_distance = 24.0
     body_visual.add_child(voice_player)
+    _build_interaction_area()
 
 func set_city_hour(hour: float) -> void:
     city_hour = hour
@@ -252,6 +253,65 @@ func _play_character_animation(requested_name: String) -> void:
             animation_player.play(selected, 0.18)
             current_animation_name = selected
         animation_player.speed_scale = 1.0 if requested_name.to_lower() == "idle" else 0.95
+
+func _build_interaction_area() -> void:
+    # The player's existing interaction ray queries layer 4 (bit value 8).
+    # A separate, small Area3D makes civilians targetable without changing
+    # their physical body collision or blocking pedestrian movement.
+    var interaction_area := Area3D.new()
+    interaction_area.name = "CivilianInteraction"
+    interaction_area.collision_layer = 8
+    interaction_area.collision_mask = 0
+    interaction_area.monitoring = false
+    interaction_area.monitorable = true
+    var interaction_shape := CollisionShape3D.new()
+    var interaction_sphere := SphereShape3D.new()
+    interaction_sphere.radius = 0.92
+    interaction_shape.shape = interaction_sphere
+    interaction_shape.position = Vector3(0.0, 1.0, 0.0)
+    interaction_area.add_child(interaction_shape)
+    add_child(interaction_area)
+
+
+func interact(player: Node3D) -> void:
+    if player == null or not is_instance_valid(player):
+        return
+    if global_position.distance_to(player.global_position) > 4.8:
+        return
+    var direction := player.global_position - global_position
+    direction.y = 0.0
+    if direction.length_squared() > 0.04:
+        look_at(global_position + direction.normalized(), Vector3.UP)
+    var message := _player_dialogue_for_occupation()
+    var mission_state: Node = get_node_or_null("/root/MissionState")
+    if mission_state != null:
+        mission_state.call("record_interaction", "citizen:" + citizen_name)
+        var dialogue_signal: Signal = mission_state.get("dialogue_requested")
+        dialogue_signal.emit(citizen_name, message)
+    set_meta("last_player_interaction", message)
+    set_meta("player_interaction_count", int(get_meta("player_interaction_count", 0)) + 1)
+
+
+func _player_dialogue_for_occupation() -> String:
+    var role := occupation.to_lower()
+    if role.contains("nurse") or role.contains("doctor") or role.contains("medical"):
+        return "I work at the Mwangaza health facilities. The reception desk can direct you to the right department."
+    if role.contains("teacher") or role.contains("lecturer") or role.contains("student"):
+        return "The education district is nearby. Ask at the administration office for course and school information."
+    if role.contains("vendor") or role.contains("trader") or role.contains("shop"):
+        return "Karibu! Have a look around the market. Local traders and shops are open during the day."
+    if role.contains("mechanic") or role.contains("engineer") or role.contains("construction"):
+        return "I am on shift. The City Motor Works and construction offices handle repairs and site enquiries."
+    if role.contains("police") or role.contains("security") or role.contains("guard"):
+        return "Please keep public access areas clear. The nearest public service desk can help with enquiries."
+    if role.contains("airport") or role.contains("pilot") or role.contains("cabin"):
+        return "Airport information and passenger services are available inside the terminal."
+    if role.contains("driver") or role.contains("taxi") or role.contains("delivery"):
+        return "You can find local transport at the bus terminal. Please use the marked pedestrian crossings."
+    if role.contains("farmer") or role.contains("agricultural"):
+        return "The rural belt is beyond the city edge. Local farms and the co-operative serve nearby settlements."
+    return "Welcome to Mwangaza City. If you need directions, check the city map for nearby public facilities."
+
 
 func _build_name_tag() -> void:
     name_tag = Label3D.new()
