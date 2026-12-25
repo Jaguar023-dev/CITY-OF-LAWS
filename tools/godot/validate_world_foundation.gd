@@ -331,7 +331,7 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
     var restored_camera := actor.get_node_or_null("CameraPivot/Camera3D") as Camera3D
     var restored_collision := actor.get_node_or_null("CollisionShape3D") as CollisionShape3D
     if failure == "":
-        if vehicle.get("driver") != null or bool(vehicle.get("engine_running"):
+        if vehicle.get("driver") != null or bool(vehicle.get("engine_running")):
             failure = "exit did not release the cockpit or stop the engine"
         elif not actor.visible or not actor.is_physics_processing() or not actor.is_processing_unhandled_input():
             failure = "exit did not restore player visibility and on-foot processing"
