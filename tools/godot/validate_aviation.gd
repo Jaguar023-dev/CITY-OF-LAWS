@@ -50,10 +50,10 @@ func _run() -> void:
         _fail("ATC did not sequence the next aircraft after runway release.")
         return
     airport.call("release_runway", "ATC-TEST-02")
-    if int(status.get("aircraft_count", 0)) < 7:
+    if int(status.get("aircraft_count", 0)) < 9:
         _fail("Airport fleet did not spawn the expected parked aircraft.")
         return
-    if int(status.get("player_aircraft", 0)) < 7:
+    if int(status.get("player_aircraft", 0)) < 9:
         _fail("Airport did not provide at least three cockpit-accessible aircraft.")
         return
 
@@ -168,6 +168,8 @@ func _run() -> void:
     var fighter: Node3D = null
     var patrol_aircraft: Node3D = null
     var helicopter: Node3D = null
+    var military_helicopter: Node3D = null
+    var military_cargo: Node3D = null
     for aircraft in get_nodes_in_group("playable_aircraft"):
         match str(aircraft.get("profile_id")):
             "modern_fighter":
@@ -176,13 +178,19 @@ func _run() -> void:
                 patrol_aircraft = aircraft as Node3D
             "light_helicopter":
                 helicopter = aircraft as Node3D
-    if fighter == null or patrol_aircraft == null or helicopter == null:
+            "military_transport_helicopter":
+                military_helicopter = aircraft as Node3D
+            "military_cargo":
+                military_cargo = aircraft as Node3D
+    if fighter == null or patrol_aircraft == null or helicopter == null or military_helicopter == null or military_cargo == null:
         _fail("Dedicated fighter, maritime patrol aircraft or playable helicopter is missing.")
         return
     var fighter_caps: Dictionary = fighter.call("get_asset_capabilities")
     var patrol_caps: Dictionary = patrol_aircraft.call("get_asset_capabilities")
     var helicopter_caps: Dictionary = helicopter.call("get_asset_capabilities")
-    print("AVIATION MODEL CAPABILITIES: fighter=%s patrol=%s helicopter=%s" % [str(fighter_caps), str(patrol_caps), str(helicopter_caps)])
+    var military_helicopter_caps: Dictionary = military_helicopter.call("get_asset_capabilities")
+    var military_cargo_caps: Dictionary = military_cargo.call("get_asset_capabilities")
+    print("AVIATION MODEL CAPABILITIES: fighter=%s patrol=%s helicopter=%s military_helicopter=%s military_cargo=%s" % [str(fighter_caps), str(patrol_caps), str(helicopter_caps), str(military_helicopter_caps), str(military_cargo_caps)])
     if not bool(fighter_caps.get("lod_available", false)):
         _fail("Modern fighter LOD2 model did not import or activate.")
         return
@@ -191,6 +199,12 @@ func _run() -> void:
         return
     if int(helicopter_caps.get("rotor_nodes", 0)) < 1 or not bool(helicopter_caps.get("tail_rotor", false)):
         _fail("Playable helicopter is missing main or tail rotor animation.")
+        return
+    if int(military_cargo_caps.get("propeller_nodes", 0)) < 4:
+        _fail("Military transport cargo aircraft does not have four animated propellers.")
+        return
+    if int(military_helicopter_caps.get("rotor_nodes", 0)) < 1 or not bool(military_helicopter_caps.get("tail_rotor", false)) or int(military_helicopter_caps.get("gear_nodes", 0)) < 2:
+        _fail("Military transport helicopter is missing animated rotors or physical skids.")
         return
     if not (bool(fighter_caps.get("aileron_left", false)) or bool(fighter_caps.get("aileron_right", false)) or bool(fighter_caps.get("elevator", false)) or bool(fighter_caps.get("rudder", false))):
         _fail("Modern fighter model hierarchy did not expose any animated control surfaces.")
@@ -231,7 +245,7 @@ func _run() -> void:
         _fail("Player could not safely exit the stopped trainer.")
         return
 
-    for profile_id in ["airliner", "modern_fighter", "maritime_patrol", "light_helicopter"]:
+    for profile_id in ["airliner", "modern_fighter", "maritime_patrol", "military_cargo", "light_helicopter", "military_transport_helicopter"]:
         var test_aircraft: Node3D = null
         for candidate in get_nodes_in_group("playable_aircraft"):
             if str(candidate.get("profile_id")) == profile_id:
@@ -251,7 +265,7 @@ func _run() -> void:
         test_aircraft.set("brake_applied", false)
         for _frame in range(60):
             await physics_frame
-        if profile_id == "light_helicopter":
+        if profile_id in ["light_helicopter", "military_transport_helicopter"]:
             if test_aircraft.global_position.y <= starting_altitude + 0.1:
                 _fail("Helicopter collective did not generate physical vertical lift.")
                 return
