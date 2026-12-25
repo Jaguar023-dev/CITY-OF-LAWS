@@ -74,10 +74,7 @@ const DISTRICTS := [
         {"path":"res://assets/external/packs/airport-terminal-and-ground-operations/starter-scene.glb","name":"Mwangaza International Airport Terminal","position":Vector3(-68,0,68),"height":17.0},
         {"path":"res://assets/external/buildings/airport-control-tower.glb","name":"Airport Air Traffic Control Tower","position":Vector3(68,0,68),"height":22.0},
         {"path":"res://assets/external/buildings/aircraft-hangar.glb","name":"Airport Maintenance Hangar","position":Vector3(68,0,-68),"height":15.0}
-    ],"props":[
-        {"path":"res://assets/external/vehicles/regional-turboprop-lod1.glb","name":"Parked Regional Turboprop","position":Vector3(-68,0,-68),"scale":0.9,"yaw":1.5708},
-        {"path":"res://assets/external/roads/airport-runway-segment.glb","name":"Airport Runway Segment","position":Vector3(0,0,-112),"scale":1.2,"yaw":1.5708}
-    ]},
+    ],"props":[]},
     {"id":"public_transport","name":"Public Transport District","grid":Vector2i(-1,2),"kind":"transport","ground":Color(0.34,0.37,0.38),"landmark":"Mwangaza Public Transport Interchange","buildings":[
         {"path":"res://assets/external/packs/voxel-city-districts/voxel-city-districts-bus-depot-40257331.glb","name":"Mwangaza Bus Depot","position":Vector3(-68,0,-68),"height":12.0}
     ],"props":[
