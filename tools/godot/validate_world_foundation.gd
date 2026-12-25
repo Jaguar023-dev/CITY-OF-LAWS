@@ -1455,7 +1455,19 @@ func _run_tests() -> void:
             _fail("Expressway vehicle %d left its physical carriageway (%.2f m away)." % [highway_index, path_distance])
             return
     if moving_highway_vehicles < 7:
-        _fail("Expressway traffic did not demonstrate continuous movement; only %d of 8 vehicles moved." % moving_highway_vehicles)
+        var highway_motion_report: Array[String] = []
+        for highway_index in range(highway_vehicles.size()):
+            var diagnostic_vehicle: Node3D = highway_vehicles[highway_index] as Node3D
+            var diagnostic_start: Vector3 = highway_start_positions[highway_index]
+            var diagnostic_distance: float = diagnostic_vehicle.global_position.distance_to(diagnostic_start)
+            var diagnostic_speed: float = float(diagnostic_vehicle.get("current_speed"))
+            var diagnostic_blocked: float = float(diagnostic_vehicle.get("blocked_timer"))
+            var diagnostic_velocity: Vector3 = diagnostic_vehicle.get("velocity")
+            var diagnostic_blocker := str(diagnostic_vehicle.get("last_blocker_name"))
+            var diagnostic_groups: Array = diagnostic_vehicle.get("last_blocker_groups")
+            var diagnostic_normal: Vector3 = diagnostic_vehicle.get("last_blocker_normal")
+            highway_motion_report.append("%d: moved=%.2f speed=%.2f velocity=%s blocked=%.2f pos=%s blocker=%s groups=%s normal=%s" % [highway_index, diagnostic_distance, diagnostic_speed, diagnostic_velocity, diagnostic_blocked, diagnostic_vehicle.global_position, diagnostic_blocker, str(diagnostic_groups), str(diagnostic_normal)])
+        _fail("Expressway traffic did not demonstrate continuous movement; only %d of 8 vehicles moved. Per-vehicle diagnostics: %s" % [moving_highway_vehicles, "; ".join(highway_motion_report)])
         return
     var checked_traffic_vehicles := 0
     for vehicle in traffic.get_children():
