@@ -843,6 +843,9 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
             _hide_interior_placeholder(sofa_body)
     _add_category_specific_rooms(interior, label, category, room_width, room_depth)
     _add_category_ready_made_assets(interior, category, room_width, room_depth)
+    if label.to_lower().contains("terminal"):
+        interior.set_meta("room_names", ["Departures Hall", "Check-in", "Security Screening", "Immigration", "Boarding Gates", "Arrivals Hall", "Baggage Reclaim", "Customs"])
+        _add_airport_terminal_assets(interior, label, room_width, room_depth)
     _add_interior_lighting(interior, category)
     _add_facility_interaction(interior, label, category, room_width, room_depth)
     _add_facility_navigation_points(interior, room_width, room_depth)
@@ -1017,6 +1020,51 @@ func _add_category_ready_made_assets(interior: Node3D, category: String, room_wi
             _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-magazine-rack-e7ba6895.glb", "ReadyMadeBankFormsRack", Vector3(room_width * 0.34, 0.0, room_depth * 0.28), 1.6, 1.2)
         "recreation":
             _place_interior_asset(interior, "res://assets/external/packs/office-lobby-and-facilities/office-lobby-and-facilities-lobby-armchair-b7009456.glb", "ReadyMadeSportsReceptionChair", Vector3(-room_width * 0.30, 0.0, room_depth * 0.28), 1.0, 1.3)
+
+func _add_airport_terminal_assets(interior: Node3D, label: String, room_width: float, room_depth: float) -> void:
+    var pack := "res://assets/external/packs/airport-terminal-and-ground-operations/"
+    var checkin_z := -room_depth * 0.27
+    for index in range(3):
+        var x := -room_width * 0.30 + float(index) * room_width * 0.30
+        _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-check-in-desk-ba7d92dc.glb", "AirportCheckInDesk_%02d" % index, Vector3(x,0.0,checkin_z), 1.35, 2.6)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-bag-drop-unit-b308cf76.glb", "AirportBagDrop", Vector3(room_width * 0.30,0.0,checkin_z), 1.3, 1.8)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-self-service-ki-70dc7b17.glb", "AirportSelfServiceKiosk", Vector3(-room_width * 0.34,0.0,-room_depth * 0.02), 1.6, 1.1)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-security-lane-cf25b289.glb", "AirportSecurityLaneWest", Vector3(-room_width * 0.25,0.0,0.0), 1.7, 3.2)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-security-lane-cf25b289.glb", "AirportSecurityLaneEast", Vector3(room_width * 0.20,0.0,0.0), 1.7, 3.2)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-gate-seating-ro-3acd8edd.glb", "AirportGateSeatingWest", Vector3(-room_width * 0.27,0.0,room_depth * 0.23), 1.1, 3.6)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-gate-seating-ro-f5ea1800.glb", "AirportGateSeatingEast", Vector3(room_width * 0.22,0.0,room_depth * 0.23), 1.1, 3.6)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-gate-desk-b36323bf.glb", "AirportBoardingGateDesk", Vector3(0.0,0.0,room_depth * 0.37), 1.4, 2.4)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-departure-board-a77781b2.glb", "AirportDeparturesBoard", Vector3(0.0,0.0,-room_depth * 0.42), 2.1, 3.2)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-departure-board-f2dd52f8.glb", "AirportArrivalsBoard", Vector3(room_width * 0.30,0.0,room_depth * 0.37), 2.1, 3.2)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-baggage-belt-mo-c0ca14ec.glb", "AirportBaggageHandlingBelt", Vector3(-room_width * 0.30,0.0,room_depth * 0.39), 1.2, 3.0)
+    _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-reclaim-carouse-67c68a17.glb", "AirportBaggageReclaimCarousel", Vector3(0.0,0.0,room_depth * 0.10), 1.3, 4.0)
+    _room_sign(interior, "Departures / Check In", Vector3(0.0,2.6,-room_depth * 0.40))
+    _room_sign(interior, "Arrivals / Baggage Reclaim", Vector3(0.0,2.6,room_depth * 0.40))
+    _airport_terminal_interaction(interior, label, "CheckIn", Vector3(-room_width * 0.28,1.0,-room_depth * 0.18))
+    _airport_terminal_interaction(interior, label, "SecurityScreening", Vector3(-room_width * 0.05,1.0,-room_depth * 0.02))
+    _airport_terminal_interaction(interior, label, "Immigration", Vector3(room_width * 0.26,1.0,-room_depth * 0.02))
+    _airport_terminal_interaction(interior, label, "BoardingGate", Vector3(room_width * 0.25,1.0,room_depth * 0.24))
+    _airport_terminal_interaction(interior, label, "BaggageClaim", Vector3(-room_width * 0.25,1.0,room_depth * 0.30))
+    _airport_terminal_interaction(interior, label, "Customs", Vector3(0.0,1.0,room_depth * 0.40))
+
+func _airport_terminal_interaction(interior: Node3D, label: String, role: String, at: Vector3) -> void:
+    var point := Area3D.new()
+    point.name = "AirportService_" + role
+    point.set_script(load("res://scripts/facility_interaction.gd"))
+    point.set("facility_name", label)
+    point.set("interaction_role", role)
+    point.add_to_group("facility_interaction_points")
+    point.collision_layer = 8
+    point.collision_mask = 0
+    point.monitoring = false
+    point.monitorable = true
+    point.position = at
+    var shape := CollisionShape3D.new()
+    var box := BoxShape3D.new()
+    box.size = Vector3(2.2,2.0,2.2)
+    shape.shape = box
+    point.add_child(shape)
+    interior.add_child(point)
 
 func _room_sign(parent: Node3D, text_value: String, at: Vector3) -> void:
     var sign := Label3D.new()
