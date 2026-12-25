@@ -35,6 +35,7 @@ var _propellers: Array[Node3D] = []
 var _tail_rotor: Node3D
 var _gear_visual: Node3D
 var _gear_nodes: Array[Node3D] = []
+var _gear_collision_shapes: Array[CollisionShape3D] = []
 var _flap_pivots: Array[Node3D] = []
 var _model_flaps: Array[Node3D] = []
 var _aileron_left: Node3D
@@ -279,14 +280,21 @@ func _build_landing_gear_visual() -> void:
     _gear_visual = Node3D.new()
     _gear_visual.name = "ProceduralLandingGear"
     add_child(_gear_visual)
-    for wheel_position in [Vector3(-1.1, -1.25, 1.4), Vector3(1.1, -1.25, 1.4), Vector3(0.0, -1.20, -2.8)]:
+    var hull_radius := float(profile.get("hull_radius", 1.55))
+    var hull_length := float(profile.get("hull_length", 12.0))
+    var wheel_y := -hull_radius + 0.16
+    var wheel_track := maxf(1.1, hull_radius * 1.2)
+    var main_gear_z := hull_length * 0.16
+    var nose_gear_z := -hull_length * 0.24
+    for wheel_position in [Vector3(-wheel_track, wheel_y, main_gear_z), Vector3(wheel_track, wheel_y, main_gear_z), Vector3(0.0, wheel_y, nose_gear_z)]:
         var strut := MeshInstance3D.new()
+        strut.layers = 2
         var strut_mesh := CylinderMesh.new()
         strut_mesh.top_radius = 0.055
         strut_mesh.bottom_radius = 0.055
-        strut_mesh.height = 0.72
+        strut_mesh.height = maxf(0.42, hull_radius - 0.2)
         strut.mesh = strut_mesh
-        strut.position = wheel_position + Vector3(0.0, 0.35, 0.0)
+        strut.position = wheel_position + Vector3(0.0, strut_mesh.height * 0.5, 0.0)
         strut.material_override = _gear_material(Color(0.34, 0.36, 0.38))
         _gear_visual.add_child(strut)
         var wheel := MeshInstance3D.new()
@@ -300,7 +308,19 @@ func _build_landing_gear_visual() -> void:
         wheel.position = wheel_position
         wheel.material_override = _gear_material(Color(0.055, 0.06, 0.065))
         _gear_visual.add_child(wheel)
+        var wheel_collision := CollisionShape3D.new()
+        wheel_collision.name = "LandingGearWheelCollision"
+        var wheel_cylinder := CylinderShape3D.new()
+        wheel_cylinder.radius = 0.28
+        wheel_cylinder.height = 0.16
+        wheel_collision.shape = wheel_cylinder
+        wheel_collision.rotation.z = PI * 0.5
+        wheel_collision.position = wheel_position
+        wheel_collision.disabled = not gear_down
+        add_child(wheel_collision)
+        _gear_collision_shapes.append(wheel_collision)
     _gear_visual.visible = gear_down
+
 
 func _gear_material(tint: Color) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
@@ -476,6 +496,12 @@ func _read_pilot_controls(delta: float) -> void:
         gear_down = not gear_down
         if _gear_visual != null:
             _gear_visual.visible = gear_down
+        for gear_node in _gear_nodes:
+            gear_node.visible = gear_down
+        for gear_shape in _gear_collision_shapes:
+            gear_shape.disabled = not gear_down
+        if _gear_visual != null:
+            _gear_visual.visible = gear_down
     if Input.is_action_just_pressed("flight_flaps") and bool(profile.get("flaps", false)):
         flap_setting = 0.0 if flap_setting > 0.0 else 1.0
         for flap in _flap_pivots:
@@ -618,7 +644,7 @@ func get_asset_capabilities() -> Dictionary:
         "rotor_nodes": _rotors.size(),
         "propeller_nodes": _propellers.size(),
         "tail_rotor": _tail_rotor != null,
-        "gear_nodes": _gear_nodes.size(),
+        "gear_nodes": _gear_nodes.size() + _gear_collision_shapes.size(),
         "flap_nodes": _model_flaps.size() + _flap_pivots.size(),
         "aileron_left": _aileron_left != null,
         "aileron_right": _aileron_right != null,
