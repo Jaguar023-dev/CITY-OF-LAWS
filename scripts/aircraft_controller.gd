@@ -104,7 +104,9 @@ func _build_airframe() -> void:
                     if node_3d == null:
                         continue
                     var node_name := node_3d.name.to_lower().replace("-", "_").replace(" ", "_")
-                    if node_name.contains("rotor") and not _rotors.has(node_3d):
+                    if node_name.contains("tail") and node_name.contains("rotor"):
+                        _tail_rotor = node_3d
+                    elif node_name.contains("rotor") and not _rotors.has(node_3d):
                         _rotors.append(node_3d)
                     if (node_name.contains("propeller") or node_name.begins_with("prop_")) and not _propellers.has(node_3d):
                         _propellers.append(node_3d)
@@ -139,11 +141,14 @@ func _build_airframe() -> void:
                             for lod_visual_node in lod_model_root.find_children("*", "VisualInstance3D", true, false):
                                 var lod_visual := lod_visual_node as VisualInstance3D
                                 lod_visual.layers = 2
-                                lod_visual.visibility_range_begin = 260.0
-                                lod_visual.visibility_range_end = 900.0
+                                var lod_geometry := lod_visual_node as GeometryInstance3D
+                                if lod_geometry != null:
+                                    lod_geometry.visibility_range_begin = 260.0
+                                    lod_geometry.visibility_range_end = 900.0
                             for near_visual_node in model_root.find_children("*", "VisualInstance3D", true, false):
-                                var near_visual := near_visual_node as VisualInstance3D
-                                near_visual.visibility_range_end = 260.0
+                                var near_geometry := near_visual_node as GeometryInstance3D
+                                if near_geometry != null:
+                                    near_geometry.visibility_range_end = 260.0
     else:
         push_error("Aircraft asset missing: " + asset_path)
     var body_shape := CollisionShape3D.new()
@@ -606,6 +611,20 @@ func _diagnostic_material() -> StandardMaterial3D:
     material.albedo_color = Color(0.8, 0.1, 0.08)
     material.roughness = 0.9
     return material
+
+func get_asset_capabilities() -> Dictionary:
+    return {
+        "lod_available": lod_model_root != null,
+        "rotor_nodes": _rotors.size(),
+        "propeller_nodes": _propellers.size(),
+        "tail_rotor": _tail_rotor != null,
+        "gear_nodes": _gear_nodes.size(),
+        "flap_nodes": _model_flaps.size() + _flap_pivots.size(),
+        "aileron_left": _aileron_left != null,
+        "aileron_right": _aileron_right != null,
+        "elevator": _elevator != null,
+        "rudder": _rudder != null
+    }
 
 func get_flight_state() -> Dictionary:
     return {
