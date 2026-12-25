@@ -843,13 +843,17 @@ func _build_building_interior(label: String, local_position: Vector3, footprint_
             _hide_interior_placeholder(sofa_body)
     _add_category_specific_rooms(interior, label, category, room_width, room_depth)
     _add_category_ready_made_assets(interior, category, room_width, room_depth)
-    if label.to_lower().contains("terminal"):
+    if _is_passenger_airport_terminal(label):
         interior.set_meta("room_names", ["Departures Hall", "Check-in", "Security Screening", "Immigration", "Boarding Gates", "Arrivals Hall", "Baggage Reclaim", "Customs"])
         _add_airport_terminal_assets(interior, label, room_width, room_depth)
     _add_interior_lighting(interior, category)
     _add_facility_interaction(interior, label, category, room_width, room_depth)
     _add_facility_navigation_points(interior, room_width, room_depth)
     return interior
+
+func _is_passenger_airport_terminal(label: String) -> bool:
+    var normalized_label := label.to_lower()
+    return normalized_label.contains("mwangaza international airport terminal") or normalized_label.contains("passenger terminal")
 
 func _interior_category(label: String) -> String:
     var value := label.to_lower()
@@ -1094,8 +1098,8 @@ func _add_interior_lighting(interior: Node3D, category: String) -> void:
 func _add_facility_interaction(interior: Node3D, label: String, category: String, room_width: float, room_depth: float) -> void:
     if category == "retail":
         return # Shops retain their existing live counter interaction.
-    if label.to_lower().contains("terminal"):
-        return # Airport terminals use dedicated check-in, security, immigration, gate, baggage and customs stations.
+    if _is_passenger_airport_terminal(label):
+        return # Passenger terminals use dedicated check-in, security, immigration, gate, baggage and customs stations.
     var role := "Reception"
     match category:
         "government": role = "Records"
