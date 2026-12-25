@@ -267,7 +267,7 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         return false
     var parked_position := body.global_position
     var parked_rotation := body.global_rotation
-    var runway_start := Vector3(620.0, hull_radius + 0.28, -440.0)
+    var runway_start := Vector3(450.0, hull_radius + 0.28, -440.0)
     body.global_position = runway_start
     body.global_rotation = Vector3(0.0, -PI * 0.5, 0.0)
     print("[AVIATION DIAGNOSTIC] %s initial pos=%s forward=%s mass=%.1f thrust=%.1f wing_area=%.1f stall=%.1f" % [
