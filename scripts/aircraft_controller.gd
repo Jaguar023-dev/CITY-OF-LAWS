@@ -20,6 +20,7 @@ var model_root: Node3D
 var interaction_area: Area3D
 var hud_layer: CanvasLayer
 var hud_label: Label
+var aviation_touch_controls: Control
 var camera_mode: int = 0
 var ground_contact: bool = true
 var airspeed: float = 0.0
@@ -470,6 +471,11 @@ func _build_hud() -> void:
     hud_label.add_theme_constant_override("shadow_offset_x", 2)
     hud_label.add_theme_constant_override("shadow_offset_y", 2)
     hud_layer.add_child(hud_label)
+    if DisplayServer.is_touchscreen_available():
+        aviation_touch_controls = Control.new()
+        aviation_touch_controls.name = "AircraftTouchControls"
+        aviation_touch_controls.set_script(load("res://scripts/aviation_touch_controls.gd"))
+        hud_layer.add_child(aviation_touch_controls)
     hud_layer.visible = false
 
 func interact(player: Node3D) -> void:
@@ -497,11 +503,6 @@ func enter_cockpit(player: Node3D) -> bool:
     hud_layer.visible = true
     brake_applied = true
     set_meta("pilot_entered", true)
-    if DisplayServer.is_touchscreen_available():
-        var touch := Control.new()
-        touch.name = "AircraftTouchControls"
-        touch.set_script(load("res://scripts/aviation_touch_controls.gd"))
-        hud_layer.add_child(touch)
     return true
 
 func exit_cockpit() -> bool:
