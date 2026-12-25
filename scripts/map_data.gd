@@ -70,6 +70,7 @@ static func build() -> Dictionary:
         ["mwangaza_airport_hangar", "Aircraft Maintenance Hangar", "industrial", Vector3(708.0,0.0,-388.0)],
         ["mwangaza_airport_cargo", "Airport Cargo Apron", "industrial", Vector3(755.0,0.0,-365.0)],
         ["mwangaza_airport_helipad", "Airport Helicopter Pad", "airport", Vector3(748.0,0.0,-290.0)],
+        ["mwangaza_government_helipad", "Government Aviation Helipad", "airport", Vector3(500.0,0.0,-260.0)],
         ["mwangaza_airport_fuel", "Aircraft Fuel Service Area", "transport", Vector3(725.0,0.0,-365.0)]
     ]
     for marker_data in aviation_markers:
