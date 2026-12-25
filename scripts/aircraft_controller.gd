@@ -1,0 +1,312 @@
+extends RigidBody3D
+class_name AircraftController
+## Force-based flight model: thrust, gravity, lift, drag and aerodynamic control
+## are integrated by Godot physics. It is intentionally not a spline/animation mover.
+
+const Catalog = preload("res://scripts/aircraft_catalog.gd")
+@export var profile_id: String = "light_trainer"
+@export var player_operated: bool = true
+
+var profile: Dictionary = {}
+var throttle: float = 0.0
+var engine_running: bool = false
+var gear_down: bool = true
+var flap_setting: float = 0.0
+var brake_applied: bool = true
+var pilot: Node3D
+var cockpit_camera: Camera3D
+var external_camera: Camera3D
+var model_root: Node3D
+var interaction_area: Area3D
+var hud_layer: CanvasLayer
+var hud_label: Label
+var camera_mode: int = 0
+var ground_contact: bool = true
+var airspeed: float = 0.0
+var altitude: float = 0.0
+var vertical_speed: float = 0.0
+var heading_degrees: float = 0.0
+var _last_altitude: float = 0.0
+var _hud_clock: float = 0.0
+var _rotor: Node3D
+var _propeller: Node3D
+
+func configure(id: String, operated: bool = true) -> void:
+    profile_id = id
+    player_operated = operated
+
+func _ready() -> void:
+    profile = Catalog.get_profile(profile_id)
+    if profile.is_empty():
+        push_error("Unknown aircraft profile: " + profile_id)
+        queue_free()
+        return
+    mass = float(profile.get("mass", 1200.0))
+    gravity_scale = 1.0
+    linear_damp = 0.12
+    angular_damp = 1.6
+    can_sleep = false
+    collision_layer = 2
+    collision_mask = 1
+    add_to_group("airport_aircraft")
+    add_to_group("playable_aircraft")
+    _build_airframe()
+    _build_interaction()
+    _build_cameras()
+    _build_hud()
+    _last_altitude = global_position.y
+    set_physics_process(true)
+    set_process(true)
+
+func _build_airframe() -> void:
+    var asset_path := str(profile.get("asset", ""))
+    if ResourceLoader.exists(asset_path):
+        var packed := load(asset_path) as PackedScene
+        if packed != null:
+            model_root = packed.instantiate() as Node3D
+            if model_root != null:
+                model_root.name = "AircraftModel"
+                model_root.scale = Vector3.ONE * float(profile.get("scale", 1.0))
+                add_child(model_root)
+                _rotor = _find_named_node(model_root, ["rotor", "mainrotor", "main_rotor"])
+                _propeller = _find_named_node(model_root, ["propeller", "prop"])
+    else:
+        push_error("Aircraft asset missing: " + asset_path)
+    var body_shape := CollisionShape3D.new()
+    body_shape.name = "AircraftHullCollision"
+    var capsule := CapsuleShape3D.new()
+    capsule.radius = 1.15 if bool(profile.get("helicopter", false)) else 1.55
+    capsule.height = 7.0 if bool(profile.get("helicopter", false)) else 12.0
+    body_shape.shape = capsule
+    body_shape.rotation.z = PI * 0.5
+    add_child(body_shape)
+    if model_root == null:
+        var placeholder := MeshInstance3D.new()
+        placeholder.name = "MissingAircraftAssetDiagnostic"
+        var mesh := BoxMesh.new()
+        mesh.size = Vector3(2.5, 1.2, 7.0)
+        placeholder.mesh = mesh
+        placeholder.material_override = _diagnostic_material()
+        add_child(placeholder)
+
+func _build_interaction() -> void:
+    interaction_area = Area3D.new()
+    interaction_area.name = "PilotAccess"
+    interaction_area.collision_layer = 8
+    interaction_area.collision_mask = 0
+    interaction_area.monitoring = false
+    interaction_area.monitorable = true
+    var shape := CollisionShape3D.new()
+    var sphere := SphereShape3D.new()
+    sphere.radius = 5.5
+    shape.shape = sphere
+    interaction_area.add_child(shape)
+    add_child(interaction_area)
+
+func _build_cameras() -> void:
+    cockpit_camera = Camera3D.new()
+    cockpit_camera.name = "CockpitCamera"
+    cockpit_camera.position = Vector3(0.0, 1.0, -1.1)
+    cockpit_camera.current = false
+    cockpit_camera.fov = 76.0
+    add_child(cockpit_camera)
+    external_camera = Camera3D.new()
+    external_camera.name = "ExternalAircraftCamera"
+    external_camera.position = Vector3(0.0, 7.0, 18.0)
+    external_camera.rotation.x = deg_to_rad(-12.0)
+    external_camera.current = false
+    external_camera.fov = 70.0
+    add_child(external_camera)
+
+func _build_hud() -> void:
+    hud_layer = CanvasLayer.new()
+    hud_layer.name = "FlightHud"
+    hud_layer.layer = 25
+    add_child(hud_layer)
+    hud_label = Label.new()
+    hud_label.position = Vector2(18.0, 18.0)
+    hud_label.add_theme_font_size_override("font_size", 18)
+    hud_label.add_theme_color_override("font_color", Color(0.9, 0.96, 0.82))
+    hud_label.add_theme_color_override("font_shadow_color", Color(0.02, 0.04, 0.05, 0.9))
+    hud_label.add_theme_constant_override("shadow_offset_x", 2)
+    hud_label.add_theme_constant_override("shadow_offset_y", 2)
+    hud_layer.add_child(hud_label)
+    hud_layer.visible = false
+
+func interact(player: Node3D) -> void:
+    if not player_operated or pilot != null or player == null:
+        return
+    if global_position.distance_to(player.global_position) > 8.0:
+        return
+    enter_cockpit(player)
+
+func enter_cockpit(player: Node3D) -> bool:
+    if pilot != null or player == null or not player.is_in_group("player"):
+        return false
+    pilot = player
+    pilot.set_physics_process(false)
+    pilot.set_process_unhandled_input(false)
+    pilot.visible = false
+    var player_camera := pilot.get_node_or_null("CameraPivot/Camera3D") as Camera3D
+    if player_camera != null:
+        player_camera.current = false
+    cockpit_camera.current = true
+    hud_layer.visible = true
+    brake_applied = true
+    set_meta("pilot_entered", true)
+    if DisplayServer.is_touchscreen_available():
+        var touch := Control.new()
+        touch.name = "AircraftTouchControls"
+        touch.set_script(load("res://scripts/aviation_touch_controls.gd"))
+        hud_layer.add_child(touch)
+    return true
+
+func exit_cockpit() -> bool:
+    if pilot == null:
+        return false
+    if linear_velocity.length() > 2.5 or global_position.y > 3.5:
+        return false
+    var player := pilot
+    pilot = null
+    cockpit_camera.current = false
+    external_camera.current = false
+    hud_layer.visible = false
+    player.global_position = global_position + global_basis * Vector3(2.5, 1.2, 0.0)
+    player.visible = true
+    player.set_physics_process(true)
+    player.set_process_unhandled_input(true)
+    var player_camera := player.get_node_or_null("CameraPivot/Camera3D") as Camera3D
+    if player_camera != null:
+        player_camera.current = true
+    set_meta("pilot_entered", false)
+    return true
+
+func _physics_process(delta: float) -> void:
+    if pilot == null:
+        _update_passive_aircraft(delta)
+        return
+    _read_pilot_controls(delta)
+    _apply_flight_forces(delta)
+    _update_flight_instruments(delta)
+
+func _read_pilot_controls(delta: float) -> void:
+    if Input.is_action_just_pressed("flight_engine"):
+        engine_running = not engine_running
+    if Input.is_action_pressed("flight_throttle_up"):
+        throttle = move_toward(throttle, 1.0, delta * 0.35)
+    if Input.is_action_pressed("flight_throttle_down"):
+        throttle = move_toward(throttle, 0.0, delta * 0.45)
+    if Input.is_action_just_pressed("flight_gear") and bool(profile.get("gear", true)):
+        gear_down = not gear_down
+    if Input.is_action_just_pressed("flight_flaps") and bool(profile.get("flaps", false)):
+        flap_setting = 0.0 if flap_setting > 0.0 else 1.0
+    if Input.is_action_just_pressed("flight_camera"):
+        camera_mode = 1 - camera_mode
+        cockpit_camera.current = camera_mode == 0
+        external_camera.current = camera_mode == 1
+    brake_applied = Input.is_action_pressed("flight_brake") or (ground_contact and throttle < 0.02)
+    if Input.is_action_just_pressed("flight_exit"):
+        exit_cockpit()
+
+func _apply_flight_forces(_delta: float) -> void:
+    var forward := -global_basis.z.normalized()
+    var up := global_basis.y.normalized()
+    var right := global_basis.x.normalized()
+    var speed := linear_velocity.length()
+    var forward_speed := maxf(0.0, linear_velocity.dot(forward))
+    var is_helicopter := bool(profile.get("helicopter", false))
+    if engine_running:
+        apply_central_force(forward * float(profile.get("max_thrust", 4000.0)) * throttle)
+    if is_helicopter:
+        var collective := throttle
+        if engine_running:
+            apply_central_force(Vector3.UP * float(profile.get("max_thrust", 18000.0)) * collective)
+        var cyclic_pitch := Input.get_axis("flight_pitch_down", "flight_pitch_up")
+        var cyclic_roll := Input.get_axis("flight_roll_left", "flight_roll_right")
+        apply_central_force(forward * cyclic_pitch * mass * 5.0)
+        apply_central_force(right * cyclic_roll * mass * 4.0)
+        _apply_rotational_controls(1.0)
+    else:
+        var density := exp(-maxf(0.0, global_position.y) / 9000.0)
+        var dynamic_pressure := 0.5 * 1.225 * density * forward_speed * forward_speed
+        var aoa := clampf(-linear_velocity.dot(up) / maxf(forward_speed, 2.0), -0.32, 0.32)
+        var cl := float(profile.get("lift_coefficient", 1.0)) * (1.0 + flap_setting * 0.22)
+        var lift := dynamic_pressure * float(profile.get("wing_area", 20.0)) * cl * clampf(aoa + 0.12, -0.25, 1.15)
+        lift = maxf(0.0, lift)
+        apply_central_force(Vector3.UP * lift)
+        var drag := dynamic_pressure * float(profile.get("wing_area", 20.0)) * float(profile.get("drag_coefficient", 0.04))
+        apply_central_force(-linear_velocity.normalized() * drag)
+        _apply_rotational_controls(float(profile.get("turn_rate", 0.4)))
+        if forward_speed < float(profile.get("stall_speed", 25.0)) and global_position.y > 3.0:
+            apply_torque(global_basis.x * mass * -0.8)
+    if brake_applied and ground_contact:
+        apply_central_force(-linear_velocity * mass * 1.8)
+    if not gear_down and ground_contact:
+        apply_central_force(Vector3.DOWN * mass * 2.5)
+
+func _apply_rotational_controls(class_factor: float) -> void:
+    var pitch := Input.get_axis("flight_pitch_down", "flight_pitch_up")
+    var roll := Input.get_axis("flight_roll_left", "flight_roll_right")
+    var yaw := Input.get_axis("flight_yaw_left", "flight_yaw_right")
+    var speed_factor := clampf(linear_velocity.length() / 45.0, 0.12, 1.0)
+    apply_torque(global_basis.x * pitch * mass * 1.8 * class_factor * speed_factor)
+    apply_torque(global_basis.z * roll * mass * 1.8 * class_factor * speed_factor)
+    apply_torque(Vector3.UP * yaw * mass * 0.9 * class_factor * speed_factor)
+
+func _update_passive_aircraft(_delta: float) -> void:
+    if global_position.y < 1.0:
+        linear_velocity = Vector3(linear_velocity.x * 0.85, minf(linear_velocity.y, 0.0), linear_velocity.z * 0.85)
+        angular_velocity = angular_velocity.move_toward(Vector3.ZERO, 1.2 * _delta)
+        ground_contact = true
+    else:
+        ground_contact = false
+
+func _update_flight_instruments(delta: float) -> void:
+    _hud_clock += delta
+    if _hud_clock < 0.1:
+        return
+    _hud_clock = 0.0
+    altitude = global_position.y
+    vertical_speed = (altitude - _last_altitude) / maxf(delta, 0.001)
+    _last_altitude = altitude
+    airspeed = linear_velocity.length() * 1.94384
+    heading_degrees = fposmod(rad_to_deg(atan2(-global_basis.z.x, -global_basis.z.z)), 360.0)
+    ground_contact = global_position.y < 1.4 and linear_velocity.y < 1.2
+    if hud_label != null:
+        hud_label.text = "%s  |  %s\nIAS %03d kt   ALT %05d ft\nHDG %03d°   VS %+04d ft/min\nTHR %03d%%   GEAR %s   FLAPS %s\nENGINE %s   %s" % [
+            str(profile.get("display_name", profile_id)),
+            "HELICOPTER" if bool(profile.get("helicopter", false)) else "AIRCRAFT",
+            int(airspeed), int(altitude * 3.28084), int(heading_degrees),
+            int(vertical_speed * 196.85), int(throttle * 100.0),
+            "DOWN" if gear_down else "UP", str(int(flap_setting * 100.0)),
+            "ON" if engine_running else "OFF",
+            "GROUND" if ground_contact else "AIRBORNE"
+        ]
+
+func _find_named_node(root: Node, aliases: Array[String]) -> Node3D:
+    for child in root.get_children():
+        if child is Node3D:
+            var child_name := str(child.name).to_lower().replace("_", "").replace(" ", "")
+            for alias in aliases:
+                if child_name.contains(alias):
+                    return child as Node3D
+            var nested := _find_named_node(child, aliases)
+            if nested != null:
+                return nested
+    return null
+
+func _diagnostic_material() -> StandardMaterial3D:
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color(0.8, 0.1, 0.08)
+    material.roughness = 0.9
+    return material
+
+func get_flight_state() -> Dictionary:
+    return {
+        "profile_id": profile_id, "engine_running": engine_running,
+        "throttle": throttle, "airspeed_mps": linear_velocity.length(),
+        "altitude_m": global_position.y, "heading_degrees": heading_degrees,
+        "gear_down": gear_down, "flaps": flap_setting,
+        "helicopter": bool(profile.get("helicopter", false)),
+        "pilot_entered": pilot != null
+    }
