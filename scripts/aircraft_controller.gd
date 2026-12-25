@@ -78,7 +78,7 @@ func _build_airframe() -> void:
     capsule.radius = 1.15 if bool(profile.get("helicopter", false)) else 1.55
     capsule.height = 7.0 if bool(profile.get("helicopter", false)) else 12.0
     body_shape.shape = capsule
-    body_shape.rotation.z = PI * 0.5
+    body_shape.rotation.x = PI * 0.5
     add_child(body_shape)
     if model_root == null:
         var placeholder := MeshInstance3D.new()
@@ -96,9 +96,10 @@ func _build_interaction() -> void:
     interaction_area.collision_mask = 0
     interaction_area.monitoring = false
     interaction_area.monitorable = true
+    interaction_area.set_script(load("res://scripts/aircraft_interaction.gd"))
     var shape := CollisionShape3D.new()
     var sphere := SphereShape3D.new()
-    sphere.radius = 5.5
+    sphere.radius = 3.5
     shape.shape = sphere
     interaction_area.add_child(shape)
     add_child(interaction_area)
