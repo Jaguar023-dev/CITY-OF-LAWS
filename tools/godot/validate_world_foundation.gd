@@ -235,6 +235,11 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
     vehicle.sleeping = false
     actor.global_position = Vector3(480.0, 1.2, 310.0)
     actor.velocity = Vector3.ZERO
+    var world_root := actor.get_parent()
+    var district_streamer := world_root.get_node_or_null("WorldDistrictStreamer") if world_root != null else null
+    if district_streamer != null:
+        district_streamer.call("_refresh_chunks")
+    await process_frame
     await physics_frame
     await physics_frame
 
@@ -357,6 +362,8 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
     actor.visible = true
     actor.set_physics_process(true)
     actor.set_process_unhandled_input(true)
+    if district_streamer != null:
+        district_streamer.call("_refresh_chunks")
     vehicle.global_position = original_position
     vehicle.global_rotation = original_rotation
     vehicle.linear_velocity = Vector3.ZERO
