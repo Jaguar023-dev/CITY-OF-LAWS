@@ -729,7 +729,8 @@ func _apply_rotational_controls(class_factor: float) -> void:
     var speed_factor := clampf(linear_velocity.length() / 45.0, 0.12, 1.0)
     apply_torque(global_basis.x * pitch * mass * 1.8 * class_factor * speed_factor)
     apply_torque(global_basis.z * roll * mass * 1.8 * class_factor * speed_factor)
-    apply_torque(Vector3.UP * yaw * mass * 0.9 * class_factor * speed_factor)
+    # Rudder yaw follows the aircraft's local vertical axis, including while banked.
+    apply_torque(global_basis.y.normalized() * yaw * mass * 0.9 * class_factor * speed_factor)
 
 func _update_external_camera_collision() -> void:
     if external_camera == null:
