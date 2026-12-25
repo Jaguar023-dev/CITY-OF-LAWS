@@ -8,9 +8,14 @@ const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 
 func _distance_to_path(point: Vector3, path: Array) -> float:
     var minimum_distance: float = INF
-    for segment_index in range(path.size() - 1):
+    if path.size() < 2:
+        return minimum_distance
+    # Ambient traffic follows a closed four-point loop. Include the final
+    # segment back to point zero; omitting it falsely labels vehicles on the
+    # fourth street leg as having left their registered route.
+    for segment_index in range(path.size()):
         var start: Vector3 = path[segment_index]
-        var finish: Vector3 = path[segment_index + 1]
+        var finish: Vector3 = path[(segment_index + 1) % path.size()]
         var segment: Vector3 = finish - start
         var denominator: float = segment.length_squared()
         var fraction: float = 0.0
