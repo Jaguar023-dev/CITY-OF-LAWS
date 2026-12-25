@@ -684,6 +684,7 @@ func _run_tests() -> void:
         _fail("Sports district coordinate lookup is incorrect.")
         return
 
+    print("[WORLD VALIDATION] Static registries passed; instantiating live world.")
     var packed := load("res://scenes/main.tscn") as PackedScene
     if packed == null:
         _fail("Existing main scene could not be loaded.")
@@ -700,6 +701,7 @@ func _run_tests() -> void:
     if vehicle_test_player == null:
         _fail("The player actor is missing for vehicle entry/exit acceptance.")
         return
+    print("[WORLD VALIDATION] Live world ready; beginning 13-profile vehicle physics acceptance.")
     var tested_motorcycle := false
     var tested_vehicle_ids: Dictionary = {}
     var saved_vehicle_test_position := vehicle_test_player.global_position
@@ -719,6 +721,7 @@ func _run_tests() -> void:
         if parked_vehicle.get("vehicle_model") == null or parked_vehicle.get_node_or_null("VehicleChassisCollision") == null:
             _fail("A drivable vehicle is missing its imported model or chassis collision: " + parked_vehicle.name)
             return
+        print("[WORLD VALIDATION] Driving profile: ", parked_vehicle_id)
         var driving_error := await _exercise_vehicle_driving_sequence(parked_vehicle as VehicleBody3D, vehicle_test_player)
         if driving_error != "":
             _fail("Player driving acceptance failed for %s: %s." % [parked_vehicle_id, driving_error])
@@ -743,6 +746,7 @@ func _run_tests() -> void:
     if luxury_test_vehicle.get("vehicle_model") == null or luxury_test_vehicle.get_node_or_null("VehicleChassisCollision") == null or luxury_test_vehicle.find_children("*", "VehicleWheel3D", true, false).size() != 4:
         _fail("The unparked catalogue profile luxury is missing its imported model, chassis or four physical wheels.")
         return
+    print("[WORLD VALIDATION] Driving profile: luxury")
     var luxury_driving_error := await _exercise_vehicle_driving_sequence(luxury_test_vehicle, vehicle_test_player)
     if luxury_driving_error != "":
         _fail("Player driving acceptance failed for luxury: %s." % luxury_driving_error)
@@ -756,6 +760,7 @@ func _run_tests() -> void:
     if not tested_motorcycle:
         _fail("The parked drivable fleet did not include a dedicated motorcycle for driving acceptance.")
         return
+    print("[WORLD VALIDATION] All 13 vehicle profiles passed; beginning railway acceptance.")
     vehicle_test_player.global_position = saved_vehicle_test_position
     await physics_frame
     var railway_system := world.get_node_or_null("MwangazaRailwaySystem")
@@ -820,6 +825,7 @@ func _run_tests() -> void:
     if rail_player.get_parent() != world or rail_player.has_meta("aboard_train"):
         _fail("The player could not exit the passenger train at a station.")
         return
+    print("[WORLD VALIDATION] Railway acceptance passed; beginning map and interior acceptance.")
     if not world.has_method("get_transport_map_data"):
         _fail("The live world does not expose its constructed transport data to the future map.")
         return
