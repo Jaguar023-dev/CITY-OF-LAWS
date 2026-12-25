@@ -253,12 +253,18 @@ func _spawn_ground_support() -> void:
 func request_runway_clearance(callsign: String, operation: String = "departure") -> bool:
     if atc_controller == null:
         return false
-    return bool(atc_controller.call("request_runway_clearance", callsign, operation))
+    var granted := bool(atc_controller.call("request_runway_clearance", callsign, operation))
+    var state: Dictionary = atc_controller.call("get_state")
+    runway_available = not bool(state.get("runway_occupied", false))
+    return granted
 
 func release_runway(callsign: String) -> bool:
     if atc_controller == null:
         return false
-    return bool(atc_controller.call("release_runway", callsign))
+    var released := bool(atc_controller.call("release_runway", callsign))
+    var state: Dictionary = atc_controller.call("get_state")
+    runway_available = not bool(state.get("runway_occupied", false))
+    return released
 
 
 func _paint_box(label: String, at: Vector3, dimensions: Vector3, tint: Color) -> void:
