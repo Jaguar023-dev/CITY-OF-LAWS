@@ -169,10 +169,16 @@ func _build_airframe() -> void:
         wing_collision.shape = wing_box
         wing_collision.position = Vector3(0.0, -0.05, 0.35)
         add_child(wing_collision)
-    if bool(profile.get("helicopter", false)) and _gear_visual == null:
-        _build_helicopter_skids()
-    elif not bool(profile.get("helicopter", false)) and _gear_visual == null:
-        _build_landing_gear_visual()
+    if bool(profile.get("helicopter", false)):
+        if _gear_visual == null:
+            _build_helicopter_skids()
+        if _gear_collision_shapes.is_empty():
+            _build_helicopter_skid_collisions()
+    else:
+        if _gear_visual == null:
+            _build_landing_gear_visual()
+        if _gear_collision_shapes.is_empty():
+            _build_landing_gear_collisions()
     if model_root == null:
         var placeholder := MeshInstance3D.new()
         placeholder.name = "MissingAircraftAssetDiagnostic"
@@ -323,6 +329,43 @@ func _build_landing_gear_visual() -> void:
         _gear_collision_shapes.append(wheel_collision)
     _gear_visual.visible = gear_down
 
+
+func _build_landing_gear_collisions() -> void:
+    var hull_radius := float(profile.get("hull_radius", 1.55))
+    var hull_length := float(profile.get("hull_length", 12.0))
+    var wheel_y := -hull_radius + 0.16
+    var wheel_track := maxf(1.1, hull_radius * 1.2)
+    var main_gear_z := hull_length * 0.16
+    var nose_gear_z := -hull_length * 0.24
+    for wheel_position in [Vector3(-wheel_track, wheel_y, main_gear_z), Vector3(wheel_track, wheel_y, main_gear_z), Vector3(0.0, wheel_y, nose_gear_z)]:
+        var wheel_collision := CollisionShape3D.new()
+        wheel_collision.name = "LandingGearWheelCollision"
+        var wheel_cylinder := CylinderShape3D.new()
+        wheel_cylinder.radius = 0.28
+        wheel_cylinder.height = 0.16
+        wheel_collision.shape = wheel_cylinder
+        wheel_collision.rotation.z = PI * 0.5
+        wheel_collision.position = wheel_position
+        wheel_collision.disabled = not gear_down
+        add_child(wheel_collision)
+        _gear_collision_shapes.append(wheel_collision)
+
+func _build_helicopter_skid_collisions() -> void:
+    var hull_radius := float(profile.get("hull_radius", 1.8))
+    var hull_length := float(profile.get("hull_length", 12.0))
+    var skid_x := maxf(0.9, hull_radius * 0.72)
+    var skid_y := -hull_radius - 0.02
+    var skid_length := hull_length * 0.78
+    for side in [-1.0, 1.0]:
+        var skid_collision := CollisionShape3D.new()
+        skid_collision.name = "HelicopterSkidCollision"
+        var skid_box := BoxShape3D.new()
+        skid_box.size = Vector3(0.17, 0.12, skid_length)
+        skid_collision.shape = skid_box
+        skid_collision.position = Vector3(side * skid_x, skid_y, 0.0)
+        skid_collision.disabled = not gear_down
+        add_child(skid_collision)
+        _gear_collision_shapes.append(skid_collision)
 
 func _build_helicopter_skids() -> void:
     _gear_visual = Node3D.new()
