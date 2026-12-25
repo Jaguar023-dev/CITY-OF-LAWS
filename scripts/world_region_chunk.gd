@@ -1025,7 +1025,7 @@ func _add_airport_terminal_assets(interior: Node3D, label: String, room_width: f
     var pack := "res://assets/external/packs/airport-terminal-and-ground-operations/"
     var checkin_z := -room_depth * 0.27
     for index in range(3):
-        var x := -room_width * 0.30 + float(index) * room_width * 0.30
+        var x := -room_width * 0.30 + float(index) * room_width * 0.22
         _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-check-in-desk-ba7d92dc.glb", "AirportCheckInDesk_%02d" % index, Vector3(x,0.0,checkin_z), 1.35, 2.6)
     _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-bag-drop-unit-b308cf76.glb", "AirportBagDrop", Vector3(room_width * 0.30,0.0,checkin_z), 1.3, 1.8)
     _place_interior_asset(interior, pack + "airport-terminal-and-ground-operations-self-service-ki-70dc7b17.glb", "AirportSelfServiceKiosk", Vector3(-room_width * 0.34,0.0,-room_depth * 0.02), 1.6, 1.1)
