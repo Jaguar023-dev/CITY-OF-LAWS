@@ -537,7 +537,7 @@ func _read_pilot_controls(delta: float) -> void:
         throttle = move_toward(throttle, 1.0, delta * 0.35)
     if Input.is_action_pressed("flight_throttle_down"):
         throttle = move_toward(throttle, 0.0, delta * 0.45)
-    if Input.is_action_just_pressed("flight_gear") and bool(profile.get("gear", true)):
+    if Input.is_action_just_pressed("flight_gear") and bool(profile.get("gear", true)) and not bool(profile.get("helicopter", false)):
         gear_down = not gear_down
         if _gear_visual != null:
             _gear_visual.visible = gear_down
@@ -584,7 +584,7 @@ func _apply_flight_forces(_delta: float) -> void:
         var density := exp(-maxf(0.0, global_position.y) / 9000.0)
         var dynamic_pressure := 0.5 * 1.225 * density * forward_speed * forward_speed
         var aoa := clampf(-linear_velocity.dot(up) / maxf(forward_speed, 2.0), -0.32, 0.32)
-        var cl := float(profile.get("lift_coefficient", 1.0)) * (0.38 + aoa * 3.2 + flap_setting * 0.24)
+        var cl := float(profile.get("lift_coefficient", 1.0)) * (1.0 + aoa * 3.2 + flap_setting * 0.24)
         cl = clampf(cl, 0.08, 1.75)
         var lift := dynamic_pressure * float(profile.get("wing_area", 20.0)) * cl
         if global_position.y < 8.0:
