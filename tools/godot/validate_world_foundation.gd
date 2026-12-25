@@ -250,7 +250,7 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         failure = "cockpit occupancy did not hide and bind the player"
     else:
         var player_camera := actor.get_node_or_null("CameraPivot/Camera3D") as Camera3D
-        var driving_camera := vehicle.get_node_or_null("DrivingCamera") as Camera3D
+        var driving_camera := vehicle.get_node_or_null("DrivingCameraPivot/DrivingCamera") as Camera3D
         if player_camera == null or driving_camera == null or player_camera.current or not driving_camera.current:
             failure = "cockpit camera did not become active"
 
