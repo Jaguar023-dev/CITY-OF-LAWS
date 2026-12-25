@@ -1094,6 +1094,8 @@ func _add_interior_lighting(interior: Node3D, category: String) -> void:
 func _add_facility_interaction(interior: Node3D, label: String, category: String, room_width: float, room_depth: float) -> void:
     if category == "retail":
         return # Shops retain their existing live counter interaction.
+    if label.to_lower().contains("terminal"):
+        return # Airport terminals use dedicated check-in, security, immigration, gate, baggage and customs stations.
     var role := "Reception"
     match category:
         "government": role = "Records"
