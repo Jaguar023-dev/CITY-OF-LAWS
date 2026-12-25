@@ -14,7 +14,7 @@ func _run() -> void:
     var player_for_stream := scene.get_node_or_null("Player") as Node3D
     if player_for_stream != null:
         player_for_stream.global_position = Vector3(640.0, 1.0, -320.0)
-    for _frame in range(12):
+    for _frame in range(60):
         await physics_frame
     var airport := scene.get_node_or_null("MwangazaInternationalAirport")
     if airport == null or not airport.has_method("get_airport_status"):
