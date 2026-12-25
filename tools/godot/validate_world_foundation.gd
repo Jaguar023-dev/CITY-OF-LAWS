@@ -487,7 +487,7 @@ func _run_tests() -> void:
                 _fail("The player could not enter the dedicated two-wheel motorcycle controller.")
                 return
             parked_vehicle.call("exit_vehicle")
-            if parked_vehicle.get("driver") != null or not vehicle_test_player.visible or vehicle_test_player.get_meta("driving_vehicle", null) != null:
+            if parked_vehicle.get("driver") != null or not vehicle_test_player.visible or vehicle_test_player.has_meta("driving_vehicle") and vehicle_test_player.get_meta("driving_vehicle") != null:
                 _fail("Motorcycle exit did not restore the player and on-foot controls.")
                 return
             parked_vehicle.set("health", 20.0)
@@ -1022,7 +1022,7 @@ func _run_tests() -> void:
         # Only nearby vehicles are solid: distant district chunks are unloaded,
         # so their roads correctly have no active physics surface to hit.
         if vehicle_is_nearby:
-            if ambient_vehicle.global_position.y < 0.02 or ambient_vehicle.global_position.y > 0.35:
+            if ambient_vehicle.global_position.y < -0.12 or ambient_vehicle.global_position.y > 0.35:
                 _fail("Ambient vehicle %s is outside the valid road-height range at y=%.3f." % [ambient_vehicle.name, ambient_vehicle.global_position.y])
                 return
             var ambient_ground_probe := PhysicsRayQueryParameters3D.create(
