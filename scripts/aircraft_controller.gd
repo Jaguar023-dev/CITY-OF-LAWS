@@ -684,12 +684,15 @@ func _apply_flight_forces(_delta: float) -> void:
         var density := exp(-maxf(0.0, global_position.y) / 9000.0)
         var dynamic_pressure := 0.5 * 1.225 * density * forward_speed * forward_speed
         var aoa := clampf(-linear_velocity.dot(up) / maxf(forward_speed, 2.0), -0.32, 0.32)
-        var cl := float(profile.get("lift_coefficient", 1.0)) * (1.0 + aoa * 3.2 + flap_setting * 0.24)
-        cl = clampf(cl, 0.08, 1.75)
+        var cl := float(profile.get("lift_coefficient", 1.0)) * (1.0 + aoa * 3.2 + flap_setting * 0.45)
+        cl = clampf(cl, 0.08, float(profile.get("max_lift_coefficient", 1.85)))
         var lift := dynamic_pressure * float(profile.get("wing_area", 20.0)) * cl
         if global_position.y < 8.0:
             lift *= 1.10
-        apply_central_force(Vector3.UP * lift)
+        # Lift follows the aircraft wing plane rather than world-up, so pitch
+        # attitude changes the lift vector during rotation and climb.
+        var lift_direction := up if up.dot(Vector3.UP) >= 0.0 else -up
+        apply_central_force(lift_direction * lift)
         var drag_coefficient := float(profile.get("drag_coefficient", 0.04))
         if forward_speed > float(profile.get("max_speed", 180.0)):
             drag_coefficient *= 2.8
@@ -698,6 +701,13 @@ func _apply_flight_forces(_delta: float) -> void:
         _apply_rotational_controls(float(profile.get("turn_rate", 0.4)))
         if forward_speed < float(profile.get("stall_speed", 25.0)) and global_position.y > 3.0:
             apply_torque(global_basis.x * mass * -0.8)
+    if ground_contact and not is_helicopter:
+        # Suppress sideways tyre scrub and collision-induced yaw while rolling.
+        # This does not oppose forward acceleration or airborne manoeuvring.
+        var lateral_speed := linear_velocity.dot(right)
+        if absf(lateral_speed) > 0.02:
+            apply_central_force(-right * lateral_speed * mass * 2.0)
+        angular_velocity.y = move_toward(angular_velocity.y, 0.0, 2.5 * _delta)
     if brake_applied and ground_contact:
         # Apply runway/ground braking as a bounded horizontal deceleration.
         # Wheel-contact rays keep this active across brief solver contact gaps;
