@@ -221,7 +221,8 @@ func _run() -> void:
         if aircraft == null:
             _fail("Playable fixed-wing class missing: " + profile_id)
             return
-        if not await _run_fixed_wing_acceptance(aircraft, player, profile_id):
+        var fixed_wing_ok: bool = await _run_fixed_wing_acceptance(aircraft, player, profile_id)
+        if not fixed_wing_ok:
             return
 
     for profile_id in ["light_helicopter", "military_transport_helicopter"]:
@@ -229,7 +230,8 @@ func _run() -> void:
         if aircraft == null:
             _fail("Playable helicopter class missing: " + profile_id)
             return
-        if not await _run_helicopter_acceptance(aircraft, player, profile_id):
+        var helicopter_ok: bool = await _run_helicopter_acceptance(aircraft, player, profile_id)
+        if not helicopter_ok:
             return
 
     if not player.visible:
@@ -323,8 +325,7 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     body.set("throttle", 0.0)
     body.set("gear_down", true)
     body.global_position = Vector3(620.0, hull_radius + 9.0, -440.0)
-    body.global_rotation = Vector3.ZERO
-    body.global_rotation.y = -PI * 0.5
+    body.global_rotation = Vector3(0.0, -PI * 0.5, 0.0)
     body.linear_velocity = Vector3(16.0, 0.0, 0.0)
     body.angular_velocity = Vector3.ZERO
     body.set("brake_applied", false)
