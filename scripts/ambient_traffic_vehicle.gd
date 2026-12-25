@@ -42,7 +42,10 @@ func _physics_process(delta: float) -> void:
         var signal_controller := get_tree().get_first_node_in_group("city_traffic_signals")
         if signal_controller != null and not bool(signal_controller.call("is_green_for", travel_axis)):
             signal_hold = true
-    if offset.length() < 3.0 and not signal_hold:
+    # Switch at the waypoint, not several metres before it. The old 3 m
+    # threshold cut diagonally across square corners and pushed cars outside
+    # the actual 8 m street corridor in every streamed district.
+    if offset.length() < 0.55 and not signal_hold:
         route_index = (route_index + 1) % route_points.size()
         target = route_points[route_index]
         offset = target - global_position
