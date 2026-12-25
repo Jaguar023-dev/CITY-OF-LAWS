@@ -5,32 +5,135 @@
     "aircraft_fleet_pack_glbs_tracked": 87,
     "airport_ground_operations_pack_glbs_tracked": 63,
     "combined_pack_asset_count": 150,
-    "asset_source": "https://3dassets.dev/api/v1/packs/aircraft-fleet-and-airfield and https://3dassets.dev/api/v1/packs/airport-terminal-and-ground-operations",
-    "asset_license": "CC0 1.0 Universal, verified in ASSET_INVENTORY.json and enforced by tools/assets/download_extended_assets.py",
-    "matching_import_sidecars": "Present for the listed pack assets in the repository tree audit; Godot runtime import still requires CI verification.",
-    "license_status": "Verified CC0 1.0 Universal for the two 3dassets.dev packs: tools/assets/download_extended_assets.py rejects packs without an explicit CC0 label and rejects individual assets unless their licence slug is cc0-1.0. ASSET_INVENTORY.json records each source URL and licence. Separately sourced control tower and hangar models require their own source records."
+    "specialist_aircraft_glbs_committed": 5,
+    "total_aircraft_source_glbs": 5,
+    "asset_source": "3dassets.dev CC0 aircraft and airport packs; Tevy Stealth Fighter; Mint Maritime Patrol Plane, Military Cargo Plane and Military Transport Helicopter.",
+    "asset_license": "CC0 1.0 Universal for the 3dassets.dev packs and the separately sourced Tevy/Mint models, recorded in ASSET_INVENTORY.json and assets/external/aviation/CREDITS.txt.",
+    "matching_import_sidecars": "Committed for the five specialist GLBs and their imported texture maps. Godot 4.3 generated these in an isolated import project; main project runtime validation is pending.",
+    "license_status": "Verified CC0 1.0 Universal for the 3dassets.dev packs through tools/assets/download_extended_assets.py and source records; separate Tevy and Mint source/licence records are in EXTERNAL_AIRCRAFT_SOURCE_REGISTER.md."
   },
   "playable_profiles": [
-    {"id":"light_trainer","asset":"aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb","category":"training","status":"configured; pending physics acceptance"},
-    {"id":"regional_turboprop","asset":"aircraft-fleet-and-airfield-regional-turboprop-357cfb0a.glb","category":"regional passenger","status":"configured; pending physics acceptance"},
-    {"id":"airliner","asset":"aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb","category":"passenger jet","status":"configured; pending physics acceptance; spawned as static scenery"},
-    {"id":"business_jet","asset":"aircraft-fleet-and-airfield-midsize-business-jet-eb74e396.glb","category":"business aviation","status":"configured; not yet spawned"},
-    {"id":"cargo","asset":"aircraft-fleet-and-airfield-freighter-conversion-6c986288.glb","category":"cargo","status":"configured; pending physics acceptance; spawned as static scenery"},
-    {"id":"utility_twin","asset":"aircraft-fleet-and-airfield-twin-piston-be652abb.glb","category":"utility / patrol candidate","status":"configured; not yet spawned"},
-    {"id":"jet_trainer","asset":"aircraft-fleet-and-airfield-jet-trainer-e5ce1a6e.glb","category":"jet training","status":"configured; not yet spawned"},
-    {"id":"light_helicopter","asset":"aircraft-fleet-and-airfield-light-piston-helicopter-829e9bcf.glb","category":"utility helicopter","status":"configured; pending helicopter acceptance"},
-    {"id":"rescue_helicopter","asset":"aircraft-fleet-and-airfield-heavy-lift-helicopter-b2f9f0bb.glb","category":"rescue helicopter","status":"configured; not yet spawned"},
-    {"id":"patrol_twin","asset":"aircraft-fleet-and-airfield-twin-turboprop-survey-32d32e92.glb","category":"survey / patrol candidate","status":"configured; not a dedicated military patrol aircraft"}
-  ],
-  "not_secured": [
-    {"category":"modern fighter","source_register":"assets/catalogs/military_facilities/EXTERNAL_AIRCRAFT_SOURCE_REGISTER.md","status":"source candidate only; binary not committed"},
-    {"category":"dedicated maritime patrol aircraft","source_register":"assets/catalogs/military_facilities/EXTERNAL_AIRCRAFT_SOURCE_REGISTER.md","status":"source candidate only; binary not committed"}
+    {
+      "id": "light_trainer",
+      "asset": "aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb",
+      "category": "single-engine training",
+      "status": "spawned and cockpit-accessible; physics acceptance pending"
+    },
+    {
+      "id": "regional_turboprop",
+      "asset": "aircraft-fleet-and-airfield-regional-turboprop-357cfb0a.glb",
+      "category": "regional passenger",
+      "status": "spawned and cockpit-accessible; physics acceptance pending"
+    },
+    {
+      "id": "airliner",
+      "asset": "aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb",
+      "category": "passenger jet",
+      "status": "spawned and cockpit-accessible; physics acceptance pending"
+    },
+    {
+      "id": "business_jet",
+      "asset": "aircraft-fleet-and-airfield-midsize-business-jet-eb74e396.glb",
+      "category": "private business jet",
+      "status": "configured; not yet spawned"
+    },
+    {
+      "id": "cargo",
+      "asset": "aircraft-fleet-and-airfield-freighter-conversion-6c986288.glb",
+      "category": "civil cargo",
+      "status": "spawned and cockpit-accessible; physics acceptance pending"
+    },
+    {
+      "id": "utility_twin",
+      "asset": "aircraft-fleet-and-airfield-twin-piston-be652abb.glb",
+      "category": "twin-engine utility",
+      "status": "configured; not yet spawned"
+    },
+    {
+      "id": "jet_trainer",
+      "asset": "aircraft-fleet-and-airfield-jet-trainer-e5ce1a6e.glb",
+      "category": "jet training",
+      "status": "configured; not yet spawned"
+    },
+    {
+      "id": "light_helicopter",
+      "asset": "aircraft-fleet-and-airfield-light-piston-helicopter-829e9bcf.glb",
+      "category": "utility helicopter",
+      "status": "spawned and cockpit-accessible; helicopter physics acceptance pending"
+    },
+    {
+      "id": "rescue_helicopter",
+      "asset": "aircraft-fleet-and-airfield-heavy-lift-helicopter-b2f9f0bb.glb",
+      "category": "search-and-rescue helicopter",
+      "status": "configured; not yet spawned"
+    },
+    {
+      "id": "patrol_twin",
+      "asset": "aircraft-fleet-and-airfield-twin-turboprop-survey-32d32e92.glb",
+      "category": "survey patrol candidate",
+      "status": "configured; not a dedicated military patrol aircraft"
+    },
+    {
+      "id": "medical_evac",
+      "asset": "aircraft-fleet-and-airfield-medium-twin-air-ambulance-52d4f7fc.glb",
+      "category": "medical evacuation",
+      "status": "configured; not yet spawned"
+    },
+    {
+      "id": "government_transport",
+      "asset": "aircraft-fleet-and-airfield-utility-transport-92771a0b.glb",
+      "category": "government transport",
+      "status": "configured; not yet spawned"
+    },
+    {
+      "id": "tiltrotor_transport",
+      "asset": "aircraft-fleet-and-airfield-tiltrotor-f1b40717.glb",
+      "category": "tiltrotor candidate",
+      "status": "configured; not yet spawned; twin-propeller flight class, no VTOL acceptance yet"
+    },
+    {
+      "id": "single_turboprop",
+      "asset": "aircraft-fleet-and-airfield-single-turboprop-0024e97e.glb",
+      "category": "single-engine utility",
+      "status": "configured; not yet spawned"
+    },
+    {
+      "id": "modern_fighter",
+      "asset": "stealth-fighter-lod0.glb",
+      "lod_asset": "stealth-fighter-lod2.glb",
+      "category": "modern fighter",
+      "status": "committed and imported; spawned; LOD and moving-part runtime acceptance pending"
+    },
+    {
+      "id": "maritime_patrol",
+      "asset": "maritime-patrol-plane.glb",
+      "category": "dedicated maritime patrol",
+      "status": "committed and imported; spawned; four procedural propellers; flight acceptance pending"
+    },
+    {
+      "id": "military_cargo",
+      "asset": "military-cargo-plane.glb",
+      "category": "military transport aircraft",
+      "status": "committed and imported; spawned; four procedural propellers; flight acceptance pending"
+    },
+    {
+      "id": "military_transport_helicopter",
+      "asset": "military-transport-helicopter.glb",
+      "category": "military transport helicopter",
+      "status": "committed and imported; spawned; procedural main/tail rotor and physical skids; flight acceptance pending"
+    }
   ],
   "verification": {
-    "cockpit_entry_exit": "not yet validated",
-    "taxi_takeoff_flight_landing": "not yet validated",
-    "helicopter_physics": "not yet validated",
-    "android_device": "not tested",
-    "materials_and_node_hierarchies": "requires Godot import/runtime inspection"
-  }
+    "airport_facilities": "Integrated into airport_aviation district; airport buildings and interiors stream through the existing world chunk system.",
+    "runway_taxiway_apron": "Functional collision surfaces, runway markings/lights, taxiway, apron and helipads added; automated acceptance pending.",
+    "cockpit_entry_exit": "Implemented; automated acceptance pending.",
+    "taxi_takeoff_flight_landing": "Physics controller and class profiles implemented; full takeoff and landing acceptance not yet passed.",
+    "helicopter_physics": "Collective lift, cyclic controls, rotor animation and skids implemented; automated takeoff/landing acceptance pending.",
+    "ground_operations": "Six routed, colliding apron support vehicles and ATC runway reservation state implemented; route/traffic acceptance pending.",
+    "ai_aircraft": "ATC runway clearance and sequencing foundation implemented; autonomous aircraft taxi/takeoff/landing behaviour remains incomplete.",
+    "map_integration": "Airport runway, taxiway, apron, stands and two helipads integrated with shared map data.",
+    "materials_and_node_hierarchies": "Godot 4.3 import sidecars committed; imported fighter moving-part names, texture appearance and LOD transitions still require runtime validation.",
+    "android_device": "Not physically tested on Android hardware."
+  },
+  "not_secured": []
 }
