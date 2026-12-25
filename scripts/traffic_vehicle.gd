@@ -90,9 +90,13 @@ func _physics_process(delta: float) -> void:
         offset.y = 0.0
         # Ramp vehicles must reach the actual bend vertex before turning.
         # The normal 2.4 m look-ahead cuts across the narrow interchange ramps.
-        var waypoint_tolerance: float = 2.4
+        # City traffic must reach the junction vertex before turning. A 2.4 m
+        # early switch cuts corners and leaves the registered street surface.
+        var waypoint_tolerance: float = 0.55
         if is_in_group("highway_ramp_traffic"):
             waypoint_tolerance = 0.45
+        elif is_in_group("highway_traffic"):
+            waypoint_tolerance = 0.55
         if offset.length() < 12.0 and not is_in_group("highway_ramp_traffic") and not is_in_group("highway_traffic"):
             var signal_controller := get_tree().get_first_node_in_group("city_traffic_signals")
             if signal_controller != null and not bool(signal_controller.call("is_green_for", travel_axis)):
