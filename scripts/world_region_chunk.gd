@@ -291,10 +291,15 @@ func _place_ready_made_road_sections() -> void:
 
 func _build_industrial_roundabout(road_width: float) -> void:
     # Four independent approaches feed a one-lane circulating carriageway.
-    # This replaces the straight cross so vehicles cannot drive through the island.
+    # The broad approach aprons overlap the registered +/-105 m industrial
+    # streets. A narrow 16 m arm leaves a hard collision edge at the crossing;
+    # vehicles travelling on the perpendicular street can strike that edge
+    # instead of smoothly traversing the junction. Industrial heavy-vehicle
+    # approaches therefore use a 22 m shared-width apron.
+    var approach_width: float = maxf(road_width, 22.0)
     for side in [-1.0, 1.0]:
-        _road(Vector3(0.0,0.055,side * 85.0), Vector3(road_width,0.16,150.0), Color(0.075,0.085,0.092))
-        _road(Vector3(side * 85.0,0.055,0.0), Vector3(150.0,0.16,road_width), Color(0.075,0.085,0.092))
+        _road(Vector3(0.0,0.055,side * 85.0), Vector3(approach_width,0.16,150.0), Color(0.075,0.085,0.092))
+        _road(Vector3(side * 85.0,0.055,0.0), Vector3(150.0,0.16,approach_width), Color(0.075,0.085,0.092))
     const RADIUS: float = 8.0
     const SEGMENT_COUNT: int = 16
     for index in range(SEGMENT_COUNT):
