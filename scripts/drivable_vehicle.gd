@@ -57,11 +57,8 @@ func _ready() -> void:
     body_entered.connect(_on_body_entered)
     if parked:
         engine_running = false
-        # A parked VehicleBody with active VehicleWheel suspension can receive
-        # large solver impulses even with its control script disabled. Freeze
-        # the complete rigid body until a driver explicitly takes control.
-        freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
-        freeze = true
+        # Let VehicleWheel3D initialize contact state before the body is frozen
+        # after a driver exits; initially parked fleet bodies simply sleep.
         sleeping = true
 
 func interact(actor: Node3D) -> void:
