@@ -741,10 +741,20 @@ func _run_tests() -> void:
         _fail("The eastbound commuter train scene was not instantiated.")
         return
     var train_start := eastbound_train.global_position
-    for frame_index in range(12):
+    # The full driving acceptance sequence above can run long enough for the
+    # commuter to reach a station and enter its intentional 8-second dwell.
+    # Observe a complete dwell/departure window instead of assuming it must
+    # move during the next 12 rendered frames.
+    var train_departed := false
+    for frame_index in range(720):
         await process_frame
-    if not is_instance_valid(eastbound_train) or eastbound_train.global_position.distance_to(train_start) < 0.15:
-        _fail("The scheduled passenger train is not moving along the railway.")
+        if not is_instance_valid(eastbound_train):
+            break
+        if eastbound_train.global_position.distance_to(train_start) >= 0.15:
+            train_departed = true
+            break
+    if not is_instance_valid(eastbound_train) or not train_departed:
+        _fail("The scheduled passenger train did not depart and move along the railway within the station-dwell observation window.")
         return
     if world.get_tree().get_nodes_in_group("railway_track_surfaces").size() < 6 or world.get_tree().get_nodes_in_group("railway_station_platforms").size() != 10 or world.get_tree().get_nodes_in_group("railway_accessible_coaches").size() != 4 or world.get_tree().get_nodes_in_group("railway_train_boarding_ramps").size() != 4:
         _fail("The railway is missing physical track surfaces, platforms or walk-in passenger coaches.")
