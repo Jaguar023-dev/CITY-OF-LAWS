@@ -252,6 +252,12 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     if body == null:
         _fail("Aircraft is not a RigidBody3D: " + profile_id)
         return false
+    var player_collision := player as CollisionObject3D
+    if player_collision == null:
+        _fail("Player has no collision object for cockpit isolation: " + profile_id)
+        return false
+    var original_player_layer := player_collision.collision_layer
+    var original_player_mask := player_collision.collision_mask
     var profile := Catalog.get_profile(profile_id)
     var hull_radius := float(profile.get("hull_radius", 1.5))
     var stall_speed := float(profile.get("stall_speed", 25.0))
@@ -277,6 +283,9 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     body.set("brake_applied", true)
     if not bool(body.call("enter_cockpit", player)):
         _fail("Cockpit entry failed before runway test: " + profile_id)
+        return false
+    if player_collision.collision_layer != 0 or player_collision.collision_mask != 0:
+        _fail("Pilot collision was not disabled inside fixed-wing cockpit: " + profile_id)
         return false
 
     # Isolate runway/body collision stability before applying any thrust.
@@ -411,6 +420,9 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     if not bool(body.call("exit_cockpit")):
         _fail("Safe post-landing cockpit exit failed: " + profile_id)
         return false
+    if player_collision.collision_layer != original_player_layer or player_collision.collision_mask != original_player_mask:
+        _fail("Player collision settings were not restored after fixed-wing flight: " + profile_id)
+        return false
 
     body.set("engine_running", false)
     body.set("throttle", 0.0)
@@ -428,6 +440,12 @@ func _run_helicopter_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     if body == null:
         _fail("Helicopter is not a RigidBody3D: " + profile_id)
         return false
+    var player_collision := player as CollisionObject3D
+    if player_collision == null:
+        _fail("Player has no collision object for helicopter cockpit isolation: " + profile_id)
+        return false
+    var original_player_layer := player_collision.collision_layer
+    var original_player_mask := player_collision.collision_mask
     var profile := Catalog.get_profile(profile_id)
     var hull_radius := float(profile.get("hull_radius", 1.8))
     var capabilities: Dictionary = body.call("get_asset_capabilities")
@@ -448,6 +466,9 @@ func _run_helicopter_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     body.set("brake_applied", true)
     if not bool(body.call("enter_cockpit", player)):
         _fail("Helicopter cockpit entry failed: " + profile_id)
+        return false
+    if player_collision.collision_layer != 0 or player_collision.collision_mask != 0:
+        _fail("Pilot collision was not disabled inside helicopter cockpit: " + profile_id)
         return false
     body.set("engine_running", true)
     body.set("throttle", 0.82)
@@ -502,6 +523,9 @@ func _run_helicopter_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         return false
     if not bool(body.call("exit_cockpit")):
         _fail("Safe helicopter cockpit exit failed: " + profile_id)
+        return false
+    if player_collision.collision_layer != original_player_layer or player_collision.collision_mask != original_player_mask:
+        _fail("Player collision settings were not restored after helicopter flight: " + profile_id)
         return false
     body.set("engine_running", false)
     body.set("throttle", 0.0)
