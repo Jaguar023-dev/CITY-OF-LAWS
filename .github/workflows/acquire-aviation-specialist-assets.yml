@@ -1,0 +1,64 @@
+name: Acquire specialist aviation aircraft
+on:
+  push:
+    branches:
+      - Repo
+    paths:
+      - ".github/workflows/acquire-aviation-specialist-assets.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Acquire CC0 modern fighter and dedicated maritime patrol aircraft
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p assets/external/aviation
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod0.glb --output assets/external/aviation/stealth-fighter-lod0.glb
+          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod2.glb --output assets/external/aviation/stealth-fighter-lod2.glb
+          curl --fail --location --retry 3 --retry-delay 2 "https://mint.gg/free-3d-models/maritime-patrol-plane?download=glb" --output assets/external/aviation/maritime-patrol-plane.glb
+          for asset in assets/external/aviation/*.glb; do
+            test -s "$asset"
+            head -c 4 "$asset" | grep -q 'glTF'
+          done
+          cat > assets/external/aviation/CREDITS.txt <<'EOF'
+          Specialist aviation assets for CITY OF LAWS.
+          Modern stealth fighter: https://tevy.dev/models/stealth-fighter
+          Licence: CC0 1.0 Universal (source register and source page).
+          LOD0 and LOD2 variants retained for near/far rendering.
+          Dedicated maritime patrol aircraft: https://mint.gg/free-3d-models/maritime-patrol-plane
+          Licence: CC0 1.0 Universal (source register and source page).
+          The patrol aircraft is a static single-mesh source model; no rig or animated moving parts are claimed.
+          EOF
+      - name: Install Godot 4.3 and import aircraft
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/godot"
+          curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip --output "$RUNNER_TEMP/godot/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64"
+          "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64" --headless --editor --import --path . --quit 2>&1 | tee /tmp/aviation-import.log
+          if grep -E "SCRIPT ERROR|Parse Error|ERROR: GLTF:|ERROR: Failed loading resource|Error importing" /tmp/aviation-import.log; then
+            exit 1
+          fi
+          for asset in assets/external/aviation/*.glb; do test -s "$asset.import"; done
+      - name: Commit verified aviation source files and import metadata
+        run: |
+          set -euxo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/external/aviation
+          if git diff --cached --quiet; then
+            echo "Specialist aviation assets already current."
+          else
+            git commit -m "Add CC0 modern fighter and maritime patrol aircraft"
+            git pull --rebase -X ours --autostash origin Repo
+            git push origin HEAD:Repo
+          fi
