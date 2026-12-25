@@ -85,7 +85,7 @@ const AIRCRAFT := {
         "mass": 1250.0, "max_thrust": 18500.0, "wing_area": 0.0,
         "lift_coefficient": 0.0, "drag_coefficient": 0.075,
         "max_speed": 68.0, "stall_speed": 0.0, "turn_rate": 0.72,
-        "gear": false, "flaps": false, "helicopter": true, "scale": 0.92
+        "gear": true, "flaps": false, "helicopter": true, "scale": 0.92
     },
     "rescue_helicopter": {
         "display_name": "Heavy Rescue Helicopter",
@@ -95,7 +95,7 @@ const AIRCRAFT := {
         "mass": 5200.0, "max_thrust": 69000.0, "wing_area": 0.0,
         "lift_coefficient": 0.0, "drag_coefficient": 0.095,
         "max_speed": 82.0, "stall_speed": 0.0, "turn_rate": 0.42,
-        "gear": false, "flaps": false, "helicopter": true, "scale": 0.82
+        "gear": true, "flaps": false, "helicopter": true, "scale": 0.82
     },
     "patrol_twin": {
         "display_name": "Twin-engine Patrol Candidate",
