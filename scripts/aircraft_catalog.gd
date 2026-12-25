@@ -170,7 +170,7 @@ const AIRCRAFT := {
         "mass": 14500.0, "max_thrust": 92000.0, "wing_area": 78.0,
         "lift_coefficient": 1.18, "drag_coefficient": 0.047,
         "max_speed": 180.0, "stall_speed": 45.0, "turn_rate": 0.28,
-        "gear": true, "flaps": true, "helicopter": false, "scale": 0.78
+        "gear": true, "flaps": true, "helicopter": false, "scale": 0.78,
         "propeller_count": 2,
     },
     "tiltrotor_transport": {
@@ -191,7 +191,7 @@ const AIRCRAFT := {
         "mass": 3100.0, "max_thrust": 15000.0, "wing_area": 31.0,
         "lift_coefficient": 1.12, "drag_coefficient": 0.04,
         "max_speed": 130.0, "stall_speed": 31.0, "turn_rate": 0.48,
-        "gear": true, "flaps": true, "helicopter": false, "scale": 0.9
+        "gear": true, "flaps": true, "helicopter": false, "scale": 0.9,
         "propeller_count": 1,
     },
 }
