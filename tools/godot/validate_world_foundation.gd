@@ -330,7 +330,9 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         Input.action_release("vehicle_accelerate")
         Input.action_release("vehicle_reverse")
         await physics_frame
-        if reverse_force >= -0.1 or reverse_distance < 0.12 or reverse_velocity < 0.1:
+        # Godot VehicleBody3D drives forward along local -Z; reverse is
+        # therefore negative projection on the local +Z basis vector.
+        if reverse_force >= -0.1 or reverse_distance > -0.12 or reverse_velocity > -0.1:
             failure = "reverse input did not produce reverse physics movement (force=%.2f, local_displacement=%.3f, local_velocity=%.3f)" % [reverse_force, reverse_distance, reverse_velocity]
 
     if failure == "":
