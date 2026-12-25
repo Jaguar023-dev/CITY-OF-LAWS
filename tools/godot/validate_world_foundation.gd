@@ -212,8 +212,11 @@ func _validate_district_road_seams(district: Dictionary, space: PhysicsDirectSpa
     return ""
 
 func _release_vehicle_test_inputs() -> void:
-    for action_name in ["vehicle_accelerate", "vehicle_brake", "vehicle_reverse", "vehicle_steer_left", "vehicle_steer_right", "vehicle_handbrake", "vehicle_engine", "vehicle_exit"]:
-        Input.action_release(action_name)
+    # Clear cockpit and on-foot controls before restoring the player. A stale
+    # movement action could move the CharacterBody during its first live frame.
+    for action_name in ["vehicle_accelerate", "vehicle_brake", "vehicle_reverse", "vehicle_steer_left", "vehicle_steer_right", "vehicle_handbrake", "vehicle_engine", "vehicle_exit", "move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "interact"]:
+        if InputMap.has_action(action_name):
+            Input.action_release(action_name)
 
 
 func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: CharacterBody3D) -> String:
@@ -359,8 +362,14 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
             failure = "vehicle brakes could not bring the vehicle to a safe exit speed"
 
     _release_vehicle_test_inputs()
+    var exit_immediate_player := Vector3.ZERO
+    var exit_immediate_vehicle := Vector3.ZERO
+    var exit_immediate_distance := -1.0
     if vehicle.get("driver") == actor:
         vehicle.call("exit_vehicle")
+        exit_immediate_player = actor.global_position
+        exit_immediate_vehicle = vehicle.global_position
+        exit_immediate_distance = exit_immediate_player.distance_to(exit_immediate_vehicle)
         await physics_frame
     var restored_camera := actor.get_node_or_null("CameraPivot/Camera3D") as Camera3D
     var restored_collision := actor.get_node_or_null("CollisionShape3D") as CollisionShape3D
@@ -376,7 +385,7 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         elif actor.has_meta("driving_vehicle") and actor.get_meta("driving_vehicle") != null:
             failure = "exit left a stale driving_vehicle reference"
         elif actor.global_position.distance_to(vehicle.global_position) < 1.5:
-            failure = "exit position overlaps the vehicle (player=%s vehicle=%s distance=%.3f parent=%s)" % [str(actor.global_position), str(vehicle.global_position), actor.global_position.distance_to(vehicle.global_position), str(actor.get_parent())]
+            failure = "exit position overlaps the vehicle (immediate_player=%s immediate_vehicle=%s immediate_distance=%.3f after_player=%s after_vehicle=%s after_distance=%.3f player_velocity=%s vehicle_velocity=%s parent=%s)" % [str(exit_immediate_player), str(exit_immediate_vehicle), exit_immediate_distance, str(actor.global_position), str(vehicle.global_position), actor.global_position.distance_to(vehicle.global_position), str(actor.velocity), str(vehicle.linear_velocity), str(actor.get_parent())]
 
     _release_vehicle_test_inputs()
     actor.global_position = original_actor_position
