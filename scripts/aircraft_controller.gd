@@ -68,7 +68,7 @@ func _ready() -> void:
     # not WheelJoint3D assemblies. Keep their runway rolling resistance low so
     # the aircraft can taxi; braking is applied explicitly and mass-scaled below.
     var ground_contact_material := PhysicsMaterial.new()
-    ground_contact_material.friction = 0.06
+    ground_contact_material.friction = 0.001
     ground_contact_material.rough = false
     ground_contact_material.bounce = 0.0
     physics_material_override = ground_contact_material
