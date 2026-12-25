@@ -114,6 +114,12 @@ func _ready() -> void:
     railway_system.set_script(load("res://scripts/railway_system.gd"))
     add_child(railway_system)
 
+    # Batch 6 airport is placed in the existing airport district and shares the city world.
+    var airport_system := Node3D.new()
+    airport_system.name = "MwangazaInternationalAirport"
+    airport_system.set_script(load("res://scripts/airport_aviation_system.gd"))
+    add_child(airport_system)
+
 
 func get_transport_map_data() -> Dictionary:
     # Batch 3's map reads this exact registry used by the constructed world.
