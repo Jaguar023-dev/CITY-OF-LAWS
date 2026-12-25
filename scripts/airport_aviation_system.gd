@@ -17,6 +17,7 @@ var aircraft_registry: Array[Node3D] = []
 var ground_service_registry: Array[Node3D] = []
 var ai_aircraft_limit: int = 2
 var airport_active: bool = false
+var atc_controller: Node
 var activation_radius: float = 560.0
 var deactivation_radius: float = 680.0
 
@@ -24,6 +25,10 @@ func _ready() -> void:
     name = "MwangazaInternationalAirport"
     add_to_group("airport_system")
     set_process(true)
+    atc_controller = Node.new()
+    atc_controller.name = "AirportATCController"
+    atc_controller.set_script(load("res://scripts/airport_atc_controller.gd"))
+    add_child(atc_controller)
     set_meta("airport_center", AIRPORT_CENTER)
     set_meta("runway_id", active_runway_id)
     set_meta("runway_length_m", RUNWAY_LENGTH)
@@ -53,7 +58,8 @@ func _activate_airport() -> void:
 
 func _deactivate_airport() -> void:
     for child in get_children():
-        child.queue_free()
+        if child != atc_controller:
+            child.queue_free()
     aircraft_registry.clear()
     ground_service_registry.clear()
     airport_active = false
@@ -198,28 +204,62 @@ func _spawn_aircraft(profile_id: String, at: Vector3, player_access: bool, yaw: 
 func _spawn_ground_support() -> void:
     var pack := "res://assets/external/packs/airport-terminal-and-ground-operations/"
     var placements := [
-        ["airport-terminal-and-ground-operations-baggage-tug-0d9eba83.glb", Vector3(574.0, 0.0, -365.0), "BaggageTug"],
-        ["airport-terminal-and-ground-operations-catering-truck-5050d392.glb", Vector3(558.0, 0.0, -365.0), "CateringTruck"],
-        ["airport-terminal-and-ground-operations-pushback-tug-92c14e4b.glb", Vector3(690.0, 0.0, -365.0), "PushbackTractor"],
-        ["airport-terminal-and-ground-operations-belt-loader-7a07005e.glb", Vector3(706.0, 0.0, -365.0), "BeltLoader"],
-        ["airport-terminal-and-ground-operations-fuel-bowser-f9e4337c.glb", Vector3(725.0, 0.0, -365.0), "FuelBowser"],
-        ["airport-terminal-and-ground-operations-apron-bus-81db436a.glb", Vector3(540.0, 0.0, -365.0), "ApronPassengerBus"]
+        {
+            "asset": pack + "airport-terminal-and-ground-operations-baggage-tug-0d9eba83.glb",
+            "name": "BaggageTug",
+            "route": [Vector3(560.0,0.0,-380.0),Vector3(590.0,0.0,-380.0),Vector3(590.0,0.0,-390.0),Vector3(560.0,0.0,-390.0)],
+            "speed": 4.2
+        },
+        {
+            "asset": pack + "airport-terminal-and-ground-operations-catering-truck-5050d392.glb",
+            "name": "CateringTruck",
+            "route": [Vector3(555.0,0.0,-365.0),Vector3(570.0,0.0,-365.0),Vector3(570.0,0.0,-380.0),Vector3(555.0,0.0,-380.0)],
+            "speed": 2.8
+        },
+        {
+            "asset": pack + "airport-terminal-and-ground-operations-pushback-tug-92c14e4b.glb",
+            "name": "PushbackTractor",
+            "route": [Vector3(690.0,0.0,-375.0),Vector3(710.0,0.0,-375.0),Vector3(710.0,0.0,-355.0),Vector3(690.0,0.0,-355.0)],
+            "speed": 2.2
+        },
+        {
+            "asset": pack + "airport-terminal-and-ground-operations-belt-loader-7a07005e.glb",
+            "name": "BeltLoader",
+            "route": [Vector3(700.0,0.0,-340.0),Vector3(720.0,0.0,-340.0),Vector3(720.0,0.0,-325.0),Vector3(700.0,0.0,-325.0)],
+            "speed": 1.8
+        },
+        {
+            "asset": pack + "airport-terminal-and-ground-operations-fuel-bowser-f9e4337c.glb",
+            "name": "FuelBowser",
+            "route": [Vector3(730.0,0.0,-375.0),Vector3(750.0,0.0,-375.0),Vector3(750.0,0.0,-390.0),Vector3(730.0,0.0,-390.0)],
+            "speed": 2.0
+        },
+        {
+            "asset": pack + "airport-terminal-and-ground-operations-apron-bus-81db436a.glb",
+            "name": "ApronPassengerBus",
+            "route": [Vector3(540.0,0.0,-365.0),Vector3(550.0,0.0,-365.0),Vector3(550.0,0.0,-345.0),Vector3(540.0,0.0,-345.0)],
+            "speed": 3.5
+        }
     ]
     for placement in placements:
-        var path := pack + str(placement[0])
-        if not ResourceLoader.exists(path):
-            continue
-        var packed := load(path) as PackedScene
-        if packed == null:
-            continue
-        var support := packed.instantiate() as Node3D
-        if support == null:
-            continue
-        support.name = str(placement[2])
-        support.position = placement[1]
-        support.scale = Vector3.ONE * 0.9
-        add_child(support)
-        ground_service_registry.append(support)
+        var vehicle := CharacterBody3D.new()
+        vehicle.set_script(load("res://scripts/airport_ground_vehicle.gd"))
+        vehicle.call("configure", str(placement["asset"]), str(placement["name"]), placement["route"], float(placement["speed"]))
+        var route: Array = placement["route"]
+        vehicle.position = route[0]
+        add_child(vehicle)
+        ground_service_registry.append(vehicle)
+
+func request_runway_clearance(callsign: String, operation: String = "departure") -> bool:
+    if atc_controller == null:
+        return false
+    return bool(atc_controller.call("request_runway_clearance", callsign, operation))
+
+func release_runway(callsign: String) -> bool:
+    if atc_controller == null:
+        return false
+    return bool(atc_controller.call("release_runway", callsign))
+
 
 func _paint_box(label: String, at: Vector3, dimensions: Vector3, tint: Color) -> void:
     var mark := MeshInstance3D.new()
@@ -244,5 +284,6 @@ func get_airport_status() -> Dictionary:
         "aircraft_count": aircraft_registry.size(),
         "ground_support_count": ground_service_registry.size(),
         "player_aircraft": aircraft_registry.filter(func(item: Node3D) -> bool: return item.is_in_group("playable_aircraft")).size(),
-        "active": airport_active
+        "active": airport_active,
+        "atc": atc_controller.call("get_state") if atc_controller != null else {}
     }
