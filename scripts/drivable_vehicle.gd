@@ -123,8 +123,10 @@ func exit_vehicle() -> void:
         right = Vector3.RIGHT
     else:
         right = right.normalized()
-    var exit_clearance := maxf(2.6, float(profile.get("width", 1.85)) * 0.5 + 1.5)
-    var exit_position := global_position + right * exit_clearance + Vector3.UP * 0.85
+    # Leave a generous body-length-independent gap. This also gives the
+    # restored player capsule room when a two-wheeler is leaned or yawed.
+    var exit_clearance := maxf(4.0, float(profile.get("width", 1.85)) * 0.5 + 2.5)
+    var exit_position := global_position + right * exit_clearance + Vector3.UP * 0.9
     actor.global_position = exit_position
     actor.velocity = Vector3.ZERO
     actor.visible = true
