@@ -1241,7 +1241,6 @@ func _run_tests() -> void:
     if checked_traffic_vehicles != 40:
         _fail("Expected 40 physical city, expressway and ramp traffic vehicles; found %d." % checked_traffic_vehicles)
         return
-            return
     if referenced_assets.size() < 30:
         _fail("Expected a substantial imported asset set; found %d references." % referenced_assets.size())
         return
