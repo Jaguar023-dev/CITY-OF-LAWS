@@ -129,6 +129,28 @@ const AIRCRAFT := {
         "max_speed": 175.0, "stall_speed": 42.0, "turn_rate": 0.34,
         "gear": true, "flaps": true, "helicopter": false, "propeller_count": 4, "scale": 18.0
     },
+    "military_cargo": {
+        "display_name": "Military Transport Cargo Aircraft",
+        "class": "military_transport",
+        "asset": "res://assets/external/aviation/military-cargo-plane.glb",
+        "hull_length": 36.0, "hull_radius": 3.0, "wing_span": 34.0, "wing_chord": 6.5,
+        "mass": 16000.0, "max_thrust": 220000.0, "wing_area": 122.0,
+        "lift_coefficient": 1.18, "drag_coefficient": 0.044,
+        "max_speed": 165.0, "stall_speed": 44.0, "turn_rate": 0.28,
+        "gear": true, "flaps": true, "helicopter": false, "propeller_count": 4, "scale": 18.0
+    },
+    "military_transport_helicopter": {
+        "display_name": "Military Transport Helicopter",
+        "class": "military_helicopter",
+        "asset": "res://assets/external/aviation/military-transport-helicopter.glb",
+        "hull_length": 18.0, "hull_radius": 2.2,
+        "mass": 5500.0, "max_thrust": 85000.0, "wing_area": 0.0,
+        "lift_coefficient": 0.0, "drag_coefficient": 0.08,
+        "max_speed": 100.0, "stall_speed": 0.0, "turn_rate": 0.72,
+        "gear": true, "flaps": false, "helicopter": true,
+        "rotor_blade_count": 5, "rotor_diameter": 16.0, "rotor_height": 2.8, "tail_rotor_z": 4.5,
+        "scale": 10.0
+    },
     "medical_evac": {
         "display_name": "Twin-engine Medical Evacuation Aircraft",
         "class": "medical",
