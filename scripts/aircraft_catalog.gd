@@ -17,18 +17,18 @@ const AIRCRAFT := {
         "display_name": "Regional Turboprop",
         "class": "regional",
         "asset": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-regional-turboprop-357cfb0a.glb",
-        "mass": 8200.0, "max_thrust": 26000.0, "wing_area": 48.0,
+        "mass": 6000.0, "max_thrust": 38000.0, "wing_area": 48.0,
         "lift_coefficient": 1.15, "drag_coefficient": 0.042,
-        "max_speed": 145.0, "stall_speed": 39.0, "turn_rate": 0.34,
+        "max_speed": 145.0, "stall_speed": 34.0, "turn_rate": 0.34,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.72
     },
     "airliner": {
         "display_name": "Narrowbody Passenger Jet",
         "class": "airliner",
         "asset": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-narrowbody-twinjet-bfa4cd93.glb",
-        "mass": 51000.0, "max_thrust": 185000.0, "wing_area": 122.0,
+        "mass": 15000.0, "max_thrust": 250000.0, "wing_area": 135.0,
         "lift_coefficient": 1.25, "drag_coefficient": 0.038,
-        "max_speed": 245.0, "stall_speed": 63.0, "turn_rate": 0.20,
+        "max_speed": 175.0, "stall_speed": 38.0, "turn_rate": 0.20,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.88
     },
     "business_jet": {
@@ -44,9 +44,9 @@ const AIRCRAFT := {
         "display_name": "Freighter Conversion",
         "class": "cargo",
         "asset": "res://assets/external/packs/aircraft-fleet-and-airfield/aircraft-fleet-and-airfield-freighter-conversion-6c986288.glb",
-        "mass": 39000.0, "max_thrust": 145000.0, "wing_area": 105.0,
+        "mass": 16000.0, "max_thrust": 220000.0, "wing_area": 112.0,
         "lift_coefficient": 1.18, "drag_coefficient": 0.045,
-        "max_speed": 210.0, "stall_speed": 58.0, "turn_rate": 0.22,
+        "max_speed": 165.0, "stall_speed": 42.0, "turn_rate": 0.22,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.82
     },
     "utility_twin": {
