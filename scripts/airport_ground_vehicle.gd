@@ -18,7 +18,8 @@ func configure(path: String, label: String, route: Array, speed: float) -> void:
     route_points.clear()
     for point in route:
         if typeof(point) == TYPE_VECTOR3:
-            route_points.append(point as Vector3)
+            var route_point: Vector3 = point
+            route_points.append(route_point)
 
 func _ready() -> void:
     name = service_label
