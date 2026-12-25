@@ -160,7 +160,13 @@ func _build_forward_sensor() -> void:
     forward_sensor.name = "TrafficFollowingSensor"
     forward_sensor.position = Vector3(0.0, 0.82, 0.0)
     forward_sensor.target_position = Vector3(0.0, 0.0, 9.0 if using_external_model else -9.0)
-    forward_sensor.collision_mask = 7
+    # Interchange ramp and expressway actors use independent, fixed
+    # carriageway paths. They must not brake for vehicles on crossing or
+    # adjacent lanes (the sensor previously saw those cars even though the
+    # physics body intentionally does not collide with them), which could
+    # leave several ramp vehicles stopped indefinitely at the junction.
+    # Static road barriers remain on layer 1 and are still detected.
+    forward_sensor.collision_mask = 1 if (is_in_group("highway_ramp_traffic") or is_in_group("highway_traffic")) else 7
     forward_sensor.collide_with_areas = false
     forward_sensor.add_exception(self)
     forward_sensor.enabled = true
