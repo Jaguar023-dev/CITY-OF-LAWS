@@ -159,7 +159,7 @@ const AIRCRAFT := {
         "mass": 11500.0, "max_thrust": 150000.0, "wing_area": 58.0,
         "lift_coefficient": 1.08, "drag_coefficient": 0.052,
         "max_speed": 190.0, "stall_speed": 48.0, "turn_rate": 0.30,
-        "gear": true, "flaps": true, "helicopter": true, "rotor_blade_count": 4, "rotor_diameter": 9.0, "scale": 0.82
+        "gear": true, "flaps": true, "helicopter": false, "propeller_count": 2, "scale": 0.82
     },
     "single_turboprop": {
         "display_name": "Single-engine Turboprop",
