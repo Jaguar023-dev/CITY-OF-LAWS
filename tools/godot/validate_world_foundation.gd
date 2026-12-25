@@ -1885,10 +1885,19 @@ func _run_tests() -> void:
                 interior_root.to_global(Vector3(-3.5, -1.0, -3.5))
             )
             floor_probe.collision_mask = 1
-            floor_probe.exclude = [player.get_rid()]
+            # Furnishings and room dividers can legitimately occupy this sample
+            # point. Exclude every other collision object so this probe verifies
+            # the floor body's own enabled collision coverage, not whichever
+            # object happens to be vertically above it.
+            var floor_probe_exclusions: Array[RID] = [player.get_rid()]
+            for collision_node in root.find_children("*", "CollisionObject3D", true, false):
+                if collision_node != interior_floor:
+                    floor_probe_exclusions.append(collision_node.get_rid())
+            floor_probe.exclude = floor_probe_exclusions
             var floor_hit: Dictionary = space.intersect_ray(floor_probe)
             if floor_hit.get("collider") != interior_floor:
-                _fail("Building %s does not support the player across its accessible floor area." % str(interior_root.get_meta("building_label", interior_root.name)))
+                var hit_name := str(floor_hit.get("collider").name) if floor_hit.has("collider") and floor_hit.get("collider") is Node else "none"
+                _fail("Building %s floor coverage probe hit %s instead of its active floor collider." % [str(interior_root.get_meta("building_label", interior_root.name)), hit_name])
                 return
             interiors.append(interior_root)
             var category := str(interior_root.get_meta("facility_category", ""))
