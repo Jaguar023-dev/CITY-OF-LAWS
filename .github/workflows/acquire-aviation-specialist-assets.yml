@@ -15,16 +15,30 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
+      - name: Rebase latest Repo before downloading assets
+        run: |
+          set -euxo pipefail
+          git pull --rebase origin Repo
       - name: Acquire CC0 modern fighter and dedicated maritime patrol aircraft
         shell: bash
         run: |
           set -euxo pipefail
           mkdir -p assets/external/aviation
-          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod0.glb --output assets/external/aviation/stealth-fighter-lod0.glb
-          curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod2.glb --output assets/external/aviation/stealth-fighter-lod2.glb
-          curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/4de3467710a35a3b5e88dcfdf3452afc4b05763fbaa4a81f1c214388a133892c" --output assets/external/aviation/maritime-patrol-plane.glb
-          curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/e373c303f9f6fd60aa2595a9c19c3d51de4c9e86483d4f6156d504f3b20fa9f5" --output assets/external/aviation/military-cargo-plane.glb
-          curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/5f2387570bf4c54a515a42022c7ec4cbb33256f4e752d66476a9bbc17f481846" --output assets/external/aviation/military-transport-helicopter.glb
+          if [[ ! -s assets/external/aviation/stealth-fighter-lod0.glb ]]; then
+            curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod0.glb --output assets/external/aviation/stealth-fighter-lod0.glb
+          fi
+          if [[ ! -s assets/external/aviation/stealth-fighter-lod2.glb ]]; then
+            curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod2.glb --output assets/external/aviation/stealth-fighter-lod2.glb
+          fi
+          if [[ ! -s assets/external/aviation/maritime-patrol-plane.glb ]]; then
+            curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/4de3467710a35a3b5e88dcfdf3452afc4b05763fbaa4a81f1c214388a133892c" --output assets/external/aviation/maritime-patrol-plane.glb
+          fi
+          if [[ ! -s assets/external/aviation/military-cargo-plane.glb ]]; then
+            curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/e373c303f9f6fd60aa2595a9c19c3d51de4c9e86483d4f6156d504f3b20fa9f5" --output assets/external/aviation/military-cargo-plane.glb
+          fi
+          if [[ ! -s assets/external/aviation/military-transport-helicopter.glb ]]; then
+            curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/5f2387570bf4c54a515a42022c7ec4cbb33256f4e752d66476a9bbc17f481846" --output assets/external/aviation/military-transport-helicopter.glb
+          fi
           for asset in assets/external/aviation/*.glb; do
             test -s "$asset"
             head -c 4 "$asset" | grep -q 'glTF'
@@ -60,10 +74,6 @@ jobs:
               exit 1
             fi
           done
-      - name: Rebase to latest Repo project before importing
-        run: |
-          set -euxo pipefail
-          git pull --rebase origin Repo
       - name: Install Godot 4.3 and import aircraft
         shell: bash
         run: |
