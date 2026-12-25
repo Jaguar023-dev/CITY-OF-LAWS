@@ -23,6 +23,8 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod0.glb --output assets/external/aviation/stealth-fighter-lod0.glb
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod2.glb --output assets/external/aviation/stealth-fighter-lod2.glb
           curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/4de3467710a35a3b5e88dcfdf3452afc4b05763fbaa4a81f1c214388a133892c" --output assets/external/aviation/maritime-patrol-plane.glb
+          curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/e373c303f9f6fd60aa2595a9c19c3d51de4c9e86483d4f6156d504f3b20fa9f5" --output assets/external/aviation/military-cargo-plane.glb
+          curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/5f2387570bf4c54a515a42022c7ec4cbb33256f4e752d66476a9bbc17f481846" --output assets/external/aviation/military-transport-helicopter.glb
           for asset in assets/external/aviation/*.glb; do
             test -s "$asset"
             head -c 4 "$asset" | grep -q 'glTF'
@@ -33,8 +35,10 @@ jobs:
           Licence: CC0 1.0 Universal (source register and source page).
           LOD0 and LOD2 variants retained for near/far rendering.
           Dedicated maritime patrol aircraft: https://mint.gg/free-3d-models/maritime-patrol-plane
-          Licence: CC0 1.0 Universal (source register and source page).
-          The patrol aircraft is a static single-mesh source model; no rig or animated moving parts are claimed.
+          Military transport aircraft: https://mint.gg/free-3d-models/military-cargo-plane
+          Military transport helicopter: https://mint.gg/free-3d-models/military-transport-helicopter
+          Licence: CC0 1.0 Universal for all three Mint models.
+          The Mint patrol, military cargo and military transport helicopter models are static single-mesh sources; no source rig or animated moving parts are claimed. Procedural propeller/rotor visuals are added by the game controller.
           EOF
       - name: Normalize specialist aircraft GLBs for Godot 4.3
         shell: bash
