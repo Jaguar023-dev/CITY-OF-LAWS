@@ -729,8 +729,14 @@ func _apply_rotational_controls(class_factor: float) -> void:
     var speed_factor := clampf(linear_velocity.length() / 45.0, 0.12, 1.0)
     apply_torque(global_basis.x * pitch * mass * 1.8 * class_factor * speed_factor)
     apply_torque(global_basis.z * roll * mass * 1.8 * class_factor * speed_factor)
-    # Rudder yaw follows the aircraft's local vertical axis, including while banked.
-    apply_torque(global_basis.y.normalized() * yaw * mass * 0.9 * class_factor * speed_factor)
+    # Rudder authority must remain useful on large, high-inertia aircraft.
+    # turn_rate still differentiates handling, but a low airliner value must not
+    # reduce pilot yaw input to an imperceptible torque. Helicopters use a
+    # separate, gentler heading authority because they do not rely on airflow.
+    var is_helicopter := bool(profile.get("helicopter", false))
+    var yaw_authority := maxf(class_factor, 0.55)
+    var yaw_torque_scale := 8.0 if not is_helicopter else 2.5
+    apply_torque(global_basis.y.normalized() * yaw * mass * yaw_torque_scale * yaw_authority * speed_factor)
 
 func _update_external_camera_collision() -> void:
     if external_camera == null:
