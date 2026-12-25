@@ -109,7 +109,20 @@ func exit_vehicle() -> void:
     if engine_audio != null:
         engine_audio.stop()
     engine_force = 0.0
-    brake = 12.0
+    # Exiting is only permitted at a safe crawl. Once the driver leaves, make
+    # the vehicle a stable parked body: clear residual chassis momentum and
+    # hold it with its parking brake. This is especially important for the
+    # narrow two-wheel chassis, whose suspension can otherwise kick the body
+    # sideways as the rider is detached.
+    if linear_velocity.length() > 2.0:
+        driver = actor
+        engine_running = true
+        if engine_audio != null and engine_audio.stream != null and not engine_audio.playing:
+            engine_audio.play()
+        return
+    linear_velocity = Vector3.ZERO
+    angular_velocity = Vector3.ZERO
+    brake = maxf(80.0, float(profile.get("brake_force", 50.0)) * 2.0)
     steering = 0.0
     if driving_camera != null:
         driving_camera.current = false
@@ -145,11 +158,14 @@ func exit_vehicle() -> void:
     if DisplayServer.is_touchscreen_available() and hud_layer != null:
         hud_layer.visible = false
     driver = null
+    # The unoccupied vehicle is parked and asleep until the next driver enters.
+    sleeping = true
+    set_physics_process(false)
 
 func _physics_process(delta: float) -> void:
     if driver == null:
         engine_force = 0.0
-        brake = 1.0
+        brake = maxf(80.0, float(profile.get("brake_force", 50.0)) * 2.0)
         steering = move_toward(steering, 0.0, delta * 1.8)
         return
     if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("vehicle_exit"):
