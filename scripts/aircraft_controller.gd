@@ -566,26 +566,34 @@ func _apply_flight_forces(_delta: float) -> void:
     var speed := linear_velocity.length()
     var forward_speed := maxf(0.0, linear_velocity.dot(forward))
     var is_helicopter := bool(profile.get("helicopter", false))
-    if engine_running:
+    if engine_running and not is_helicopter:
         apply_central_force(forward * float(profile.get("max_thrust", 4000.0)) * throttle)
     if is_helicopter:
         var collective := throttle
         if engine_running:
-            apply_central_force(Vector3.UP * float(profile.get("max_thrust", 18000.0)) * collective)
+            var rotor_lift := float(profile.get("max_thrust", 18000.0)) * collective
+            if global_position.y < 9.0:
+                rotor_lift *= 1.08
+            apply_central_force(Vector3.UP * rotor_lift)
         var cyclic_pitch := Input.get_axis("flight_pitch_down", "flight_pitch_up")
         var cyclic_roll := Input.get_axis("flight_roll_left", "flight_roll_right")
-        apply_central_force(forward * cyclic_pitch * mass * 5.0)
-        apply_central_force(right * cyclic_roll * mass * 4.0)
-        _apply_rotational_controls(1.0)
+        apply_central_force(forward * cyclic_pitch * mass * 3.0)
+        apply_central_force(right * cyclic_roll * mass * 3.0)
+        _apply_rotational_controls(float(profile.get("turn_rate", 0.65)))
     else:
         var density := exp(-maxf(0.0, global_position.y) / 9000.0)
         var dynamic_pressure := 0.5 * 1.225 * density * forward_speed * forward_speed
         var aoa := clampf(-linear_velocity.dot(up) / maxf(forward_speed, 2.0), -0.32, 0.32)
-        var cl := float(profile.get("lift_coefficient", 1.0)) * (1.0 + flap_setting * 0.22)
-        var lift := dynamic_pressure * float(profile.get("wing_area", 20.0)) * cl * clampf(aoa + 0.12, -0.25, 1.15)
-        lift = maxf(0.0, lift)
+        var cl := float(profile.get("lift_coefficient", 1.0)) * (0.38 + aoa * 3.2 + flap_setting * 0.24)
+        cl = clampf(cl, 0.08, 1.75)
+        var lift := dynamic_pressure * float(profile.get("wing_area", 20.0)) * cl
+        if global_position.y < 8.0:
+            lift *= 1.10
         apply_central_force(Vector3.UP * lift)
-        var drag := dynamic_pressure * float(profile.get("wing_area", 20.0)) * float(profile.get("drag_coefficient", 0.04))
+        var drag_coefficient := float(profile.get("drag_coefficient", 0.04))
+        if forward_speed > float(profile.get("max_speed", 180.0)):
+            drag_coefficient *= 2.8
+        var drag := dynamic_pressure * float(profile.get("wing_area", 20.0)) * drag_coefficient
         apply_central_force(-linear_velocity.normalized() * drag)
         _apply_rotational_controls(float(profile.get("turn_rate", 0.4)))
         if forward_speed < float(profile.get("stall_speed", 25.0)) and global_position.y > 3.0:
