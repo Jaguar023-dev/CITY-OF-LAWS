@@ -210,87 +210,241 @@ func _run() -> void:
         _fail("Modern fighter model hierarchy did not expose any animated control surfaces.")
         return
 
-    var trainer: Node3D = null
-    for aircraft in get_nodes_in_group("playable_aircraft"):
-        if str(aircraft.get("profile_id")) == "light_trainer":
-            trainer = aircraft as Node3D
-            break
-    if player == null or trainer == null:
-        _fail("Player or cockpit-accessible flight trainer is missing.")
+    var player := scene.get_node_or_null("Player") as Node3D
+    if player == null:
+        _fail("Player is missing for flight acceptance.")
         return
-    if not trainer.has_method("enter_cockpit") or not trainer.has_method("exit_cockpit"):
-        _fail("Aircraft cockpit entry/exit API is incomplete.")
+
+    var fixed_wing_ids := ["light_trainer", "regional_turboprop", "airliner", "modern_fighter", "maritime_patrol", "military_cargo"]
+    for profile_id in fixed_wing_ids:
+        var aircraft := _find_playable_aircraft(profile_id)
+        if aircraft == null:
+            _fail("Playable fixed-wing class missing: " + profile_id)
+            return
+        if not await _run_fixed_wing_acceptance(aircraft, player, profile_id):
+            return
+
+    for profile_id in ["light_helicopter", "military_transport_helicopter"]:
+        var aircraft := _find_playable_aircraft(profile_id)
+        if aircraft == null:
+            _fail("Playable helicopter class missing: " + profile_id)
+            return
+        if not await _run_helicopter_acceptance(aircraft, player, profile_id):
+            return
+
+    if not player.visible:
+        _fail("Player did not become visible after the aircraft acceptance sequence.")
         return
-    if not trainer.call("enter_cockpit", player):
-        _fail("Player could not enter the parked flight trainer.")
-        return
-    var cockpit_camera := trainer.get_node_or_null("CockpitCamera") as Camera3D
-    if player.visible or cockpit_camera == null or not cockpit_camera.current:
-        _fail("Cockpit entry did not transfer player visibility and camera.")
-        return
-    trainer.set("engine_running", true)
-    trainer.set("throttle", 1.0)
-    trainer.set("brake_applied", false)
+
+    print("AVIATION FLIGHT ACCEPTANCE PASSED: six fixed-wing classes completed runway taxi, powered takeoff, airborne control response, staged physical descent, runway wheel contact, braking and cockpit exit; two helicopter classes completed collective takeoff, cyclic/yaw response, gravity-powered descent, skid contact and cockpit exit.")
+    quit(0)
+
+func _find_playable_aircraft(profile_id: String) -> Node3D:
+    for candidate in get_nodes_in_group("playable_aircraft"):
+        if str(candidate.get("profile_id")) == profile_id:
+            return candidate as Node3D
+    return null
+
+func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: String) -> bool:
+    var body := aircraft as RigidBody3D
+    if body == null:
+        _fail("Aircraft is not a RigidBody3D: " + profile_id)
+        return false
+    var profile := Catalog.get_profile(profile_id)
+    var hull_radius := float(profile.get("hull_radius", 1.5))
+    var stall_speed := float(profile.get("stall_speed", 25.0))
+    var parked_position := body.global_position
+    var parked_rotation := body.global_rotation
+    var runway_start := Vector3(450.0, hull_radius + 0.34, -440.0)
+    body.global_position = runway_start
+    body.global_rotation = Vector3(0.0, -PI * 0.5, 0.0)
+    body.linear_velocity = Vector3.ZERO
+    body.angular_velocity = Vector3.ZERO
+    body.sleeping = false
+    body.set("gear_down", true)
+    body.set("engine_running", false)
+    body.set("throttle", 0.0)
+    body.set("brake_applied", true)
+    if not bool(body.call("enter_cockpit", player)):
+        _fail("Cockpit entry failed before runway test: " + profile_id)
+        return false
+
+    # First prove controlled taxi acceleration on the runway surface.
+    body.set("engine_running", true)
+    body.set("throttle", 0.32)
+    body.set("brake_applied", false)
     for _frame in range(90):
         await physics_frame
-    var taxi_velocity: Vector3 = trainer.get("linear_velocity")
-    if taxi_velocity.length() < 0.2:
-        _fail("Trainer engine thrust did not produce physical taxi movement.")
-        return
-    trainer.set("throttle", 0.0)
-    trainer.set("brake_applied", true)
-    trainer.set("linear_velocity", Vector3.ZERO)
-    trainer.set("angular_velocity", Vector3.ZERO)
-    if not bool(trainer.call("exit_cockpit")):
-        _fail("Player could not safely exit the stopped trainer.")
-        return
+    var taxi_speed := Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
+    var taxi_distance := Vector2(body.global_position.x - runway_start.x, body.global_position.z - runway_start.z).length()
+    if taxi_speed < 1.0 or taxi_distance < 0.8:
+        _fail("Runway taxi failed for %s: speed=%.2f m/s distance=%.2f m" % [profile_id, taxi_speed, taxi_distance])
+        return false
 
-    for profile_id in ["airliner", "modern_fighter", "maritime_patrol", "military_cargo", "light_helicopter", "military_transport_helicopter"]:
-        var test_aircraft: Node3D = null
-        for candidate in get_nodes_in_group("playable_aircraft"):
-            if str(candidate.get("profile_id")) == profile_id:
-                test_aircraft = candidate as Node3D
-                break
-        if test_aircraft == null:
-            _fail("Playable aircraft class missing during physics acceptance: " + profile_id)
-            return
-        var parked_position := test_aircraft.global_position
-        var parked_rotation := test_aircraft.global_rotation
-        var starting_altitude := test_aircraft.global_position.y
-        if not bool(test_aircraft.call("enter_cockpit", player)):
-            _fail("Cockpit entry failed for aircraft class: " + profile_id)
-            return
-        test_aircraft.set("engine_running", true)
-        test_aircraft.set("throttle", 1.0)
-        test_aircraft.set("brake_applied", false)
-        for _frame in range(60):
-            await physics_frame
-        if profile_id in ["light_helicopter", "military_transport_helicopter"]:
-            if test_aircraft.global_position.y <= starting_altitude + 0.1:
-                _fail("Helicopter collective did not generate physical vertical lift.")
-                return
-        else:
-            var class_velocity: Vector3 = test_aircraft.get("linear_velocity")
-            if class_velocity.length() <= 0.2:
-                _fail("Aircraft engine thrust did not produce physical movement: " + profile_id)
-                return
-        test_aircraft.set("engine_running", false)
-        test_aircraft.set("throttle", 0.0)
-        test_aircraft.set("brake_applied", true)
-        test_aircraft.set("linear_velocity", Vector3.ZERO)
-        test_aircraft.set("angular_velocity", Vector3.ZERO)
-        test_aircraft.global_position = parked_position
-        test_aircraft.global_rotation = parked_rotation
+    # Accelerate and rotate using the real pitch control until aerodynamic lift carries the aircraft.
+    body.set("throttle", 1.0)
+    Input.action_press("flight_pitch_up")
+    var airborne := false
+    var takeoff_speed := 0.0
+    for _frame in range(1200):
         await physics_frame
-        if not bool(test_aircraft.call("exit_cockpit")):
-            _fail("Safe cockpit exit failed after class physics test: " + profile_id)
-            return
-    if not player.visible:
-        _fail("Player did not become visible after exiting the trainer.")
-        return
+        takeoff_speed = Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
+        if body.global_position.y > runway_start.y + 2.0 and takeoff_speed > stall_speed * 0.62:
+            airborne = true
+            break
+        if body.global_position.x > 790.0:
+            break
+    Input.action_release("flight_pitch_up")
+    if not airborne:
+        _fail("Powered takeoff failed for %s: speed=%.2f m/s altitude=%.2f m" % [profile_id, takeoff_speed, body.global_position.y])
+        return false
 
-    print("AVIATION INTEGRATION TEST PASSED: airport runway, taxiway, apron and helipad collision; %d imported aircraft profiles; %d parked aircraft; cockpit entry/exit; physical trainer taxi thrust; airport map integration." % [ids.size(), int(status.get("aircraft_count", 0))])
-    quit(0)
+    # Prove roll and yaw inputs create angular response while airborne.
+    Input.action_press("flight_roll_right")
+    for _frame in range(36):
+        await physics_frame
+    Input.action_release("flight_roll_right")
+    var roll_response: Vector3 = body.angular_velocity
+    if roll_response.length() < 0.005:
+        _fail("Airborne roll control produced no physical angular response: " + profile_id)
+        return false
+    var heading_before := -body.global_basis.z
+    Input.action_press("flight_yaw_left")
+    for _frame in range(45):
+        await physics_frame
+    Input.action_release("flight_yaw_left")
+    var heading_after := -body.global_basis.z
+    if heading_before.angle_to(heading_after) < 0.001:
+        _fail("Airborne yaw control produced no heading response: " + profile_id)
+        return false
+
+    # Stage a short final approach above the same runway; the descent and touchdown are physics-driven.
+    body.set("engine_running", false)
+    body.set("throttle", 0.0)
+    body.set("gear_down", true)
+    body.global_position = Vector3(620.0, hull_radius + 9.0, -440.0)
+    body.global_rotation = Vector3.ZERO
+    body.global_rotation.y = -PI * 0.5
+    body.linear_velocity = Vector3(16.0, 0.0, 0.0)
+    body.angular_velocity = Vector3.ZERO
+    body.set("brake_applied", false)
+    var landed := false
+    for _frame in range(300):
+        await physics_frame
+        if body.get_contact_count() > 0 and body.global_position.y <= hull_radius + 1.0:
+            landed = true
+            break
+    if not landed:
+        _fail("Physical runway landing / wheel contact failed for %s: altitude=%.2f contacts=%d" % [profile_id, body.global_position.y, body.get_contact_count()])
+        return false
+    body.set("brake_applied", true)
+    for _frame in range(150):
+        await physics_frame
+    var landing_speed := Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
+    if landing_speed > 2.5:
+        _fail("Runway braking did not bring %s to a safe stop: %.2f m/s" % [profile_id, landing_speed])
+        return false
+    if not bool(body.call("exit_cockpit")):
+        _fail("Safe post-landing cockpit exit failed: " + profile_id)
+        return false
+
+    body.set("engine_running", false)
+    body.set("throttle", 0.0)
+    body.set("brake_applied", true)
+    body.linear_velocity = Vector3.ZERO
+    body.angular_velocity = Vector3.ZERO
+    body.global_position = parked_position
+    body.global_rotation = parked_rotation
+    await physics_frame
+    print("FIXED-WING ACCEPTED: %s taxi=%.1fm takeoff=%.1fm/s landing-stop=%.2fm/s" % [profile_id, taxi_distance, takeoff_speed, landing_speed])
+    return true
+
+func _run_helicopter_acceptance(aircraft: Node3D, player: Node3D, profile_id: String) -> bool:
+    var body := aircraft as RigidBody3D
+    if body == null:
+        _fail("Helicopter is not a RigidBody3D: " + profile_id)
+        return false
+    var profile := Catalog.get_profile(profile_id)
+    var hull_radius := float(profile.get("hull_radius", 1.8))
+    var parked_position := body.global_position
+    var parked_rotation := body.global_rotation
+    var pad_start := Vector3(748.0, hull_radius + 0.30, -290.0)
+    body.global_position = pad_start
+    body.global_rotation = Vector3.ZERO
+    body.linear_velocity = Vector3.ZERO
+    body.angular_velocity = Vector3.ZERO
+    body.sleeping = false
+    body.set("gear_down", true)
+    body.set("engine_running", false)
+    body.set("throttle", 0.0)
+    body.set("brake_applied", true)
+    if not bool(body.call("enter_cockpit", player)):
+        _fail("Helicopter cockpit entry failed: " + profile_id)
+        return false
+    body.set("engine_running", true)
+    body.set("throttle", 0.82)
+    body.set("brake_applied", false)
+    for _frame in range(120):
+        await physics_frame
+    var climb_height := body.global_position.y - pad_start.y
+    if climb_height < 2.0:
+        _fail("Collective did not lift helicopter from pad %s: climb=%.2fm" % [profile_id, climb_height])
+        return false
+
+    # Test cyclic lateral translation and pedal yaw response independently of a path animation.
+    var lateral_start := body.global_position.x
+    Input.action_press("flight_roll_right")
+    for _frame in range(60):
+        await physics_frame
+    Input.action_release("flight_roll_right")
+    var lateral_travel := absf(body.global_position.x - lateral_start)
+    if lateral_travel < 0.25:
+        _fail("Helicopter cyclic did not produce lateral translation: " + profile_id)
+        return false
+    var heading_before := -body.global_basis.z
+    Input.action_press("flight_yaw_left")
+    for _frame in range(60):
+        await physics_frame
+    Input.action_release("flight_yaw_left")
+    var heading_after := -body.global_basis.z
+    if heading_before.angle_to(heading_after) < 0.0005:
+        _fail("Helicopter yaw pedals did not change heading: " + profile_id)
+        return false
+
+    # Cut collective and allow gravity to settle the aircraft onto the helipad skids.
+    body.set("engine_running", false)
+    body.set("throttle", 0.0)
+    body.set("brake_applied", false)
+    body.linear_velocity = Vector3.ZERO
+    body.angular_velocity = Vector3.ZERO
+    var landed := false
+    for _frame in range(360):
+        await physics_frame
+        if body.get_contact_count() > 0 and body.global_position.y <= hull_radius + 1.0:
+            landed = true
+            break
+    if not landed:
+        _fail("Helicopter gravity descent / skid contact failed for %s: altitude=%.2f contacts=%d" % [profile_id, body.global_position.y, body.get_contact_count()])
+        return false
+    body.set("brake_applied", true)
+    for _frame in range(90):
+        await physics_frame
+    if body.linear_velocity.length() > 2.5:
+        _fail("Helicopter did not settle safely on the helipad: " + profile_id)
+        return false
+    if not bool(body.call("exit_cockpit")):
+        _fail("Safe helicopter cockpit exit failed: " + profile_id)
+        return false
+    body.set("engine_running", false)
+    body.set("throttle", 0.0)
+    body.set("brake_applied", true)
+    body.linear_velocity = Vector3.ZERO
+    body.angular_velocity = Vector3.ZERO
+    body.global_position = parked_position
+    body.global_rotation = parked_rotation
+    await physics_frame
+    print("HELICOPTER ACCEPTED: %s collective-climb=%.2fm cyclic-travel=%.2fm skid-landing=PASS" % [profile_id, climb_height, lateral_travel])
+    return true
 
 func _ray_hits_group(space: PhysicsDirectSpaceState3D, at: Vector3, group_name: String) -> bool:
     var query := PhysicsRayQueryParameters3D.create(at, at + Vector3(0.0, -8.0, 0.0))
