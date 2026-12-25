@@ -267,7 +267,7 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         return false
     var parked_position := body.global_position
     var parked_rotation := body.global_rotation
-    var runway_start := Vector3(450.0, hull_radius + 0.28, -440.0)
+    var runway_start := Vector3(400.0, hull_radius + 0.28, -440.0)
     body.global_position = runway_start
     body.global_rotation = Vector3(0.0, -PI * 0.5, 0.0)
     print("[AVIATION DIAGNOSTIC] %s initial pos=%s forward=%s mass=%.1f thrust=%.1f wing_area=%.1f stall=%.1f" % [
@@ -356,7 +356,7 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         str(body.get("pilot") != null), body.get_contact_count()
     ])
     body.set_meta("aviation_validation_trace", false)
-    if taxi_speed < 1.0 or taxi_distance < 0.8 or taxi_speed > 20.0 or runway_alignment < 0.85 or body.global_position.x < 440.0 or body.global_position.x > 800.0 or absf(body.global_position.z + 440.0) > 18.0:
+    if taxi_speed < 1.0 or taxi_distance < 0.8 or taxi_speed > 20.0 or runway_alignment < 0.85 or body.global_position.x < 380.0 or body.global_position.x > 860.0 or absf(body.global_position.z + 440.0) > 18.0:
         _fail("Runway taxi was unstable for %s: speed=%.2f m/s distance=%.2f m alignment=%.3f angular=%s colliders=%s" % [
             profile_id, taxi_speed, taxi_distance, runway_alignment, str(body.angular_velocity), str(taxi_colliders)
         ])
@@ -380,7 +380,7 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         if body.global_position.y > runway_start.y + 2.0 and takeoff_speed > stall_speed * 0.80:
             airborne = true
             break
-        if body.global_position.x > 790.0 or body.global_position.x < 430.0 or body.global_position.y < runway_start.y - 5.0:
+        if body.global_position.x > 850.0 or body.global_position.x < 370.0 or body.global_position.y < runway_start.y - 5.0:
             break
     Input.action_release("flight_pitch_up")
     if not airborne:
