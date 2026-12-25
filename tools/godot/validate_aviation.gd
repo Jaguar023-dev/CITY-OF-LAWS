@@ -50,10 +50,10 @@ func _run() -> void:
         _fail("ATC did not sequence the next aircraft after runway release.")
         return
     airport.call("release_runway", "ATC-TEST-02")
-    if int(status.get("aircraft_count", 0)) < 5:
+    if int(status.get("aircraft_count", 0)) < 7:
         _fail("Airport fleet did not spawn the expected parked aircraft.")
         return
-    if int(status.get("player_aircraft", 0)) < 3:
+    if int(status.get("player_aircraft", 0)) < 7:
         _fail("Airport did not provide at least three cockpit-accessible aircraft.")
         return
 
@@ -70,6 +70,11 @@ func _run() -> void:
         if not FileAccess.file_exists(asset_path + ".import"):
             _fail("Aircraft import sidecar missing: " + asset_path)
             return
+        var lod_asset := str(profile.get("lod_asset", ""))
+        if not lod_asset.is_empty():
+            if not ResourceLoader.exists(lod_asset) or not FileAccess.file_exists(lod_asset + ".import"):
+                _fail("Aircraft LOD asset or import sidecar missing: " + profile_id)
+                return
         var packed := load(asset_path) as PackedScene
         if packed == null:
             _fail("Aircraft model did not import as PackedScene: " + profile_id)
@@ -160,6 +165,37 @@ func _run() -> void:
         return
 
     var player := scene.get_node_or_null("Player") as Node3D
+    var fighter: Node3D = null
+    var patrol_aircraft: Node3D = null
+    var helicopter: Node3D = null
+    for aircraft in get_nodes_in_group("playable_aircraft"):
+        match str(aircraft.get("profile_id")):
+            "modern_fighter":
+                fighter = aircraft as Node3D
+            "maritime_patrol":
+                patrol_aircraft = aircraft as Node3D
+            "light_helicopter":
+                helicopter = aircraft as Node3D
+    if fighter == null or patrol_aircraft == null or helicopter == null:
+        _fail("Dedicated fighter, maritime patrol aircraft or playable helicopter is missing.")
+        return
+    var fighter_caps: Dictionary = fighter.call("get_asset_capabilities")
+    var patrol_caps: Dictionary = patrol_aircraft.call("get_asset_capabilities")
+    var helicopter_caps: Dictionary = helicopter.call("get_asset_capabilities")
+    print("AVIATION MODEL CAPABILITIES: fighter=%s patrol=%s helicopter=%s" % [str(fighter_caps), str(patrol_caps), str(helicopter_caps)])
+    if not bool(fighter_caps.get("lod_available", false)):
+        _fail("Modern fighter LOD2 model did not import or activate.")
+        return
+    if int(patrol_caps.get("propeller_nodes", 0)) < 4:
+        _fail("Dedicated maritime patrol aircraft does not have four animated propellers.")
+        return
+    if int(helicopter_caps.get("rotor_nodes", 0)) < 1 or not bool(helicopter_caps.get("tail_rotor", false)):
+        _fail("Playable helicopter is missing main or tail rotor animation.")
+        return
+    if not (bool(fighter_caps.get("aileron_left", false)) or bool(fighter_caps.get("aileron_right", false)) or bool(fighter_caps.get("elevator", false)) or bool(fighter_caps.get("rudder", false))):
+        _fail("Modern fighter model hierarchy did not expose any animated control surfaces.")
+        return
+
     var trainer: Node3D = null
     for aircraft in get_nodes_in_group("playable_aircraft"):
         if str(aircraft.get("profile_id")) == "light_trainer":
@@ -194,6 +230,45 @@ func _run() -> void:
     if not bool(trainer.call("exit_cockpit")):
         _fail("Player could not safely exit the stopped trainer.")
         return
+
+    for profile_id in ["airliner", "modern_fighter", "maritime_patrol", "light_helicopter"]:
+        var test_aircraft: Node3D = null
+        for candidate in get_nodes_in_group("playable_aircraft"):
+            if str(candidate.get("profile_id")) == profile_id:
+                test_aircraft = candidate as Node3D
+                break
+        if test_aircraft == null:
+            _fail("Playable aircraft class missing during physics acceptance: " + profile_id)
+            return
+        var parked_position := test_aircraft.global_position
+        var parked_rotation := test_aircraft.global_rotation
+        var starting_altitude := test_aircraft.global_position.y
+        if not bool(test_aircraft.call("enter_cockpit", player)):
+            _fail("Cockpit entry failed for aircraft class: " + profile_id)
+            return
+        test_aircraft.set("engine_running", true)
+        test_aircraft.set("throttle", 1.0)
+        test_aircraft.set("brake_applied", false)
+        for _frame in range(60):
+            await physics_frame
+        if profile_id == "light_helicopter":
+            if test_aircraft.global_position.y <= starting_altitude + 0.1:
+                _fail("Helicopter collective did not generate physical vertical lift.")
+                return
+        elif (test_aircraft.get("linear_velocity") as Vector3).length() <= 0.2:
+            _fail("Aircraft engine thrust did not produce physical movement: " + profile_id)
+            return
+        test_aircraft.set("engine_running", false)
+        test_aircraft.set("throttle", 0.0)
+        test_aircraft.set("brake_applied", true)
+        test_aircraft.set("linear_velocity", Vector3.ZERO)
+        test_aircraft.set("angular_velocity", Vector3.ZERO)
+        test_aircraft.global_position = parked_position
+        test_aircraft.global_rotation = parked_rotation
+        await physics_frame
+        if not bool(test_aircraft.call("exit_cockpit")):
+            _fail("Safe cockpit exit failed after class physics test: " + profile_id)
+            return
     if not player.visible:
         _fail("Player did not become visible after exiting the trainer.")
         return
