@@ -279,12 +279,43 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         _fail("Cockpit entry failed before runway test: " + profile_id)
         return false
 
+    # Isolate runway/body collision stability before applying any thrust.
+    body.set("engine_running", false)
+    body.set("throttle", 0.0)
+    body.set("brake_applied", true)
+    for _frame in range(30):
+        await physics_frame
+    var unpowered_speed := Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
+    var unpowered_drift := Vector2(body.global_position.x - runway_start.x, body.global_position.z - runway_start.z).length()
+    print("[AVIATION DIAGNOSTIC] %s unpowered-ground-test pos=%s velocity=%s horizontal_speed=%.3f drift=%.3f angular=%s contacts=%d ground=%s" % [
+        profile_id, str(body.global_position), str(body.linear_velocity), unpowered_speed,
+        unpowered_drift, str(body.angular_velocity), body.get_contact_count(), str(body.get("ground_contact"))
+    ])
+    if unpowered_speed > 2.0 or unpowered_drift > 1.5 or body.global_position.y < runway_start.y - 0.5:
+        _fail("Unpowered aircraft ground stability failed for %s: speed=%.2f drift=%.2f" % [profile_id, unpowered_speed, unpowered_drift])
+        return false
+    body.global_position = runway_start
+    body.global_rotation = Vector3(0.0, -PI * 0.5, 0.0)
+    body.linear_velocity = Vector3.ZERO
+    body.angular_velocity = Vector3.ZERO
+    body.sleeping = false
+
     # First prove controlled taxi acceleration on the runway surface.
     body.set("engine_running", true)
     body.set("throttle", 0.32)
     body.set("brake_applied", false)
-    for _frame in range(90):
+    var taxi_max_speed := 0.0
+    var taxi_max_contacts := 0
+    for taxi_frame in range(90):
         await physics_frame
+        var frame_speed := Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
+        taxi_max_speed = maxf(taxi_max_speed, frame_speed)
+        taxi_max_contacts = maxi(taxi_max_contacts, body.get_contact_count())
+        if taxi_frame % 15 == 14:
+            print("[AVIATION DIAGNOSTIC] %s taxi-frame=%d pos=%s velocity=%s speed=%.2f angular=%s contacts=%d ground=%s" % [
+                profile_id, taxi_frame + 1, str(body.global_position), str(body.linear_velocity),
+                frame_speed, str(body.angular_velocity), body.get_contact_count(), str(body.get("ground_contact"))
+            ])
     var taxi_speed := Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
     var taxi_distance := Vector2(body.global_position.x - runway_start.x, body.global_position.z - runway_start.z).length()
     var taxi_colliders: Array[String] = []
