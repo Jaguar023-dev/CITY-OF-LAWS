@@ -1225,12 +1225,22 @@ func _run_tests() -> void:
     if moving_highway_vehicles < 7:
         _fail("Expressway traffic did not demonstrate continuous movement; only %d of 8 vehicles moved." % moving_highway_vehicles)
         return
+    var checked_traffic_vehicles := 0
     for vehicle in traffic.get_children():
-        if not (vehicle is CharacterBody3D) or vehicle.get_node_or_null("VehicleCollision") == null:
-            _fail("A traffic vehicle is missing its physics body or collision shape.")
+        # CityTraffic also owns its TrafficSignalController Node3D. Only
+        # CharacterBody3D children are vehicles and require vehicle collision.
+        if not (vehicle is CharacterBody3D):
+            continue
+        checked_traffic_vehicles += 1
+        if vehicle.get_node_or_null("VehicleCollision") == null:
+            _fail("Traffic vehicle %s is missing its physical collision shape." % vehicle.name)
             return
         if (vehicle.collision_mask & 1) == 0:
             _fail("A traffic vehicle cannot collide with world buildings and roads.")
+            return
+    if checked_traffic_vehicles != 40:
+        _fail("Expected 40 physical city, expressway and ramp traffic vehicles; found %d." % checked_traffic_vehicles)
+        return
             return
     if referenced_assets.size() < 30:
         _fail("Expected a substantial imported asset set; found %d references." % referenced_assets.size())
