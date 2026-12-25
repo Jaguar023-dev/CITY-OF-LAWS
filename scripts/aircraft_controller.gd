@@ -31,6 +31,8 @@ var _hud_clock: float = 0.0
 var _rotor: Node3D
 var _propeller: Node3D
 var _gear_visual: Node3D
+var _flap_pivots: Array[Node3D] = []
+var engine_audio: AudioStreamPlayer3D
 
 func configure(id: String, operated: bool = true) -> void:
     profile_id = id
@@ -58,6 +60,14 @@ func _ready() -> void:
     _build_interaction()
     _build_cameras()
     _build_hud()
+    engine_audio = AudioStreamPlayer3D.new()
+    engine_audio.name = "AircraftEngineAudio"
+    engine_audio.volume_db = -8.0
+    engine_audio.max_distance = 240.0
+    engine_audio.unit_size = 18.0
+    if ResourceLoader.exists("res://assets/audio/vehicle_engine.wav"):
+        engine_audio.stream = load("res://assets/audio/vehicle_engine.wav")
+    add_child(engine_audio)
     _last_altitude = global_position.y
     set_physics_process(true)
     set_process(true)
@@ -75,6 +85,12 @@ func _build_airframe() -> void:
                 _rotor = _find_named_node(model_root, ["rotor", "mainrotor", "main_rotor"])
                 _propeller = _find_named_node(model_root, ["propeller", "prop"])
                 _gear_visual = _find_named_node(model_root, ["landinggear", "landing_gear", "gear"])
+                if bool(profile.get("helicopter", false)) and _rotor == null:
+                    _build_procedural_rotor()
+                elif _propeller == null and str(profile.get("class", "")) in ["light", "regional", "utility", "patrol_candidate", "medical", "government_transport"]:
+                    _build_procedural_propeller()
+                if bool(profile.get("flaps", false)) and _find_named_node(model_root, ["flap"]) == null:
+                    _build_procedural_flaps()
     else:
         push_error("Aircraft asset missing: " + asset_path)
     var body_shape := CollisionShape3D.new()
@@ -95,6 +111,51 @@ func _build_airframe() -> void:
         placeholder.mesh = mesh
         placeholder.material_override = _diagnostic_material()
         add_child(placeholder)
+
+func _build_procedural_rotor() -> void:
+    _rotor = Node3D.new()
+    _rotor.name = "ProceduralMainRotor"
+    _rotor.position = Vector3(0.0, 2.2, 0.0)
+    add_child(_rotor)
+    for blade_index in range(4):
+        var blade := MeshInstance3D.new()
+        blade.name = "RotorBlade_%d" % blade_index
+        var mesh := BoxMesh.new()
+        mesh.size = Vector3(6.0, 0.10, 0.22)
+        blade.mesh = mesh
+        blade.rotation.y = float(blade_index) * PI * 0.5
+        blade.material_override = _gear_material(Color(0.14, 0.16, 0.17))
+        _rotor.add_child(blade)
+
+func _build_procedural_propeller() -> void:
+    _propeller = Node3D.new()
+    _propeller.name = "ProceduralPropeller"
+    _propeller.position = Vector3(0.0, 0.15, -4.0)
+    add_child(_propeller)
+    for blade_index in range(2):
+        var blade := MeshInstance3D.new()
+        blade.name = "PropellerBlade_%d" % blade_index
+        var mesh := BoxMesh.new()
+        mesh.size = Vector3(2.7, 0.14, 0.09)
+        blade.mesh = mesh
+        blade.rotation.z = float(blade_index) * PI * 0.5
+        blade.material_override = _gear_material(Color(0.10, 0.12, 0.14))
+        _propeller.add_child(blade)
+
+func _build_procedural_flaps() -> void:
+    for side in [-1.0, 1.0]:
+        var pivot := Node3D.new()
+        pivot.name = "ProceduralFlap_" + ("Left" if side < 0.0 else "Right")
+        pivot.position = Vector3(side * 2.0, 0.0, 0.85)
+        add_child(pivot)
+        var flap := MeshInstance3D.new()
+        var mesh := BoxMesh.new()
+        mesh.size = Vector3(1.65, 0.12, 0.48)
+        flap.mesh = mesh
+        flap.position.z = 0.22
+        flap.material_override = _gear_material(Color(0.32, 0.35, 0.38))
+        pivot.add_child(flap)
+        _flap_pivots.append(pivot)
 
 func _build_landing_gear_visual() -> void:
     _gear_visual = Node3D.new()
@@ -227,7 +288,14 @@ func _process(delta: float) -> void:
         if _rotor != null:
             _rotor.rotate_y(delta * spin_rate)
         if _propeller != null:
-            _propeller.rotate_x(delta * spin_rate)
+            _propeller.rotate_z(delta * spin_rate)
+    if engine_audio != null and engine_audio.stream != null:
+        if engine_running and not engine_audio.playing:
+            engine_audio.play()
+        elif not engine_running and engine_audio.playing:
+            engine_audio.stop()
+        if engine_audio.playing:
+            engine_audio.pitch_scale = 0.78 + throttle * 0.58
 
 func _physics_process(delta: float) -> void:
     if pilot == null:
@@ -250,6 +318,8 @@ func _read_pilot_controls(delta: float) -> void:
             _gear_visual.visible = gear_down
     if Input.is_action_just_pressed("flight_flaps") and bool(profile.get("flaps", false)):
         flap_setting = 0.0 if flap_setting > 0.0 else 1.0
+        for flap in _flap_pivots:
+            flap.rotation.x = deg_to_rad(18.0) * flap_setting
     if Input.is_action_just_pressed("flight_camera"):
         camera_mode = 1 - camera_mode
         cockpit_camera.current = camera_mode == 0
