@@ -261,7 +261,7 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         return false
     var parked_position := body.global_position
     var parked_rotation := body.global_rotation
-    var runway_start := Vector3(450.0, hull_radius + 0.34, -440.0)
+    var runway_start := Vector3(620.0, hull_radius + 0.20, -440.0)
     body.global_position = runway_start
     body.global_rotation = Vector3(0.0, -PI * 0.5, 0.0)
     print("[AVIATION DIAGNOSTIC] %s initial pos=%s forward=%s mass=%.1f thrust=%.1f wing_area=%.1f stall=%.1f" % [
@@ -287,11 +287,19 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         await physics_frame
     var taxi_speed := Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
     var taxi_distance := Vector2(body.global_position.x - runway_start.x, body.global_position.z - runway_start.z).length()
-    print("[AVIATION DIAGNOSTIC] %s after taxi pos=%s velocity=%s forward=%s contacts=%d" % [
-        profile_id, str(body.global_position), str(body.linear_velocity), str(-body.global_basis.z), body.get_contact_count()
+    var taxi_colliders: Array[String] = []
+    for collider in body.get_colliding_bodies():
+        taxi_colliders.append(str(collider.name))
+    var runway_alignment := Vector3.RIGHT.dot(-body.global_basis.z.normalized())
+    print("[AVIATION DIAGNOSTIC] %s after taxi pos=%s velocity=%s speed=%.2f angular=%s forward=%s alignment=%.3f contacts=%d colliders=%s" % [
+        profile_id, str(body.global_position), str(body.linear_velocity), taxi_speed,
+        str(body.angular_velocity), str(-body.global_basis.z), runway_alignment,
+        body.get_contact_count(), str(taxi_colliders)
     ])
-    if taxi_speed < 1.0 or taxi_distance < 0.8:
-        _fail("Runway taxi failed for %s: speed=%.2f m/s distance=%.2f m" % [profile_id, taxi_speed, taxi_distance])
+    if taxi_speed < 1.0 or taxi_distance < 0.8 or taxi_speed > 20.0 or runway_alignment < 0.85 or body.global_position.x < 440.0 or body.global_position.x > 800.0 or absf(body.global_position.z + 440.0) > 18.0:
+        _fail("Runway taxi was unstable for %s: speed=%.2f m/s distance=%.2f m alignment=%.3f angular=%s colliders=%s" % [
+            profile_id, taxi_speed, taxi_distance, runway_alignment, str(body.angular_velocity), str(taxi_colliders)
+        ])
         return false
 
     # Accelerate and rotate using the real pitch control until aerodynamic lift carries the aircraft.
