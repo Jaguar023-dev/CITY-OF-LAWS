@@ -57,6 +57,11 @@ func _ready() -> void:
     body_entered.connect(_on_body_entered)
     if parked:
         engine_running = false
+        # A parked VehicleBody with active VehicleWheel suspension can receive
+        # large solver impulses even with its control script disabled. Freeze
+        # the complete rigid body until a driver explicitly takes control.
+        freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+        freeze = true
         sleeping = true
 
 func interact(actor: Node3D) -> void:
@@ -71,6 +76,7 @@ func enter_vehicle(actor: Node3D) -> bool:
     if not actor.is_in_group("player"):
         return false
     driver = actor
+    freeze = false
     sleeping = false
     engine_running = true
     if engine_audio != null and engine_audio.stream != null:
@@ -158,7 +164,10 @@ func exit_vehicle() -> void:
     if DisplayServer.is_touchscreen_available() and hud_layer != null:
         hud_layer.visible = false
     driver = null
-    # The unoccupied vehicle is parked and asleep until the next driver enters.
+    # Freeze the rigid body as well as disabling its controller. VehicleWheel3D
+    # suspension is solved by the physics server independently of this script;
+    # sleeping alone does not prevent a two-wheel chassis from being kicked away.
+    freeze = true
     sleeping = true
     set_physics_process(false)
 
