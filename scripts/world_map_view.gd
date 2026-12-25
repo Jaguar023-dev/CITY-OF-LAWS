@@ -32,7 +32,10 @@ const ROAD_COLOURS := {
     "collector": Color(0.39, 0.52, 0.54),
     "local": Color(0.28, 0.40, 0.43),
     "vehicle_bridge": Color(0.55, 0.82, 0.91),
-    "pedestrian_bridge": Color(0.33, 0.72, 0.77)
+    "pedestrian_bridge": Color(0.33, 0.72, 0.77),
+    "airport_runway": Color(0.88, 0.90, 0.92),
+    "airport_taxiway": Color(0.96, 0.78, 0.16),
+    "airport_apron": Color(0.46, 0.52, 0.56)
 }
 
 func configure(data: Dictionary, player: Node3D) -> void:
@@ -147,7 +150,7 @@ func _draw_roads(origin: Vector2, scale_factor: float) -> void:
         for point in points:
             line.append(_map_point(point, origin, scale_factor))
         var width := 1.4
-        if road_class in ["highway","highway_ramp","flyover"]: width = maxf(3.0, float(road.get("width", 8.0)) * scale_factor * 0.32)
+        if road_class in ["highway","highway_ramp","flyover","airport_runway","airport_taxiway","airport_apron"]: width = maxf(3.0, float(road.get("width", 8.0)) * scale_factor * 0.32)
         elif road_class in ["primary","secondary"]: width = maxf(1.8, float(road.get("width", 10.0)) * scale_factor * 0.24)
         else: width = maxf(1.0, float(road.get("width", 8.0)) * scale_factor * 0.20)
         draw_polyline(line, colour, width, true)
