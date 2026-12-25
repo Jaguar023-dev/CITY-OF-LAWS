@@ -321,6 +321,12 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     body.set("engine_running", true)
     body.set("throttle", 0.32)
     body.set("brake_applied", false)
+    body.set_meta("aviation_validation_trace", true)
+    print("[AVIATION TAXI STATE] %s before taxi engine=%s throttle=%.3f brake=%s freeze=%s physics=%s pilot=%s contacts=%d" % [
+        profile_id, str(body.get("engine_running")), float(body.get("throttle")),
+        str(body.get("brake_applied")), str(body.freeze), str(body.is_physics_processing()),
+        str(body.get("pilot") != null), body.get_contact_count()
+    ])
     var taxi_max_speed := 0.0
     var taxi_max_contacts := 0
     for taxi_frame in range(90):
@@ -344,6 +350,12 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         str(body.angular_velocity), str(-body.global_basis.z), runway_alignment,
         body.get_contact_count(), str(taxi_colliders)
     ])
+    print("[AVIATION TAXI STATE] %s after taxi engine=%s throttle=%.3f brake=%s freeze=%s physics=%s pilot=%s contacts=%d" % [
+        profile_id, str(body.get("engine_running")), float(body.get("throttle")),
+        str(body.get("brake_applied")), str(body.freeze), str(body.is_physics_processing()),
+        str(body.get("pilot") != null), body.get_contact_count()
+    ])
+    body.set_meta("aviation_validation_trace", false)
     if taxi_speed < 1.0 or taxi_distance < 0.8 or taxi_speed > 20.0 or runway_alignment < 0.85 or body.global_position.x < 440.0 or body.global_position.x > 800.0 or absf(body.global_position.z + 440.0) > 18.0:
         _fail("Runway taxi was unstable for %s: speed=%.2f m/s distance=%.2f m alignment=%.3f angular=%s colliders=%s" % [
             profile_id, taxi_speed, taxi_distance, runway_alignment, str(body.angular_velocity), str(taxi_colliders)
