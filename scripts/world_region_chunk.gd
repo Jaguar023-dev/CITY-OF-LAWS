@@ -866,6 +866,10 @@ func _interior_category(label: String) -> String:
         return "education"
     if value.contains("hotel") or value.contains("lodge") or value.contains("guest") or value.contains("restaurant") or district_kind == "hospitality":
         return "hospitality"
+    if value.contains("cargo") or value.contains("freight") or value.contains("warehouse"):
+        return "industrial"
+    if value.contains("administration") or value.contains("airline office") or value.contains("crew") or value.contains("staff"):
+        return "office"
     if value.contains("barn") or value.contains("farm") or value.contains("factory") or value.contains("warehouse") or value.contains("workshop") or value.contains("motor") or value.contains("hangar") or district_kind in ["industrial", "logistics"]:
         return "industrial"
     if value.contains("market") or value.contains("shop") or value.contains("store") or value.contains("grocery") or value.contains("supermarket") or value.contains("arcade"):
