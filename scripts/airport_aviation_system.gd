@@ -16,10 +16,33 @@ var active_runway_id: String = "09/27"
 var aircraft_registry: Array[Node3D] = []
 var ground_service_registry: Array[Node3D] = []
 var ai_aircraft_limit: int = 2
+var airport_active: bool = false
+var activation_radius: float = 560.0
+var deactivation_radius: float = 680.0
 
 func _ready() -> void:
     name = "MwangazaInternationalAirport"
     add_to_group("airport_system")
+    set_process(true)
+    set_meta("airport_center", AIRPORT_CENTER)
+    set_meta("runway_id", active_runway_id)
+    set_meta("runway_length_m", RUNWAY_LENGTH)
+    set_meta("runway_width_m", RUNWAY_WIDTH)
+
+func _process(_delta: float) -> void:
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if player == null:
+        return
+    var distance := Vector2(player.global_position.x - AIRPORT_CENTER.x, player.global_position.z - AIRPORT_CENTER.z).length()
+    if not airport_active and distance <= activation_radius:
+        _activate_airport()
+    elif airport_active and distance >= deactivation_radius and not _has_active_pilot():
+        _deactivate_airport()
+
+func _activate_airport() -> void:
+    if airport_active:
+        return
+    airport_active = true
     _build_airfield_surfaces()
     _build_runway_markings_and_lights()
     _build_taxiways_and_apron()
@@ -27,10 +50,19 @@ func _ready() -> void:
     _build_helipad()
     _spawn_aircraft_fleet()
     _spawn_ground_support()
-    set_meta("airport_center", AIRPORT_CENTER)
-    set_meta("runway_id", active_runway_id)
-    set_meta("runway_length_m", RUNWAY_LENGTH)
-    set_meta("runway_width_m", RUNWAY_WIDTH)
+
+func _deactivate_airport() -> void:
+    for child in get_children():
+        child.queue_free()
+    aircraft_registry.clear()
+    ground_service_registry.clear()
+    airport_active = false
+
+func _has_active_pilot() -> bool:
+    for aircraft in aircraft_registry:
+        if aircraft != null and aircraft.get("pilot") != null:
+            return true
+    return false
 
 func _build_airfield_surfaces() -> void:
     _static_surface("MainRunwaySurface", RUNWAY_CENTER, Vector3(RUNWAY_LENGTH, 0.16, RUNWAY_WIDTH), Color(0.075, 0.082, 0.09), "airport_runway")
@@ -211,5 +243,6 @@ func get_airport_status() -> Dictionary:
         "runway_available": runway_available,
         "aircraft_count": aircraft_registry.size(),
         "ground_support_count": ground_service_registry.size(),
-        "player_aircraft": aircraft_registry.filter(func(item: Node3D) -> bool: return item.is_in_group("playable_aircraft")).size()
+        "player_aircraft": aircraft_registry.filter(func(item: Node3D) -> bool: return item.is_in_group("playable_aircraft")).size(),
+        "active": airport_active
     }
