@@ -84,6 +84,8 @@ func _build_airframe() -> void:
                 model_root.name = "AircraftModel"
                 model_root.scale = Vector3.ONE * float(profile.get("scale", 1.0))
                 add_child(model_root)
+                for visual_node in model_root.find_children("*", "VisualInstance3D", true, false):
+                    (visual_node as VisualInstance3D).layers = 2
                 _rotor = _find_named_node(model_root, ["rotor", "mainrotor", "main_rotor"])
                 _propeller = _find_named_node(model_root, ["propeller", "prop"])
                 _gear_visual = _find_named_node(model_root, ["landinggear", "landing_gear", "gear"])
@@ -131,6 +133,7 @@ func _build_procedural_rotor() -> void:
     for blade_index in range(4):
         var blade := MeshInstance3D.new()
         blade.name = "RotorBlade_%d" % blade_index
+        blade.layers = 2
         var mesh := BoxMesh.new()
         mesh.size = Vector3(6.0, 0.10, 0.22)
         blade.mesh = mesh
@@ -146,6 +149,7 @@ func _build_procedural_propeller() -> void:
     for blade_index in range(2):
         var blade := MeshInstance3D.new()
         blade.name = "PropellerBlade_%d" % blade_index
+        blade.layers = 2
         var mesh := BoxMesh.new()
         mesh.size = Vector3(2.7, 0.14, 0.09)
         blade.mesh = mesh
@@ -160,6 +164,7 @@ func _build_procedural_flaps() -> void:
         pivot.position = Vector3(side * 2.0, 0.0, 0.85)
         add_child(pivot)
         var flap := MeshInstance3D.new()
+        flap.layers = 2
         var mesh := BoxMesh.new()
         mesh.size = Vector3(1.65, 0.12, 0.48)
         flap.mesh = mesh
@@ -183,6 +188,7 @@ func _build_landing_gear_visual() -> void:
         strut.material_override = _gear_material(Color(0.34, 0.36, 0.38))
         _gear_visual.add_child(strut)
         var wheel := MeshInstance3D.new()
+        wheel.layers = 2
         var wheel_mesh := CylinderMesh.new()
         wheel_mesh.top_radius = 0.28
         wheel_mesh.bottom_radius = 0.28
@@ -232,6 +238,7 @@ func _build_cameras() -> void:
     external_camera.cull_mask = 3
     add_child(external_camera)
     var panel := MeshInstance3D.new()
+    panel.layers = 1
     panel.name = "CockpitInstrumentPanel"
     var panel_mesh := BoxMesh.new()
     panel_mesh.size = Vector3(1.65, 0.32, 0.10)
@@ -412,6 +419,7 @@ func _update_external_camera_collision() -> void:
     if external_camera == null:
         return
     var origin := global_position + Vector3(0.0, 2.0, 0.0)
+    external_camera.position = Vector3(0.0, 7.0, 18.0)
     var desired := external_camera.global_position
     var offset := desired - origin
     var distance := offset.length()
@@ -451,7 +459,8 @@ func _update_flight_instruments(delta: float) -> void:
         return
     _hud_clock = 0.0
     altitude = global_position.y
-    vertical_speed = (altitude - _last_altitude) / maxf(delta, 0.001)
+    var sample_delta := maxf(_hud_clock, 0.001)
+    vertical_speed = (altitude - _last_altitude) / sample_delta
     _last_altitude = altitude
     airspeed = maxf(0.0, linear_velocity.dot(-global_basis.z.normalized())) * 1.94384
     heading_degrees = fposmod(rad_to_deg(atan2(-global_basis.z.x, -global_basis.z.z)), 360.0)
