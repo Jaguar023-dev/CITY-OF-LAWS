@@ -4,8 +4,11 @@
   "asset_audit": {
     "aircraft_fleet_pack_glbs_tracked": 87,
     "airport_ground_operations_pack_glbs_tracked": 63,
+    "combined_pack_asset_count": 150,
+    "asset_source": "https://3dassets.dev/api/v1/packs/aircraft-fleet-and-airfield and https://3dassets.dev/api/v1/packs/airport-terminal-and-ground-operations",
+    "asset_license": "CC0 1.0 Universal, verified in ASSET_INVENTORY.json and enforced by tools/assets/download_extended_assets.py",
     "matching_import_sidecars": "Present for the listed pack assets in the repository tree audit; Godot runtime import still requires CI verification.",
-    "license_status": "Source-folder attribution/licence files were not found during the repository tree audit. Do not infer a licence from the model name. Existing tracked assets are reused pending provenance confirmation."
+    "license_status": "Verified CC0 1.0 Universal for the two 3dassets.dev packs: tools/assets/download_extended_assets.py rejects packs without an explicit CC0 label and rejects individual assets unless their licence slug is cc0-1.0. ASSET_INVENTORY.json records each source URL and licence. Separately sourced control tower and hangar models require their own source records."
   },
   "playable_profiles": [
     {"id":"light_trainer","asset":"aircraft-fleet-and-airfield-two-seat-trainer-33542d2f.glb","category":"training","status":"configured; pending physics acceptance"},
