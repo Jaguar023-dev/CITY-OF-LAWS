@@ -14,6 +14,9 @@ var gear_down: bool = true
 var flap_setting: float = 0.0
 var brake_applied: bool = true
 var pilot: Node3D
+var _pilot_saved_collision_layer: int = 0
+var _pilot_saved_collision_mask: int = 0
+var _pilot_collision_state_saved: bool = false
 var cockpit_camera: Camera3D
 var external_camera: Camera3D
 var model_root: Node3D
@@ -489,6 +492,15 @@ func enter_cockpit(player: Node3D) -> bool:
     if pilot != null or player == null or not player.is_in_group("player"):
         return false
     pilot = player
+    if pilot is CollisionObject3D:
+        var pilot_body := pilot as CollisionObject3D
+        _pilot_saved_collision_layer = pilot_body.collision_layer
+        _pilot_saved_collision_mask = pilot_body.collision_mask
+        _pilot_collision_state_saved = true
+        # The hidden pilot must not remain a physical obstacle inside the aircraft.
+        # Aircraft collision with runway, taxiway and world geometry remains unchanged.
+        pilot_body.collision_layer = 0
+        pilot_body.collision_mask = 0
     pilot.set_physics_process(false)
     pilot.set_process(false)
     pilot.set_process_unhandled_input(false)
@@ -516,6 +528,11 @@ func exit_cockpit() -> bool:
     external_camera.current = false
     hud_layer.visible = false
     player.global_position = global_position + global_basis * Vector3(2.5, 1.2, 0.0)
+    if player is CollisionObject3D and _pilot_collision_state_saved:
+        var player_body := player as CollisionObject3D
+        player_body.collision_layer = _pilot_saved_collision_layer
+        player_body.collision_mask = _pilot_saved_collision_mask
+    _pilot_collision_state_saved = false
     player.visible = true
     player.set_physics_process(true)
     player.set_process(true)
