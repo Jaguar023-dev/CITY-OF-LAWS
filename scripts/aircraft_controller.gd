@@ -566,13 +566,33 @@ func _process(delta: float) -> void:
             engine_audio.pitch_scale = 0.78 + throttle * 0.58
 
 func _physics_process(delta: float) -> void:
-    ground_contact = get_contact_count() > 0
+    ground_contact = get_contact_count() > 0 or _has_landing_gear_ground_contact()
     if pilot == null:
         _update_passive_aircraft(delta)
         return
     _read_pilot_controls(delta)
     _apply_flight_forces(delta)
     _update_flight_instruments(delta)
+
+
+func _has_landing_gear_ground_contact() -> bool:
+    if not gear_down or _gear_collision_shapes.is_empty() or not is_inside_tree():
+        return false
+    var space := get_world_3d().direct_space_state
+    for gear_shape in _gear_collision_shapes:
+        if gear_shape == null or not is_instance_valid(gear_shape) or gear_shape.disabled:
+            continue
+        var wheel_center := gear_shape.global_position
+        var query := PhysicsRayQueryParameters3D.create(
+            wheel_center + Vector3.UP * 0.30,
+            wheel_center - Vector3.UP * 0.70
+        )
+        query.collision_mask = 1
+        query.exclude = [get_rid()]
+        query.collide_with_areas = false
+        if not space.intersect_ray(query).is_empty():
+            return true
+    return false
 
 func _read_pilot_controls(delta: float) -> void:
     if Input.is_action_just_pressed("flight_engine"):
@@ -643,7 +663,13 @@ func _apply_flight_forces(_delta: float) -> void:
         if forward_speed < float(profile.get("stall_speed", 25.0)) and global_position.y > 3.0:
             apply_torque(global_basis.x * mass * -0.8)
     if brake_applied and ground_contact:
-        apply_central_force(-linear_velocity * mass * 1.8)
+        # Apply runway/ground braking as a bounded horizontal deceleration.
+        # Wheel-contact rays keep this active across brief solver contact gaps;
+        # the force remains mass-scaled so aircraft of different classes stop
+        # at a comparable rate without braking vertical motion.
+        var ground_velocity := Vector3(linear_velocity.x, 0.0, linear_velocity.z)
+        if ground_velocity.length() > 0.15:
+            apply_central_force(-ground_velocity.normalized() * mass * 9.0)
     if not gear_down and ground_contact:
         apply_central_force(Vector3.DOWN * mass * 2.5)
 
