@@ -362,7 +362,9 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         ])
         return false
 
-    # Accelerate and rotate using the real pitch control until aerodynamic lift carries the aircraft.
+    # Configure takeoff flaps before the roll, then rotate only after a
+    # meaningful fraction of the aircraft's configured stall speed.
+    body.set("flap_setting", 1.0 if bool(profile.get("flaps", false)) else 0.0)
     body.set("throttle", 1.0)
     Input.action_press("flight_pitch_up")
     var airborne := false
@@ -375,7 +377,7 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
                 profile_id, frame_index + 1, str(body.global_position), str(body.linear_velocity),
                 str(-body.global_basis.z), body.get_contact_count(), str(body.get("ground_contact")), float(body.get("throttle"))
             ])
-        if body.global_position.y > runway_start.y + 2.0 and takeoff_speed > stall_speed * 0.62:
+        if body.global_position.y > runway_start.y + 2.0 and takeoff_speed > stall_speed * 0.80:
             airborne = true
             break
         if body.global_position.x > 790.0 or body.global_position.x < 430.0 or body.global_position.y < runway_start.y - 5.0:
