@@ -457,9 +457,9 @@ func _update_flight_instruments(delta: float) -> void:
     _hud_clock += delta
     if _hud_clock < 0.1:
         return
+    var sample_delta := maxf(_hud_clock, 0.001)
     _hud_clock = 0.0
     altitude = global_position.y
-    var sample_delta := maxf(_hud_clock, 0.001)
     vertical_speed = (altitude - _last_altitude) / sample_delta
     _last_altitude = altitude
     airspeed = maxf(0.0, linear_velocity.dot(-global_basis.z.normalized())) * 1.94384
