@@ -1154,30 +1154,32 @@ func _add_core_category_layout(room: StaticBody3D, label: String) -> void:
     category_sign.pixel_size = 0.009
     category_sign.modulate = Color(0.95, 0.90, 0.75)
     room.add_child(category_sign)
-    var service_point := Area3D.new()
-    service_point.name = "CoreFacilityServiceInteraction"
-    service_point.set_script(load("res://scripts/facility_interaction.gd"))
-    service_point.set("facility_name", label)
-    var role := "Reception"
-    match category:
-        "transport": role = "Ticketing"
-        "retail": role = "ShopCounter"
-        "health": role = "Consultation"
-        "education": role = "Classroom"
-        "industrial": role = "Workshop"
-        "police", "military": role = "Briefing"
-        "emergency": role = "Dispatch"
-    service_point.set("interaction_role", role)
-    service_point.add_to_group("facility_interaction_points")
-    service_point.collision_layer = 8
-    service_point.collision_mask = 0
-    service_point.position = Vector3(-2.0, 1.0, 1.6)
-    var service_shape := CollisionShape3D.new()
-    var service_box := BoxShape3D.new()
-    service_box.size = Vector3(1.8, 2.0, 1.8)
-    service_shape.shape = service_box
-    service_point.add_child(service_shape)
+    # Retail rooms use their dedicated shop-counter interaction below.
+    # Do not allocate an Area3D/shape for those rooms and then leave it
+    # unattached: orphan physics objects survive until shutdown and leak RIDs.
     if category != "retail":
+        var service_point := Area3D.new()
+        service_point.name = "CoreFacilityServiceInteraction"
+        service_point.set_script(load("res://scripts/facility_interaction.gd"))
+        service_point.set("facility_name", label)
+        var role := "Reception"
+        match category:
+            "transport": role = "Ticketing"
+            "health": role = "Consultation"
+            "education": role = "Classroom"
+            "industrial": role = "Workshop"
+            "police", "military": role = "Briefing"
+            "emergency": role = "Dispatch"
+        service_point.set("interaction_role", role)
+        service_point.add_to_group("facility_interaction_points")
+        service_point.collision_layer = 8
+        service_point.collision_mask = 0
+        service_point.position = Vector3(-2.0, 1.0, 1.6)
+        var service_shape := CollisionShape3D.new()
+        var service_box := BoxShape3D.new()
+        service_box.size = Vector3(1.8, 2.0, 1.8)
+        service_shape.shape = service_box
+        service_point.add_child(service_shape)
         room.add_child(service_point)
     var room_light := OmniLight3D.new()
     room_light.name = "CoreInteriorCeilingLight"
