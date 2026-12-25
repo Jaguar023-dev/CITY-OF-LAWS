@@ -115,8 +115,16 @@ func exit_vehicle() -> void:
         driving_camera.current = false
     if hud_layer != null:
         hud_layer.visible = false
-    var right := global_transform.basis.x.normalized()
-    var exit_position := global_position + right * 2.6 + Vector3.UP * 0.75
+    # Two-wheelers can lean substantially while steering. Use a horizontal
+    # exit axis so the rider always clears the chassis instead of stepping
+    # partly upward or back into the bike as its body rolls.
+    var right := Vector3(global_transform.basis.x.x, 0.0, global_transform.basis.x.z)
+    if right.length_squared() < 0.04:
+        right = Vector3.RIGHT
+    else:
+        right = right.normalized()
+    var exit_clearance := maxf(2.6, float(profile.get("width", 1.85)) * 0.5 + 1.5)
+    var exit_position := global_position + right * exit_clearance + Vector3.UP * 0.85
     actor.global_position = exit_position
     actor.velocity = Vector3.ZERO
     actor.visible = true
