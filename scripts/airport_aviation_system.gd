@@ -9,7 +9,7 @@ const AIRPORT_CENTER := Vector3(640.0, 0.0, -320.0)
 const RUNWAY_CENTER := Vector3(620.0, 0.08, -440.0)
 const RUNWAY_LENGTH := 360.0
 const RUNWAY_WIDTH := 42.0
-const APRON_CENTER := Vector3(640.0, 0.06, -350.0)
+const APRON_CENTER := Vector3(640.0, 0.06, -355.0)
 
 var runway_available: bool = true
 var active_runway_id: String = "09/27"
@@ -72,7 +72,7 @@ func _has_active_pilot() -> bool:
 
 func _build_airfield_surfaces() -> void:
     _static_surface("MainRunwaySurface", RUNWAY_CENTER, Vector3(RUNWAY_LENGTH, 0.16, RUNWAY_WIDTH), Color(0.075, 0.082, 0.09), "airport_runway")
-    _static_surface("MainApronSurface", APRON_CENTER, Vector3(178.0, 0.16, 64.0), Color(0.15, 0.16, 0.17), "airport_apron")
+    _static_surface("MainApronSurface", APRON_CENTER, Vector3(320.0, 0.16, 50.0), Color(0.15, 0.16, 0.17), "airport_apron")
     _static_surface("TaxiwayBravoSurface", Vector3(620.0, 0.07, -395.0), Vector3(18.0, 0.14, 82.0), Color(0.105, 0.115, 0.12), "airport_taxiway")
     _static_surface("TaxiwayApronConnector", Vector3(620.0, 0.07, -375.0), Vector3(28.0, 0.14, 34.0), Color(0.105, 0.115, 0.12), "airport_taxiway")
     _static_surface("CargoApronSurface", Vector3(755.0, 0.06, -365.0), Vector3(54.0, 0.14, 54.0), Color(0.14, 0.15, 0.16), "airport_apron")
@@ -239,7 +239,7 @@ func _spawn_ground_support() -> void:
         {
             "asset": pack + "airport-terminal-and-ground-operations-apron-bus-81db436a.glb",
             "name": "ApronPassengerBus",
-            "route": [Vector3(540.0,0.0,-365.0),Vector3(550.0,0.0,-365.0),Vector3(550.0,0.0,-345.0),Vector3(540.0,0.0,-345.0)],
+            "route": [Vector3(500.0,0.0,-335.0),Vector3(520.0,0.0,-335.0),Vector3(520.0,0.0,-325.0),Vector3(500.0,0.0,-325.0)],
             "speed": 3.5
         }
     ]
