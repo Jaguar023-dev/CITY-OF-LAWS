@@ -202,8 +202,9 @@ func _spawn_aircraft(profile_id: String, at: Vector3, player_access: bool, yaw: 
     aircraft.name = "Aircraft_" + profile_id
     aircraft.set_script(AircraftScript)
     aircraft.call("configure", profile_id, player_access)
-    aircraft.position = at
     var profile: Dictionary = Catalog.get_profile(profile_id)
+    aircraft.position = at
+    aircraft.position.y = float(profile.get("hull_radius", 1.5)) + (0.30 if bool(profile.get("helicopter", false)) else 0.34)
     aircraft.rotation.y = yaw if bool(profile.get("helicopter", false)) else -PI * 0.5
     add_child(aircraft)
     aircraft_registry.append(aircraft)
