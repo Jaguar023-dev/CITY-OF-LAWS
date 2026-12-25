@@ -49,8 +49,10 @@ func _ready() -> void:
     linear_damp = 0.12
     angular_damp = 1.6
     can_sleep = false
+    contact_monitor = true
+    max_contacts_reported = 8
     collision_layer = 2
-    collision_mask = 1
+    collision_mask = 7
     add_to_group("airport_aircraft")
     if player_operated:
         add_to_group("playable_aircraft")
@@ -96,11 +98,20 @@ func _build_airframe() -> void:
     var body_shape := CollisionShape3D.new()
     body_shape.name = "AircraftHullCollision"
     var capsule := CapsuleShape3D.new()
-    capsule.radius = 1.15 if bool(profile.get("helicopter", false)) else 1.55
-    capsule.height = 7.0 if bool(profile.get("helicopter", false)) else 12.0
+    capsule.radius = float(profile.get("hull_radius", 1.15 if bool(profile.get("helicopter", false)) else 1.55))
+    capsule.height = float(profile.get("hull_length", 7.0 if bool(profile.get("helicopter", false)) else 12.0))
     body_shape.shape = capsule
     body_shape.rotation.x = PI * 0.5
     add_child(body_shape)
+    var wing_span := float(profile.get("wing_span", 0.0))
+    if wing_span > 0.0 and not bool(profile.get("helicopter", false)):
+        var wing_collision := CollisionShape3D.new()
+        wing_collision.name = "AircraftWingCollision"
+        var wing_box := BoxShape3D.new()
+        wing_box.size = Vector3(wing_span, 0.55, float(profile.get("wing_chord", 5.0)))
+        wing_collision.shape = wing_box
+        wing_collision.position = Vector3(0.0, -0.05, 0.35)
+        add_child(wing_collision)
     if not bool(profile.get("helicopter", false)) and _gear_visual == null:
         _build_landing_gear_visual()
     if model_root == null:
@@ -161,7 +172,7 @@ func _build_landing_gear_visual() -> void:
     _gear_visual = Node3D.new()
     _gear_visual.name = "ProceduralLandingGear"
     add_child(_gear_visual)
-    for wheel_position in [Vector3(-1.1, -0.78, 1.4), Vector3(1.1, -0.78, 1.4), Vector3(0.0, -0.72, -2.8)]:
+    for wheel_position in [Vector3(-1.1, -1.25, 1.4), Vector3(1.1, -1.25, 1.4), Vector3(0.0, -1.20, -2.8)]:
         var strut := MeshInstance3D.new()
         var strut_mesh := CylinderMesh.new()
         strut_mesh.top_radius = 0.055
@@ -210,6 +221,7 @@ func _build_cameras() -> void:
     cockpit_camera.position = Vector3(0.0, 1.0, -1.1)
     cockpit_camera.current = false
     cockpit_camera.fov = 76.0
+    cockpit_camera.cull_mask = 1
     add_child(cockpit_camera)
     external_camera = Camera3D.new()
     external_camera.name = "ExternalAircraftCamera"
@@ -217,7 +229,16 @@ func _build_cameras() -> void:
     external_camera.rotation.x = deg_to_rad(-12.0)
     external_camera.current = false
     external_camera.fov = 70.0
+    external_camera.cull_mask = 3
     add_child(external_camera)
+    var panel := MeshInstance3D.new()
+    panel.name = "CockpitInstrumentPanel"
+    var panel_mesh := BoxMesh.new()
+    panel_mesh.size = Vector3(1.65, 0.32, 0.10)
+    panel.mesh = panel_mesh
+    panel.position = Vector3(0.0, -0.58, -1.35)
+    panel.material_override = _gear_material(Color(0.035, 0.045, 0.05))
+    cockpit_camera.add_child(panel)
 
 func _build_hud() -> void:
     hud_layer = CanvasLayer.new()
@@ -246,7 +267,11 @@ func enter_cockpit(player: Node3D) -> bool:
         return false
     pilot = player
     pilot.set_physics_process(false)
+    pilot.set_process(false)
     pilot.set_process_unhandled_input(false)
+    var foot_touch: Control = pilot.get_meta("mobile_touch_controls") if pilot.has_meta("mobile_touch_controls") else null
+    if foot_touch != null:
+        foot_touch.visible = false
     pilot.visible = false
     var player_camera := pilot.get_node_or_null("CameraPivot/Camera3D") as Camera3D
     if player_camera != null:
@@ -275,7 +300,11 @@ func exit_cockpit() -> bool:
     player.global_position = global_position + global_basis * Vector3(2.5, 1.2, 0.0)
     player.visible = true
     player.set_physics_process(true)
+    player.set_process(true)
     player.set_process_unhandled_input(true)
+    var foot_touch: Control = player.get_meta("mobile_touch_controls") if player.has_meta("mobile_touch_controls") else null
+    if foot_touch != null:
+        foot_touch.visible = true
     var player_camera := player.get_node_or_null("CameraPivot/Camera3D") as Camera3D
     if player_camera != null:
         player_camera.current = true
@@ -283,6 +312,11 @@ func exit_cockpit() -> bool:
     return true
 
 func _process(delta: float) -> void:
+    if pilot != null:
+        pilot.global_position = global_position
+        pilot.global_rotation = global_rotation
+    if camera_mode == 1 and pilot != null:
+        _update_external_camera_collision()
     if engine_running:
         var spin_rate := 10.0 + throttle * 42.0
         if _rotor != null:
@@ -298,6 +332,7 @@ func _process(delta: float) -> void:
             engine_audio.pitch_scale = 0.78 + throttle * 0.58
 
 func _physics_process(delta: float) -> void:
+    ground_contact = get_contact_count() > 0
     if pilot == null:
         _update_passive_aircraft(delta)
         return
@@ -373,8 +408,37 @@ func _apply_rotational_controls(class_factor: float) -> void:
     apply_torque(global_basis.z * roll * mass * 1.8 * class_factor * speed_factor)
     apply_torque(Vector3.UP * yaw * mass * 0.9 * class_factor * speed_factor)
 
+func _update_external_camera_collision() -> void:
+    if external_camera == null:
+        return
+    var origin := global_position + Vector3(0.0, 2.0, 0.0)
+    var desired := external_camera.global_position
+    var offset := desired - origin
+    var distance := offset.length()
+    if distance < 0.5:
+        return
+    var space := get_world_3d().direct_space_state
+    var safe_fraction := 1.0
+    var right := external_camera.global_basis.x.normalized()
+    var up := external_camera.global_basis.y.normalized()
+    var exclusions: Array[RID] = [get_rid()]
+    if pilot is CollisionObject3D:
+        exclusions.append((pilot as CollisionObject3D).get_rid())
+    for ray_offset in [Vector3.ZERO, right * 0.18, -right * 0.18, up * 0.18, -up * 0.18]:
+        var query := PhysicsRayQueryParameters3D.create(origin + ray_offset, desired + ray_offset)
+        query.collision_mask = 1
+        query.exclude = exclusions
+        query.collide_with_areas = false
+        var hit := space.intersect_ray(query)
+        if not hit.is_empty():
+            var hit_position: Vector3 = hit.get("position", origin)
+            safe_fraction = minf(safe_fraction, origin.distance_to(hit_position) / distance)
+    if safe_fraction < 1.0:
+        external_camera.global_position = origin + offset * maxf(0.08, safe_fraction - 0.06)
+    external_camera.look_at(global_position + Vector3(0.0, 1.0, 0.0), Vector3.UP)
+
 func _update_passive_aircraft(_delta: float) -> void:
-    if global_position.y < 1.0:
+    if get_contact_count() > 0:
         linear_velocity = Vector3(linear_velocity.x * 0.85, minf(linear_velocity.y, 0.0), linear_velocity.z * 0.85)
         angular_velocity = angular_velocity.move_toward(Vector3.ZERO, 1.2 * _delta)
         ground_contact = true
@@ -389,9 +453,9 @@ func _update_flight_instruments(delta: float) -> void:
     altitude = global_position.y
     vertical_speed = (altitude - _last_altitude) / maxf(delta, 0.001)
     _last_altitude = altitude
-    airspeed = linear_velocity.length() * 1.94384
+    airspeed = maxf(0.0, linear_velocity.dot(-global_basis.z.normalized())) * 1.94384
     heading_degrees = fposmod(rad_to_deg(atan2(-global_basis.z.x, -global_basis.z.z)), 360.0)
-    ground_contact = global_position.y < 1.4 and linear_velocity.y < 1.2
+    ground_contact = get_contact_count() > 0
     if hud_label != null:
         hud_label.text = "%s  |  %s\nIAS %03d kt   ALT %05d ft\nHDG %03d°   VS %+04d ft/min\nTHR %03d%%   GEAR %s   FLAPS %s\nENGINE %s   %s" % [
             str(profile.get("display_name", profile_id)),
