@@ -1950,23 +1950,36 @@ func _run_tests() -> void:
                 "finance": expected_role = "Banking"
                 "recreation": expected_role = "SportsServices"
                 "office": expected_role = "Reception"
+            var facility_name := str(interior_root.get_meta("building_label", interior_root.name))
+            var expected_roles: Array[String] = []
+            if expected_role != "":
+                expected_roles.append(expected_role)
+            # The international terminal intentionally exposes separate passenger
+            # processing stations instead of one generic ticket counter.
+            if facility_name == "Mwangaza International Airport Terminal":
+                expected_roles = ["CheckIn", "SecurityScreening", "Immigration", "BoardingGate", "BaggageClaim", "Customs"]
+            var observed_service_roles: Dictionary = {}
             for service_point in interior_root.find_children("*", "Area3D", true, false):
                 if service_point.is_in_group("facility_interaction_points"):
                     if not service_point.has_method("interact"):
-                        _fail("Building %s has a non-callable facility service point." % str(interior_root.get_meta("building_label", interior_root.name)))
+                        _fail("Building %s has a non-callable facility service point." % facility_name)
+                        return
+                    var service_role := str(service_point.get("interaction_role"))
+                    if not expected_roles.has(service_role):
+                        _fail("Building %s exposes unexpected service role %s." % [facility_name, service_role])
                         return
                     var dialogue_events: Array[Dictionary] = []
                     var dialogue_capture := func(speaker, line): dialogue_events.append({"speaker": str(speaker), "line": str(line)})
                     dialogue_signal.connect(dialogue_capture)
                     service_point.call("interact", player)
                     dialogue_signal.disconnect(dialogue_capture)
-                    var facility_name := str(interior_root.get_meta("building_label", interior_root.name))
-                    var interaction_id := "facility:" + facility_name + ":" + expected_role
+                    var interaction_id := "facility:" + facility_name + ":" + service_role
                     if dialogue_events.size() != 1 or str(dialogue_events[0].get("speaker", "")) != facility_name or str(dialogue_events[0].get("line", "")).is_empty() or int(service_point.get("interaction_count")) < 1 or not bool(mission_state.call("has_interacted", interaction_id)):
-                        _fail("Building %s did not emit service dialogue and persist its interaction." % facility_name)
+                        _fail("Building %s service %s did not emit dialogue and persist its interaction." % [facility_name, service_role])
                         return
+                    observed_service_roles[service_role] = true
                     has_functional_service = true
-                    if expected_role == "Workshop":
+                    if service_role == "Workshop":
                         var repair_bike: Node3D = null
                         for candidate_vehicle in root.get_tree().get_nodes_in_group("drivable_vehicles"):
                             if str(candidate_vehicle.get("vehicle_id")) == "motorcycle":
@@ -2005,8 +2018,12 @@ func _run_tests() -> void:
                         _fail("Shop %s did not emit dialogue and persist its counter interaction." % shop_name)
                         return
                     has_functional_service = true
+            for required_role in expected_roles:
+                if not observed_service_roles.has(required_role):
+                    _fail("Building %s is missing its %s service interaction." % [facility_name, required_role])
+                    return
             if not has_functional_service:
-                _fail("Building %s has no exercised category-specific service interaction." % str(interior_root.get_meta("building_label", interior_root.name)))
+                _fail("Building %s has no exercised category-specific service interaction." % facility_name)
                 return
             var stair_collision: StaticBody3D = null
             for stair_candidate in interior_root.find_children("*", "StaticBody3D", true, false):
