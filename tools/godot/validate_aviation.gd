@@ -216,6 +216,7 @@ func _run() -> void:
 
     var fixed_wing_ids := ["light_trainer", "regional_turboprop", "airliner", "modern_fighter", "maritime_patrol", "military_cargo"]
     for profile_id in fixed_wing_ids:
+        print("[AVIATION VALIDATION] Fixed-wing profile: " + profile_id)
         var aircraft := _find_playable_aircraft(profile_id)
         if aircraft == null:
             _fail("Playable fixed-wing class missing: " + profile_id)
@@ -263,6 +264,10 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     var runway_start := Vector3(450.0, hull_radius + 0.34, -440.0)
     body.global_position = runway_start
     body.global_rotation = Vector3(0.0, -PI * 0.5, 0.0)
+    print("[AVIATION DIAGNOSTIC] %s initial pos=%s forward=%s mass=%.1f thrust=%.1f wing_area=%.1f stall=%.1f" % [
+        profile_id, str(body.global_position), str(-body.global_basis.z), body.mass,
+        float(profile.get("max_thrust", 0.0)), float(profile.get("wing_area", 0.0)), stall_speed
+    ])
     body.linear_velocity = Vector3.ZERO
     body.angular_velocity = Vector3.ZERO
     body.sleeping = false
@@ -282,6 +287,9 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         await physics_frame
     var taxi_speed := Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
     var taxi_distance := Vector2(body.global_position.x - runway_start.x, body.global_position.z - runway_start.z).length()
+    print("[AVIATION DIAGNOSTIC] %s after taxi pos=%s velocity=%s forward=%s contacts=%d" % [
+        profile_id, str(body.global_position), str(body.linear_velocity), str(-body.global_basis.z), body.get_contact_count()
+    ])
     if taxi_speed < 1.0 or taxi_distance < 0.8:
         _fail("Runway taxi failed for %s: speed=%.2f m/s distance=%.2f m" % [profile_id, taxi_speed, taxi_distance])
         return false
@@ -291,13 +299,18 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     Input.action_press("flight_pitch_up")
     var airborne := false
     var takeoff_speed := 0.0
-    for _frame in range(1200):
+    for frame_index in range(1200):
         await physics_frame
         takeoff_speed = Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
+        if frame_index % 120 == 119:
+            print("[AVIATION DIAGNOSTIC] %s takeoff frame=%d pos=%s velocity=%s forward=%s contacts=%d ground=%s throttle=%.2f" % [
+                profile_id, frame_index + 1, str(body.global_position), str(body.linear_velocity),
+                str(-body.global_basis.z), body.get_contact_count(), str(body.get("ground_contact")), float(body.get("throttle"))
+            ])
         if body.global_position.y > runway_start.y + 2.0 and takeoff_speed > stall_speed * 0.62:
             airborne = true
             break
-        if body.global_position.x > 790.0:
+        if body.global_position.x > 790.0 or body.global_position.x < 430.0 or body.global_position.y < runway_start.y - 5.0:
             break
     Input.action_release("flight_pitch_up")
     if not airborne:
