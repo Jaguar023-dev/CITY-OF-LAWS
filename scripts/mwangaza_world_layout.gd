@@ -73,7 +73,13 @@ const DISTRICTS := [
     {"id":"airport_aviation","name":"Airport & Aviation District","grid":Vector2i(2,-1),"kind":"airport","ground":Color(0.38,0.40,0.35),"landmark":"Mwangaza International Airport","buildings":[
         {"path":"res://assets/external/packs/airport-terminal-and-ground-operations/starter-scene.glb","name":"Mwangaza International Airport Terminal","position":Vector3(-68,0,68),"height":17.0},
         {"path":"res://assets/external/buildings/airport-control-tower.glb","name":"Airport Air Traffic Control Tower","position":Vector3(68,0,68),"height":22.0},
-        {"path":"res://assets/external/buildings/aircraft-hangar.glb","name":"Airport Maintenance Hangar","position":Vector3(68,0,-68),"height":15.0}
+        {"path":"res://assets/external/buildings/aircraft-hangar.glb","name":"Airport Maintenance Hangar","position":Vector3(68,0,-68),"height":15.0},
+        {"path":"res://assets/external/security/facilities/fire-station-lod1.glb","name":"Airport Fire and Rescue Station","position":Vector3(-68,0,-68),"height":12.0},
+        {"path":"res://assets/external/security/facilities/police-station-lod1.glb","name":"Airport Police and Security Station","position":Vector3(-130,0,120),"height":12.0},
+        {"path":"res://assets/external/packs/voxel-city-districts/voxel-city-districts-loading-warehouse-a2777253.glb","name":"Airport Cargo and Logistics Terminal","position":Vector3(0,0,120),"height":14.0},
+        {"path":"res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-crew-building-938fb9c9.glb","name":"Airport Crew and Staff Building","position":Vector3(130,0,120),"height":9.0},
+        {"path":"res://assets/external/buildings/modern-office-building.glb","name":"Airport Administration and Airline Offices","position":Vector3(-130,0,-68),"height":18.0},
+        {"path":"res://assets/external/packs/airport-terminal-and-ground-operations/airport-terminal-and-ground-operations-gse-store-448b06c6.glb","name":"Airport Ground Support Equipment Store","position":Vector3(130,0,-68),"height":9.0}
     ],"props":[]},
     {"id":"public_transport","name":"Public Transport District","grid":Vector2i(-1,2),"kind":"transport","ground":Color(0.34,0.37,0.38),"landmark":"Mwangaza Public Transport Interchange","buildings":[
         {"path":"res://assets/external/packs/voxel-city-districts/voxel-city-districts-bus-depot-40257331.glb","name":"Mwangaza Bus Depot","position":Vector3(-68,0,-68),"height":12.0}
