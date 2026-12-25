@@ -30,6 +30,7 @@ var _last_altitude: float = 0.0
 var _hud_clock: float = 0.0
 var _rotor: Node3D
 var _propeller: Node3D
+var _gear_visual: Node3D
 
 func configure(id: String, operated: bool = true) -> void:
     profile_id = id
@@ -49,7 +50,10 @@ func _ready() -> void:
     collision_layer = 2
     collision_mask = 1
     add_to_group("airport_aircraft")
-    add_to_group("playable_aircraft")
+    if player_operated:
+        add_to_group("playable_aircraft")
+    else:
+        freeze = true
     _build_airframe()
     _build_interaction()
     _build_cameras()
@@ -70,6 +74,7 @@ func _build_airframe() -> void:
                 add_child(model_root)
                 _rotor = _find_named_node(model_root, ["rotor", "mainrotor", "main_rotor"])
                 _propeller = _find_named_node(model_root, ["propeller", "prop"])
+                _gear_visual = _find_named_node(model_root, ["landinggear", "landing_gear", "gear"])
     else:
         push_error("Aircraft asset missing: " + asset_path)
     var body_shape := CollisionShape3D.new()
@@ -80,6 +85,8 @@ func _build_airframe() -> void:
     body_shape.shape = capsule
     body_shape.rotation.x = PI * 0.5
     add_child(body_shape)
+    if not bool(profile.get("helicopter", false)) and _gear_visual == null:
+        _build_landing_gear_visual()
     if model_root == null:
         var placeholder := MeshInstance3D.new()
         placeholder.name = "MissingAircraftAssetDiagnostic"
@@ -88,6 +95,38 @@ func _build_airframe() -> void:
         placeholder.mesh = mesh
         placeholder.material_override = _diagnostic_material()
         add_child(placeholder)
+
+func _build_landing_gear_visual() -> void:
+    _gear_visual = Node3D.new()
+    _gear_visual.name = "ProceduralLandingGear"
+    add_child(_gear_visual)
+    for wheel_position in [Vector3(-1.1, -0.78, 1.4), Vector3(1.1, -0.78, 1.4), Vector3(0.0, -0.72, -2.8)]:
+        var strut := MeshInstance3D.new()
+        var strut_mesh := CylinderMesh.new()
+        strut_mesh.top_radius = 0.055
+        strut_mesh.bottom_radius = 0.055
+        strut_mesh.height = 0.72
+        strut.mesh = strut_mesh
+        strut.position = wheel_position + Vector3(0.0, 0.35, 0.0)
+        strut.material_override = _gear_material(Color(0.34, 0.36, 0.38))
+        _gear_visual.add_child(strut)
+        var wheel := MeshInstance3D.new()
+        var wheel_mesh := CylinderMesh.new()
+        wheel_mesh.top_radius = 0.28
+        wheel_mesh.bottom_radius = 0.28
+        wheel_mesh.height = 0.16
+        wheel.mesh = wheel_mesh
+        wheel.rotation.z = PI * 0.5
+        wheel.position = wheel_position
+        wheel.material_override = _gear_material(Color(0.055, 0.06, 0.065))
+        _gear_visual.add_child(wheel)
+    _gear_visual.visible = gear_down
+
+func _gear_material(tint: Color) -> StandardMaterial3D:
+    var material := StandardMaterial3D.new()
+    material.albedo_color = tint
+    material.roughness = 0.82
+    return material
 
 func _build_interaction() -> void:
     interaction_area = Area3D.new()
@@ -182,6 +221,14 @@ func exit_cockpit() -> bool:
     set_meta("pilot_entered", false)
     return true
 
+func _process(delta: float) -> void:
+    if engine_running:
+        var spin_rate := 10.0 + throttle * 42.0
+        if _rotor != null:
+            _rotor.rotate_y(delta * spin_rate)
+        if _propeller != null:
+            _propeller.rotate_x(delta * spin_rate)
+
 func _physics_process(delta: float) -> void:
     if pilot == null:
         _update_passive_aircraft(delta)
@@ -199,6 +246,8 @@ func _read_pilot_controls(delta: float) -> void:
         throttle = move_toward(throttle, 0.0, delta * 0.45)
     if Input.is_action_just_pressed("flight_gear") and bool(profile.get("gear", true)):
         gear_down = not gear_down
+        if _gear_visual != null:
+            _gear_visual.visible = gear_down
     if Input.is_action_just_pressed("flight_flaps") and bool(profile.get("flaps", false)):
         flap_setting = 0.0 if flap_setting > 0.0 else 1.0
     if Input.is_action_just_pressed("flight_camera"):
