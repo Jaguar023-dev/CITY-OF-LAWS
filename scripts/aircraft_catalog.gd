@@ -104,6 +104,27 @@ const AIRCRAFT := {
         "max_speed": 150.0, "stall_speed": 40.0, "turn_rate": 0.32,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.78
     },
+    "modern_fighter": {
+        "display_name": "Modern Stealth Fighter",
+        "class": "fighter",
+        "asset": "res://assets/external/aviation/stealth-fighter-lod0.glb",
+        "lod_asset": "res://assets/external/aviation/stealth-fighter-lod2.glb",
+        "hull_length": 17.8, "hull_radius": 1.8, "wing_span": 11.7, "wing_chord": 4.0,
+        "mass": 11200.0, "max_thrust": 185000.0, "wing_area": 48.0,
+        "lift_coefficient": 1.22, "drag_coefficient": 0.031,
+        "max_speed": 480.0, "stall_speed": 46.0, "turn_rate": 0.92,
+        "gear": true, "flaps": true, "helicopter": false, "scale": 1.0
+    },
+    "maritime_patrol": {
+        "display_name": "Dedicated Maritime Patrol Aircraft",
+        "class": "patrol_candidate",
+        "asset": "res://assets/external/aviation/maritime-patrol-plane.glb",
+        "hull_length": 36.0, "hull_radius": 3.0, "wing_span": 34.0, "wing_chord": 6.5,
+        "mass": 12000.0, "max_thrust": 190000.0, "wing_area": 118.0,
+        "lift_coefficient": 1.16, "drag_coefficient": 0.042,
+        "max_speed": 175.0, "stall_speed": 42.0, "turn_rate": 0.34,
+        "gear": true, "flaps": true, "helicopter": false, "propeller_count": 4, "scale": 18.0
+    },
     "medical_evac": {
         "display_name": "Twin-engine Medical Evacuation Aircraft",
         "class": "medical",
