@@ -64,6 +64,14 @@ func _ready() -> void:
     gravity_scale = 1.0
     linear_damp = 0.12
     angular_damp = 1.6
+    # Landing wheels are collision cylinders rigidly attached to this RigidBody3D,
+    # not WheelJoint3D assemblies. Keep their runway rolling resistance low so
+    # the aircraft can taxi; braking is applied explicitly and mass-scaled below.
+    var ground_contact_material := PhysicsMaterial.new()
+    ground_contact_material.friction = 0.06
+    ground_contact_material.rough = false
+    ground_contact_material.bounce = 0.0
+    physics_material_override = ground_contact_material
     can_sleep = false
     contact_monitor = true
     max_contacts_reported = 8
