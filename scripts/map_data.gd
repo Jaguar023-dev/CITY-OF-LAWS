@@ -61,10 +61,10 @@ static func build() -> Dictionary:
                 landmarks.append(_marker(str(district["id"]) + "_" + prop_name.to_snake_case(), prop_name, "airport" if prop_name.to_lower().contains("runway") else "transport", pp, str(district["id"]), false, str(prop.get("path", ""))))
     # Airport geometry is registered in the same coordinates as AirportAviationSystem.
     var aviation_markers := [
-        ["mwangaza_airport_runway", "Mwangaza Airport Runway 09/27", "airport", Vector3(640.0,0.0,-440.0)],
+        ["mwangaza_airport_runway", "Mwangaza Airport Runway 09/27", "airport", Vector3(620.0,0.0,-440.0)],
         ["mwangaza_airport_threshold_09", "Runway Threshold 09", "airport", Vector3(440.0,0.0,-440.0)],
         ["mwangaza_airport_threshold_27", "Runway Threshold 27", "airport", Vector3(800.0,0.0,-440.0)],
-        ["mwangaza_airport_taxiway", "Taxiway Bravo", "airport", Vector3(640.0,0.0,-395.0)],
+        ["mwangaza_airport_taxiway", "Taxiway Bravo", "airport", Vector3(620.0,0.0,-395.0)],
         ["mwangaza_airport_terminal", "International Passenger Terminal", "airport", Vector3(572.0,0.0,-252.0)],
         ["mwangaza_airport_control_tower", "Airport Air Traffic Control Tower", "airport", Vector3(708.0,0.0,-252.0)],
         ["mwangaza_airport_hangar", "Aircraft Maintenance Hangar", "industrial", Vector3(708.0,0.0,-388.0)],
