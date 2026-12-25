@@ -239,7 +239,12 @@ func _build_wheels() -> void:
     var suspension := float(profile.get("suspension", 28.0))
     var drive := str(profile.get("drive", "rear"))
     var two_wheeler := vehicle_id in ["motorcycle", "scooter"]
-    var wheel_sides: Array[float] = [0.0] if two_wheeler else [-1.0, 1.0]
+    var wheel_sides: Array[float] = []
+    if two_wheeler:
+        wheel_sides.append(0.0)
+    else:
+        wheel_sides.append(-1.0)
+        wheel_sides.append(1.0)
     for axle in range(2):
         for side in wheel_sides:
             var wheel := VehicleWheel3D.new()
