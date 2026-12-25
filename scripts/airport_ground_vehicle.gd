@@ -17,8 +17,8 @@ func configure(path: String, label: String, route: Array, speed: float) -> void:
     cruise_speed = maxf(0.5, speed)
     route_points.clear()
     for point in route:
-        if point is Vector3:
-            route_points.append(point)
+        if typeof(point) == TYPE_VECTOR3:
+            route_points.append(point as Vector3)
 
 func _ready() -> void:
     name = service_label
