@@ -36,6 +36,26 @@ jobs:
           Licence: CC0 1.0 Universal (source register and source page).
           The patrol aircraft is a static single-mesh source model; no rig or animated moving parts are claimed.
           EOF
+      - name: Normalize specialist aircraft GLBs for Godot 4.3
+        shell: bash
+        run: |
+          set -euxo pipefail
+          npm install --global @gltf-transform/cli@4.5.1
+          for asset in assets/external/aviation/*.glb; do
+            temporary="${asset%.glb}.godot-compat.glb"
+            if grep -a -q 'EXT_meshopt_compression' "$asset"; then
+              gltf-transform copy "$asset" "$temporary"
+              mv -f "$temporary" "$asset"
+            fi
+            if grep -a -q 'KHR_mesh_quantization' "$asset"; then
+              gltf-transform dequantize "$asset" "$temporary"
+              mv -f "$temporary" "$asset"
+            fi
+            if grep -a -Eq 'KHR_mesh_quantization|EXT_meshopt_compression' "$asset"; then
+              echo "Unsupported glTF compression remains in $asset"
+              exit 1
+            fi
+          done
       - name: Install Godot 4.3 and import aircraft
         shell: bash
         run: |
