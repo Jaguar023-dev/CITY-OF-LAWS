@@ -3,5 +3,7 @@ Modern stealth fighter: https://tevy.dev/models/stealth-fighter
 Licence: CC0 1.0 Universal (source register and source page).
 LOD0 and LOD2 variants retained for near/far rendering.
 Dedicated maritime patrol aircraft: https://mint.gg/free-3d-models/maritime-patrol-plane
-Licence: CC0 1.0 Universal (source register and source page).
-The patrol aircraft is a static single-mesh source model; no rig or animated moving parts are claimed.
+Military transport aircraft: https://mint.gg/free-3d-models/military-cargo-plane
+Military transport helicopter: https://mint.gg/free-3d-models/military-transport-helicopter
+Licence: CC0 1.0 Universal for all three Mint models.
+The Mint patrol, military cargo and military transport helicopter models are static single-mesh sources; no source rig or animated moving parts are claimed. Procedural propeller/rotor visuals are added by the game controller.
