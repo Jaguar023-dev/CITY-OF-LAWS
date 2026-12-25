@@ -466,20 +466,21 @@ func _build_divided_expressways() -> void:
             _road(Vector3(0.0, 0.139, horizontal_center + direction * 7.55), Vector3(160.0, 0.025, 0.16), edge_paint)
             _road(Vector3(vertical_center + direction * 7.55, 0.139, 0.0), Vector3(0.16, 0.025, 160.0), edge_paint)
 
-        # Segmented median barriers and outer crash rails leave deliberate
-        # openings at the perpendicular expressway junctions.
+        # Segmented median barriers and outer crash rails protect the
+        # carriageways, but the perpendicular expressway arms are at-grade.
+        # The end segments at +/-63 m crossed the other road's live lanes
+        # (including the median), creating invisible walls across four of
+        # the eight traffic paths. Leave the full junction throat open;
+        # ramp guardrails protect the adjoining curved connectors.
         for segment in range(8):
+            if segment == 0 or segment == 7:
+                continue
             var along := -63.0 + float(segment) * 18.0
             _solid_barrier(Vector3(along, 0.48, horizontal_center), Vector3(12.0, 0.82, 0.32), concrete, "ExpresswayMedianBarrier")
             _solid_barrier(Vector3(horizontal_center, 0.48, along), Vector3(0.32, 0.82, 12.0), concrete, "ExpresswayMedianBarrier")
             for rail_side in [-1.0, 1.0]:
-                # The inner shoulder has a deliberate opening at each arm end
-                # for the corner ramps. Keep the outer shoulder protected.
-                var ramp_entry_segment: bool = segment == 0 or segment == 7
-                var inner_shoulder: bool = rail_side == -side
-                if not (ramp_entry_segment and inner_shoulder):
-                    _solid_barrier(Vector3(along, 0.38, horizontal_center + rail_side * 8.0), Vector3(12.0, 0.58, 0.20), concrete, "ExpresswayGuardrail")
-                    _solid_barrier(Vector3(horizontal_center + rail_side * 8.0, 0.38, along), Vector3(0.20, 0.58, 12.0), concrete, "ExpresswayGuardrail")
+                _solid_barrier(Vector3(along, 0.38, horizontal_center + rail_side * 8.0), Vector3(12.0, 0.58, 0.20), concrete, "ExpresswayGuardrail")
+                _solid_barrier(Vector3(horizontal_center + rail_side * 8.0, 0.38, along), Vector3(0.20, 0.58, 12.0), concrete, "ExpresswayGuardrail")
 
 func _solid_barrier(pos: Vector3, dimensions: Vector3, color: Color, group_name: String) -> void:
     var body := StaticBody3D.new()
