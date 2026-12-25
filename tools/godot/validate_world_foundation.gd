@@ -211,6 +211,159 @@ func _validate_district_road_seams(district: Dictionary, space: PhysicsDirectSpa
             return "Road continuity breaks between %s and its neighbouring district at %s." % [str(district.get("id", "")), str(outside_sample)]
     return ""
 
+func _release_vehicle_test_inputs() -> void:
+    for action_name in ["vehicle_accelerate", "vehicle_brake", "vehicle_reverse", "vehicle_steer_left", "vehicle_steer_right", "vehicle_handbrake", "vehicle_engine", "vehicle_exit"]:
+        Input.action_release(action_name)
+
+
+func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: CharacterBody3D) -> String:
+    _release_vehicle_test_inputs()
+    var profile: Dictionary = vehicle.get("profile")
+    var original_position: Vector3 = vehicle.global_position
+    var original_rotation: Vector3 = vehicle.global_rotation
+    var original_actor_position: Vector3 = actor.global_position
+    var wheel_radius := float(profile.get("wheel_radius", 0.34))
+    var wheel_rest := 0.16 if str(vehicle.get("vehicle_id")) in ["motorcycle", "scooter"] else 0.22
+    var test_y := 0.30 + wheel_rest + wheel_radius + 0.04
+    # Exercise on the existing east-side distributor road, not a disconnected test scene.
+    vehicle.global_position = Vector3(480.0, test_y, 300.0)
+    vehicle.global_rotation = Vector3.ZERO
+    vehicle.linear_velocity = Vector3.ZERO
+    vehicle.angular_velocity = Vector3.ZERO
+    vehicle.set("parked", false)
+    vehicle.set("engine_running", false)
+    vehicle.sleeping = false
+    actor.global_position = Vector3(480.0, 1.2, 310.0)
+    actor.velocity = Vector3.ZERO
+    await physics_frame
+    await physics_frame
+
+    var failure := ""
+    if not bool(vehicle.call("enter_vehicle", actor)):
+        failure = "player could not enter"
+    elif vehicle.get("driver") != actor or actor.visible:
+        failure = "cockpit occupancy did not hide and bind the player"
+    else:
+        var player_camera := actor.get_node_or_null("CameraPivot/Camera3D") as Camera3D
+        var driving_camera := vehicle.get_node_or_null("DrivingCamera") as Camera3D
+        if player_camera == null or driving_camera == null or player_camera.current or not driving_camera.current:
+            failure = "cockpit camera did not become active"
+
+    if failure == "":
+        Input.action_press("vehicle_engine")
+        await physics_frame
+        Input.action_release("vehicle_engine")
+        await physics_frame
+        if bool(vehicle.get("engine_running")) or absf(float(vehicle.get("engine_force"))) > 0.01:
+            failure = "engine shutdown did not cut propulsion"
+    if failure == "":
+        Input.action_press("vehicle_engine")
+        await physics_frame
+        Input.action_release("vehicle_engine")
+        await physics_frame
+        if not bool(vehicle.get("engine_running")):
+            failure = "engine could not restart"
+
+    var acceleration_start := vehicle.global_position
+    if failure == "":
+        Input.action_press("vehicle_accelerate", 1.0)
+        for frame_index in range(75):
+            await physics_frame
+        Input.action_release("vehicle_accelerate")
+        await physics_frame
+        if float(vehicle.get("engine_force")) <= 0.0 or vehicle.linear_velocity.length() < 0.25 or vehicle.global_position.distance_to(acceleration_start) < 0.12:
+            failure = "throttle did not produce forward physics movement"
+
+    if failure == "":
+        Input.action_press("vehicle_steer_right", 1.0)
+        for frame_index in range(14):
+            await physics_frame
+        Input.action_release("vehicle_steer_right")
+        await physics_frame
+        if float(vehicle.get("steering")) <= 0.015:
+            failure = "steering input did not reach the physical steering system"
+
+    var speed_before_braking := vehicle.linear_velocity.length()
+    if failure == "":
+        Input.action_press("vehicle_brake", 1.0)
+        for frame_index in range(36):
+            await physics_frame
+        Input.action_release("vehicle_brake")
+        await physics_frame
+        if float(vehicle.get("brake")) < float(profile.get("brake_force", 50.0)) * 0.8:
+            failure = "brake input did not reach the wheel braking system"
+        elif speed_before_braking > 0.5 and vehicle.linear_velocity.length() >= speed_before_braking:
+            failure = "service brakes did not reduce vehicle speed"
+
+    if failure == "":
+        # Reset only residual momentum so reverse displacement proves reverse propulsion.
+        vehicle.linear_velocity = Vector3.ZERO
+        vehicle.angular_velocity = Vector3.ZERO
+        vehicle.set("steering", 0.0)
+        vehicle.global_rotation = Vector3.ZERO
+        vehicle.sleeping = false
+        await physics_frame
+        var reverse_start := vehicle.global_position
+        Input.action_press("vehicle_reverse", 1.0)
+        Input.action_press("vehicle_accelerate", 1.0)
+        for frame_index in range(75):
+            await physics_frame
+        Input.action_release("vehicle_accelerate")
+        Input.action_release("vehicle_reverse")
+        await physics_frame
+        var reverse_displacement := vehicle.global_position - reverse_start
+        if float(vehicle.get("engine_force")) >= -0.1 or reverse_displacement.dot(Vector3.BACK) < 0.12:
+            failure = "reverse input did not produce reverse physics movement"
+
+    if failure == "":
+        Input.action_press("vehicle_brake", 1.0)
+        for frame_index in range(90):
+            await physics_frame
+        Input.action_release("vehicle_brake")
+        await physics_frame
+        if vehicle.linear_velocity.length() > 1.25:
+            failure = "vehicle brakes could not bring the vehicle to a safe exit speed"
+
+    _release_vehicle_test_inputs()
+    if vehicle.get("driver") == actor:
+        vehicle.call("exit_vehicle")
+        await physics_frame
+    var restored_camera := actor.get_node_or_null("CameraPivot/Camera3D") as Camera3D
+    var restored_collision := actor.get_node_or_null("CollisionShape3D") as CollisionShape3D
+    if failure == "":
+        if vehicle.get("driver") != null or bool(vehicle.get("engine_running"):
+            failure = "exit did not release the cockpit or stop the engine"
+        elif not actor.visible or not actor.is_physics_processing() or not actor.is_processing_unhandled_input():
+            failure = "exit did not restore player visibility and on-foot processing"
+        elif restored_camera == null or not restored_camera.current:
+            failure = "exit did not restore the on-foot camera"
+        elif restored_collision == null or restored_collision.disabled:
+            failure = "exit did not restore the player collision capsule"
+        elif actor.has_meta("driving_vehicle") and actor.get_meta("driving_vehicle") != null:
+            failure = "exit left a stale driving_vehicle reference"
+        elif actor.global_position.distance_to(vehicle.global_position) < 1.5:
+            failure = "exit position overlaps the vehicle"
+
+    _release_vehicle_test_inputs()
+    actor.global_position = original_actor_position
+    actor.velocity = Vector3.ZERO
+    actor.visible = true
+    actor.set_physics_process(true)
+    actor.set_process_unhandled_input(true)
+    vehicle.global_position = original_position
+    vehicle.global_rotation = original_rotation
+    vehicle.linear_velocity = Vector3.ZERO
+    vehicle.angular_velocity = Vector3.ZERO
+    vehicle.set("engine_force", 0.0)
+    vehicle.set("brake", 1.0)
+    vehicle.set("steering", 0.0)
+    vehicle.set("engine_running", false)
+    vehicle.set("parked", true)
+    vehicle.sleeping = true
+    await physics_frame
+    return failure
+
+
 func _initialize() -> void:
     call_deferred("_run_tests")
 
@@ -469,12 +622,17 @@ func _run_tests() -> void:
         _fail("The player actor is missing for vehicle entry/exit acceptance.")
         return
     var tested_motorcycle := false
+    var tested_vehicle_ids: Dictionary = {}
     var saved_vehicle_test_position := vehicle_test_player.global_position
     for parked_vehicle in vehicle_fleet.get_children():
         if not parked_vehicle is VehicleBody3D or not parked_vehicle.has_method("enter_vehicle") or not parked_vehicle.has_method("exit_vehicle"):
             _fail("A parked vehicle is not backed by the drivable VehicleBody3D controller.")
             return
         var parked_vehicle_id := str(parked_vehicle.get("vehicle_id"))
+        if tested_vehicle_ids.has(parked_vehicle_id):
+            _fail("The parked fleet contains a duplicate player vehicle profile: " + parked_vehicle_id)
+            return
+        tested_vehicle_ids[parked_vehicle_id] = true
         var expected_wheel_count := 2 if parked_vehicle_id in ["motorcycle", "scooter"] else 4
         if parked_vehicle.find_children("*", "VehicleWheel3D", true, false).size() != expected_wheel_count:
             _fail("Drivable vehicle %s has the wrong physical wheel count for %s." % [parked_vehicle.name, parked_vehicle_id])
@@ -482,14 +640,11 @@ func _run_tests() -> void:
         if parked_vehicle.get("vehicle_model") == null or parked_vehicle.get_node_or_null("VehicleChassisCollision") == null:
             _fail("A drivable vehicle is missing its imported model or chassis collision: " + parked_vehicle.name)
             return
+        var driving_error := await _exercise_vehicle_driving_sequence(parked_vehicle as VehicleBody3D, vehicle_test_player)
+        if driving_error != "":
+            _fail("Player driving acceptance failed for %s: %s." % [parked_vehicle_id, driving_error])
+            return
         if parked_vehicle_id == "motorcycle":
-            if not parked_vehicle.call("enter_vehicle", vehicle_test_player) or parked_vehicle.get("driver") != vehicle_test_player or vehicle_test_player.visible:
-                _fail("The player could not enter the dedicated two-wheel motorcycle controller.")
-                return
-            parked_vehicle.call("exit_vehicle")
-            if parked_vehicle.get("driver") != null or not vehicle_test_player.visible or vehicle_test_player.has_meta("driving_vehicle") and vehicle_test_player.get_meta("driving_vehicle") != null:
-                _fail("Motorcycle exit did not restore the player and on-foot controls.")
-                return
             parked_vehicle.set("health", 20.0)
             parked_vehicle.set("engine_health", 0.0)
             parked_vehicle.call("repair", 100.0)
@@ -497,8 +652,11 @@ func _run_tests() -> void:
                 _fail("Vehicle workshop repair did not restore chassis condition and engine operation.")
                 return
             tested_motorcycle = true
+    if tested_vehicle_ids.size() != 12:
+        _fail("The player driving acceptance sequence covered %d vehicle profiles; expected all 12." % tested_vehicle_ids.size())
+        return
     if not tested_motorcycle:
-        _fail("The parked drivable fleet did not include a dedicated motorcycle for entry/exit testing.")
+        _fail("The parked drivable fleet did not include a dedicated motorcycle for driving acceptance.")
         return
     vehicle_test_player.global_position = saved_vehicle_test_position
     await physics_frame
