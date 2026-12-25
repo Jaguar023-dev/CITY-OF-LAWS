@@ -7,7 +7,7 @@ const Catalog = preload("res://scripts/aircraft_catalog.gd")
 const AircraftScript = preload("res://scripts/aircraft_controller.gd")
 const AIRPORT_CENTER := Vector3(640.0, 0.0, -320.0)
 const RUNWAY_CENTER := Vector3(620.0, 0.08, -440.0)
-const RUNWAY_LENGTH := 360.0
+const RUNWAY_LENGTH := 480.0
 const RUNWAY_WIDTH := 42.0
 const APRON_CENTER := Vector3(640.0, 0.06, -355.0)
 
