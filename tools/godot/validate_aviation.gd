@@ -255,6 +255,10 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     var profile := Catalog.get_profile(profile_id)
     var hull_radius := float(profile.get("hull_radius", 1.5))
     var stall_speed := float(profile.get("stall_speed", 25.0))
+    var capabilities: Dictionary = body.call("get_asset_capabilities")
+    if int(capabilities.get("gear_nodes", 0)) < 3:
+        _fail("Physical landing wheels are missing on fixed-wing aircraft: " + profile_id)
+        return false
     var parked_position := body.global_position
     var parked_rotation := body.global_rotation
     var runway_start := Vector3(450.0, hull_radius + 0.34, -440.0)
@@ -367,6 +371,10 @@ func _run_helicopter_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
         return false
     var profile := Catalog.get_profile(profile_id)
     var hull_radius := float(profile.get("hull_radius", 1.8))
+    var capabilities: Dictionary = body.call("get_asset_capabilities")
+    if int(capabilities.get("gear_nodes", 0)) < 2:
+        _fail("Physical landing skids are missing on helicopter: " + profile_id)
+        return false
     var parked_position := body.global_position
     var parked_rotation := body.global_rotation
     var pad_start := Vector3(748.0, hull_radius + 0.30, -290.0)
