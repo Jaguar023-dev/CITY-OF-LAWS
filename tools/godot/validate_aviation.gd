@@ -126,7 +126,7 @@ func _run() -> void:
         return
     terminal_portal.call("interact", player_for_stream)
 
-    var space := scene.get_world_3d().direct_space_state
+    var space: PhysicsDirectSpaceState3D = scene.get_world_3d().direct_space_state
     if not _ray_hits_group(space, Vector3(620.0, 5.0, -440.0), "airport_runway"):
         _fail("Runway collision is missing at the registered runway centre.")
         return
