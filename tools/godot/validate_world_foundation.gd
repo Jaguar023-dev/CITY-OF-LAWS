@@ -817,22 +817,22 @@ func _run_tests() -> void:
     if mapped_districts.size() != expected_districts.size() or mapped_districts.size() != 21:
         _fail("The full map registry does not contain the complete 21-district world layout.")
         return
-    var district_ids: Dictionary = {}
+    var map_registry_district_ids: Dictionary = {}
     var district_cells: Dictionary = {}
     for district in mapped_districts:
         var district_id := str(district.get("id", ""))
         var district_grid: Vector2i = district.get("grid", Vector2i.ZERO)
         var cell_key := "%d:%d" % [district_grid.x, district_grid.y]
-        if district_id.is_empty() or district_ids.has(district_id) or district_cells.has(cell_key):
+        if district_id.is_empty() or map_registry_district_ids.has(district_id) or district_cells.has(cell_key):
             _fail("The full map registry contains a missing or duplicate district ID/grid cell: " + district_id)
             return
-        district_ids[district_id] = true
+        map_registry_district_ids[district_id] = true
         district_cells[cell_key] = true
     for expected_district in expected_districts:
         var expected_id := str(expected_district.get("id", ""))
         var expected_grid: Vector2i = expected_district.get("grid", Vector2i.ZERO)
         var expected_cell := "%d:%d" % [expected_grid.x, expected_grid.y]
-        if not district_ids.has(expected_id) or not district_cells.has(expected_cell):
+        if not map_registry_district_ids.has(expected_id) or not district_cells.has(expected_cell):
             _fail("The full map registry has drifted from the authoritative district layout at: " + expected_id)
             return
 
