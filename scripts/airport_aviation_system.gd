@@ -187,8 +187,8 @@ func _spawn_aircraft_fleet() -> void:
     _spawn_aircraft("light_trainer", Vector3(592.0, 1.5, -350.0), true, 0.0)
     _spawn_aircraft("regional_turboprop", Vector3(650.0, 1.5, -350.0), true, 0.0)
     _spawn_aircraft("light_helicopter", Vector3(748.0, 2.0, -290.0), true, 0.0)
-    _spawn_aircraft("airliner", Vector3(520.0, 1.8, -360.0), true, 0.0)
-    _spawn_aircraft("cargo", Vector3(760.0, 1.8, -360.0), true, 0.0)
+    _spawn_aircraft("airliner", Vector3(540.0, 1.8, -340.0), true, 0.0)
+    _spawn_aircraft("cargo", Vector3(760.0, 1.8, -340.0), true, 0.0)
 
 func _spawn_aircraft(profile_id: String, at: Vector3, player_access: bool, yaw: float) -> Node3D:
     var aircraft := RigidBody3D.new()
