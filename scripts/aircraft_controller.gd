@@ -684,7 +684,8 @@ func _apply_flight_forces(_delta: float) -> void:
         var density := exp(-maxf(0.0, global_position.y) / 9000.0)
         var dynamic_pressure := 0.5 * 1.225 * density * forward_speed * forward_speed
         var aoa := clampf(-linear_velocity.dot(up) / maxf(forward_speed, 2.0), -0.32, 0.32)
-        var cl := float(profile.get("lift_coefficient", 1.0)) * (1.0 + aoa * 3.2 + flap_setting * 0.45)
+        var flap_lift_increment := float(profile.get("flap_lift_increment", 0.45))
+        var cl := float(profile.get("lift_coefficient", 1.0)) * (1.0 + aoa * 3.2 + flap_setting * flap_lift_increment)
         cl = clampf(cl, 0.08, float(profile.get("max_lift_coefficient", 1.85)))
         var lift := dynamic_pressure * float(profile.get("wing_area", 20.0)) * cl
         if global_position.y < 8.0:
