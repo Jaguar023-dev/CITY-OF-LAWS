@@ -810,8 +810,58 @@ func _run_tests() -> void:
         _fail("The live world map API does not expose the authoritative road registry.")
         return
     var authoritative_map: Dictionary = preload("res://scripts/map_data.gd").build()
-    if authoritative_map.get("districts", []).size() != 21 or authoritative_map.get("roads", []).size() != live_transport_map.get("roads", []).size():
-        _fail("The full map registry does not match the 21-district live world and authoritative road source.")
+    var mapped_districts: Array = authoritative_map.get("districts", [])
+    var live_roads: Array = live_transport_map.get("roads", [])
+    var mapped_roads: Array = authoritative_map.get("roads", [])
+    var expected_districts: Array = Layout.get_districts()
+    if mapped_districts.size() != expected_districts.size() or mapped_districts.size() != 21:
+        _fail("The full map registry does not contain the complete 21-district world layout.")
+        return
+    var district_ids: Dictionary = {}
+    var district_cells: Dictionary = {}
+    for district in mapped_districts:
+        var district_id := str(district.get("id", ""))
+        var district_grid: Vector2i = district.get("grid", Vector2i.ZERO)
+        var cell_key := "%d:%d" % [district_grid.x, district_grid.y]
+        if district_id.is_empty() or district_ids.has(district_id) or district_cells.has(cell_key):
+            _fail("The full map registry contains a missing or duplicate district ID/grid cell: " + district_id)
+            return
+        district_ids[district_id] = true
+        district_cells[cell_key] = true
+    for expected_district in expected_districts:
+        var expected_id := str(expected_district.get("id", ""))
+        var expected_grid: Vector2i = expected_district.get("grid", Vector2i.ZERO)
+        var expected_cell := "%d:%d" % [expected_grid.x, expected_grid.y]
+        if not district_ids.has(expected_id) or not district_cells.has(expected_cell):
+            _fail("The full map registry has drifted from the authoritative district layout at: " + expected_id)
+            return
+
+    # The full map intentionally extends the city transport registry with
+    # exactly three airport surfaces. Verify the base road source is preserved
+    # and each airport road is present once, rather than requiring equal counts.
+    var mapped_road_ids: Dictionary = {}
+    for road in mapped_roads:
+        var road_id := str(road.get("id", ""))
+        if road_id.is_empty():
+            _fail("The full map contains a road without a stable registry ID.")
+            return
+        mapped_road_ids[road_id] = int(mapped_road_ids.get(road_id, 0)) + 1
+    for live_road in live_roads:
+        var live_road_id := str(live_road.get("id", ""))
+        if live_road_id.is_empty() or int(mapped_road_ids.get(live_road_id, 0)) < 1:
+            _fail("The full map has dropped an authoritative city road: " + live_road_id)
+            return
+    var airport_road_ids: Array[String] = [
+        "airport_runway_09_27",
+        "airport_taxiway_bravo",
+        "airport_apron"
+    ]
+    for airport_road_id in airport_road_ids:
+        if int(mapped_road_ids.get(airport_road_id, 0)) != 1:
+            _fail("The full map must register airport road exactly once: " + airport_road_id)
+            return
+    if mapped_roads.size() != live_roads.size() + airport_road_ids.size():
+        _fail("The full map road registry contains an unaccounted addition or omission; expected the city roads plus the three registered airport surfaces.")
         return
     if authoritative_map.get("landmarks", []).size() < 45:
         _fail("The full map is missing building and facility location records.")
