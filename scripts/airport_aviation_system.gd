@@ -182,15 +182,20 @@ func _build_helipad() -> void:
     _static_surface("AirportHelipad", Vector3(748.0, 0.08, -290.0), Vector3(32.0, 0.16, 32.0), Color(0.12, 0.14, 0.14), "airport_helipad")
     _paint_box("HelipadH", Vector3(748.0, 0.18, -290.0), Vector3(9.0, 0.04, 1.3), Color(0.96, 0.96, 0.92))
     _paint_box("HelipadHStem", Vector3(748.0, 0.18, -290.0), Vector3(1.3, 0.04, 9.0), Color(0.96, 0.96, 0.92))
+    _static_surface("GovernmentHelipad", Vector3(500.0, 0.08, -260.0), Vector3(28.0, 0.16, 28.0), Color(0.12, 0.14, 0.14), "airport_helipad")
+    _paint_box("GovernmentHelipadH", Vector3(500.0, 0.18, -260.0), Vector3(9.0, 0.04, 1.3), Color(0.96, 0.96, 0.92))
+    _paint_box("GovernmentHelipadHStem", Vector3(500.0, 0.18, -260.0), Vector3(1.3, 0.04, 9.0), Color(0.96, 0.96, 0.92))
 
 func _spawn_aircraft_fleet() -> void:
     _spawn_aircraft("maritime_patrol", Vector3(480.0, 2.0, -350.0), true, 0.0)
+    _spawn_aircraft("military_cargo", Vector3(480.0, 2.0, -300.0), true, 0.0)
     _spawn_aircraft("airliner", Vector3(540.0, 1.8, -350.0), true, 0.0)
     _spawn_aircraft("light_trainer", Vector3(592.0, 1.5, -350.0), true, 0.0)
     _spawn_aircraft("regional_turboprop", Vector3(650.0, 1.5, -350.0), true, 0.0)
     _spawn_aircraft("modern_fighter", Vector3(710.0, 1.8, -350.0), true, 0.0)
     _spawn_aircraft("cargo", Vector3(770.0, 1.8, -350.0), true, 0.0)
     _spawn_aircraft("light_helicopter", Vector3(748.0, 2.0, -290.0), true, 0.0)
+    _spawn_aircraft("military_transport_helicopter", Vector3(500.0, 2.4, -260.0), true, 0.0)
 
 func _spawn_aircraft(profile_id: String, at: Vector3, player_access: bool, yaw: float) -> Node3D:
     var aircraft := RigidBody3D.new()
