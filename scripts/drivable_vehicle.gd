@@ -239,6 +239,13 @@ func _build_wheels() -> void:
     var suspension := float(profile.get("suspension", 28.0))
     var drive := str(profile.get("drive", "rear"))
     var two_wheeler := vehicle_id in ["motorcycle", "scooter"]
+    var wheel_count := 2.0 if two_wheeler else 4.0
+    # Scale suspension capacity to the actual sprung mass. Godot's default
+    # 6 kN wheel limit and light-car spring rates cannot support buses/trucks:
+    # their tyres unload, lose road contact and receive no usable traction.
+    var static_wheel_load := mass * 9.81 / wheel_count
+    var mass_scaled_spring_rate := static_wheel_load / 120.0
+    var mass_scaled_wheel_force := static_wheel_load * 2.5
     var wheel_sides: Array[float] = []
     if two_wheeler:
         wheel_sides.append(0.0)
@@ -252,7 +259,8 @@ func _build_wheels() -> void:
             wheel.position = Vector3(0.0 if two_wheeler else side * track * 0.5, -0.30, -wheelbase * 0.5 if axle == 0 else wheelbase * 0.5)
             wheel.wheel_radius = radius
             wheel.wheel_rest_length = 0.16 if vehicle_id in ["motorcycle", "scooter"] else 0.22
-            wheel.suspension_stiffness = suspension
+            wheel.suspension_stiffness = maxf(suspension, mass_scaled_spring_rate)
+            wheel.suspension_max_force = maxf(6000.0, mass_scaled_wheel_force)
             wheel.damping_compression = 0.45
             wheel.damping_relaxation = 0.65
             wheel.wheel_friction_slip = float(profile.get("friction", 2.0))
