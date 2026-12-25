@@ -100,15 +100,18 @@ func _build_airframe() -> void:
                     visual.layers = 2
                 var model_nodes := model_root.find_children("*", "Node3D", true, false)
                 for model_node in model_nodes:
-                    var node_name := model_node.name.to_lower().replace("-", "_").replace(" ", "_")
-                    if node_name.contains("rotor") and not _rotors.has(model_node):
-                        _rotors.append(model_node)
-                    if (node_name.contains("propeller") or node_name.begins_with("prop_")) and not _propellers.has(model_node):
-                        _propellers.append(model_node)
-                    if node_name.contains("gear") and (node_name.contains("main") or node_name.contains("nose") or node_name.contains("wheel")) and not _gear_nodes.has(model_node):
-                        _gear_nodes.append(model_node)
-                    if node_name.contains("flap") and not _model_flaps.has(model_node):
-                        _model_flaps.append(model_node)
+                    var node_3d := model_node as Node3D
+                    if node_3d == null:
+                        continue
+                    var node_name := node_3d.name.to_lower().replace("-", "_").replace(" ", "_")
+                    if node_name.contains("rotor") and not _rotors.has(node_3d):
+                        _rotors.append(node_3d)
+                    if (node_name.contains("propeller") or node_name.begins_with("prop_")) and not _propellers.has(node_3d):
+                        _propellers.append(node_3d)
+                    if node_name.contains("gear") and (node_name.contains("main") or node_name.contains("nose") or node_name.contains("wheel")) and not _gear_nodes.has(node_3d):
+                        _gear_nodes.append(node_3d)
+                    if node_name.contains("flap") and not _model_flaps.has(node_3d):
+                        _model_flaps.append(node_3d)
                 _rotor = _rotors[0] if not _rotors.is_empty() else null
                 _propeller = _propellers[0] if not _propellers.is_empty() else null
                 _gear_visual = _find_named_node(model_root, ["landinggear", "landing_gear", "gear"])
@@ -118,6 +121,8 @@ func _build_airframe() -> void:
                 _rudder = _find_named_node(model_root, ["rudder"])
                 if bool(profile.get("helicopter", false)) and _rotors.is_empty():
                     _build_procedural_rotor()
+                elif bool(profile.get("helicopter", false)) and _tail_rotor == null:
+                    _build_procedural_tail_rotor()
                 if _propellers.is_empty() and int(profile.get("propeller_count", 0)) > 0:
                     _build_procedural_propeller()
                 if bool(profile.get("flaps", false)) and _model_flaps.is_empty():
@@ -134,12 +139,10 @@ func _build_airframe() -> void:
                             for lod_visual_node in lod_model_root.find_children("*", "VisualInstance3D", true, false):
                                 var lod_visual := lod_visual_node as VisualInstance3D
                                 lod_visual.layers = 2
-                                lod_visual.visibility_range_enabled = true
                                 lod_visual.visibility_range_begin = 260.0
                                 lod_visual.visibility_range_end = 900.0
                             for near_visual_node in model_root.find_children("*", "VisualInstance3D", true, false):
                                 var near_visual := near_visual_node as VisualInstance3D
-                                near_visual.visibility_range_enabled = true
                                 near_visual.visibility_range_end = 260.0
     else:
         push_error("Aircraft asset missing: " + asset_path)
@@ -189,6 +192,22 @@ func _build_procedural_rotor() -> void:
         blade.rotation.y = float(blade_index) * TAU / float(blade_count)
         blade.material_override = _gear_material(Color(0.14, 0.16, 0.17))
         _rotor.add_child(blade)
+    _tail_rotor = Node3D.new()
+    _tail_rotor.name = "ProceduralTailRotor"
+    _tail_rotor.position = Vector3(0.65, 0.9, float(profile.get("tail_rotor_z", 4.2)))
+    add_child(_tail_rotor)
+    for blade_index in range(2):
+        var tail_blade := MeshInstance3D.new()
+        tail_blade.name = "TailRotorBlade_%d" % blade_index
+        tail_blade.layers = 2
+        var tail_mesh := BoxMesh.new()
+        tail_mesh.size = Vector3(0.12, 1.8, 0.14)
+        tail_blade.mesh = tail_mesh
+        tail_blade.rotation.x = float(blade_index) * PI * 0.5
+        tail_blade.material_override = _gear_material(Color(0.12, 0.14, 0.16))
+        _tail_rotor.add_child(tail_blade)
+
+func _build_procedural_tail_rotor() -> void:
     _tail_rotor = Node3D.new()
     _tail_rotor.name = "ProceduralTailRotor"
     _tail_rotor.position = Vector3(0.65, 0.9, float(profile.get("tail_rotor_z", 4.2)))
