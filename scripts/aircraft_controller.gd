@@ -30,8 +30,18 @@ var _last_altitude: float = 0.0
 var _hud_clock: float = 0.0
 var _rotor: Node3D
 var _propeller: Node3D
+var _rotors: Array[Node3D] = []
+var _propellers: Array[Node3D] = []
+var _tail_rotor: Node3D
 var _gear_visual: Node3D
+var _gear_nodes: Array[Node3D] = []
 var _flap_pivots: Array[Node3D] = []
+var _model_flaps: Array[Node3D] = []
+var _aileron_left: Node3D
+var _aileron_right: Node3D
+var _elevator: Node3D
+var _rudder: Node3D
+var lod_model_root: Node3D
 var engine_audio: AudioStreamPlayer3D
 
 func configure(id: String, operated: bool = true) -> void:
@@ -86,16 +96,51 @@ func _build_airframe() -> void:
                 model_root.scale = Vector3.ONE * float(profile.get("scale", 1.0))
                 add_child(model_root)
                 for visual_node in model_root.find_children("*", "VisualInstance3D", true, false):
-                    (visual_node as VisualInstance3D).layers = 2
-                _rotor = _find_named_node(model_root, ["rotor", "mainrotor", "main_rotor"])
-                _propeller = _find_named_node(model_root, ["propeller", "prop"])
+                    var visual := visual_node as VisualInstance3D
+                    visual.layers = 2
+                var model_nodes := model_root.find_children("*", "Node3D", true, false)
+                for model_node in model_nodes:
+                    var node_name := model_node.name.to_lower().replace("-", "_").replace(" ", "_")
+                    if node_name.contains("rotor") and not _rotors.has(model_node):
+                        _rotors.append(model_node)
+                    if (node_name.contains("propeller") or node_name.begins_with("prop_")) and not _propellers.has(model_node):
+                        _propellers.append(model_node)
+                    if node_name.contains("gear") and (node_name.contains("main") or node_name.contains("nose") or node_name.contains("wheel")) and not _gear_nodes.has(model_node):
+                        _gear_nodes.append(model_node)
+                    if node_name.contains("flap") and not _model_flaps.has(model_node):
+                        _model_flaps.append(model_node)
+                _rotor = _rotors[0] if not _rotors.is_empty() else null
+                _propeller = _propellers[0] if not _propellers.is_empty() else null
                 _gear_visual = _find_named_node(model_root, ["landinggear", "landing_gear", "gear"])
-                if bool(profile.get("helicopter", false)) and _rotor == null:
+                _aileron_left = _find_named_node(model_root, ["aileron_l", "left_aileron", "aileronleft", "elevon_l"])
+                _aileron_right = _find_named_node(model_root, ["aileron_r", "right_aileron", "aileronright", "elevon_r"])
+                _elevator = _find_named_node(model_root, ["elevator", "stabilator", "tailplane"])
+                _rudder = _find_named_node(model_root, ["rudder"])
+                if bool(profile.get("helicopter", false)) and _rotors.is_empty():
                     _build_procedural_rotor()
-                elif _propeller == null and str(profile.get("class", "")) in ["light", "regional", "utility", "patrol_candidate", "medical", "government_transport"]:
+                if _propellers.is_empty() and int(profile.get("propeller_count", 0)) > 0:
                     _build_procedural_propeller()
-                if bool(profile.get("flaps", false)) and _find_named_node(model_root, ["flap"]) == null:
+                if bool(profile.get("flaps", false)) and _model_flaps.is_empty():
                     _build_procedural_flaps()
+                var lod_path := str(profile.get("lod_asset", ""))
+                if not lod_path.is_empty() and ResourceLoader.exists(lod_path):
+                    var lod_packed := load(lod_path) as PackedScene
+                    if lod_packed != null:
+                        lod_model_root = lod_packed.instantiate() as Node3D
+                        if lod_model_root != null:
+                            lod_model_root.name = "AircraftLOD2"
+                            lod_model_root.scale = model_root.scale
+                            add_child(lod_model_root)
+                            for lod_visual_node in lod_model_root.find_children("*", "VisualInstance3D", true, false):
+                                var lod_visual := lod_visual_node as VisualInstance3D
+                                lod_visual.layers = 2
+                                lod_visual.visibility_range_enabled = true
+                                lod_visual.visibility_range_begin = 260.0
+                                lod_visual.visibility_range_end = 900.0
+                            for near_visual_node in model_root.find_children("*", "VisualInstance3D", true, false):
+                                var near_visual := near_visual_node as VisualInstance3D
+                                near_visual.visibility_range_enabled = true
+                                near_visual.visibility_range_end = 260.0
     else:
         push_error("Aircraft asset missing: " + asset_path)
     var body_shape := CollisionShape3D.new()
@@ -129,34 +174,66 @@ func _build_airframe() -> void:
 func _build_procedural_rotor() -> void:
     _rotor = Node3D.new()
     _rotor.name = "ProceduralMainRotor"
-    _rotor.position = Vector3(0.0, 2.2, 0.0)
+    _rotor.position = Vector3(0.0, float(profile.get("rotor_height", 2.2)), 0.0)
     add_child(_rotor)
-    for blade_index in range(4):
+    _rotors.append(_rotor)
+    var blade_count := int(profile.get("rotor_blade_count", 4))
+    var blade_length := float(profile.get("rotor_diameter", 12.0)) * 0.5
+    for blade_index in range(blade_count):
         var blade := MeshInstance3D.new()
         blade.name = "RotorBlade_%d" % blade_index
         blade.layers = 2
         var mesh := BoxMesh.new()
-        mesh.size = Vector3(6.0, 0.10, 0.22)
+        mesh.size = Vector3(blade_length, 0.10, 0.22)
         blade.mesh = mesh
-        blade.rotation.y = float(blade_index) * PI * 0.5
+        blade.rotation.y = float(blade_index) * TAU / float(blade_count)
         blade.material_override = _gear_material(Color(0.14, 0.16, 0.17))
         _rotor.add_child(blade)
+    _tail_rotor = Node3D.new()
+    _tail_rotor.name = "ProceduralTailRotor"
+    _tail_rotor.position = Vector3(0.65, 0.9, float(profile.get("tail_rotor_z", 4.2)))
+    add_child(_tail_rotor)
+    for blade_index in range(2):
+        var tail_blade := MeshInstance3D.new()
+        tail_blade.name = "TailRotorBlade_%d" % blade_index
+        tail_blade.layers = 2
+        var tail_mesh := BoxMesh.new()
+        tail_mesh.size = Vector3(0.12, 1.8, 0.14)
+        tail_blade.mesh = tail_mesh
+        tail_blade.rotation.x = float(blade_index) * PI * 0.5
+        tail_blade.material_override = _gear_material(Color(0.12, 0.14, 0.16))
+        _tail_rotor.add_child(tail_blade)
 
 func _build_procedural_propeller() -> void:
-    _propeller = Node3D.new()
-    _propeller.name = "ProceduralPropeller"
-    _propeller.position = Vector3(0.0, 0.15, -4.0)
-    add_child(_propeller)
-    for blade_index in range(2):
-        var blade := MeshInstance3D.new()
-        blade.name = "PropellerBlade_%d" % blade_index
-        blade.layers = 2
-        var mesh := BoxMesh.new()
-        mesh.size = Vector3(2.7, 0.14, 0.09)
-        blade.mesh = mesh
-        blade.rotation.z = float(blade_index) * PI * 0.5
-        blade.material_override = _gear_material(Color(0.10, 0.12, 0.14))
-        _propeller.add_child(blade)
+    var count := maxi(1, int(profile.get("propeller_count", 1)))
+    var positions: Array[Vector3] = []
+    if count == 1:
+        positions.append(Vector3(0.0, 0.15, -4.0))
+    elif count == 2:
+        positions.append(Vector3(-3.2, 0.15, -2.8))
+        positions.append(Vector3(3.2, 0.15, -2.8))
+    else:
+        positions.append(Vector3(-10.0, 0.15, -2.5))
+        positions.append(Vector3(-5.0, 0.15, -2.5))
+        positions.append(Vector3(5.0, 0.15, -2.5))
+        positions.append(Vector3(10.0, 0.15, -2.5))
+    for prop_index in range(mini(count, positions.size())):
+        var propeller := Node3D.new()
+        propeller.name = "ProceduralPropeller_%d" % prop_index
+        propeller.position = positions[prop_index]
+        add_child(propeller)
+        _propellers.append(propeller)
+        for blade_index in range(2):
+            var blade := MeshInstance3D.new()
+            blade.name = "PropellerBlade_%d" % blade_index
+            blade.layers = 2
+            var mesh := BoxMesh.new()
+            mesh.size = Vector3(float(profile.get("propeller_diameter", 2.7)), 0.14, 0.09)
+            blade.mesh = mesh
+            blade.rotation.z = float(blade_index) * PI * 0.5
+            blade.material_override = _gear_material(Color(0.10, 0.12, 0.14))
+            propeller.add_child(blade)
+    _propeller = _propellers[0] if not _propellers.is_empty() else null
 
 func _build_procedural_flaps() -> void:
     for side in [-1.0, 1.0]:
@@ -327,10 +404,26 @@ func _process(delta: float) -> void:
         _update_external_camera_collision()
     if engine_running:
         var spin_rate := 10.0 + throttle * 42.0
-        if _rotor != null:
-            _rotor.rotate_y(delta * spin_rate)
-        if _propeller != null:
-            _propeller.rotate_z(delta * spin_rate)
+        for rotor in _rotors:
+            rotor.rotate_y(delta * spin_rate)
+        for propeller in _propellers:
+            propeller.rotate_z(delta * spin_rate)
+        if _tail_rotor != null:
+            _tail_rotor.rotate_x(delta * spin_rate * 1.7)
+    if pilot != null:
+        var pitch_input := Input.get_axis("flight_pitch_down", "flight_pitch_up")
+        var roll_input := Input.get_axis("flight_roll_left", "flight_roll_right")
+        var yaw_input := Input.get_axis("flight_yaw_left", "flight_yaw_right")
+        if _aileron_left != null:
+            _aileron_left.rotation.z = roll_input * 0.24
+        if _aileron_right != null:
+            _aileron_right.rotation.z = -roll_input * 0.24
+        if _elevator != null:
+            _elevator.rotation.x = -pitch_input * 0.22
+        if _rudder != null:
+            _rudder.rotation.y = yaw_input * 0.20
+        for flap in _model_flaps:
+            flap.rotation.x = deg_to_rad(18.0) * flap_setting
     if engine_audio != null and engine_audio.stream != null:
         if engine_running and not engine_audio.playing:
             engine_audio.play()
