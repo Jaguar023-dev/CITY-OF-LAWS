@@ -45,6 +45,7 @@ func _ready() -> void:
         queue_free()
         return
     mass = float(profile.get("mass", 1200.0))
+    gear_down = bool(profile.get("gear", true))
     gravity_scale = 1.0
     linear_damp = 0.12
     angular_damp = 1.6
