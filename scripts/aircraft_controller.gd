@@ -702,8 +702,10 @@ func _apply_flight_forces(_delta: float) -> void:
         _apply_rotational_controls(float(profile.get("turn_rate", 0.4)))
         if forward_speed < float(profile.get("stall_speed", 25.0)) and global_position.y > 3.0:
             apply_torque(global_basis.x * mass * -0.8)
-    if ground_contact and not is_helicopter:
-        # Suppress sideways tyre scrub and collision-induced yaw while rolling.
+    if get_contact_count() > 0 and not is_helicopter:
+        # Suppress sideways tyre scrub and collision-induced yaw only while
+        # the physics solver reports actual wheel/body contact. The short
+        # landing-gear ray used for braking can remain true just after liftoff.
         # This does not oppose forward acceleration or airborne manoeuvring.
         var lateral_speed := linear_velocity.dot(right)
         if absf(lateral_speed) > 0.02:
