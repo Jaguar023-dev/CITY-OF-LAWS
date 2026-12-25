@@ -329,7 +329,7 @@ func _run_fixed_wing_acceptance(aircraft: Node3D, player: Node3D, profile_id: St
     ])
     var taxi_max_speed := 0.0
     var taxi_max_contacts := 0
-    for taxi_frame in range(90):
+    for taxi_frame in range(180):
         await physics_frame
         var frame_speed := Vector2(body.linear_velocity.x, body.linear_velocity.z).length()
         taxi_max_speed = maxf(taxi_max_speed, frame_speed)
