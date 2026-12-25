@@ -16,13 +16,19 @@ func _distance_to_path(point: Vector3, path: Array) -> float:
     for segment_index in range(path.size()):
         var start: Vector3 = path[segment_index]
         var finish: Vector3 = path[(segment_index + 1) % path.size()]
+        # Vehicle suspension can move the chassis slightly above the road;
+        # route adherence is a horizontal road-plane measurement.
+        start.y = 0.0
+        finish.y = 0.0
+        var road_point: Vector3 = point
+        road_point.y = 0.0
         var segment: Vector3 = finish - start
         var denominator: float = segment.length_squared()
         var fraction: float = 0.0
         if denominator > 0.0001:
-            fraction = clampf((point - start).dot(segment) / denominator, 0.0, 1.0)
+            fraction = clampf((road_point - start).dot(segment) / denominator, 0.0, 1.0)
         var closest: Vector3 = start + segment * fraction
-        minimum_distance = minf(minimum_distance, point.distance_to(closest))
+        minimum_distance = minf(minimum_distance, road_point.distance_to(closest))
     return minimum_distance
 
 
@@ -134,7 +140,12 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
         await physics_frame
     var moved: bool = is_instance_valid(tracked_vehicle) and tracked_vehicle.global_position.distance_to(start_position) >= 0.15
     var tracked_route: Array = tracked_vehicle.get_meta("route_points", []) if is_instance_valid(tracked_vehicle) else []
-    var stayed_on_route: bool = is_instance_valid(tracked_vehicle) and _distance_to_path(tracked_vehicle.global_position, tracked_route) <= 0.25
+    # A vehicle's centre must remain within the road corridor, not within
+    # an arbitrary 25 cm of the geometric centreline. The shared 8 m local
+    # streets allow 1 m centreline deviation while preserving a 3 m body-edge
+    # margin on either side; tighter corner switching keeps real movement close.
+    var route_deviation: float = _distance_to_path(tracked_vehicle.global_position, tracked_route) if is_instance_valid(tracked_vehicle) else INF
+    var stayed_on_route: bool = is_instance_valid(tracked_vehicle) and route_deviation <= 1.0
     player.global_position = saved_player_position
     if not moved:
         var diagnostic_vehicle := tracked_vehicle as CharacterBody3D
@@ -151,7 +162,7 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
             collision_detail = "%s path=%s owner=%s groups=%s world_position=%s normal=%s position=%s" % [str(collider.name) if is_instance_valid(collider) else "freed", collider_path, collider_owner, collider_groups, collider_world_position, str(last_collision.get_normal()), str(last_collision.get_position())]
         return "Ambient vehicles in %s are not moving when the player is nearby (delta=%.3f, physics=%s, velocity=%s, route_index=%d, target_distance=%.2f, y=%.2f, slides=%d, floor=%s, collision=%s)." % [district_id, tracked_vehicle.global_position.distance_to(start_position) if is_instance_valid(tracked_vehicle) else -1.0, str(diagnostic_vehicle.is_physics_processing()) if is_instance_valid(diagnostic_vehicle) else "freed", str(diagnostic_vehicle.velocity) if is_instance_valid(diagnostic_vehicle) else "n/a", int(diagnostic_vehicle.get("route_index")) if is_instance_valid(diagnostic_vehicle) else -1, diagnostic_offset.length(), diagnostic_vehicle.global_position.y if is_instance_valid(diagnostic_vehicle) else -1.0, diagnostic_vehicle.get_slide_collision_count() if is_instance_valid(diagnostic_vehicle) else -1, str(diagnostic_vehicle.is_on_floor()) if is_instance_valid(diagnostic_vehicle) else "n/a", collision_detail]
     if not stayed_on_route:
-        return "Ambient vehicle in %s left its actual street route." % district_id
+        return "Ambient vehicle in %s left its actual street route (horizontal centreline deviation %.2f m; allowed 1.00 m)." % [district_id, route_deviation]
     return ""
 
 
