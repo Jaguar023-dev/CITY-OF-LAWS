@@ -566,10 +566,12 @@ func _process(delta: float) -> void:
             engine_audio.pitch_scale = 0.78 + throttle * 0.58
 
 func _physics_process(delta: float) -> void:
-    ground_contact = get_contact_count() > 0 or _has_landing_gear_ground_contact()
+    ground_contact = get_contact_count() > 0
     if pilot == null:
         _update_passive_aircraft(delta)
         return
+    if not ground_contact:
+        ground_contact = _has_landing_gear_ground_contact()
     _read_pilot_controls(delta)
     _apply_flight_forces(delta)
     _update_flight_instruments(delta)
