@@ -103,7 +103,7 @@ const AIRCRAFT := {
         "lift_coefficient": 1.12, "drag_coefficient": 0.044,
         "max_speed": 150.0, "stall_speed": 40.0, "turn_rate": 0.32,
         "gear": true, "flaps": true, "helicopter": false, "scale": 0.78
-    }
+    },
     "medical_evac": {
         "display_name": "Twin-engine Medical Evacuation Aircraft",
         "class": "medical",
