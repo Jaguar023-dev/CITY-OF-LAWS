@@ -41,7 +41,16 @@ func _run() -> void:
         var citizen := candidate as AmbientCitizen
         if citizen.body_visual != null and citizen.body_visual.get_child_count() > 0:
             valid_models += 1
-        if citizen.get_node_or_null("CollisionShape3D") is CollisionShape3D:
+        # Dynamic child names are not a stable contract; inspect the actual
+        # direct physics children and require the intended capsule collider.
+        var has_capsule_collider := false
+        for child in citizen.get_children():
+            if child is CollisionShape3D:
+                var body_shape := (child as CollisionShape3D).shape
+                if body_shape is CapsuleShape3D and not (child as CollisionShape3D).disabled:
+                    has_capsule_collider = true
+                    break
+        if has_capsule_collider and citizen.collision_layer == 4 and citizen.collision_mask == 5:
             collision_ready += 1
         var interaction_area := citizen.get_node_or_null("CivilianInteraction") as Area3D
         if interaction_area != null and interaction_area.collision_layer == 8:
