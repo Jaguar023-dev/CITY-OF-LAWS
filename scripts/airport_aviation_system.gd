@@ -139,8 +139,8 @@ func _runway_light(at: Vector3, tint: Color) -> void:
     add_child(lamp)
 
 func _build_taxiways_and_apron() -> void:
-    for index in range(8):
-        var stand_x := 500.0 + float(index) * 40.0
+    for index in range(7):
+        var stand_x := 500.0 + float(index) * 50.0
         _paint_box("AircraftStandLeadLine_%02d" % index, Vector3(stand_x, 0.16, -350.0), Vector3(0.22, 0.025, 25.0), Color(0.96, 0.78, 0.12))
         var stand_id := Label3D.new()
         stand_id.text = "STAND %02d" % (index + 1)
