@@ -269,18 +269,22 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         Input.action_press("vehicle_accelerate", 1.0)
         for frame_index in range(75):
             await physics_frame
+        var forward_force := float(vehicle.get("engine_force"))
+        var forward_speed := vehicle.linear_velocity.length()
+        var forward_distance := vehicle.global_position.distance_to(acceleration_start)
         Input.action_release("vehicle_accelerate")
         await physics_frame
-        if float(vehicle.get("engine_force")) <= 0.0 or vehicle.linear_velocity.length() < 0.25 or vehicle.global_position.distance_to(acceleration_start) < 0.12:
+        if forward_force <= 0.0 or forward_speed < 0.25 or forward_distance < 0.12:
             failure = "throttle did not produce forward physics movement"
 
     if failure == "":
         Input.action_press("vehicle_steer_right", 1.0)
         for frame_index in range(14):
             await physics_frame
+        var applied_steering := absf(float(vehicle.get("steering")))
         Input.action_release("vehicle_steer_right")
         await physics_frame
-        if float(vehicle.get("steering")) <= 0.015:
+        if applied_steering <= 0.015:
             failure = "steering input did not reach the physical steering system"
 
     var speed_before_braking := vehicle.linear_velocity.length()
@@ -288,11 +292,13 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         Input.action_press("vehicle_brake", 1.0)
         for frame_index in range(36):
             await physics_frame
+        var applied_brake := float(vehicle.get("brake"))
+        var speed_after_braking := vehicle.linear_velocity.length()
         Input.action_release("vehicle_brake")
         await physics_frame
-        if float(vehicle.get("brake")) < float(profile.get("brake_force", 50.0)) * 0.8:
+        if applied_brake < float(profile.get("brake_force", 50.0)) * 0.8:
             failure = "brake input did not reach the wheel braking system"
-        elif speed_before_braking > 0.5 and vehicle.linear_velocity.length() >= speed_before_braking:
+        elif speed_before_braking > 0.5 and speed_after_braking >= speed_before_braking:
             failure = "service brakes did not reduce vehicle speed"
 
     if failure == "":
@@ -308,11 +314,12 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         Input.action_press("vehicle_accelerate", 1.0)
         for frame_index in range(75):
             await physics_frame
+        var reverse_force := float(vehicle.get("engine_force"))
+        var reverse_displacement := vehicle.global_position - reverse_start
         Input.action_release("vehicle_accelerate")
         Input.action_release("vehicle_reverse")
         await physics_frame
-        var reverse_displacement := vehicle.global_position - reverse_start
-        if float(vehicle.get("engine_force")) >= -0.1 or reverse_displacement.dot(Vector3.BACK) < 0.12:
+        if reverse_force >= -0.1 or reverse_displacement.dot(Vector3.BACK) < 0.12:
             failure = "reverse input did not produce reverse physics movement"
 
     if failure == "":
