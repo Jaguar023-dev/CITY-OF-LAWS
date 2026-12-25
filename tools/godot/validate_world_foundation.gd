@@ -279,8 +279,12 @@ func _exercise_vehicle_driving_sequence(vehicle: VehicleBody3D, actor: Character
         var forward_distance := vehicle.global_position.distance_to(acceleration_start)
         var contacting_wheels := 0
         var wheel_report: Array[String] = []
-        for test_wheel in vehicle.get("wheel_physics"):
-            var in_contact := test_wheel.is_in_contact()
+        var test_wheels: Array = vehicle.get("wheel_physics")
+        for test_wheel_value in test_wheels:
+            var test_wheel := test_wheel_value as VehicleWheel3D
+            if test_wheel == null:
+                continue
+            var in_contact: bool = test_wheel.is_in_contact()
             if in_contact:
                 contacting_wheels += 1
             wheel_report.append("%s=%s" % [test_wheel.name, str(in_contact)])
