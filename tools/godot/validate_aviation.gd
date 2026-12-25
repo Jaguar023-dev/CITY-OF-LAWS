@@ -21,6 +21,35 @@ func _run() -> void:
         _fail("Integrated airport system was not created by the main world.")
         return
     var status: Dictionary = airport.call("get_airport_status")
+    if not bool(status.get("active", false)):
+        _fail("Airport did not activate when the player entered its streaming radius.")
+        return
+    if int(status.get("ground_support_count", 0)) < 6:
+        _fail("Airport ground-support fleet did not spawn.")
+        return
+    var ground_vehicles := get_nodes_in_group("airport_ground_vehicles")
+    if ground_vehicles.size() < 6:
+        _fail("Airport ground-support vehicles are not registered as active traffic.")
+        return
+    var ground_vehicle_starts: Dictionary = {}
+    for ground_vehicle in ground_vehicles:
+        ground_vehicle_starts[ground_vehicle.get_instance_id()] = ground_vehicle.global_position
+        if ground_vehicle.global_position.z < -410.0:
+            _fail("Ground-support vehicle spawned inside the active runway exclusion zone.")
+            return
+    if not bool(airport.call("request_runway_clearance", "ATC-TEST-01", "departure")):
+        _fail("ATC did not grant an available runway clearance.")
+        return
+    if bool(airport.call("request_runway_clearance", "ATC-TEST-02", "arrival")):
+        _fail("ATC granted conflicting runway occupancy.")
+        return
+    if not bool(airport.call("release_runway", "ATC-TEST-01")):
+        _fail("ATC could not release its runway reservation.")
+        return
+    if not bool(airport.call("request_runway_clearance", "ATC-TEST-02", "arrival")):
+        _fail("ATC did not sequence the next aircraft after runway release.")
+        return
+    airport.call("release_runway", "ATC-TEST-02")
     if int(status.get("aircraft_count", 0)) < 5:
         _fail("Airport fleet did not spawn the expected parked aircraft.")
         return
@@ -55,6 +84,47 @@ func _run() -> void:
             model.free()
             return
         model.free()
+
+    for _frame in range(90):
+        await physics_frame
+    var moving_ground_vehicle := false
+    for ground_vehicle in ground_vehicles:
+        var start_position: Vector3 = ground_vehicle_starts[ground_vehicle.get_instance_id()]
+        if ground_vehicle.global_position.distance_to(start_position) > 0.25:
+            moving_ground_vehicle = true
+        if ground_vehicle.global_position.z < -410.0:
+            _fail("Ground-support AI entered the runway exclusion zone.")
+            return
+    if not moving_ground_vehicle:
+        _fail("Airport ground-support traffic did not follow its apron routes.")
+        return
+
+    var terminal_portal: Area3D = null
+    for portal_node in get_nodes_in_group("building_interactables"):
+        if str(portal_node.name).contains("MwangazaInternationalAirportTerminal"):
+            terminal_portal = portal_node as Area3D
+            break
+    if terminal_portal == null:
+        _fail("Enterable airport passenger terminal portal was not streamed into the world.")
+        return
+    terminal_portal.call("interact", player_for_stream)
+    var terminal_interior: Node3D = terminal_portal.get("interior_root")
+    if terminal_interior == null or not terminal_interior.visible:
+        _fail("Airport terminal interior did not open.")
+        return
+    var terminal_rooms: Array = terminal_interior.get_meta("room_names", [])
+    if not terminal_rooms.has("Immigration") or not terminal_rooms.has("Baggage Reclaim"):
+        _fail("Airport terminal is missing immigration or baggage-reclaim areas.")
+        return
+    var immigration_point := terminal_interior.get_node_or_null("AirportService_Immigration") as Area3D
+    if immigration_point == null:
+        _fail("Airport immigration interaction point is missing.")
+        return
+    immigration_point.call("interact", player_for_stream)
+    if int(immigration_point.get("interaction_count")) != 1:
+        _fail("Airport immigration interaction did not persist an interaction.")
+        return
+    terminal_portal.call("interact", player_for_stream)
 
     var space := scene.get_world_3d().direct_space_state
     if not _ray_hits_group(space, Vector3(620.0, 5.0, -440.0), "airport_runway"):
