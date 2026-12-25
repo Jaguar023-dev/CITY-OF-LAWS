@@ -21,6 +21,8 @@ func request_runway_clearance(callsign: String, operation: String = "departure")
             queue.append(callsign)
         return false
     runway_occupant = callsign
+    departure_queue.erase(callsign)
+    arrival_queue.erase(callsign)
     _emit_state()
     return true
 
