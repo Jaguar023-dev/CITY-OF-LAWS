@@ -12,7 +12,7 @@ const AIRCRAFT := {
         "mass": 1150.0, "max_thrust": 4200.0, "wing_area": 16.2,
         "lift_coefficient": 1.05, "drag_coefficient": 0.035,
         "max_speed": 78.0, "stall_speed": 25.0, "turn_rate": 0.72,
-        "gear": true, "flaps": true, "helicopter": false, "scale": 1.0
+        "gear": true, "flaps": true, "helicopter": false, "scale": 1.0,
         "propeller_count": 1,
     },
     "regional_turboprop": {
@@ -23,7 +23,7 @@ const AIRCRAFT := {
         "mass": 6000.0, "max_thrust": 38000.0, "wing_area": 48.0,
         "lift_coefficient": 1.15, "drag_coefficient": 0.042,
         "max_speed": 145.0, "stall_speed": 34.0, "turn_rate": 0.34,
-        "gear": true, "flaps": true, "helicopter": false, "scale": 0.72
+        "gear": true, "flaps": true, "helicopter": false, "scale": 0.72,
         "propeller_count": 2,
     },
     "airliner": {
@@ -64,7 +64,7 @@ const AIRCRAFT := {
         "mass": 2350.0, "max_thrust": 9200.0, "wing_area": 28.0,
         "lift_coefficient": 1.12, "drag_coefficient": 0.039,
         "max_speed": 112.0, "stall_speed": 32.0, "turn_rate": 0.52,
-        "gear": true, "flaps": true, "helicopter": false, "scale": 0.9
+        "gear": true, "flaps": true, "helicopter": false, "scale": 0.9,
         "propeller_count": 2,
     },
     "jet_trainer": {
@@ -105,7 +105,7 @@ const AIRCRAFT := {
         "mass": 7600.0, "max_thrust": 25000.0, "wing_area": 42.0,
         "lift_coefficient": 1.12, "drag_coefficient": 0.044,
         "max_speed": 150.0, "stall_speed": 40.0, "turn_rate": 0.32,
-        "gear": true, "flaps": true, "helicopter": false, "scale": 0.78
+        "gear": true, "flaps": true, "helicopter": false, "scale": 0.78,
         "propeller_count": 2,
     },
     "modern_fighter": {
@@ -159,7 +159,7 @@ const AIRCRAFT := {
         "mass": 6200.0, "max_thrust": 34000.0, "wing_area": 42.0,
         "lift_coefficient": 1.15, "drag_coefficient": 0.041,
         "max_speed": 138.0, "stall_speed": 36.0, "turn_rate": 0.34,
-        "gear": true, "flaps": true, "helicopter": false, "scale": 0.82
+        "gear": true, "flaps": true, "helicopter": false, "scale": 0.82,
         "propeller_count": 2,
     },
     "government_transport": {
