@@ -255,9 +255,11 @@ func _run() -> void:
             if test_aircraft.global_position.y <= starting_altitude + 0.1:
                 _fail("Helicopter collective did not generate physical vertical lift.")
                 return
-        elif (test_aircraft.get("linear_velocity") as Vector3).length() <= 0.2:
-            _fail("Aircraft engine thrust did not produce physical movement: " + profile_id)
-            return
+        else:
+            var class_velocity: Vector3 = test_aircraft.get("linear_velocity")
+            if class_velocity.length() <= 0.2:
+                _fail("Aircraft engine thrust did not produce physical movement: " + profile_id)
+                return
         test_aircraft.set("engine_running", false)
         test_aircraft.set("throttle", 0.0)
         test_aircraft.set("brake_applied", true)
