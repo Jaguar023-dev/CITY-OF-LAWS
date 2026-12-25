@@ -101,7 +101,8 @@ func _run() -> void:
     if not trainer.call("enter_cockpit", player):
         _fail("Player could not enter the parked flight trainer.")
         return
-    if player.visible or not bool(trainer.get_node("CockpitCamera").current):
+    var cockpit_camera := trainer.get_node_or_null("CockpitCamera") as Camera3D
+    if player.visible or cockpit_camera == null or not cockpit_camera.current:
         _fail("Cockpit entry did not transfer player visibility and camera.")
         return
     trainer.set("engine_running", true)
