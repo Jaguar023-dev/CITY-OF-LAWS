@@ -388,6 +388,14 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|WORLD FOUNDATION TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|Condition "!is_inside_tree\\(\\)" is true|Playback can only happen when a node is inside scene tree' /tmp/world-foundation.log; then
             exit 1
           fi
+      - name: Validate airport aviation and playable aircraft integration
+        run: |
+          set -euxo pipefail
+          timeout 300s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_aviation.gd 2>&1 | tee /tmp/aviation-validation.log
+          if grep -E 'SCRIPT ERROR|Parse Error|AVIATION INTEGRATION TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|ERR_CANT_OPEN' /tmp/aviation-validation.log; then
+            exit 1
+          fi
+
       - name: Install Java 17
         if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         uses: actions/setup-java@v4
