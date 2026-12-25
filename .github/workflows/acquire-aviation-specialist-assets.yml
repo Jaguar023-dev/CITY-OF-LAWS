@@ -22,7 +22,7 @@ jobs:
           mkdir -p assets/external/aviation
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod0.glb --output assets/external/aviation/stealth-fighter-lod0.glb
           curl --fail --location --retry 3 --retry-delay 2 https://tevy.dev/models/stealth-fighter/v1/lod2.glb --output assets/external/aviation/stealth-fighter-lod2.glb
-          curl --fail --location --retry 3 --retry-delay 2 "https://mint.gg/free-3d-models/maritime-patrol-plane?download=glb" --output assets/external/aviation/maritime-patrol-plane.glb
+          curl --fail --location --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/4de3467710a35a3b5e88dcfdf3452afc4b05763fbaa4a81f1c214388a133892c" --output assets/external/aviation/maritime-patrol-plane.glb
           for asset in assets/external/aviation/*.glb; do
             test -s "$asset"
             head -c 4 "$asset" | grep -q 'glTF'
