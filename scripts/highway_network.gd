@@ -108,6 +108,13 @@ func _add_guardrails(midpoint: Vector3, length: float, yaw: float, direction: Ve
     if segment_index == 0:
         rail_length = minf(rail_length, length * 0.35)
         rail_midpoint += direction * (length * 0.30)
+    elif segment_index == 2:
+        # This final connector segment merges directly into a live expressway
+        # carriageway. A full-length end rail projects into the through lane
+        # at the four interchange corners, trapping expressway traffic.
+        # Leave the merge throat open; the preceding segment retains ramp-side
+        # protection and the expressway's own median/outer rails protect lanes.
+        return
     for side in [-1.0, 1.0]:
         var rail := StaticBody3D.new()
         rail.name = "HighwayRampGuardrail"
