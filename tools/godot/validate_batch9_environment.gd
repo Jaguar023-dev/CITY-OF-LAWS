@@ -54,6 +54,14 @@ func _run() -> void:
     if simulation.get_node_or_null("EnvironmentalRainAudio") == null or simulation.get_node_or_null("ThunderAudio") == null:
         _fail("Original weather audio players are missing.")
         return
+    var wildlife := get_nodes_in_group("wildlife_actors")
+    if wildlife.size() < 5:
+        _fail("Rural livestock are not registered as proximity-activated wildlife actors.")
+        return
+    for animal in wildlife:
+        if not animal is CharacterBody3D or animal.get_node_or_null("WildlifeCollision") == null:
+            _fail("A wildlife actor is missing its efficient collision body.")
+            return
     simulation.set("weather_transition_seconds", 0.1)
     for state in WEATHER_STATES:
         if not simulation.call("set_weather", state, 0.8):
