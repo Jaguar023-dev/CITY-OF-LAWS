@@ -29,6 +29,8 @@ var rain_audio: AudioStreamPlayer
 var sky_material: ProceduralSkyMaterial
 var base_ambient_energy := 0.72
 var base_fog_density := 0.0018
+var base_sky_top := Color(0.12, 0.27, 0.43)
+var base_sky_horizon := Color(0.66, 0.76, 0.82)
 var road_original_materials: Dictionary = {}
 var vehicle_base_grip: Dictionary = {}
 var last_hour := -1.0
@@ -45,6 +47,9 @@ func _ready() -> void:
         var sky := world_environment.environment.sky
         if sky != null:
             sky_material = sky.sky_material as ProceduralSkyMaterial
+        if sky_material != null:
+            base_sky_top = sky_material.sky_top_color
+            base_sky_horizon = sky_material.sky_horizon_color
         base_ambient_energy = world_environment.environment.ambient_light_energy
         base_fog_density = world_environment.environment.fog_density
     _build_weather_effects()
@@ -94,8 +99,8 @@ func _update_daylight(hour: float) -> void:
         env.ambient_light_color = Color(0.16, 0.22, 0.36).lerp(Color(0.62, 0.69, 0.78), daylight)
         env.background_energy_multiplier = lerpf(0.22, 0.82, daylight)
         if sky_material != null:
-            sky_material.sky_top_color = Color(0.018, 0.035, 0.09).lerp(Color(0.12, 0.27, 0.43), daylight)
-            sky_material.sky_horizon_color = Color(0.10, 0.13, 0.22).lerp(Color(0.66, 0.76, 0.82), daylight)
+            sky_material.sky_top_color = Color(0.018, 0.035, 0.09).lerp(base_sky_top, daylight)
+            sky_material.sky_horizon_color = Color(0.10, 0.13, 0.22).lerp(base_sky_horizon, daylight)
             sky_material.ground_bottom_color = Color(0.025, 0.03, 0.05).lerp(Color(0.12, 0.13, 0.12), daylight)
             sky_material.ground_horizon_color = Color(0.08, 0.10, 0.16).lerp(Color(0.49, 0.53, 0.49), daylight)
     for lamp in get_tree().get_nodes_in_group("environment_street_lights"):
@@ -204,7 +209,9 @@ func _apply_weather_visuals(delta: float) -> void:
                 cloud_factor = 0.28
             elif weather_state in [WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
                 cloud_factor = 0.72
-            sky_material.sky_top_color = sky_material.sky_top_color.lerp(Color(0.20, 0.23, 0.28), cloud_factor * weather_intensity * 0.25)
+            var cloud_tint := cloud_factor * weather_intensity * 0.42
+            sky_material.sky_top_color = sky_material.sky_top_color.lerp(Color(0.20, 0.23, 0.28), cloud_tint)
+            sky_material.sky_horizon_color = sky_material.sky_horizon_color.lerp(Color(0.43, 0.47, 0.50), cloud_tint)
     if sun != null and weather_state in [WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
         sun.light_energy = minf(sun.light_energy, 0.95 - 0.35 * weather_intensity)
 
@@ -217,11 +224,19 @@ func _update_wet_surfaces() -> void:
     elif weather_state == WEATHER_THUNDERSTORM:
         wet = weather_intensity
     for road in get_tree().get_nodes_in_group("city_road_surfaces"):
+        var road_meshes: Array[Node] = []
         if road is MeshInstance3D:
-            var mesh_node := road as MeshInstance3D
-            if not road_original_materials.has(mesh_node.get_instance_id()):
-                road_original_materials[mesh_node.get_instance_id()] = mesh_node.material_override
-            var original := road_original_materials[mesh_node.get_instance_id()] as Material
+            road_meshes.append(road)
+        elif road is Node:
+            road_meshes = (road as Node).find_children("*", "MeshInstance3D", true, false)
+        for mesh_candidate in road_meshes:
+            var mesh_node := mesh_candidate as MeshInstance3D
+            if mesh_node == null:
+                continue
+            var road_id := mesh_node.get_instance_id()
+            if not road_original_materials.has(road_id):
+                road_original_materials[road_id] = mesh_node.material_override
+            var original := road_original_materials[road_id] as Material
             if original is StandardMaterial3D:
                 var material := (original as StandardMaterial3D).duplicate() as StandardMaterial3D
                 material.roughness = lerpf((original as StandardMaterial3D).roughness, 0.28, wet)
