@@ -511,3 +511,7 @@ func _update_wildlife_and_citizens() -> void:
         if citizen is Node:
             citizen.set_meta("environment_weather", weather_state)
             citizen.set_meta("environment_rain_intensity", rain)
+    for traffic in get_tree().get_nodes_in_group("ai_traffic_vehicles"):
+        if traffic is Node:
+            traffic.set_meta("environment_weather", weather_state)
+            traffic.set_meta("environment_rain_intensity", rain)
