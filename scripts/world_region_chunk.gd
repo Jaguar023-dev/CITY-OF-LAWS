@@ -1386,8 +1386,35 @@ func _build_river_corridor() -> void:
     material.albedo_color = Color(0.10,0.31,0.39,0.86)
     material.roughness = 0.22
     material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    water.material_override = material
+    var water_shader := Shader.new()
+    water_shader.code = """
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_disabled;
+void fragment() {
+    vec2 uv = UV;
+    float ripple = sin(uv.x * 34.0 + TIME * 0.55) * 0.018 + cos(uv.y * 21.0 - TIME * 0.38) * 0.014;
+    ALBEDO = vec3(0.08, 0.27, 0.34) + vec3(ripple);
+    ROUGHNESS = 0.24;
+    METALLIC = 0.04;
+    ALPHA = 0.88;
+}
+"""
+    var water_shader_material := ShaderMaterial.new()
+    water_shader_material.shader = water_shader
+    water.material_override = water_shader_material
     add_child(water)
+    var water_volume := Area3D.new()
+    water_volume.name = "MwangazaRiverWaterVolume"
+    water_volume.add_to_group("water_areas")
+    water_volume.collision_layer = 0
+    water_volume.collision_mask = 1
+    var water_shape := CollisionShape3D.new()
+    var water_box := BoxShape3D.new()
+    water_box.size = Vector3(90.0, 2.0, 13.0)
+    water_shape.shape = water_box
+    water_shape.position = Vector3(0.0, -0.7, 70.0)
+    water_volume.add_child(water_shape)
+    add_child(water_volume)
     _road_visual(Vector3(0.0,0.08,61.5), Vector3(90.0,0.14,1.2), Color(0.36,0.39,0.31))
     _road_visual(Vector3(0.0,0.08,78.5), Vector3(90.0,0.14,1.2), Color(0.36,0.39,0.31))
     _build_pedestrian_bridge_over_river()
