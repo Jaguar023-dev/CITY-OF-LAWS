@@ -105,6 +105,10 @@ func _ready() -> void:
     emergency_services.name = "EmergencyServices"
     emergency_services.set_script(load("res://scripts/emergency_services.gd"))
     add_child(emergency_services)
+    var institutional_operations := Node3D.new()
+    institutional_operations.name = "InstitutionalOperations"
+    institutional_operations.set_script(load("res://scripts/institutional_operations.gd"))
+    add_child(institutional_operations)
     var city_audio := Node.new()
     city_audio.name = "CityAudioManager"
     city_audio.set_script(load("res://scripts/audio_manager.gd"))

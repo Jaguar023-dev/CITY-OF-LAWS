@@ -408,9 +408,19 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     # Sorting makes seeded appearance selection stable across platforms.
     suitable.sort()
     var selected_file := suitable[appearance_rng.randi_range(0, suitable.size() - 1)]
-    var packed_character := load(asset_directory + "/" + selected_file) as PackedScene
+    var selected_path := asset_directory + "/" + selected_file
+    if role.contains("police"):
+        var police_models := ["res://assets/external/security/police/swat-police-officer.glb", "res://assets/external/security/police/riot-police-officer.glb"]
+        selected_path = police_models[appearance_rng.randi_range(0, police_models.size() - 1)]
+    elif role.contains("military") or role.contains("soldier"):
+        selected_path = "res://assets/external/security/military/special-forces-soldier.glb"
+    elif role.contains("fire") or role.contains("rescue"):
+        selected_path = "res://assets/external/people/construction-worker.glb"
+    elif role.contains("paramedic") or role.contains("medical"):
+        selected_path = "res://assets/external/people/doctor.glb"
+    var packed_character := load(selected_path) as PackedScene
     if packed_character == null:
-        push_warning("Could not load external citizen model: " + selected_file)
+        push_warning("Could not load external citizen model: " + selected_path)
         return false
     var imported_character := packed_character.instantiate() as Node3D
     if imported_character == null:
@@ -425,6 +435,8 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     body_visual.add_child(imported_character)
     _apply_clothing_variation(imported_character, clothing_color)
     _fit_npc_to_ground(imported_character)
+    set_meta("institutional_model_path", selected_path)
+    _add_institutional_role_markings()
     if use_low_detail_model:
         for geometry_node in imported_character.find_children("*", "GeometryInstance3D", true, false):
             (geometry_node as GeometryInstance3D).visibility_range_end = 210.0
@@ -432,6 +444,56 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
     if animation_player != null and not animation_player.get_animation_list().is_empty():
         _play_character_animation("Idle")
     return true
+
+
+func _add_institutional_role_markings() -> void:
+    var role := occupation.to_lower()
+    var marking_text := ""
+    var marking_color := Color(0.10, 0.16, 0.24)
+    if role.contains("police"):
+        marking_text = "KENIYAA POLICE"
+        marking_color = Color(0.035, 0.075, 0.16)
+    elif role.contains("military") or role.contains("soldier"):
+        marking_text = "KENIYAA ARMY"
+        marking_color = Color(0.16, 0.22, 0.12)
+    elif role.contains("fire") or role.contains("rescue"):
+        marking_text = "FIRE & RESCUE"
+        marking_color = Color(0.72, 0.22, 0.035)
+    elif role.contains("paramedic") or role.contains("medical"):
+        marking_text = "KENIYAA EMS"
+        marking_color = Color(0.035, 0.22, 0.34)
+    if marking_text.is_empty() or body_visual == null:
+        return
+    var patch := MeshInstance3D.new()
+    patch.name = "InstitutionalRoleMarking"
+    var patch_mesh := BoxMesh.new()
+    patch_mesh.size = Vector3(0.46, 0.14, 0.025)
+    patch.mesh = patch_mesh
+    patch.position = Vector3(0.0, 1.42, -0.19)
+    var patch_material := StandardMaterial3D.new()
+    patch_material.albedo_color = marking_color
+    patch_material.roughness = 0.8
+    patch.material_override = patch_material
+    body_visual.add_child(patch)
+    var label := Label3D.new()
+    label.name = "InstitutionalRoleText"
+    label.text = marking_text
+    label.font_size = 12
+    label.pixel_size = 0.0025
+    label.modulate = Color(1.0, 0.96, 0.82)
+    label.position = Vector3(0.0, 1.42, -0.207)
+    body_visual.add_child(label)
+    if role.contains("police") or role.contains("military"):
+        var flag_patch := MeshInstance3D.new()
+        flag_patch.name = "KeniyaaFlagIdentification"
+        var flag_mesh := BoxMesh.new()
+        flag_mesh.size = Vector3(0.10, 0.16, 0.025)
+        flag_patch.mesh = flag_mesh
+        flag_patch.position = Vector3(0.29, 1.39, -0.12)
+        var flag_material := StandardMaterial3D.new()
+        flag_material.albedo_color = Color(0.08, 0.12, 0.10)
+        flag_patch.material_override = flag_material
+        body_visual.add_child(flag_patch)
 
 func _apply_clothing_variation(node: Node, tint: Color) -> void:
     if node is MeshInstance3D:

@@ -34,6 +34,27 @@ func _run() -> void:
             _fail("No connected road destination at least 55m from a %s station." % service)
             return
         scenarios.append({"type":service,"location":candidate["location"],"unit_id":candidate["unit_id"]})
+    var institutional_staff := get_nodes_in_group("institutional_staff")
+    if institutional_staff.size() < 10:
+        _fail("Only %d institutional staff were spawned; expected police, military, government, fire and medical coverage." % institutional_staff.size())
+        return
+    var staff_roles := {}
+    for staff in institutional_staff:
+        if not staff is AmbientCitizen:
+            continue
+        var role := str(staff.get_meta("institutional_role", ""))
+        staff_roles[role] = int(staff_roles.get(role, 0)) + 1
+        if staff.get_node_or_null("CitizenAppearance/InstitutionalRoleMarking") == null:
+            _fail("Institutional staff member %s is missing its role identification marking." % str(staff.get("citizen_name")))
+            return
+        if str(staff.get_meta("institutional_model_path", "")).is_empty():
+            _fail("Institutional staff member %s has no imported source model record." % str(staff.get("citizen_name")))
+            return
+    for required_role in ["police", "military", "government", "fire", "medical"]:
+        if int(staff_roles.get(required_role, 0)) < 1:
+            _fail("No spawned staff member covers the %s service." % required_role)
+            return
+
     for scenario in scenarios:
         var service := str(scenario["type"])
         var target: Vector3 = scenario["location"]

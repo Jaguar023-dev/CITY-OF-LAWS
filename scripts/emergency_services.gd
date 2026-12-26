@@ -252,7 +252,8 @@ func _nearest_available_unit(service: String, location: Vector3) -> String:
         var unit: Dictionary = _units[str(key)]
         if str(unit.get("service","")) != service or str(unit.get("status","")) != "available":
             continue
-        var distance: float = (unit.get("base_position",Vector3.ZERO) as Vector3).distance_to(location)
+        var base_position: Vector3 = unit.get("base_position", Vector3.ZERO)
+        var distance := base_position.distance_to(location)
         if distance < nearest:
             nearest = distance
             selected = str(key)
