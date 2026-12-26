@@ -1,0 +1,247 @@
+extends Node3D
+class_name MwangazaEnvironmentSimulation
+## Shared world environment controller. Uses the persistent city clock and existing road/vehicle/NPC groups.
+
+const WEATHER_CLEAR := "clear"
+const WEATHER_PARTLY_CLOUDY := "partly_cloudy"
+const WEATHER_OVERCAST := "overcast"
+const WEATHER_LIGHT_RAIN := "light_rain"
+const WEATHER_HEAVY_RAIN := "heavy_rain"
+const WEATHER_THUNDERSTORM := "thunderstorm"
+const WEATHER_FOG := "fog"
+const WEATHER_STATES := [WEATHER_CLEAR, WEATHER_PARTLY_CLOUDY, WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM, WEATHER_FOG]
+
+@export_range(120.0, 3600.0, 30.0) var weather_hold_seconds := 900.0
+@export_range(30.0, 600.0, 10.0) var weather_transition_seconds := 150.0
+@export_range(0.0, 1.0, 0.05) var wet_grip_loss_max := 0.12
+
+var weather_state := WEATHER_CLEAR
+var target_weather := WEATHER_CLEAR
+var weather_intensity := 0.0
+var target_intensity := 0.0
+var weather_transition_left := 0.0
+var weather_clock := 0.0
+var rng := RandomNumberGenerator.new()
+var world_environment: WorldEnvironment
+var sun: DirectionalLight3D
+var rain_particles: GPUParticles3D
+var rain_audio: AudioStreamPlayer
+var sky_material: ProceduralSkyMaterial
+var base_ambient_energy := 0.72
+var base_fog_density := 0.0018
+var road_original_materials: Dictionary = {}
+var vehicle_base_grip: Dictionary = {}
+var last_hour := -1.0
+
+func _ready() -> void:
+    add_to_group("environment_simulation")
+    rng.seed = 20261226
+    var root := get_tree().current_scene
+    if root != null:
+        world_environment = root.get_node_or_null("WorldEnvironment") as WorldEnvironment
+        sun = root.get_node_or_null("DirectionalLight3D") as DirectionalLight3D
+    if world_environment != null and world_environment.environment != null:
+        world_environment.environment = world_environment.environment.duplicate(true)
+        var sky := world_environment.environment.sky
+        if sky != null:
+            sky_material = sky.sky_material as ProceduralSkyMaterial
+        base_ambient_energy = world_environment.environment.ambient_light_energy
+        base_fog_density = world_environment.environment.fog_density
+    _build_weather_effects()
+    _apply_weather_visuals(0.0)
+    set_process(true)
+
+func _process(delta: float) -> void:
+    var world := get_tree().get_first_node_in_group("city_world")
+    if world != null:
+        var hour := float(world.get("city_time_hours"))
+        if absf(hour - last_hour) > 0.0001:
+            last_hour = hour
+            _update_daylight(hour)
+    weather_clock += delta
+    if weather_transition_left > 0.0:
+        weather_transition_left = maxf(0.0, weather_transition_left - delta)
+        var blend := 1.0 - weather_transition_left / maxf(weather_transition_seconds, 0.01)
+        weather_intensity = lerpf(weather_intensity, target_intensity, clampf(delta / maxf(weather_transition_left + delta, 0.01), 0.0, 1.0))
+        if weather_transition_left <= 0.0:
+            weather_state = target_weather
+            weather_intensity = target_intensity
+    elif weather_clock >= weather_hold_seconds:
+        weather_clock = 0.0
+        var next := WEATHER_STATES[rng.randi_range(0, WEATHER_STATES.size() - 1)]
+        if next == weather_state:
+            next = WEATHER_STATES[(WEATHER_STATES.find(next) + 1) % WEATHER_STATES.size()]
+        set_weather(next, rng.randf_range(0.35, 1.0))
+    _apply_weather_visuals(delta)
+    _update_wet_surfaces()
+    _update_wildlife_and_citizens()
+
+func _update_daylight(hour: float) -> void:
+    # Solar arc is continuous: sunrise 06:00, sunset 18:30, with a cool low moonlight phase.
+    var solar_phase := (hour - 6.0) / 12.5 * PI
+    var altitude := sin(solar_phase)
+    var daylight := clampf((altitude + 0.12) / 0.82, 0.0, 1.0)
+    var warmth := 1.0 - clampf(absf(hour - 7.0) / 2.0, 0.0, 1.0) * 0.24
+    warmth = minf(warmth, 1.0 - clampf(absf(hour - 18.0) / 1.5, 0.0, 1.0) * 0.30)
+    if sun != null:
+        sun.rotation = Vector3(deg_to_rad(-maxf(4.0, altitude * 78.0)), deg_to_rad(25.0 + hour * 7.5), 0.0)
+        sun.light_energy = lerpf(0.035, 1.18, daylight)
+        sun.light_color = Color(0.48, 0.58, 0.82).lerp(Color(1.0, 0.91, 0.76), daylight * warmth)
+        sun.shadow_enabled = daylight > 0.08
+    if world_environment != null and world_environment.environment != null:
+        var env := world_environment.environment
+        env.ambient_light_energy = lerpf(0.22, base_ambient_energy, daylight)
+        env.ambient_light_color = Color(0.16, 0.22, 0.36).lerp(Color(0.62, 0.69, 0.78), daylight)
+        env.background_energy_multiplier = lerpf(0.22, 0.82, daylight)
+        if sky_material != null:
+            sky_material.sky_top_color = Color(0.018, 0.035, 0.09).lerp(Color(0.12, 0.27, 0.43), daylight)
+            sky_material.sky_horizon_color = Color(0.10, 0.13, 0.22).lerp(Color(0.66, 0.76, 0.82), daylight)
+            sky_material.ground_bottom_color = Color(0.025, 0.03, 0.05).lerp(Color(0.12, 0.13, 0.12), daylight)
+            sky_material.ground_horizon_color = Color(0.08, 0.10, 0.16).lerp(Color(0.49, 0.53, 0.49), daylight)
+    for lamp in get_tree().get_nodes_in_group("environment_street_lights"):
+        if lamp is OmniLight3D:
+            (lamp as OmniLight3D).visible = daylight < 0.32
+            (lamp as OmniLight3D).light_energy = 0.85 if daylight < 0.32 else 0.0
+
+func set_weather(next_state: String, intensity: float = 1.0) -> bool:
+    if not WEATHER_STATES.has(next_state):
+        return false
+    target_weather = next_state
+    target_intensity = clampf(intensity, 0.0, 1.0)
+    if next_state in [WEATHER_CLEAR, WEATHER_PARTLY_CLOUDY]:
+        target_intensity *= 0.35
+    weather_transition_left = weather_transition_seconds
+    weather_clock = 0.0
+    return true
+
+func get_save_state() -> Dictionary:
+    return {
+        "weather_state": weather_state,
+        "target_weather": target_weather,
+        "weather_intensity": weather_intensity,
+        "target_intensity": target_intensity,
+        "weather_transition_left": weather_transition_left,
+        "weather_clock": weather_clock
+    }
+
+func restore_save_state(data: Dictionary) -> void:
+    var saved_state := str(data.get("weather_state", WEATHER_CLEAR))
+    var saved_target := str(data.get("target_weather", saved_state))
+    if not WEATHER_STATES.has(saved_state) or not WEATHER_STATES.has(saved_target):
+        return
+    weather_state = saved_state
+    target_weather = saved_target
+    weather_intensity = clampf(float(data.get("weather_intensity", 0.0)), 0.0, 1.0)
+    target_intensity = clampf(float(data.get("target_intensity", weather_intensity)), 0.0, 1.0)
+    weather_transition_left = clampf(float(data.get("weather_transition_left", 0.0)), 0.0, weather_transition_seconds)
+    weather_clock = maxf(0.0, float(data.get("weather_clock", 0.0)))
+
+func _build_weather_effects() -> void:
+    rain_particles = GPUParticles3D.new()
+    rain_particles.name = "RainParticles"
+    rain_particles.amount = 320
+    rain_particles.lifetime = 1.6
+    rain_particles.emitting = false
+    rain_particles.visibility_aabb = AABB(Vector3(-24, -12, -24), Vector3(48, 30, 48))
+    var process_material := ParticleProcessMaterial.new()
+    process_material.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+    process_material.emission_box_extents = Vector3(22.0, 8.0, 22.0)
+    process_material.direction = Vector3(0.08, -1.0, 0.0)
+    process_material.spread = 5.0
+    process_material.initial_velocity_min = 15.0
+    process_material.initial_velocity_max = 21.0
+    process_material.gravity = Vector3(0.0, -2.0, 0.0)
+    rain_particles.process_material = process_material
+    var rain_mesh := QuadMesh.new()
+    rain_mesh.size = Vector2(0.025, 0.42)
+    var rain_material := StandardMaterial3D.new()
+    rain_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    rain_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    rain_material.albedo_color = Color(0.68, 0.78, 0.88, 0.58)
+    rain_mesh.material = rain_material
+    rain_particles.draw_pass_1 = rain_mesh
+    add_child(rain_particles)
+    rain_audio = AudioStreamPlayer.new()
+    rain_audio.name = "EnvironmentalRainAudio"
+    rain_audio.volume_db = -18.0
+    add_child(rain_audio)
+    var rain_path := "res://assets/audio/rain.wav"
+    if ResourceLoader.exists(rain_path):
+        rain_audio.stream = load(rain_path)
+
+func _apply_weather_visuals(delta: float) -> void:
+    var rain_amount := 0.0
+    if weather_state == WEATHER_LIGHT_RAIN:
+        rain_amount = 0.35
+    elif weather_state == WEATHER_HEAVY_RAIN:
+        rain_amount = 0.78
+    elif weather_state == WEATHER_THUNDERSTORM:
+        rain_amount = 1.0
+    rain_amount = lerpf(rain_amount, target_intensity if target_weather in [WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM] else 0.0, 0.35)
+    rain_particles.emitting = rain_amount > 0.03
+    rain_particles.amount = int(lerpf(0.0, 420.0, rain_amount))
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if player != null:
+        rain_particles.global_position = player.global_position + Vector3(0.0, 10.0, 0.0)
+        rain_particles.emitting = rain_particles.emitting and not bool(player.get_meta("inside_building", false))
+    if rain_audio != null and rain_audio.stream != null:
+        if rain_amount > 0.08 and not rain_audio.playing:
+            rain_audio.play()
+        elif rain_amount <= 0.08 and rain_audio.playing:
+            rain_audio.stop()
+        rain_audio.volume_db = lerpf(-26.0, -9.0, rain_amount)
+    if world_environment != null and world_environment.environment != null:
+        var env := world_environment.environment
+        var fog_factor := 0.0
+        if weather_state == WEATHER_FOG:
+            fog_factor = 0.72 * weather_intensity
+        elif weather_state in [WEATHER_OVERCAST, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
+            fog_factor = 0.18 * weather_intensity
+        env.fog_density = lerpf(base_fog_density, 0.012, fog_factor)
+        if sky_material != null:
+            var cloud_factor := 0.0
+            if weather_state == WEATHER_PARTLY_CLOUDY:
+                cloud_factor = 0.28
+            elif weather_state in [WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
+                cloud_factor = 0.72
+            sky_material.sky_top_color = sky_material.sky_top_color.lerp(Color(0.20, 0.23, 0.28), cloud_factor * weather_intensity * 0.25)
+    if sun != null and weather_state in [WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
+        sun.light_energy = minf(sun.light_energy, 0.95 - 0.35 * weather_intensity)
+
+func _update_wet_surfaces() -> void:
+    var wet := 0.0
+    if weather_state == WEATHER_LIGHT_RAIN:
+        wet = 0.35 * weather_intensity
+    elif weather_state == WEATHER_HEAVY_RAIN:
+        wet = 0.72 * weather_intensity
+    elif weather_state == WEATHER_THUNDERSTORM:
+        wet = weather_intensity
+    for road in get_tree().get_nodes_in_group("city_road_surfaces"):
+        if road is MeshInstance3D:
+            var mesh_node := road as MeshInstance3D
+            if not road_original_materials.has(mesh_node.get_instance_id()):
+                road_original_materials[mesh_node.get_instance_id()] = mesh_node.material_override
+            var original := road_original_materials[mesh_node.get_instance_id()] as Material
+            if original is StandardMaterial3D:
+                var material := (original as StandardMaterial3D).duplicate() as StandardMaterial3D
+                material.roughness = lerpf((original as StandardMaterial3D).roughness, 0.28, wet)
+                material.albedo_color = (original as StandardMaterial3D).albedo_color.lerp(Color(0.10, 0.12, 0.14), wet * 0.24)
+                mesh_node.material_override = material
+    for vehicle in get_tree().get_nodes_in_group("drivable_vehicles"):
+        if not vehicle is Node:
+            continue
+        var wheels := vehicle.find_children("*", "VehicleWheel3D", true, false)
+        for wheel in wheels:
+            if not wheel is VehicleWheel3D:
+                continue
+            var wheel_id := wheel.get_instance_id()
+            if not vehicle_base_grip.has(wheel_id):
+                vehicle_base_grip[wheel_id] = (wheel as VehicleWheel3D).wheel_friction_slip
+            var base_grip := float(vehicle_base_grip[wheel_id])
+            (wheel as VehicleWheel3D).wheel_friction_slip = base_grip * (1.0 - wet_grip_loss_max * wet)
+
+func _update_wildlife_and_citizens() -> void:
+    for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
+        if citizen is Node:
+            citizen.set_meta("environment_weather", weather_state)
+            citizen.set_meta("environment_rain_intensity", weather_intensity if weather_state in [WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM] else 0.0)
