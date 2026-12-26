@@ -28,7 +28,15 @@ var rng := RandomNumberGenerator.new()
 var world_environment: WorldEnvironment
 var sun: DirectionalLight3D
 var rain_particles: GPUParticles3D
-var rain_audio: AudioStreamPlayer
+var rain_audio: AudioStreamPlayer3D
+var wind_audio: AudioStreamPlayer3D
+var river_audio: AudioStreamPlayer3D
+var birds_audio: AudioStreamPlayer3D
+var insects_audio: AudioStreamPlayer3D
+var thunder_audio: AudioStreamPlayer3D
+var lightning_light: OmniLight3D
+var lightning_clock := 0.0
+var lightning_flash_left := 0.0
 var sky_material: ProceduralSkyMaterial
 var base_ambient_energy := 0.72
 var base_fog_density := 0.0018
@@ -88,6 +96,8 @@ func _process(delta: float) -> void:
         set_weather(next, rng.randf_range(0.35, 1.0))
     _apply_weather_visuals(delta)
     _update_wet_surfaces()
+    _update_environment_audio(delta)
+    _update_wind(delta)
     _update_wildlife_and_citizens()
 
 func _update_daylight(hour: float) -> void:
@@ -186,13 +196,34 @@ func _build_weather_effects() -> void:
     rain_mesh.material = rain_material
     rain_particles.draw_pass_1 = rain_mesh
     add_child(rain_particles)
-    rain_audio = AudioStreamPlayer.new()
-    rain_audio.name = "EnvironmentalRainAudio"
-    rain_audio.volume_db = -18.0
-    add_child(rain_audio)
-    var rain_path := "res://assets/audio/rain.wav"
-    if ResourceLoader.exists(rain_path):
-        rain_audio.stream = load(rain_path)
+    rain_audio = _make_environment_player("EnvironmentalRainAudio", "res://assets/audio/rain.wav", -18.0, 55.0)
+    wind_audio = _make_environment_player("EnvironmentalWindAudio", "res://assets/audio/wind.wav", -24.0, 75.0)
+    river_audio = _make_environment_player("RiverAmbienceAudio", "res://assets/audio/river_ambience.wav", -20.0, 48.0)
+    birds_audio = _make_environment_player("BirdAmbienceAudio", "res://assets/audio/birds_ambience.wav", -22.0, 65.0)
+    insects_audio = _make_environment_player("NightInsectsAudio", "res://assets/audio/night_insects.wav", -25.0, 55.0)
+    thunder_audio = _make_environment_player("ThunderAudio", "res://assets/audio/thunder.wav", -12.0, 90.0)
+    lightning_light = OmniLight3D.new()
+    lightning_light.name = "WeatherLightningFlash"
+    lightning_light.light_color = Color(0.72, 0.82, 1.0)
+    lightning_light.light_energy = 0.0
+    lightning_light.omni_range = 150.0
+    lightning_light.shadow_enabled = false
+    lightning_light.visible = false
+    add_child(lightning_light)
+
+func _make_environment_player(player_name: String, path: String, volume: float, max_distance_value: float) -> AudioStreamPlayer3D:
+    var player := AudioStreamPlayer3D.new()
+    player.name = player_name
+    player.volume_db = volume
+    player.max_distance = max_distance_value
+    player.unit_size = 12.0
+    if ResourceLoader.exists(path):
+        var stream := load(path)
+        player.stream = stream
+        if stream is AudioStreamWAV:
+            (stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+    add_child(player)
+    return player
 
 func _apply_weather_visuals(delta: float) -> void:
     var blend := 1.0
