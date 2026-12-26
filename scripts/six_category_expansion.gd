@@ -83,14 +83,26 @@ func _place_asset(path: String, parent: Node3D, node_name: String, pos: Vector3,
     if instance == null:
         push_warning("Asset root is not Node3D: " + path)
         return null
-    instance.name = node_name
-    instance.position = pos
-    instance.rotation.y = yaw
+    instance.name = node_name + "Visual" if node_name in ["VillageGoat_01", "VillageGoat_02", "VillageDairyCow", "VillageHen_01", "VillageHen_02"] else node_name
+    instance.position = Vector3.ZERO if node_name in ["VillageGoat_01", "VillageGoat_02", "VillageDairyCow", "VillageHen_01", "VillageHen_02"] else pos
+    instance.rotation.y = 0.0 if node_name in ["VillageGoat_01", "VillageGoat_02", "VillageDairyCow", "VillageHen_01", "VillageHen_02"] else yaw
     instance.scale = Vector3.ONE * scale_value
     if MeshBoundsUtils.sanitize_meshes(instance) <= 0:
         push_warning("Asset contains no renderable meshes: " + path)
         instance.free()
         return null
+    if node_name in ["VillageGoat_01", "VillageGoat_02", "VillageDairyCow", "VillageHen_01", "VillageHen_02"]:
+        var wildlife := CharacterBody3D.new()
+        wildlife.name = node_name
+        wildlife.position = pos
+        wildlife.rotation.y = yaw
+        wildlife.set_script(load("res://scripts/wildlife_actor.gd"))
+        wildlife.species_id = "cow" if node_name == "VillageDairyCow" else ("chicken" if node_name.begins_with("VillageHen") else "goat")
+        wildlife.walk_speed = 0.32 if node_name == "VillageDairyCow" else (0.42 if node_name.begins_with("VillageHen") else 0.62)
+        wildlife.wander_radius = 5.5 if node_name == "VillageDairyCow" else 6.5
+        wildlife.add_child(instance)
+        parent.add_child(wildlife)
+        return wildlife
     parent.add_child(instance)
     return instance
 
