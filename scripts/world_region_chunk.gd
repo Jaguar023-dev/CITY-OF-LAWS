@@ -219,6 +219,7 @@ func _build_local_roads() -> void:
         _build_streamed_sidewalk_line(false,side * sidewalk_offset,sidewalk_crossings)
     # Corridor segments come from the same master registry used by the future map.
     _build_major_corridors()
+    _build_streamed_pedestrian_crossings(road_width)
     _place_ready_made_road_sections()
     # Batch dashed markings into two MultiMeshes to keep mobile draw calls low.
     var vertical_markings := MultiMeshInstance3D.new()
@@ -490,6 +491,48 @@ func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     collision.shape = shape
     body.add_child(collision)
     add_child(body)
+
+func _build_streamed_pedestrian_crossings(road_width: float) -> void:
+    var road_centers: Array[float] = [-105.0, 0.0, 105.0]
+    var sidewalk_offset := road_width * 0.5 + 2.0
+    var instance_count := road_centers.size() * road_centers.size() * 2 * 3
+    var horizontal_batch := MultiMesh.new()
+    horizontal_batch.transform_format = MultiMesh.TRANSFORM_3D
+    var horizontal_mesh := BoxMesh.new()
+    horizontal_mesh.size = Vector3(road_width, 0.025, 0.22)
+    horizontal_batch.mesh = horizontal_mesh
+    horizontal_batch.instance_count = instance_count
+    var vertical_batch := MultiMesh.new()
+    vertical_batch.transform_format = MultiMesh.TRANSFORM_3D
+    var vertical_mesh := BoxMesh.new()
+    vertical_mesh.size = Vector3(0.22, 0.025, road_width)
+    vertical_batch.mesh = vertical_mesh
+    vertical_batch.instance_count = instance_count
+    var horizontal_index := 0
+    var vertical_index := 0
+    for road_x in road_centers:
+        for road_z in road_centers:
+            for side in [-1.0, 1.0]:
+                for stripe in [-1.0, 0.0, 1.0]:
+                    var z_position := road_z + side * sidewalk_offset + stripe * 0.48
+                    horizontal_batch.set_instance_transform(horizontal_index, Transform3D(Basis(), Vector3(road_x, 0.15, z_position)))
+                    horizontal_index += 1
+                    var x_position := road_x + side * sidewalk_offset + stripe * 0.48
+                    vertical_batch.set_instance_transform(vertical_index, Transform3D(Basis(), Vector3(x_position, 0.15, road_z)))
+                    vertical_index += 1
+    var material := _material(Color(0.91, 0.88, 0.76))
+    var horizontal := MultiMeshInstance3D.new()
+    horizontal.name = "DistrictZebraCrossingsEastWest"
+    horizontal.multimesh = horizontal_batch
+    horizontal.material_override = material
+    horizontal.add_to_group("pedestrian_crossing_markings")
+    add_child(horizontal)
+    var vertical := MultiMeshInstance3D.new()
+    vertical.name = "DistrictZebraCrossingsNorthSouth"
+    vertical.multimesh = vertical_batch
+    vertical.material_override = material
+    vertical.add_to_group("pedestrian_crossing_markings")
+    add_child(vertical)
 
 func _build_streamed_sidewalk_line(vertical: bool, fixed_position: float, crossings: Array[Dictionary]) -> void:
     var body := StaticBody3D.new()
