@@ -185,6 +185,9 @@ func _update_daylight(hour: float) -> void:
     for vehicle in get_tree().get_nodes_in_group("drivable_vehicles"):
         if vehicle.has_method("set_environment_night"):
             vehicle.call("set_environment_night", daylight < 0.22)
+    for vehicle in get_tree().get_nodes_in_group("ai_traffic_vehicles"):
+        if vehicle.has_method("set_environment_night"):
+            vehicle.call("set_environment_night", daylight < 0.22)
 
 func set_weather(next_state: String, intensity: float = 1.0) -> bool:
     if not WEATHER_STATES.has(next_state):
