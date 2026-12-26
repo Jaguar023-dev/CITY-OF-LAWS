@@ -79,6 +79,16 @@ func _run() -> void:
             _fail("%s response did not create its imported emergency traffic vehicle." % service)
             return
         var start := vehicle.global_position
+        if service == "medical" and str(result.get("unit_id", "")).contains("airport"):
+            var airport_district_loaded := false
+            for chunk in get_nodes_in_group("world_district_chunks"):
+                var district_data: Dictionary = chunk.get("district_data")
+                if str(district_data.get("id", "")) == "airport_aviation":
+                    airport_district_loaded = true
+                    break
+            if not airport_district_loaded:
+                _fail("Airport ambulance was dispatched without loading its departure district collision.")
+                return
         var arrived := false
         for frame in range(1800):
             await physics_frame

@@ -17,6 +17,7 @@ var last_grid: Vector2i = Vector2i(99999,99999)
 
 func _ready() -> void:
     name = "WorldDistrictStreamer"
+    add_to_group("world_district_streamer")
     player = get_node_or_null(player_path) as Node3D
     if player == null:
         push_error("WorldDistrictStreamer could not find the existing Player node.")
@@ -29,9 +30,14 @@ func _process(delta: float) -> void:
     if refresh_clock < refresh_seconds:
         return
     refresh_clock = 0.0
-    var current_grid := _grid_for_position(player.global_position)
-    if current_grid != last_grid:
-        _refresh_chunks()
+    # Emergency and institutional patrol vehicles move independently of the
+    # player. Re-evaluate their streamed district anchors on every refresh.
+    _refresh_chunks()
+
+func refresh_for_active_vehicles() -> void:
+    # Dispatch calls this synchronously so the departure district is loaded
+    # before the newly spawned response vehicle begins its first physics step.
+    _refresh_chunks()
 
 func _grid_for_position(position_value: Vector3) -> Vector2i:
     return Vector2i(
@@ -45,13 +51,23 @@ func _refresh_chunks() -> void:
     var current_grid := _grid_for_position(player.global_position)
     last_grid = current_grid
     var desired: Dictionary = {}
+    var anchor_grids: Array[Vector2i] = [current_grid]
+    # Keep the road and ground collision beneath independently moving service
+    # vehicles. Without these anchors a response unit can drive into an
+    # unloaded district and fall through the world while the player is elsewhere.
+    for group_name in ["emergency_vehicles", "police_patrol_vehicles", "military_patrol_vehicles"]:
+        for actor in get_tree().get_nodes_in_group(group_name):
+            if is_instance_valid(actor) and actor is Node3D:
+                anchor_grids.append(_grid_for_position((actor as Node3D).global_position))
     for district in Layout.get_districts():
         var grid: Vector2i = district["grid"]
         # The established Mwangaza core, NPCs, missions and military annex stay persistent.
         if grid == Vector2i.ZERO:
             continue
-        if abs(grid.x - current_grid.x) <= load_radius and abs(grid.y - current_grid.y) <= load_radius:
-            desired[grid] = district
+        for anchor_grid in anchor_grids:
+            if abs(grid.x - anchor_grid.x) <= load_radius and abs(grid.y - anchor_grid.y) <= load_radius:
+                desired[grid] = district
+                break
 
     for grid in desired.keys():
         if loaded_chunks.has(grid):

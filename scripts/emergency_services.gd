@@ -124,6 +124,9 @@ func create_incident(incident_type: String, location: Vector3, description: Stri
     vehicle.set_meta("emergency_incident_id",incident_id)
     vehicle.add_to_group("emergency_vehicles")
     add_child(vehicle)
+    var district_streamer := get_tree().get_first_node_in_group("world_district_streamer")
+    if district_streamer != null and district_streamer.has_method("refresh_for_active_vehicles"):
+        district_streamer.call("refresh_for_active_vehicles")
     _next_incident_number += 1
     var incident := {"id":incident_id,"type":kind,"description":description,"location":location,"status":"en_route","unit_id":unit_id,"vehicle_instance_id":vehicle.get_instance_id(),"route_distance_m":float(route_result.get("distance_m",0.0)),"route_points":points.size(),"travelled_distance_m":0.0,"scene_elapsed":0.0,"scene_action_complete":false,"scene_action":_scene_action_for(kind)}
     _incidents.append(incident)
