@@ -16,6 +16,8 @@ func _ready() -> void:
     add_to_group("world_district_chunks")
     _build_ground_patch()
     _build_local_roads()
+    if str(district_data.get("id", "")) == "healthcare_district":
+        _build_hospital_ambulance_bay()
     _build_transport_furniture()
     _build_district_assets()
     _build_landscape_features()
@@ -479,18 +481,52 @@ func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     body.name = "DistrictRoadCollision"
     body.add_to_group("city_road_surfaces")
     body.position = position_value
+    # Road sections meet at district-cell boundaries. A BoxShape3D has vertical
+    # end faces; a vehicle arriving from an adjacent cell can strike that face
+    # instead of rolling onto the road deck. Extend only the longitudinal ends
+    # so neighbouring road decks overlap. Width, top height, collision layer
+    # and barriers remain unchanged, preserving normal vehicle/world collision.
+    var deck_dimensions := dimensions
+    if dimensions.x > dimensions.z * 1.5:
+        deck_dimensions.x += 8.0
+    elif dimensions.z > dimensions.x * 1.5:
+        deck_dimensions.z += 8.0
     var mesh := MeshInstance3D.new()
     var box := BoxMesh.new()
-    box.size = dimensions
+    box.size = deck_dimensions
     mesh.mesh = box
     mesh.material_override = _material(color)
     body.add_child(mesh)
     var collision := CollisionShape3D.new()
     var shape := BoxShape3D.new()
-    shape.size = dimensions
+    shape.size = deck_dimensions
     collision.shape = shape
     body.add_child(collision)
     add_child(body)
+
+func _build_hospital_ambulance_bay() -> void:
+    # The ambulance transfer point is the signed, road-connected bay at the
+    # healthcare district's north-west collector intersection (world -425,-105).
+    # Markings are visual only; the existing road deck supplies the full
+    # collision surface and the bay does not punch a hole in the campus boundary.
+    var bay_center := Vector3(-105.0, 0.0, -105.0)
+    for side in [-1.0, 1.0]:
+        var marking := MeshInstance3D.new()
+        marking.name = "HospitalAmbulanceBayEdge_%s" % ("West" if side < 0.0 else "East")
+        var stripe := BoxMesh.new()
+        stripe.size = Vector3(12.0, 0.025, 0.16)
+        marking.mesh = stripe
+        marking.position = bay_center + Vector3(0.0, 0.17, side * 4.2)
+        marking.material_override = _material(Color(0.95, 0.90, 0.70))
+        add_child(marking)
+    var bay_label := Label3D.new()
+    bay_label.name = "HospitalAmbulanceBaySign"
+    bay_label.text = "MWANGAZA GENERAL HOSPITAL  •  AMBULANCE BAY"
+    bay_label.font_size = 22
+    bay_label.pixel_size = 0.018
+    bay_label.position = bay_center + Vector3(0.0, 2.2, -5.5)
+    bay_label.modulate = Color(0.96, 0.92, 0.74)
+    add_child(bay_label)
 
 func _build_streamed_pedestrian_crossings(road_width: float) -> void:
     var road_centers: Array[float] = [-105.0, 0.0, 105.0]
