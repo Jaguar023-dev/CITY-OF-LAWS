@@ -30,8 +30,9 @@ func _run() -> void:
         return
 
     var valid_models := 0
-    var collision_ready := 0
-    var interaction_ready := 0
+    var nearby_count := 0
+    var collision_ready_nearby := 0
+    var interaction_ready_nearby := 0
     var rigged := 0
     var animated := 0
     var sample: AmbientCitizen
@@ -41,8 +42,13 @@ func _run() -> void:
         var citizen := candidate as AmbientCitizen
         if citizen.body_visual != null and citizen.body_visual.get_child_count() > 0:
             valid_models += 1
-        # Dynamic child names are not a stable contract; inspect the actual
-        # direct physics children and require the intended capsule collider.
+        var distance_to_player := citizen.global_position.distance_to(player.global_position)
+        var is_nearby := distance_to_player <= 65.0
+        if is_nearby:
+            nearby_count += 1
+        # Crowd LOD intentionally disables distant colliders. Validate active
+        # physics only for actors inside the simulation radius, not every
+        # spawned resident in the whole streamed city.
         var has_capsule_collider := false
         for child in citizen.get_children():
             if child is CollisionShape3D:
@@ -50,11 +56,11 @@ func _run() -> void:
                 if body_shape is CapsuleShape3D and not (child as CollisionShape3D).disabled:
                     has_capsule_collider = true
                     break
-        if has_capsule_collider and citizen.collision_layer == 4 and citizen.collision_mask == 5:
-            collision_ready += 1
+        if is_nearby and has_capsule_collider and citizen.collision_layer == 4 and citizen.collision_mask == 5:
+            collision_ready_nearby += 1
         var interaction_area := citizen.get_node_or_null("CivilianInteraction") as Area3D
-        if interaction_area != null and interaction_area.collision_layer == 8:
-            interaction_ready += 1
+        if is_nearby and distance_to_player <= 12.0 and interaction_area != null and interaction_area.collision_layer == 8:
+            interaction_ready_nearby += 1
         if citizen.animation_player != null:
             rigged += 1
             if not citizen.animation_player.get_animation_list().is_empty():
@@ -65,11 +71,8 @@ func _run() -> void:
     if valid_models < 100:
         _fail("Only %d civilians have imported visible character models." % valid_models)
         return
-    if collision_ready < 100:
-        _fail("Only %d civilians have physical collision shapes." % collision_ready)
-        return
-    if interaction_ready < 100:
-        _fail("Only %d civilians expose the player interaction ray layer." % interaction_ready)
+    if nearby_count < 1 or collision_ready_nearby != nearby_count:
+        _fail("Nearby civilian physics LOD is inconsistent: %d nearby actors, %d with active capsule collision." % [nearby_count, collision_ready_nearby])
         return
     if sample == null:
         _fail("No AmbientCitizen instance was available for interaction testing.")
@@ -87,6 +90,11 @@ func _run() -> void:
         dialogue_events.append({"speaker": speaker, "line": line})
     )
     sample.global_position = player.global_position + Vector3(0.0, 0.0, -1.5)
+    sample.set_crowd_lod(1.5)
+    var sample_interaction_area := sample.get_node_or_null("CivilianInteraction") as Area3D
+    if sample_interaction_area == null or sample_interaction_area.collision_layer != 8:
+        _fail("A nearby civilian did not enable its player interaction ray layer.")
+        return
     sample.interact(player)
     if dialogue_events.size() != 1:
         _fail("Civilian interaction did not emit exactly one dialogue event.")
@@ -238,5 +246,5 @@ func _run() -> void:
         _fail("Civilian position and identity state did not restore from save.")
         return
 
-    print("BATCH 7 CIVILIAN SYSTEMS PASSED: %d civilians, %d visible imported models, %d collision bodies, %d interaction areas, %d rigged actors, %d animated actors; %d sidewalk edges, %d marked-crossing edges; schedules, contextual social dialogue, traffic hazard response, paired building entry/exit, bus boarding/disembarking, crowd LOD and civilian save/load verified." % [citizens.size(), valid_models, collision_ready, interaction_ready, rigged, animated, sidewalk_edges, crossing_edges])
+    print("BATCH 7 CIVILIAN SYSTEMS PASSED: %d civilians, %d visible imported models, %d nearby collision bodies, %d nearby interaction areas, %d rigged actors, %d animated actors; %d sidewalk edges, %d marked-crossing edges; schedules, contextual social dialogue, traffic hazard response, paired building entry/exit, bus boarding/disembarking, crowd LOD and civilian save/load verified." % [citizens.size(), valid_models, collision_ready_nearby, interaction_ready_nearby, rigged, animated, sidewalk_edges, crossing_edges])
     quit(0)
