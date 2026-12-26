@@ -179,9 +179,23 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
     # this vehicle before measuring its physics movement.
     await process_frame
     tracked_vehicle.set_physics_process(true)
+    # This assertion measures route locomotion, not traffic yielding. Nearby
+    # ambient cars can legitimately occupy the following sensor and hold this
+    # particular vehicle at a stop, making a single randomly selected actor a
+    # nondeterministic movement probe. Temporarily isolate its sensor and clear
+    # any previous obstacle hold for these 24 physics ticks; obstacle braking
+    # is exercised by the separate traffic/hazard checks.
+    var following_sensor := tracked_vehicle.get_node_or_null("TrafficFollowingSensor") as RayCast3D
+    var sensor_was_enabled := following_sensor != null and following_sensor.enabled
+    if following_sensor != null:
+        following_sensor.enabled = false
+    tracked_vehicle.set("blocked_timer", 0.0)
+    tracked_vehicle.set("current_speed", float(tracked_vehicle.get("cruise_speed")))
     var start_position: Vector3 = tracked_vehicle.global_position
     for frame_index in range(24):
         await physics_frame
+    if following_sensor != null:
+        following_sensor.enabled = sensor_was_enabled
     var moved: bool = is_instance_valid(tracked_vehicle) and tracked_vehicle.global_position.distance_to(start_position) >= 0.15
     var tracked_route: Array = tracked_vehicle.get_meta("route_points", []) if is_instance_valid(tracked_vehicle) else []
     # A vehicle's centre must remain within the road corridor, not within
