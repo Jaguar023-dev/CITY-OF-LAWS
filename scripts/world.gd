@@ -152,11 +152,12 @@ func set_city_time(hour: float) -> void:
             citizen.call("set_city_hour", city_time_hours)
 
 func _process(delta: float) -> void:
-    # A complete local day passes in 72 real minutes; distant citizens sleep/update cheaply.
+    # A complete local day passes in 72 real minutes. The clock advances smoothly,
+    # while NPC schedules are refreshed at a low 15-second cadence for Android.
+    city_time_hours = fposmod(city_time_hours + delta / 180.0, 24.0)
     city_time_accumulator += delta
     if city_time_accumulator >= 15.0:
-        city_time_accumulator = 0.0
-        city_time_hours = fposmod(city_time_hours + (1.0 / 12.0), 24.0)
+        city_time_accumulator = fposmod(city_time_accumulator, 15.0)
         for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
             citizen.set_city_hour(city_time_hours)
 
