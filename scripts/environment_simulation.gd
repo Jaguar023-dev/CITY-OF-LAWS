@@ -70,7 +70,8 @@ func _ready() -> void:
     world_environment = root.find_child("WorldEnvironment", true, false) as WorldEnvironment
     sun = root.find_child("DirectionalLight3D", true, false) as DirectionalLight3D
     if world_environment != null and world_environment.environment != null:
-        world_environment.environment = world_environment.environment.duplicate(true)
+        # Keep the procedural sky resource shared; recursively duplicating it creates duplicate GL radiance textures.
+        world_environment.environment = world_environment.environment.duplicate()
         var sky := world_environment.environment.sky
         if sky != null:
             sky_material = sky.sky_material as ProceduralSkyMaterial
