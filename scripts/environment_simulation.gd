@@ -104,6 +104,7 @@ func _process(delta: float) -> void:
         if absf(hour - last_hour) > 0.0001:
             last_hour = hour
             _update_daylight(hour)
+        _update_moon_position(hour)
     weather_clock += delta
     if weather_transition_left > 0.0:
         weather_transition_elapsed = minf(weather_transition_seconds, weather_transition_elapsed + delta)
@@ -126,6 +127,15 @@ func _process(delta: float) -> void:
     _update_environment_audio(delta)
     _update_wind(delta)
     _update_wildlife_and_citizens()
+
+func _update_moon_position(hour: float) -> void:
+    if moon_visual == null or not moon_visual.visible:
+        return
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if player == null:
+        return
+    var moon_angle := (hour - 18.0) / 24.0 * TAU
+    moon_visual.global_position = player.global_position + Vector3(cos(moon_angle) * 320.0, 165.0 + sin(moon_angle) * 55.0, -220.0)
 
 func _update_daylight(hour: float) -> void:
     # Solar arc is continuous: sunrise 06:00, sunset 18:30, with a cool low moonlight phase.
