@@ -92,15 +92,22 @@ func apply_saved_civilians(data: Dictionary) -> void:
     var records: Variant = data.get("civilian_state", [])
     if not records is Array:
         return
+    var by_identity: Dictionary = {}
     var by_name: Dictionary = {}
     for actor in get_tree().get_nodes_in_group("ambient_citizens"):
         if actor is AmbientCitizen:
-            by_name[(actor as AmbientCitizen).citizen_name] = actor
+            var citizen := actor as AmbientCitizen
+            by_identity[citizen.get_persistent_citizen_id()] = citizen
+            if not by_name.has(citizen.citizen_name):
+                by_name[citizen.citizen_name] = citizen
     for record in records:
         if not record is Dictionary:
             continue
+        var saved_id := str(record.get("persistent_id", ""))
         var citizen_name := str(record.get("citizen_name", ""))
-        if by_name.has(citizen_name):
+        if saved_id != "" and by_identity.has(saved_id):
+            (by_identity[saved_id] as AmbientCitizen).restore_persistent_civilian_state(record)
+        elif by_name.has(citizen_name):
             (by_name[citizen_name] as AmbientCitizen).restore_persistent_civilian_state(record)
 
 func apply_saved_mission(data: Dictionary) -> void:
