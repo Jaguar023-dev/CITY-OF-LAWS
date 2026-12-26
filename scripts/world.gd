@@ -432,6 +432,10 @@ func _build_roads() -> void:
     # the west district meets the exposed end face at x=-148 instead of a
     # continuous carriageway. Keep the same width, thickness and collision layer.
     _road(Vector3(0.0, 0.045, 105.0), Vector3(320.0, 0.14, 8.0), Color(0.095, 0.105, 0.108), "city_road_surfaces")
+    # The hospital transfer route uses the matching northern local street.
+    # The persistent core is not streamed, so this connection must be built here
+    # just like the +105 m street above; keep standard road collision intact.
+    _road(Vector3(0.0, 0.045, -105.0), Vector3(320.0, 0.14, 8.0), Color(0.095, 0.105, 0.108), "city_road_surfaces")
     # Sidewalks stop at every perpendicular carriageway instead of covering
     # intersections and hiding the actual road collision.
     for road_coordinate in road_coordinates:
