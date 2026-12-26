@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       full_regression:
-        description: "Run all previously passing batch validators as well as the current Batch 8 checks"
+        description: "Run all previously passing batch validators as well as the current Batch 9 checks"
         required: false
         type: boolean
         default: false
@@ -417,6 +417,14 @@ jobs:
           set -euxo pipefail
           timeout 1200s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch8_emergency_services.gd 2>&1 | tee /tmp/batch8-emergency.log
           if grep -E 'SCRIPT ERROR|Parse Error|BATCH 8 EMERGENCY TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|ERR_CANT_OPEN' /tmp/batch8-emergency.log; then
+            exit 1
+          fi
+
+      - name: Validate Batch 9 day night, weather, persistence and camera
+        run: |
+          set -euxo pipefail
+          timeout 360s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch9_environment.gd 2>&1 | tee /tmp/batch9-environment.log
+          if grep -E 'SCRIPT ERROR|Parse Error|BATCH 9 ENVIRONMENT ACCEPTANCE FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|ERR_CANT_OPEN' /tmp/batch9-environment.log; then
             exit 1
           fi
 
