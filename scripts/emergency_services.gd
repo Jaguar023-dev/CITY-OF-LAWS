@@ -268,6 +268,7 @@ func _process(delta: float) -> void:
                     incident_updated.emit(str(incident.get("id","")),"route_error")
                     continue
                 incident["patient_status"] = "delivered_to_hospital"
+                incident["hospital_arrival_position"] = vehicle.global_position
                 var unit_id := str(incident.get("unit_id",""))
                 var unit: Dictionary = _units.get(unit_id,{})
                 var base: Vector3 = unit.get("base_position",hospital)
@@ -303,7 +304,8 @@ func _process(delta: float) -> void:
             continue
         var return_vehicle := instance_from_id(int(unit.get("active_vehicle_instance_id",0))) as Node3D
         if not is_instance_valid(return_vehicle) or bool(return_vehicle.get("route_completed")):
-            var returned_position := return_vehicle.global_position if is_instance_valid(return_vehicle) else unit.get("base_position", Vector3.ZERO)
+            var returned_position: Vector3 = return_vehicle.global_position if is_instance_valid(return_vehicle) else unit.get("base_position", Vector3.ZERO)
+            var registered_base: Vector3 = unit.get("base_position", Vector3.ZERO)
             if is_instance_valid(return_vehicle):
                 return_vehicle.queue_free()
             unit["status"] = "available"
@@ -313,7 +315,7 @@ func _process(delta: float) -> void:
                 var returning_incident: Dictionary = _incidents[incident_index]
                 if str(returning_incident.get("unit_id","")) == unit_id and str(returning_incident.get("status","")) == "returning":
                     returning_incident["returned_position"] = returned_position
-                    returning_incident["returned_to_base"] = returned_position.distance_to(unit.get("base_position", Vector3.ZERO)) <= 4.0
+                    returning_incident["returned_to_base"] = returned_position.distance_to(registered_base) <= 4.0
                     returning_incident["status"] = "resolved"
                     _incidents[incident_index] = returning_incident
                     incident_updated.emit(str(returning_incident.get("id","")),"resolved")
