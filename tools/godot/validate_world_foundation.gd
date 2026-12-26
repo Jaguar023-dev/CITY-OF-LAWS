@@ -165,7 +165,16 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
     # Put the player beside this vehicle so the proximity-based simulation is
     # genuinely active, then wait for physics ticks (not only render frames).
     var saved_player_position: Vector3 = player.global_position
-    player.global_position = tracked_vehicle.global_position + Vector3(0.0, 0.0, 4.0)
+    var tracked_axis: Vector3 = tracked_vehicle.get("travel_axis")
+    tracked_axis.y = 0.0
+    if tracked_axis.length_squared() < 0.01:
+        tracked_axis = Vector3.FORWARD
+    tracked_axis = tracked_axis.normalized()
+    # Stand beside the car, outside its forward-following sensor cone. Putting
+    # the test player four metres directly ahead makes the correct traffic
+    # obstacle logic brake the car and invalidates this movement check.
+    var lateral_offset := Vector3(-tracked_axis.z, 0.0, tracked_axis.x) * 4.0
+    player.global_position = tracked_vehicle.global_position + lateral_offset
     # Let the population manager observe the new player position and activate
     # this vehicle before measuring its physics movement.
     await process_frame
