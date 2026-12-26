@@ -27,6 +27,8 @@ var weather_clock := 0.0
 var rng := RandomNumberGenerator.new()
 var world_environment: WorldEnvironment
 var sun: DirectionalLight3D
+var moon_light: DirectionalLight3D
+var moon_visual: MeshInstance3D
 var rain_particles: GPUParticles3D
 var rain_audio: AudioStreamPlayer3D
 var wind_audio: AudioStreamPlayer3D
@@ -66,9 +68,34 @@ func _ready() -> void:
             base_sky_horizon = sky_material.sky_horizon_color
         base_ambient_energy = world_environment.environment.ambient_light_energy
         base_fog_density = world_environment.environment.fog_density
+    _build_moon()
     _build_weather_effects()
     _apply_weather_visuals(0.0)
     set_process(true)
+
+func _build_moon() -> void:
+    moon_light = DirectionalLight3D.new()
+    moon_light.name = "MwangazaMoonlight"
+    moon_light.light_color = Color(0.48, 0.58, 0.82)
+    moon_light.light_energy = 0.12
+    moon_light.shadow_enabled = false
+    moon_light.visible = false
+    add_child(moon_light)
+    moon_visual = MeshInstance3D.new()
+    moon_visual.name = "MwangazaMoonDisc"
+    var sphere := SphereMesh.new()
+    sphere.radius = 5.0
+    sphere.height = 10.0
+    moon_visual.mesh = sphere
+    var material := StandardMaterial3D.new()
+    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    material.albedo_color = Color(0.78, 0.82, 0.91)
+    material.emission_enabled = true
+    material.emission = Color(0.24, 0.30, 0.46)
+    material.emission_energy_multiplier = 0.35
+    moon_visual.material_override = material
+    moon_visual.visible = false
+    add_child(moon_visual)
 
 func _process(delta: float) -> void:
     var world := get_tree().get_first_node_in_group("city_world")
@@ -112,6 +139,17 @@ func _update_daylight(hour: float) -> void:
         sun.light_energy = lerpf(0.035, 1.18, daylight)
         sun.light_color = Color(0.48, 0.58, 0.82).lerp(Color(1.0, 0.91, 0.76), daylight * warmth)
         sun.shadow_enabled = daylight > 0.08
+    var night_factor := 1.0 - daylight
+    if moon_light != null:
+        moon_light.visible = daylight < 0.22
+        moon_light.light_energy = 0.13 * night_factor
+        moon_light.rotation = Vector3(deg_to_rad(18.0), deg_to_rad(205.0 + hour * 7.5), 0.0)
+    if moon_visual != null:
+        moon_visual.visible = daylight < 0.28
+        var player := get_tree().get_first_node_in_group("player") as Node3D
+        if player != null:
+            var moon_angle := (hour - 18.0) / 24.0 * TAU
+            moon_visual.global_position = player.global_position + Vector3(cos(moon_angle) * 320.0, 165.0 + sin(moon_angle) * 55.0, -220.0)
     if world_environment != null and world_environment.environment != null:
         var env := world_environment.environment
         env.ambient_light_energy = lerpf(0.22, base_ambient_energy, daylight)
