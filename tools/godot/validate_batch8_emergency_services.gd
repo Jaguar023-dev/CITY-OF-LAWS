@@ -116,7 +116,7 @@ func _run() -> void:
             if str(incident.get("status", "")) in ["route_error", "unit_unavailable"]:
                 break
         if not arrived:
-            var reason := "status=%s position=%s waypoint=%d" % [str(incident.get("status", "")), str(vehicle.global_position), int(vehicle.get("route_index"))]
+            var reason := "status=%s position=%s waypoint=%d speed=%.2f blocked_timer=%.2f blocker=%s blocker_groups=%s normal=%s sensor_hit=%s" % [str(incident.get("status", "")), str(vehicle.global_position), int(vehicle.get("route_index")), float(vehicle.get("current_speed")), float(vehicle.get("blocked_timer")), str(vehicle.get("last_blocker_name")), str(vehicle.get("last_blocker_groups")), str(vehicle.get("last_blocker_normal")), str(vehicle.get("forward_sensor") != null and (vehicle.get("forward_sensor") as RayCast3D).is_colliding())]
             failed_units.append("%s: failed to reach scene (%s)" % [unit_id, reason])
             print("BATCH 8 VEHICLE FAIL: %s road journey %s" % [unit_id, reason])
             services.call("cancel_incident", incident_id)
@@ -155,8 +155,18 @@ func _run() -> void:
             services.call("cancel_incident", incident_id)
             await physics_frame
             continue
+        var hospital := Vector3(-388.0, 0.0, -68.0)
+        var unit_base := Vector3.ZERO
+        for unit_state in services.call("get_unit_registry"):
+            if str(unit_state.get("id", "")) == unit_id:
+                unit_base = unit_state.get("base_position", Vector3.ZERO)
+                break
+        var expected_return: Dictionary = MapData.find_route(hospital, unit_base, roads)
+        var expected_return_distance := float(expected_return.get("distance_m", 0.0)) if bool(expected_return.get("ok", false)) else 0.0
+        var return_budget := clampi(int(ceil(expected_return_distance / 8.0 * 60.0 * 1.8)) + 360, 900, 9000)
+        print("BATCH 8 RETURN CHECK: %s hospital-to-base route=%.1fm frame_budget=%d" % [unit_id, expected_return_distance, return_budget])
         var returned := false
-        for frame in range(1500):
+        for frame in range(return_budget):
             await physics_frame
             for unit_state in services.call("get_unit_registry"):
                 if str(unit_state.get("id", "")) == unit_id and str(unit_state.get("status", "")) == "available":
@@ -165,8 +175,16 @@ func _run() -> void:
             if returned:
                 break
         if not returned:
-            failed_units.append("%s: did not complete return/hospital transfer and return" % unit_id)
-            print("BATCH 8 VEHICLE FAIL: %s did not return to available status" % unit_id)
+            var final_incident: Dictionary = services.call("get_incident", incident_id)
+            var final_unit: Dictionary = {}
+            for unit_state in services.call("get_unit_registry"):
+                if str(unit_state.get("id", "")) == unit_id:
+                    final_unit = unit_state
+                    break
+            var final_vehicle := instance_from_id(int(final_incident.get("vehicle_instance_id", 0))) as Node3D
+            var return_diagnostic := "incident=%s unit=%s vehicle_valid=%s position=%s waypoint=%d speed=%.2f route_completed=%s blocker=%s blocked_timer=%.2f" % [str(final_incident.get("status", "")), str(final_unit.get("status", "")), str(is_instance_valid(final_vehicle)), str(final_vehicle.global_position) if is_instance_valid(final_vehicle) else "freed", int(final_vehicle.get("route_index")) if is_instance_valid(final_vehicle) else -1, float(final_vehicle.get("current_speed")) if is_instance_valid(final_vehicle) else 0.0, str(final_vehicle.get("route_completed")) if is_instance_valid(final_vehicle) else "n/a", str(final_vehicle.get("last_blocker_name")) if is_instance_valid(final_vehicle) else "n/a", float(final_vehicle.get("blocked_timer")) if is_instance_valid(final_vehicle) else 0.0]
+            failed_units.append("%s: did not complete hospital transfer/return (%s)" % [unit_id, return_diagnostic])
+            print("BATCH 8 VEHICLE FAIL: %s hospital/return: %s" % [unit_id, return_diagnostic])
             services.call("cancel_incident", incident_id)
             await physics_frame
             continue
