@@ -58,6 +58,7 @@ func _ready() -> void:
     max_slides = 6
     current_speed = cruise_speed
     _build_vehicle()
+    _build_traffic_headlights()
     _add_vehicle_collision()
     _spawn_npc_occupants()
     _build_forward_sensor()
@@ -314,6 +315,24 @@ func _update_heading() -> void:
         rotation.y = 0.0 if using_external_model else PI
     else:
         rotation.y = PI if using_external_model else 0.0
+
+func _build_traffic_headlights() -> void:
+    for side in [-1.0, 1.0]:
+        var headlight := SpotLight3D.new()
+        headlight.name = "TrafficHeadlight_%s" % ("L" if side < 0.0 else "R")
+        headlight.position = Vector3(side * 0.58, 0.72, -1.72)
+        headlight.rotation.x = deg_to_rad(-6.0)
+        headlight.light_color = Color(1.0, 0.91, 0.72)
+        headlight.light_energy = 1.15
+        headlight.spot_range = 28.0
+        headlight.spot_angle = 34.0
+        headlight.shadow_enabled = false
+        headlight.visible = false
+        add_child(headlight)
+
+func set_environment_night(is_night: bool) -> void:
+    for light in find_children("TrafficHeadlight_*", "SpotLight3D", true, false):
+        (light as SpotLight3D).visible = is_night
 
 func _build_vehicle() -> void:
     if _build_external_vehicle():
