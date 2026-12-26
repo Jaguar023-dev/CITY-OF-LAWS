@@ -13,6 +13,8 @@ func enter_civilian(actor: CharacterBody3D) -> void:
     actor.velocity = Vector3.ZERO
     actor.set_meta("inside_building", true)
     actor.set_meta("inside_building_name", building_name)
+    if actor.has_method("set_building_occupancy"):
+        actor.call("set_building_occupancy", true, building_name)
 
 func exit_civilian(actor: CharacterBody3D) -> void:
     if actor == null or not bool(get("inside_door")):
@@ -21,6 +23,8 @@ func exit_civilian(actor: CharacterBody3D) -> void:
     actor.velocity = Vector3.ZERO
     actor.set_meta("inside_building", false)
     actor.remove_meta("inside_building_name")
+    if actor.has_method("set_building_occupancy"):
+        actor.call("set_building_occupancy", false, building_name)
 
 func interact(actor: Node) -> void:
     if not actor is CharacterBody3D:
