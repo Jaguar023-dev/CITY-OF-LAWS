@@ -3,6 +3,7 @@ class_name EmergencyServices
 const MapData = preload("res://scripts/map_data.gd")
 const Transport = preload("res://scripts/transport_network.gd")
 const TrafficVehicleScript = preload("res://scripts/traffic_vehicle.gd")
+const HOSPITAL_TRANSFER_BAY := Vector3(-425.0, 0.0, -105.0)
 signal incident_updated(incident_id: String, status: String)
 var _units: Dictionary = {}
 var _incidents: Array[Dictionary] = []
@@ -156,7 +157,7 @@ func resolve_incident(incident_id: String) -> bool:
         var destination: Vector3 = unit.get("base_position",vehicle.global_position)
         var next_status := "returning"
         if str(incident.get("type","")) == "medical":
-            destination = Vector3(-388.0,0.0,-68.0)
+            destination = HOSPITAL_TRANSFER_BAY
             next_status = "transporting"
             incident["patient_status"] = "stabilised_for_hospital_transfer"
             incident["hospital_position"] = destination
@@ -181,6 +182,7 @@ func resolve_incident(incident_id: String) -> bool:
             return true
         if next_status == "transporting":
             incident["patient_status"] = "delivered_to_hospital"
+                incident["hospital_arrival_position"] = vehicle.global_position
         vehicle.queue_free()
         unit["status"] = "available"
         unit["active_vehicle_instance_id"] = 0
@@ -301,6 +303,7 @@ func _process(delta: float) -> void:
             continue
         var return_vehicle := instance_from_id(int(unit.get("active_vehicle_instance_id",0))) as Node3D
         if not is_instance_valid(return_vehicle) or bool(return_vehicle.get("route_completed")):
+            var returned_position := return_vehicle.global_position if is_instance_valid(return_vehicle) else unit.get("base_position", Vector3.ZERO)
             if is_instance_valid(return_vehicle):
                 return_vehicle.queue_free()
             unit["status"] = "available"
@@ -309,6 +312,8 @@ func _process(delta: float) -> void:
             for incident_index in range(_incidents.size()):
                 var returning_incident: Dictionary = _incidents[incident_index]
                 if str(returning_incident.get("unit_id","")) == unit_id and str(returning_incident.get("status","")) == "returning":
+                    returning_incident["returned_position"] = returned_position
+                    returning_incident["returned_to_base"] = returned_position.distance_to(unit.get("base_position", Vector3.ZERO)) <= 4.0
                     returning_incident["status"] = "resolved"
                     _incidents[incident_index] = returning_incident
                     incident_updated.emit(str(returning_incident.get("id","")),"resolved")
