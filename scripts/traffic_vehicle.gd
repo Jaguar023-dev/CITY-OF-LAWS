@@ -152,9 +152,11 @@ func _physics_process(delta: float) -> void:
         # blindly sent cars backwards across junctions and sidewalks.
         current_speed = move_toward(current_speed, 0.0, delta * 18.0)
     else:
-        var desired_speed := 0.0 if signal_hold else cruise_speed
+        var rain_intensity := clampf(float(get_meta("environment_rain_intensity", 0.0)), 0.0, 1.0)
+        var wet_road_speed_factor := 1.0 - 0.08 * rain_intensity
+        var desired_speed := 0.0 if signal_hold else cruise_speed * wet_road_speed_factor
         if is_emergency_vehicle:
-            desired_speed = maxf(desired_speed, 13.0)
+            desired_speed = maxf(desired_speed, 13.0 * (1.0 - 0.04 * rain_intensity))
         if forward_sensor != null:
             forward_sensor.force_raycast_update()
             if forward_sensor.is_colliding():
