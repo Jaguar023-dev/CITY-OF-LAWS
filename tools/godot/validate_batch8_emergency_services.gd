@@ -97,13 +97,16 @@ func _run() -> void:
             _fail("%s incident could not be resolved." % service)
             return
         var returned := false
-        for frame in range(1800):
+        for frame in range(2400):
             await physics_frame
-            if services.call("get_available_unit_count",service) > 0:
-                returned = true
+            for unit in services.call("get_unit_registry"):
+                if str(unit.get("id","")) == str(result.get("unit_id","")) and str(unit.get("status","")) == "available":
+                    returned = true
+                    break
+            if returned:
                 break
         if not returned:
-            _fail("%s unit failed to return to station." % service)
+            _fail("%s assigned unit failed to return to its own station." % service)
             return
         print("BATCH 8 RESPONSE ACCEPTED: %s drove %.1fm, completed scene work and returned to base." % [service,moved])
     var checkpoint := _find_checkpoint(main)
