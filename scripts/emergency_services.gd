@@ -90,11 +90,11 @@ func get_available_unit_count(service: String = "") -> int:
             count += 1
     return count
 
-func create_incident(incident_type: String, location: Vector3, description: String = "") -> Dictionary:
+func create_incident(incident_type: String, location: Vector3, description: String = "", preferred_unit_id: String = "") -> Dictionary:
     var kind := incident_type.to_lower().strip_edges()
     if kind not in ["police","fire","medical"]:
         return {"ok":false,"error":"Incident type must be police, fire or medical."}
-    var unit_id := _nearest_available_unit(kind,location)
+    var unit_id := _nearest_available_unit(kind,location,preferred_unit_id)
     if unit_id.is_empty():
         return {"ok":false,"error":"No available %s response unit." % kind}
     var unit: Dictionary = _units[unit_id]
@@ -336,7 +336,12 @@ func restore_save_state(data: Dictionary) -> void:
                 _incidents.append(item)
     _next_incident_number = maxi(_next_incident_number,int(data.get("next_incident_number",1)))
 
-func _nearest_available_unit(service: String, location: Vector3) -> String:
+func _nearest_available_unit(service: String, location: Vector3, preferred_unit_id: String = "") -> String:
+    if not preferred_unit_id.is_empty():
+        var preferred: Dictionary = _units.get(preferred_unit_id, {})
+        if str(preferred.get("service", "")) == service and str(preferred.get("status", "")) == "available":
+            return preferred_unit_id
+        return ""
     var selected := ""
     var nearest := INF
     for key in _units.keys():
