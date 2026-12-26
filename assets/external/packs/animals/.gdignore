@@ -1,0 +1,2 @@
+# Animal source collection is retained in Git but intentionally excluded from Godot import
+# until the wildlife gameplay integration batch imports and validates selected models.

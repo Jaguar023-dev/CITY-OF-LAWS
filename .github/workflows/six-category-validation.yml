@@ -85,13 +85,13 @@ jobs:
               mv -f "$temporary" "$asset"
               printf 'Dequantized vertex attributes: %s\\n' "$asset"
             fi
-          done < <(find assets -type f -iname '*.glb' -print0)
+          done < <(find assets -type f -iname '*.glb' ! -path 'assets/external/packs/animals/*' -print0)
           while IFS= read -r -d '' asset; do
             if grep -a -Eq 'KHR_mesh_quantization|EXT_meshopt_compression' "$asset"; then
               echo "Unsupported glTF compression remains in $asset"
               exit 1
             fi
-          done < <(find assets -type f -iname '*.glb' -print0)
+          done < <(find assets -type f -iname '*.glb' ! -path 'assets/external/packs/animals/*' -print0)
           echo "All GLB files are normalized for Godot 4.3."
 
       - name: Verify all six-category source assets are retained
