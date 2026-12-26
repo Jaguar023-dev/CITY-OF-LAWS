@@ -263,7 +263,7 @@ func _process(delta: float) -> void:
                     unit["active_vehicle_instance_id"] = 0
                     _units[unit_id] = unit
                     incident["status"] = "resolved"
-                    incident_updated.emit(str(incident.get("id",""))
+                    incident_updated.emit(str(incident.get("id","")), "resolved")
         _incidents[i] = incident
     for value in _units.keys():
         var unit_id := str(value)
