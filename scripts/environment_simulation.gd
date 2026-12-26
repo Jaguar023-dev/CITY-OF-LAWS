@@ -20,6 +20,9 @@ var target_weather := WEATHER_CLEAR
 var weather_intensity := 0.0
 var target_intensity := 0.0
 var weather_transition_left := 0.0
+var weather_transition_elapsed := 0.0
+var transition_start_weather := WEATHER_CLEAR
+var transition_start_intensity := 0.0
 var weather_clock := 0.0
 var rng := RandomNumberGenerator.new()
 var world_environment: WorldEnvironment
@@ -68,12 +71,15 @@ func _process(delta: float) -> void:
             _update_daylight(hour)
     weather_clock += delta
     if weather_transition_left > 0.0:
-        weather_transition_left = maxf(0.0, weather_transition_left - delta)
-        var blend := 1.0 - weather_transition_left / maxf(weather_transition_seconds, 0.01)
-        weather_intensity = lerpf(weather_intensity, target_intensity, clampf(delta / maxf(weather_transition_left + delta, 0.01), 0.0, 1.0))
+        weather_transition_elapsed = minf(weather_transition_seconds, weather_transition_elapsed + delta)
+        weather_transition_left = maxf(0.0, weather_transition_seconds - weather_transition_elapsed)
+        var blend := clampf(weather_transition_elapsed / maxf(weather_transition_seconds, 0.01), 0.0, 1.0)
+        weather_intensity = lerpf(transition_start_intensity, target_intensity, blend)
         if weather_transition_left <= 0.0:
             weather_state = target_weather
             weather_intensity = target_intensity
+            transition_start_weather = weather_state
+            transition_start_intensity = weather_intensity
     elif weather_clock >= weather_hold_seconds:
         weather_clock = 0.0
         var next := WEATHER_STATES[rng.randi_range(0, WEATHER_STATES.size() - 1)]
@@ -118,6 +124,9 @@ func set_weather(next_state: String, intensity: float = 1.0) -> bool:
     target_intensity = clampf(intensity, 0.0, 1.0)
     if next_state in [WEATHER_CLEAR, WEATHER_PARTLY_CLOUDY]:
         target_intensity *= 0.35
+    transition_start_weather = weather_state
+    transition_start_intensity = weather_intensity
+    weather_transition_elapsed = 0.0
     weather_transition_left = weather_transition_seconds
     weather_clock = 0.0
     return true
@@ -129,6 +138,9 @@ func get_save_state() -> Dictionary:
         "weather_intensity": weather_intensity,
         "target_intensity": target_intensity,
         "weather_transition_left": weather_transition_left,
+        "weather_transition_elapsed": weather_transition_elapsed,
+        "transition_start_weather": transition_start_weather,
+        "transition_start_intensity": transition_start_intensity,
         "weather_clock": weather_clock
     }
 
@@ -142,6 +154,11 @@ func restore_save_state(data: Dictionary) -> void:
     weather_intensity = clampf(float(data.get("weather_intensity", 0.0)), 0.0, 1.0)
     target_intensity = clampf(float(data.get("target_intensity", weather_intensity)), 0.0, 1.0)
     weather_transition_left = clampf(float(data.get("weather_transition_left", 0.0)), 0.0, weather_transition_seconds)
+    weather_transition_elapsed = clampf(float(data.get("weather_transition_elapsed", weather_transition_seconds - weather_transition_left)), 0.0, weather_transition_seconds)
+    transition_start_weather = str(data.get("transition_start_weather", weather_state))
+    if not WEATHER_STATES.has(transition_start_weather):
+        transition_start_weather = weather_state
+    transition_start_intensity = clampf(float(data.get("transition_start_intensity", weather_intensity)), 0.0, 1.0)
     weather_clock = maxf(0.0, float(data.get("weather_clock", 0.0)))
 
 func _build_weather_effects() -> void:
