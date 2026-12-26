@@ -29,6 +29,8 @@ var world_environment: WorldEnvironment
 var sun: DirectionalLight3D
 var moon_light: DirectionalLight3D
 var moon_visual: MeshInstance3D
+var cloud_nodes: Array[MeshInstance3D] = []
+var cloud_clock := 0.0
 var rain_particles: GPUParticles3D
 var rain_audio: AudioStreamPlayer3D
 var wind_audio: AudioStreamPlayer3D
@@ -72,6 +74,7 @@ func _ready() -> void:
         base_ambient_energy = world_environment.environment.ambient_light_energy
         base_fog_density = world_environment.environment.fog_density
     _build_moon()
+    _build_clouds()
     _build_weather_effects()
     _apply_weather_visuals(0.0)
     set_process(true)
@@ -126,6 +129,7 @@ func _process(delta: float) -> void:
             next = WEATHER_STATES[(WEATHER_STATES.find(next) + 1) % WEATHER_STATES.size()]
         set_weather(next, rng.randf_range(0.35, 1.0))
     _apply_weather_visuals(delta)
+    _update_clouds(delta)
     _update_wet_surfaces()
     _update_environment_audio(delta)
     _update_wind(delta)
@@ -225,6 +229,47 @@ func restore_save_state(data: Dictionary) -> void:
         transition_start_weather = weather_state
     transition_start_intensity = clampf(float(data.get("transition_start_intensity", weather_intensity)), 0.0, 1.0)
     weather_clock = maxf(0.0, float(data.get("weather_clock", 0.0)))
+
+func _build_clouds() -> void:
+    var cloud_material := StandardMaterial3D.new()
+    cloud_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    cloud_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    cloud_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+    cloud_material.albedo_color = Color(0.72, 0.76, 0.82, 0.0)
+    cloud_material.roughness = 1.0
+    for index in range(6):
+        var cloud := MeshInstance3D.new()
+        cloud.name = "SharedWeatherCloud_%02d" % index
+        var cloud_mesh := SphereMesh.new()
+        cloud_mesh.radius = 1.0
+        cloud_mesh.height = 1.0
+        cloud_mesh.radial_segments = 12
+        cloud_mesh.rings = 6
+        cloud.mesh = cloud_mesh
+        cloud.scale = Vector3(44.0 + float(index % 3) * 9.0, 3.5, 19.0 + float(index % 2) * 5.0)
+        cloud.material_override = cloud_material
+        cloud.visible = false
+        add_child(cloud)
+        cloud_nodes.append(cloud)
+
+func _update_clouds(delta: float) -> void:
+    cloud_clock += delta
+    var cloudiness := _cloud_strength(weather_state, weather_intensity)
+    if weather_transition_left > 0.0:
+        var blend := clampf(weather_transition_elapsed / maxf(weather_transition_seconds, 0.01), 0.0, 1.0)
+        cloudiness = lerpf(_cloud_strength(transition_start_weather, transition_start_intensity), _cloud_strength(target_weather, target_intensity), blend)
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if player == null:
+        return
+    for index in range(cloud_nodes.size()):
+        var cloud := cloud_nodes[index]
+        cloud.visible = cloudiness > 0.08
+        var material := cloud.material_override as StandardMaterial3D
+        material.albedo_color = Color(0.72, 0.76, 0.82, 0.42 * cloudiness)
+        var column := index % 3
+        var row := int(index / 3)
+        var drift := fposmod(cloud_clock * (1.0 + cloudiness * 2.0) + float(index) * 83.0, 420.0) - 210.0
+        cloud.global_position = player.global_position + Vector3(float(column - 1) * 125.0 + drift, 112.0 + float(row) * 12.0, (float(row) - 0.5) * 185.0)
 
 func _build_weather_effects() -> void:
     rain_particles = GPUParticles3D.new()
