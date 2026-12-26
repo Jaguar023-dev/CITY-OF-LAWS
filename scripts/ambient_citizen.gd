@@ -288,9 +288,13 @@ func _physics_process(delta: float) -> void:
         if routine_state == "working" or routine_state == "commuting_to_work":
             _try_enter_workplace()
 
+func get_persistent_citizen_id() -> String:
+    return "%s|%s|%.1f|%.1f|%.1f|%.1f" % [citizen_name, occupation, home_position.x, home_position.z, work_position.x, work_position.z]
+
 func get_persistent_civilian_state() -> Dictionary:
     return {
         "citizen_name": citizen_name,
+        "persistent_id": get_persistent_citizen_id(),
         "occupation": occupation,
         "position": {"x": global_position.x, "y": global_position.y, "z": global_position.z},
         "routine_state": routine_state,
@@ -302,7 +306,10 @@ func get_persistent_civilian_state() -> Dictionary:
     }
 
 func restore_persistent_civilian_state(state: Dictionary) -> void:
-    if str(state.get("citizen_name", "")) != citizen_name:
+    var saved_id := str(state.get("persistent_id", ""))
+    if saved_id != "" and saved_id != get_persistent_citizen_id():
+        return
+    if saved_id == "" and str(state.get("citizen_name", "")) != citizen_name:
         return
     var saved_position: Variant = state.get("position", {})
     if saved_position is Dictionary:
