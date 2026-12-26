@@ -257,13 +257,13 @@ func _cloud_strength(state: String, intensity: float) -> float:
     return 0.0
 
 func _update_wet_surfaces() -> void:
-    var wet := 0.0
-    if weather_state == WEATHER_LIGHT_RAIN:
-        wet = 0.35 * weather_intensity
-    elif weather_state == WEATHER_HEAVY_RAIN:
-        wet = 0.72 * weather_intensity
-    elif weather_state == WEATHER_THUNDERSTORM:
-        wet = weather_intensity
+    var blend := 1.0
+    if weather_transition_left > 0.0:
+        blend = clampf(weather_transition_elapsed / maxf(weather_transition_seconds, 0.01), 0.0, 1.0)
+    var wet := lerpf(_rain_strength(transition_start_weather, transition_start_intensity), _rain_strength(target_weather, target_intensity), blend)
+    if weather_transition_left <= 0.0:
+        wet = _rain_strength(weather_state, weather_intensity)
+    wet *= 0.92
     if absf(wet - last_wet_value) >= 0.015:
         last_wet_value = wet
         for road in get_tree().get_nodes_in_group("city_road_surfaces"):
