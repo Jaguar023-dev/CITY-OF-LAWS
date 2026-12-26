@@ -28,16 +28,24 @@ func _nearest_station_road_position(station_position: Vector3) -> Vector3:
     var selected_position := station_position
     var nearest_distance := INF
     for road in Transport.get_road_segments():
-        for point_value in [road.get("from",Vector3.ZERO),road.get("to",Vector3.ZERO)]:
-            if not point_value is Vector3:
-                continue
-            var road_point: Vector3 = point_value
-            var distance := Vector2(road_point.x-station_position.x,road_point.z-station_position.z).length()
-            if distance < nearest_distance:
-                nearest_distance = distance
-                selected_position = road_point
+        var from_value: Variant = road.get("from", Vector3.ZERO)
+        var to_value: Variant = road.get("to", Vector3.ZERO)
+        if not from_value is Vector3 or not to_value is Vector3:
+            continue
+        var road_start: Vector3 = from_value
+        var road_end: Vector3 = to_value
+        var segment := road_end - road_start
+        var horizontal_segment := Vector2(segment.x, segment.z)
+        var horizontal_station := Vector2(station_position.x-road_start.x, station_position.z-road_start.z)
+        var denominator := horizontal_segment.length_squared()
+        var weight := clampf(horizontal_station.dot(horizontal_segment) / denominator, 0.0, 1.0) if denominator > 0.001 else 0.0
+        var road_point := road_start.lerp(road_end, weight)
+        var distance := Vector2(road_point.x-station_position.x, road_point.z-station_position.z).length()
+        if distance < nearest_distance:
+            nearest_distance = distance
+            selected_position = road_point
     if nearest_distance > 90.0:
-        push_warning("No road-side response bay found within 90 metres; retaining station anchor.")
+        push_warning("No registered road segment found within 90 metres of an emergency station; retaining its station anchor.")
         return station_position
     return selected_position
 
