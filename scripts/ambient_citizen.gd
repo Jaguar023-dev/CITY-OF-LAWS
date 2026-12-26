@@ -210,6 +210,23 @@ func _physics_process(delta: float) -> void:
             body_visual.rotation.z = 0.0
         _play_character_animation("Idle")
 
+func set_crowd_lod(distance_to_player: float) -> void:
+    var near_range := distance_to_player <= 65.0
+    var visible_range := distance_to_player <= 140.0
+    visible = visible_range
+    set_physics_process(near_range)
+    collision_layer = 4 if near_range else 0
+    collision_mask = 5 if near_range else 0
+    var interaction_area := get_node_or_null("CivilianInteraction") as Area3D
+    if interaction_area != null:
+        interaction_area.collision_layer = 8 if distance_to_player <= 12.0 else 0
+    if name_tag != null:
+        name_tag.visible = distance_to_player <= 25.0
+    if speech_bubble != null and not near_range:
+        speech_bubble.visible = false
+    if animation_player != null:
+        animation_player.active = near_range
+
 func _build_visual() -> void:
     # Imported, textured and rigged human models are mandatory for city NPCs.
     # Never hide an import failure by substituting primitive capsule people.
