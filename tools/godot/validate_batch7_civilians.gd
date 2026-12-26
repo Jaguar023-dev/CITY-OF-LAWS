@@ -110,6 +110,17 @@ func _run() -> void:
     if sidewalk_edges < 100 or crossing_edges < 100:
         _fail("Pedestrian route graph is incomplete: %d sidewalk edges, %d crossing edges." % [sidewalk_edges, crossing_edges])
         return
+    var crossing_markings := get_nodes_in_group("pedestrian_crossing_markings")
+    if crossing_markings.size() < 2:
+        _fail("CBD zebra crossing MultiMeshes are missing.")
+        return
+    var bus_count := 0
+    for traffic_actor in get_nodes_in_group("ambient_traffic"):
+        if bool(traffic_actor.get_meta("is_bus", false)) and str(traffic_actor.get_meta("bus_stop_id", "")) != "":
+            bus_count += 1
+    if bus_count < 1:
+        _fail("No ambient city bus is routed through a registered passenger stop.")
+        return
     var route_result: Dictionary = navigation.call("validate_route", Vector3(-49.0, 0.0, -49.0), Vector3(49.0, 0.0, 49.0))
     if not bool(route_result.get("ok", false)) or int(route_result.get("waypoints", 0)) < 4 or int(route_result.get("crossings", 0)) < 1:
         _fail("CBD sidewalk route did not use connected sidewalk and crossing waypoints: " + str(route_result))
