@@ -923,6 +923,7 @@ func _build_tree(position: Vector3) -> void:
     trunk.mesh = trunk_mesh
     trunk.position = position + Vector3(0.0, 1.1, 0.0)
     trunk.material_override = _material(Color(0.25, 0.16, 0.10))
+    trunk.add_to_group("wind_vegetation")
     add_child(trunk)
     var crown := MeshInstance3D.new()
     var crown_mesh := SphereMesh.new()
@@ -931,6 +932,7 @@ func _build_tree(position: Vector3) -> void:
     crown.mesh = crown_mesh
     crown.position = position + Vector3(0.0, 2.65, 0.0)
     crown.material_override = _material(Color(0.13, 0.29, 0.16))
+    crown.add_to_group("wind_vegetation")
     add_child(crown)
 
 func _build_landmarks() -> void:
