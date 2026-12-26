@@ -389,12 +389,12 @@ jobs:
           set -euxo pipefail
           # Use the same real OpenGL compatibility renderer as the passing six-category launch.
           # The dummy headless renderer cannot query imported mesh surfaces and reports false null-mesh errors.
-          timeout 120s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --audio-driver Dummy --quit-after 2 2>&1 | tee /tmp/godot-launch.log
-          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable|ERROR: Parameter "m" is null|ERR_CANT_OPEN|ERROR: Condition "status < 0" is true' /tmp/godot-launch.log; then
+          timeout 120s xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --audio-driver Dummy --quit-after 10 2>&1 | tee /tmp/godot-launch.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable|ERROR: Parameter "m" is null|ERR_CANT_OPEN|ERROR: Condition "status < 0" is true|Amount of particles cannot be smaller than 1|Texture with GL ID .* leaked' /tmp/godot-launch.log; then
             exit 1
           fi
       - name: Validate Mwangaza world layout and district streaming
-        if: github.event_name == 'workflow_dispatch' && inputs.full_regression == true
+        if: (github.event_name == 'workflow_dispatch' && inputs.full_regression == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-regression]'))
         run: |
           set -euxo pipefail
           # The world validator does not need audio; use the dummy driver on headless CI.
@@ -403,7 +403,7 @@ jobs:
             exit 1
           fi
       - name: Validate airport aviation and playable aircraft integration
-        if: github.event_name == 'workflow_dispatch' && inputs.full_regression == true
+        if: (github.event_name == 'workflow_dispatch' && inputs.full_regression == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-regression]'))
         run: |
           set -euxo pipefail
           timeout 300s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_aviation.gd 2>&1 | tee /tmp/aviation-validation.log
@@ -412,7 +412,7 @@ jobs:
           fi
 
       - name: Validate Batch 7 civilian population and player interactions
-        if: github.event_name == 'workflow_dispatch' && inputs.full_regression == true
+        if: (github.event_name == 'workflow_dispatch' && inputs.full_regression == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-regression]'))
         run: |
           set -euxo pipefail
           timeout 300s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch7_civilians.gd 2>&1 | tee /tmp/batch7-civilians.log
@@ -421,7 +421,7 @@ jobs:
           fi
 
       - name: Validate all eight Batch 8 emergency response units
-        if: github.event_name == 'workflow_dispatch' && inputs.full_regression == true
+        if: (github.event_name == 'workflow_dispatch' && inputs.full_regression == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-regression]'))
         run: |
           set -euxo pipefail
           timeout 1200s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch8_emergency_services.gd 2>&1 | tee /tmp/batch8-emergency.log
@@ -433,7 +433,7 @@ jobs:
         run: |
           set -euxo pipefail
           timeout 360s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch9_environment.gd 2>&1 | tee /tmp/batch9-environment.log
-          if grep -E 'SCRIPT ERROR|Parse Error|BATCH 9 ENVIRONMENT ACCEPTANCE FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|ERR_CANT_OPEN' /tmp/batch9-environment.log; then
+          if grep -E 'SCRIPT ERROR|Parse Error|BATCH 9 ENVIRONMENT ACCEPTANCE FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|ERR_CANT_OPEN|Amount of particles cannot be smaller than 1|Texture with GL ID .* leaked' /tmp/batch9-environment.log; then
             exit 1
           fi
 
