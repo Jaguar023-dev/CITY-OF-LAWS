@@ -61,6 +61,10 @@ func _ready() -> void:
         # after a driver exits; initially parked fleet bodies simply sleep.
         sleeping = true
 
+func set_environment_night(is_night: bool) -> void:
+    headlights_on = is_night
+    _set_headlights(is_night)
+
 func interact(actor: Node3D) -> void:
     if driver == actor:
         exit_vehicle()
