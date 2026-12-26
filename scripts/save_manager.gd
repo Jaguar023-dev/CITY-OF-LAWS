@@ -61,6 +61,8 @@ func _collect_civilian_state() -> Array[Dictionary]:
         if not actor is AmbientCitizen:
             continue
         var citizen := actor as AmbientCitizen
+        if bool(citizen.get_meta("waiting_for_transit", false)) or bool(citizen.get_meta("inside_transit", false)):
+            continue
         var interacted := int(citizen.get_meta("player_interaction_count", 0)) > 0
         # Persist named/mission-relevant people and any generated resident the
         # player has actually interacted with. Bulk ambient crowd is regenerated.
