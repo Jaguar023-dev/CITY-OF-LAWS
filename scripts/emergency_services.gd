@@ -37,7 +37,7 @@ func _nearest_station_road_position(station_position: Vector3) -> Vector3:
                 nearest_distance = distance
                 selected_position = road_point
     if nearest_distance > 90.0:
-        push_warning("No road-side response bay found within 90 metres of %s; retaining station anchor." % unit_id)
+        push_warning("No road-side response bay found within 90 metres; retaining station anchor.")
         return station_position
     return selected_position
 
