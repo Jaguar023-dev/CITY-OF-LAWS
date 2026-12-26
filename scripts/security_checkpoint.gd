@@ -7,7 +7,14 @@ class_name SecurityCheckpoint
 @export var auto_close_seconds: float = 8.0
 var is_open: bool = false
 var interaction_count: int = 0
-var _generation: int = 0
+var _close_timer: Timer
+
+func _ready() -> void:
+    _close_timer = Timer.new()
+    _close_timer.one_shot = true
+    _close_timer.wait_time = auto_close_seconds
+    _close_timer.timeout.connect(_on_auto_close_timeout)
+    add_child(_close_timer)
 
 func interact(player: Node3D) -> void:
     if player == null or not is_instance_valid(player) or gate_pivot == null or not is_instance_valid(gate_pivot):
@@ -15,18 +22,16 @@ func interact(player: Node3D) -> void:
     if player.global_position.distance_to(global_position) > 5.0:
         return
     interaction_count += 1
-    _generation += 1
     _set_gate_open(true)
+    _close_timer.start(auto_close_seconds)
     var mission_state := get_node_or_null("/root/MissionState")
     if mission_state != null:
         mission_state.call("record_interaction", "security_checkpoint:defence_campus")
         var dialogue_signal: Signal = mission_state.get("dialogue_requested")
         dialogue_signal.emit("Defence Forces Checkpoint", "Checkpoint logged. The controlled gate is opening for a short visitor access window.")
-    _auto_close(_generation)
 
-func _auto_close(generation: int) -> void:
-    await get_tree().create_timer(auto_close_seconds).timeout
-    if generation == _generation and is_open:
+func _on_auto_close_timeout() -> void:
+    if is_open:
         _set_gate_open(false)
 
 func _set_gate_open(value: bool) -> void:
