@@ -7,10 +7,14 @@ func _initialize() -> void:
     call_deferred("_run")
 
 func _fail(message: String) -> void:
+    Engine.time_scale = 1.0
     push_error("BATCH 8 EMERGENCY TEST FAILED: " + message)
     quit(1)
 
 func _run() -> void:
+    # Keep the complete eight-unit simulation within the CI job budget while
+    # preserving every physics-driven journey and scene-state transition.
+    Engine.time_scale = 3.0
     var main := MainScene.instantiate()
     root.add_child(main)
     await process_frame
@@ -161,10 +165,15 @@ func _run() -> void:
             if str(unit_state.get("id", "")) == unit_id:
                 unit_base = unit_state.get("base_position", Vector3.ZERO)
                 break
-        var expected_return: Dictionary = MapData.find_route(hospital, unit_base, roads)
-        var expected_return_distance := float(expected_return.get("distance_m", 0.0)) if bool(expected_return.get("ok", false)) else 0.0
-        var return_budget := clampi(int(ceil(expected_return_distance / 8.0 * 60.0 * 1.8)) + 360, 900, 9000)
-        print("BATCH 8 RETURN CHECK: %s hospital-to-base route=%.1fm frame_budget=%d" % [unit_id, expected_return_distance, return_budget])
+        var scene_to_hospital: Dictionary = MapData.find_route(target, hospital, roads)
+        var hospital_to_base: Dictionary = MapData.find_route(hospital, unit_base, roads)
+        var scene_hospital_distance := float(scene_to_hospital.get("distance_m", 0.0)) if bool(scene_to_hospital.get("ok", false)) else 0.0
+        var hospital_base_distance := float(hospital_to_base.get("distance_m", 0.0)) if bool(hospital_to_base.get("ok", false)) else 0.0
+        # Include both ambulance legs. The previous budget counted only the
+        # hospital-to-base leg and could expire before the patient reached hospital.
+        var transfer_distance := scene_hospital_distance + hospital_base_distance
+        var return_budget := clampi(int(ceil(transfer_distance / 8.0 * 60.0 * 2.0)) + 480, 900, 9000)
+        print("BATCH 8 RETURN CHECK: %s scene-hospital=%.1fm hospital-base=%.1fm simulated-frame-budget=%d time-scale=%.1f" % [unit_id, scene_hospital_distance, hospital_base_distance, return_budget, Engine.time_scale])
         var returned := false
         for frame in range(return_budget):
             await physics_frame
@@ -222,6 +231,7 @@ func _run() -> void:
         return
     print("BATCH 8 SECURITY ACCEPTANCE PASSED.")
     print("BATCH 8 EMERGENCY ACCEPTANCE PASSED: all eight registered police, fire and medical units completed road travel, scene tasks and station/hospital return.")
+    Engine.time_scale = 1.0
     quit(0)
 
 func _find_distant_destination_for_unit(unit: Dictionary, roads: Array) -> Dictionary:
