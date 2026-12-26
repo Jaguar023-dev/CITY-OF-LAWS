@@ -201,7 +201,7 @@ func _build_weather_effects() -> void:
     river_audio = _make_environment_player("RiverAmbienceAudio", "res://assets/audio/river_ambience.wav", -20.0, 48.0)
     birds_audio = _make_environment_player("BirdAmbienceAudio", "res://assets/audio/birds_ambience.wav", -22.0, 65.0)
     insects_audio = _make_environment_player("NightInsectsAudio", "res://assets/audio/night_insects.wav", -25.0, 55.0)
-    thunder_audio = _make_environment_player("ThunderAudio", "res://assets/audio/thunder.wav", -12.0, 90.0)
+    thunder_audio = _make_environment_player("ThunderAudio", "res://assets/audio/thunder.wav", -12.0, 90.0, false)
     lightning_light = OmniLight3D.new()
     lightning_light.name = "WeatherLightningFlash"
     lightning_light.light_color = Color(0.72, 0.82, 1.0)
@@ -211,7 +211,7 @@ func _build_weather_effects() -> void:
     lightning_light.visible = false
     add_child(lightning_light)
 
-func _make_environment_player(player_name: String, path: String, volume: float, max_distance_value: float) -> AudioStreamPlayer3D:
+func _make_environment_player(player_name: String, path: String, volume: float, max_distance_value: float, loop_stream: bool = true) -> AudioStreamPlayer3D:
     var player := AudioStreamPlayer3D.new()
     player.name = player_name
     player.volume_db = volume
@@ -220,7 +220,7 @@ func _make_environment_player(player_name: String, path: String, volume: float, 
     if ResourceLoader.exists(path):
         var stream := load(path)
         player.stream = stream
-        if stream is AudioStreamWAV:
+        if loop_stream and stream is AudioStreamWAV:
             (stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
     add_child(player)
     return player
