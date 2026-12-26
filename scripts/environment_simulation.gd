@@ -49,6 +49,9 @@ var road_wet_materials: Dictionary = {}
 var vehicle_base_grip: Dictionary = {}
 var last_wet_value := -1.0
 var last_hour := -1.0
+var daylight_factor := 1.0
+var last_npc_weather := ""
+var last_npc_rain := -1.0
 
 func _ready() -> void:
     add_to_group("environment_simulation")
@@ -142,6 +145,7 @@ func _update_daylight(hour: float) -> void:
     var solar_phase := (hour - 6.0) / 12.5 * PI
     var altitude := sin(solar_phase)
     var daylight := clampf((altitude + 0.12) / 0.82, 0.0, 1.0)
+    daylight_factor = daylight
     var warmth := 1.0 - clampf(absf(hour - 7.0) / 2.0, 0.0, 1.0) * 0.24
     warmth = minf(warmth, 1.0 - clampf(absf(hour - 18.0) / 1.5, 0.0, 1.0) * 0.30)
     if sun != null:
@@ -309,8 +313,12 @@ func _apply_weather_visuals(delta: float) -> void:
             var cloud_factor := _cloud_strength(weather_state, weather_intensity)
             if weather_transition_left > 0.0:
                 cloud_factor = lerpf(_cloud_strength(transition_start_weather, transition_start_intensity), _cloud_strength(target_weather, target_intensity), blend)
-            sky_material.sky_top_color = sky_material.sky_top_color.lerp(Color(0.20, 0.23, 0.28), cloud_factor * 0.42)
-            sky_material.sky_horizon_color = sky_material.sky_horizon_color.lerp(Color(0.43, 0.47, 0.50), cloud_factor * 0.42)
+            var night_top := Color(0.018, 0.035, 0.09)
+            var night_horizon := Color(0.10, 0.13, 0.22)
+            var daylight_top := night_top.lerp(base_sky_top, daylight_factor)
+            var daylight_horizon := night_horizon.lerp(base_sky_horizon, daylight_factor)
+            sky_material.sky_top_color = daylight_top.lerp(Color(0.20, 0.23, 0.28), cloud_factor * 0.42)
+            sky_material.sky_horizon_color = daylight_horizon.lerp(Color(0.43, 0.47, 0.50), cloud_factor * 0.42)
     if sun != null and rain_amount > 0.02:
         sun.light_energy = minf(sun.light_energy, 1.0 - 0.35 * rain_amount)
 
@@ -449,7 +457,12 @@ func _update_wind(delta: float) -> void:
             (vegetation as Node3D).rotation.z = sin(wind_clock * 0.7 + float(vegetation.get_instance_id() % 17)) * strength
 
 func _update_wildlife_and_citizens() -> void:
+    var rain := _rain_strength(weather_state, weather_intensity)
+    if weather_state == last_npc_weather and absf(rain - last_npc_rain) < 0.04:
+        return
+    last_npc_weather = weather_state
+    last_npc_rain = rain
     for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
         if citizen is Node:
             citizen.set_meta("environment_weather", weather_state)
-            citizen.set_meta("environment_rain_intensity", weather_intensity if weather_state in [WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM] else 0.0)
+            citizen.set_meta("environment_rain_intensity", rain)
