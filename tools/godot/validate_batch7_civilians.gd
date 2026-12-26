@@ -101,5 +101,131 @@ func _run() -> void:
         _fail("Civilian interaction was not recorded in MissionState.")
         return
 
-    print("BATCH 7 CIVILIAN FOUNDATION PASSED: %d civilians, %d visible imported models, %d collision bodies, %d player interaction areas, %d rigged actors, %d actors with animation clips; contextual dialogue and MissionState persistence verified." % [citizens.size(), valid_models, collision_ready, interaction_ready, rigged, animated])
+    var navigation := world.get_node_or_null("PedestrianNavigation")
+    if navigation == null or navigation.get("graph") == null:
+        _fail("PedestrianNavigation graph is not integrated.")
+        return
+    var sidewalk_edges := int(navigation.get_meta("sidewalk_edges", 0))
+    var crossing_edges := int(navigation.get_meta("crossing_edges", 0))
+    if sidewalk_edges < 100 or crossing_edges < 100:
+        _fail("Pedestrian route graph is incomplete: %d sidewalk edges, %d crossing edges." % [sidewalk_edges, crossing_edges])
+        return
+    var route_result: Dictionary = navigation.call("validate_route", Vector3(-49.0, 0.0, -49.0), Vector3(49.0, 0.0, 49.0))
+    if not bool(route_result.get("ok", false)) or int(route_result.get("waypoints", 0)) < 4 or int(route_result.get("crossings", 0)) < 1:
+        _fail("CBD sidewalk route did not use connected sidewalk and crossing waypoints: " + str(route_result))
+        return
+
+    sample.set_city_hour(23.0)
+    if sample.routine_state != "home":
+        _fail("Civilian night schedule did not switch to home.")
+        return
+    sample.set_city_hour(12.0)
+    if sample.routine_state != "working" or sample.pedestrian_route.size() < 2:
+        _fail("Civilian work schedule did not produce a pedestrian route.")
+        return
+    var partner := sample.duplicate() as AmbientCitizen
+    partner.citizen_name = sample.citizen_name + "_SocialTest"
+    partner.occupation = "Taxi operator"
+    var contextual_lines: Array[String] = sample._social_dialogue_for_partner(partner)
+    if contextual_lines.is_empty():
+        _fail("Occupation-aware social dialogue returned no lines.")
+        return
+    partner.free()
+
+    var hazard := Node3D.new()
+    hazard.name = "Batch7HazardVehicle"
+    hazard.add_to_group("ai_traffic_vehicles")
+    hazard.global_position = sample.global_position + Vector3(1.0, 0.0, 0.0)
+    world.add_child(hazard)
+    var avoidance: Vector3 = sample._nearby_hazard_direction()
+    if avoidance.length_squared() < 0.01:
+        _fail("Civilian did not detect a nearby traffic hazard.")
+        return
+    hazard.queue_free()
+
+    var doors := get_nodes_in_group("core_building_doors")
+    var entrance: Node3D
+    var exit_door: Node3D
+    for candidate in doors:
+        if candidate is Node3D and not bool(candidate.get("inside_door")):
+            entrance = candidate as Node3D
+            break
+    if entrance == null:
+        _fail("No core building entrance is available for civilian entry testing.")
+        return
+    for candidate in doors:
+        if candidate is Node3D and bool(candidate.get("inside_door")) and str(candidate.get("building_name")) == str(entrance.get("building_name")):
+            exit_door = candidate as Node3D
+            break
+    if exit_door == null:
+        _fail("The selected building has no paired civilian exit.")
+        return
+    entrance.call("enter_civilian", sample)
+    if not sample.inside_building or not bool(sample.get_meta("inside_building", false)) or sample.global_position.distance_to(entrance.get("inside_position")) > 0.2:
+        _fail("Civilian did not enter the paired building interior.")
+        return
+    exit_door.call("exit_civilian", sample)
+    if sample.inside_building or bool(sample.get_meta("inside_building", true)) or sample.global_position.distance_to(exit_door.get("outside_position")) > 0.2:
+        _fail("Civilian did not return through the building exit.")
+        return
+
+    var transit_manager := world.get_node_or_null("TransitPassengerManager")
+    if transit_manager == null:
+        _fail("TransitPassengerManager is not integrated.")
+        return
+    await process_frame
+    await physics_frame
+    var stop_records: Dictionary = transit_manager.get("stop_records")
+    if stop_records.is_empty():
+        _fail("No registered passenger stops were loaded.")
+        return
+    var stop_ids: Array = stop_records.keys()
+    var test_bus := CharacterBody3D.new()
+    test_bus.set_script(load("res://scripts/ambient_traffic_vehicle.gd"))
+    test_bus.set("is_bus", true)
+    test_bus.set("bus_stop_id", str(stop_ids[0]))
+    test_bus.set_physics_process(false)
+    world.add_child(test_bus)
+    transit_manager.call("handle_bus_stop", test_bus)
+    var boarded := int(transit_manager.get("boarding_count"))
+    if boarded < 1:
+        _fail("No waiting civilian boarded the bus at a registered stop.")
+        return
+    test_bus.set("bus_stop_id", str(stop_ids[1] if stop_ids.size() > 1 else stop_ids[0]))
+    transit_manager.call("handle_bus_stop", test_bus)
+    var disembarked := int(transit_manager.get("disembarking_count"))
+    if disembarked < 1:
+        _fail("Bus passengers did not disembark at the next serviced stop.")
+        return
+    test_bus.queue_free()
+
+    var crowd_manager := world.get_node_or_null("CrowdPerformanceManager")
+    if crowd_manager == null:
+        _fail("CrowdPerformanceManager is not integrated.")
+        return
+    crowd_manager.call("_refresh_crowd")
+    if int(crowd_manager.get("active_count")) >= citizens.size():
+        _fail("Crowd LOD did not reduce the number of active physics actors.")
+        return
+
+    var save_manager := root.get_node_or_null("SaveManager")
+    if save_manager == null:
+        _fail("SaveManager autoload is unavailable.")
+        return
+    if not bool(save_manager.call("save_game", player)):
+        _fail("SaveManager could not write the civilian persistence snapshot.")
+        return
+    var saved_data: Dictionary = save_manager.call("load_game")
+    var saved_civilians: Variant = saved_data.get("civilian_state", [])
+    if not saved_civilians is Array or saved_civilians.is_empty():
+        _fail("Save snapshot did not contain important civilian identities and schedules.")
+        return
+    var original_position := sample.global_position
+    sample.global_position += Vector3(9.0, 0.0, 0.0)
+    save_manager.call("apply_saved_civilians", saved_data)
+    if sample.global_position.distance_to(original_position) > 0.25:
+        _fail("Civilian position and identity state did not restore from save.")
+        return
+
+    print("BATCH 7 CIVILIAN SYSTEMS PASSED: %d civilians, %d visible imported models, %d collision bodies, %d interaction areas, %d rigged actors, %d animated actors; %d sidewalk edges, %d marked-crossing edges; schedules, contextual social dialogue, traffic hazard response, paired building entry/exit, bus boarding/disembarking, crowd LOD and civilian save/load verified." % [citizens.size(), valid_models, collision_ready, interaction_ready, rigged, animated, sidewalk_edges, crossing_edges])
     quit(0)
