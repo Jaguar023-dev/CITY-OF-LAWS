@@ -11,6 +11,7 @@ var point_lookup: Dictionary = {}
 var next_point_id: int = 1
 var built_crossing_edges: int = 0
 var built_sidewalk_edges: int = 0
+var crossing_edge_lookup: Dictionary = {}
 
 func _ready() -> void:
     add_to_group("pedestrian_navigation")
@@ -44,9 +45,15 @@ func _connect_positions(first: Vector3, second: Vector3, crossing: bool) -> void
         return
     graph.connect_points(first_id, second_id, true)
     if crossing:
+        crossing_edge_lookup[_edge_key(first, second)] = true
         built_crossing_edges += 1
     else:
         built_sidewalk_edges += 1
+
+func _edge_key(first: Vector3, second: Vector3) -> String:
+    var first_key := _key(first)
+    var second_key := _key(second)
+    return first_key + "|" + second_key if first_key < second_key else second_key + "|" + first_key
 
 func _build_grid(center: Vector3, road_centers: Array, sidewalk_offset: float) -> void:
     # Every road intersection has four sidewalk corners.
@@ -140,4 +147,4 @@ func validate_route(start: Vector3, finish: Vector3) -> Dictionary:
     return {"ok": route.size() >= 2, "waypoints": route.size(), "crossings": crossing_count, "route": route}
 
 func _is_crossing_edge(first: Vector3, second: Vector3) -> bool:
-    return absf(first.x - second.x) > 6.0 and absf(first.z - second.z) < 0.2 or absf(first.z - second.z) > 6.0 and absf(first.x - second.x) < 0.2
+    return crossing_edge_lookup.has(_edge_key(first, second))
