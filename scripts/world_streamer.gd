@@ -61,8 +61,9 @@ func _refresh_chunks() -> void:
     for actor in get_tree().get_nodes_in_group("emergency_vehicles"):
         if not is_instance_valid(actor) or not actor is Node3D:
             continue
-        if bool(actor.get("route_completed")):
-            continue
+        # Keep the scene/hospital/station collision district loaded even after
+        # a route leg completes. EmergencyServices may immediately begin the
+        # next leg (or perform scene work) before this vehicle is freed.
         anchor_grids.append(_grid_for_position((actor as Node3D).global_position))
     for district in Layout.get_districts():
         var grid: Vector2i = district["grid"]
