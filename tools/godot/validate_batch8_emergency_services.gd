@@ -120,7 +120,9 @@ func _run() -> void:
             if str(incident.get("status", "")) in ["route_error", "unit_unavailable"]:
                 break
         if not arrived:
-            var reason := "status=%s position=%s waypoint=%d speed=%.2f blocked_timer=%.2f blocker=%s blocker_groups=%s normal=%s sensor_hit=%s" % [str(incident.get("status", "")), str(vehicle.global_position), int(vehicle.get("route_index")), float(vehicle.get("current_speed")), float(vehicle.get("blocked_timer")), str(vehicle.get("last_blocker_name")), str(vehicle.get("last_blocker_groups")), str(vehicle.get("last_blocker_normal")), str(vehicle.get("forward_sensor") != null and (vehicle.get("forward_sensor") as RayCast3D).is_colliding())]
+            var route_points: Array = vehicle.get("route_points")
+            var next_waypoint: Variant = route_points[int(vehicle.get("route_index"))] if int(vehicle.get("route_index")) >= 0 and int(vehicle.get("route_index")) < route_points.size() else Vector3.ZERO
+            var reason := "status=%s position=%s waypoint=%d next=%s speed=%.2f blocked_timer=%.2f blocker=%s blocker_groups=%s normal=%s blocker_position=%s collision_point=%s sensor_hit=%s" % [str(incident.get("status", "")), str(vehicle.global_position), int(vehicle.get("route_index")), str(next_waypoint), float(vehicle.get("current_speed")), float(vehicle.get("blocked_timer")), str(vehicle.get("last_blocker_name")), str(vehicle.get("last_blocker_groups")), str(vehicle.get("last_blocker_normal")), str(vehicle.get("last_blocker_position")), str(vehicle.get("last_collision_point")), str(vehicle.get("forward_sensor") != null and (vehicle.get("forward_sensor") as RayCast3D).is_colliding())]
             failed_units.append("%s: failed to reach scene (%s)" % [unit_id, reason])
             print("BATCH 8 VEHICLE FAIL: %s road journey %s" % [unit_id, reason])
             services.call("cancel_incident", incident_id)
