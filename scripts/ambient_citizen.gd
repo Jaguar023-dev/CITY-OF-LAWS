@@ -418,6 +418,9 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
         selected_path = "res://assets/external/people/construction-worker.glb"
     elif role.contains("paramedic") or role.contains("medical"):
         selected_path = "res://assets/external/people/doctor.glb"
+    elif role.contains("government") or role.contains("clerk") or role.contains("civil secretary"):
+        var office_models := ["res://assets/external/people/business-man.glb", "res://assets/external/people/business-woman.glb"]
+        selected_path = office_models[appearance_rng.randi_range(0, office_models.size() - 1)]
     var packed_character := load(selected_path) as PackedScene
     if packed_character == null:
         push_warning("Could not load external citizen model: " + selected_path)

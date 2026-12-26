@@ -280,6 +280,10 @@ func _add_vehicle_collision() -> void:
         shape.size = Vector3(2.5, 2.7, 6.0)
     elif vehicle_kind.to_lower() == "ambulance":
         shape.size = Vector3(2.2, 2.35, 5.6)
+    elif vehicle_kind.to_lower() in ["militaryapc", "militarymrap"]:
+        shape.size = Vector3(2.7, 2.7, 6.8)
+    elif vehicle_kind.to_lower() == "militarytruck":
+        shape.size = Vector3(2.6, 3.0, 7.2)
     else:
         shape.size = Vector3(2.15, 1.9, 4.7)
     collision.shape = shape
@@ -417,6 +421,18 @@ func _build_external_vehicle() -> bool:
             emergency_model_path = "res://assets/external/packs/voxel-city-districts/voxel-city-districts-ambulance-ac35e1dd.glb"
             emergency_model_name = "DedicatedAmbulance"
             emergency_target_length = 5.4
+        "militaryapc":
+            emergency_model_path = "res://assets/external/security/military/apc-8x8.glb"
+            emergency_model_name = "DedicatedMilitaryAPC"
+            emergency_target_length = 7.0
+        "militarymrap":
+            emergency_model_path = "res://assets/external/security/military/mrap-4x4.glb"
+            emergency_model_name = "DedicatedMilitaryMRAP"
+            emergency_target_length = 5.2
+        "militarytruck":
+            emergency_model_path = "res://assets/external/security/military/army-cargo-truck.glb"
+            emergency_model_name = "DedicatedMilitaryLogisticsTruck"
+            emergency_target_length = 6.8
     if not emergency_model_path.is_empty() and ResourceLoader.exists(emergency_model_path):
         var emergency_scene := load(emergency_model_path) as PackedScene
         if emergency_scene != null:
@@ -428,7 +444,8 @@ func _build_external_vehicle() -> bool:
                 body_root.add_child(emergency_model)
                 _fit_vehicle_model(emergency_model, emergency_target_length)
                 _collect_wheels(emergency_model)
-                _add_police_lightbar()
+                if is_emergency_vehicle:
+                    _add_police_lightbar()
                 using_external_model = true
                 return true
 

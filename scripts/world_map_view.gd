@@ -83,6 +83,7 @@ func _draw() -> void:
     _draw_rail(origin, scale_factor)
     _draw_route(origin, scale_factor)
     _draw_landmarks(origin, scale_factor)
+    _draw_emergency_operations(origin, scale_factor)
     _draw_player(origin, scale_factor)
     _draw_compass()
     _draw_scale(scale_factor)
@@ -232,6 +233,30 @@ func _draw_landmarks(origin: Vector2, scale_factor: float) -> void:
             draw_string(ThemeDB.fallback_font,point+Vector2(-3.0,3.0),_category_glyph(str(marker.get("category",""))),HORIZONTAL_ALIGNMENT_CENTER,-1,8,Color(0.025,0.04,0.04))
         if zoom > 1.55 or str(marker.get("id","")) == str(selected_location.get("id","")):
             draw_string(ThemeDB.fallback_font, point + Vector2(7,-5), name, HORIZONTAL_ALIGNMENT_LEFT, 190.0, 10, Color(0.93,0.95,0.88))
+
+
+func _draw_emergency_operations(origin: Vector2, scale_factor: float) -> void:
+    var services := get_tree().get_first_node_in_group("emergency_services")
+    if services == null:
+        return
+    for unit in services.call("get_unit_registry"):
+        if str(unit.get("status","available")) == "available":
+            continue
+        var unit_position: Vector3 = unit.get("current_position",Vector3.ZERO)
+        var point := _map_point(unit_position,origin,scale_factor)
+        var colour := Color(0.30,0.62,1.0) if str(unit.get("service","")) == "police" else (Color(1.0,0.40,0.16) if str(unit.get("service","")) == "fire" else Color(0.95,0.94,0.78))
+        draw_circle(point, maxf(4.0,5.0*zoom), colour)
+        if zoom > 0.8:
+            draw_string(ThemeDB.fallback_font,point+Vector2(6,-5),str(unit.get("service","")).to_upper(),HORIZONTAL_ALIGNMENT_LEFT,100.0,9,Color(0.97,0.97,0.91))
+    for incident in services.call("get_active_incident_registry"):
+        var target: Vector3 = incident.get("location",Vector3.ZERO)
+        var target_point := _map_point(target,origin,scale_factor)
+        var unit_position: Vector3 = incident.get("unit_position",target)
+        var unit_point := _map_point(unit_position,origin,scale_factor)
+        draw_line(unit_point,target_point,Color(1.0,0.20,0.15,0.75),maxf(1.5,2.0*zoom))
+        draw_circle(target_point,maxf(5.0,6.0*zoom),Color(1.0,0.16,0.12))
+        if zoom > 0.65:
+            draw_string(ThemeDB.fallback_font,target_point+Vector2(7,4),str(incident.get("id","INC")),HORIZONTAL_ALIGNMENT_LEFT,90.0,9,Color(1.0,0.86,0.80))
 
 func _draw_player(origin: Vector2, scale_factor: float) -> void:
     if player_ref == null or not is_instance_valid(player_ref): return

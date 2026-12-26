@@ -35,6 +35,21 @@ class CityMiniMap extends Control:
             var offset := Vector2(position.x-player_position.x,position.z-player_position.z)
             if offset.length() < 88.0:
                 draw_circle(centre+offset*scale_factor,2.3,Color(0.95,0.77,0.36))
+        var emergency_services := get_tree().get_first_node_in_group("emergency_services")
+        if emergency_services != null:
+            for unit in emergency_services.call("get_unit_registry"):
+                if str(unit.get("status","available")) == "available":
+                    continue
+                var unit_position: Vector3 = unit.get("current_position",Vector3.ZERO)
+                var unit_offset := Vector2(unit_position.x-player_position.x,unit_position.z-player_position.z)
+                if unit_offset.length() < 88.0:
+                    var unit_colour := Color(0.28,0.58,1.0) if str(unit.get("service","")) == "police" else (Color(1.0,0.36,0.14) if str(unit.get("service","")) == "fire" else Color(0.96,0.94,0.80))
+                    draw_circle(centre+unit_offset*scale_factor,4.0,unit_colour)
+            for incident in emergency_services.call("get_active_incident_registry"):
+                var target: Vector3 = incident.get("location",Vector3.ZERO)
+                var target_offset := Vector2(target.x-player_position.x,target.z-player_position.z)
+                if target_offset.length() < 88.0:
+                    draw_circle(centre+target_offset*scale_factor,4.2,Color(1.0,0.12,0.10))
         var forward := -player_ref.global_transform.basis.z
         var direction := Vector2(forward.x,forward.z).normalized()
         draw_line(centre,centre+direction*13.0,Color(1.0,0.88,0.48),3.0)
@@ -62,6 +77,8 @@ var map_destination := Vector3(INF,0.0,INF)
 var selected_map_location: Dictionary = {}
 var previous_mouse_mode := Input.MOUSE_MODE_VISIBLE
 var minimap_view: CityMiniMap
+var emergency_status_label: Label
+var emergency_refresh_clock: float = 0.0
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -99,6 +116,11 @@ func _ready() -> void:
     objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     content.add_child(objective_label)
     _add_emergency_dispatch_controls(content)
+    emergency_status_label = Label.new()
+    emergency_status_label.text = "ACTIVE RESPONSES: none"
+    emergency_status_label.add_theme_font_size_override("font_size", 11)
+    emergency_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    content.add_child(emergency_status_label)
 
     var minimap_panel := PanelContainer.new()
     minimap_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -172,6 +194,27 @@ func _ready() -> void:
         _on_objective_changed(str(mission_state.get("current_objective")))
 
 
+
+
+func _process(delta: float) -> void:
+    emergency_refresh_clock += delta
+    if emergency_refresh_clock < 1.0:
+        return
+    emergency_refresh_clock = 0.0
+    if emergency_status_label == null:
+        return
+    var services := get_tree().get_first_node_in_group("emergency_services")
+    if services == null:
+        emergency_status_label.text = "ACTIVE RESPONSES: unavailable"
+        return
+    var active: Array = services.call("get_active_incident_registry")
+    if active.is_empty():
+        emergency_status_label.text = "ACTIVE RESPONSES: none"
+        return
+    var lines: Array[String] = []
+    for incident in active.slice(0, 3):
+        lines.append("%s %s • %s" % [str(incident.get("id","")), str(incident.get("type","")).to_upper(), str(incident.get("status","")).replace("_"," ").to_upper()])
+    emergency_status_label.text = "ACTIVE RESPONSES: " + " | ".join(lines)
 
 func _input(event: InputEvent) -> void:
     if map_overlay != null and map_overlay.visible and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
