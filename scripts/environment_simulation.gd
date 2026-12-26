@@ -32,7 +32,9 @@ var base_fog_density := 0.0018
 var base_sky_top := Color(0.12, 0.27, 0.43)
 var base_sky_horizon := Color(0.66, 0.76, 0.82)
 var road_original_materials: Dictionary = {}
+var road_wet_materials: Dictionary = {}
 var vehicle_base_grip: Dictionary = {}
+var last_wet_value := -1.0
 var last_hour := -1.0
 
 func _ready() -> void:
@@ -224,25 +226,29 @@ func _update_wet_surfaces() -> void:
         wet = 0.72 * weather_intensity
     elif weather_state == WEATHER_THUNDERSTORM:
         wet = weather_intensity
-    for road in get_tree().get_nodes_in_group("city_road_surfaces"):
-        var road_meshes: Array[Node] = []
-        if road is MeshInstance3D:
-            road_meshes.append(road)
-        elif road is Node:
-            road_meshes = (road as Node).find_children("*", "MeshInstance3D", true, false)
-        for mesh_candidate in road_meshes:
-            var mesh_node := mesh_candidate as MeshInstance3D
-            if mesh_node == null:
-                continue
-            var road_id := mesh_node.get_instance_id()
-            if not road_original_materials.has(road_id):
-                road_original_materials[road_id] = mesh_node.material_override
-            var original := road_original_materials[road_id] as Material
-            if original is StandardMaterial3D:
-                var material := (original as StandardMaterial3D).duplicate() as StandardMaterial3D
-                material.roughness = lerpf((original as StandardMaterial3D).roughness, 0.28, wet)
-                material.albedo_color = (original as StandardMaterial3D).albedo_color.lerp(Color(0.10, 0.12, 0.14), wet * 0.24)
-                mesh_node.material_override = material
+    if absf(wet - last_wet_value) >= 0.015:
+        last_wet_value = wet
+        for road in get_tree().get_nodes_in_group("city_road_surfaces"):
+            var road_meshes: Array[Node] = []
+            if road is MeshInstance3D:
+                road_meshes.append(road)
+            elif road is Node:
+                road_meshes = (road as Node).find_children("*", "MeshInstance3D", true, false)
+            for mesh_candidate in road_meshes:
+                var mesh_node := mesh_candidate as MeshInstance3D
+                if mesh_node == null:
+                    continue
+                var road_id := mesh_node.get_instance_id()
+                if not road_original_materials.has(road_id):
+                    road_original_materials[road_id] = mesh_node.material_override
+                var original := road_original_materials[road_id] as Material
+                if original is StandardMaterial3D:
+                    if not road_wet_materials.has(road_id):
+                        road_wet_materials[road_id] = (original as StandardMaterial3D).duplicate()
+                    var material := road_wet_materials[road_id] as StandardMaterial3D
+                    material.roughness = lerpf((original as StandardMaterial3D).roughness, 0.28, wet)
+                    material.albedo_color = (original as StandardMaterial3D).albedo_color.lerp(Color(0.10, 0.12, 0.14), wet * 0.24)
+                    mesh_node.material_override = material if wet > 0.01 else original
     for vehicle in get_tree().get_nodes_in_group("drivable_vehicles"):
         if not vehicle is Node:
             continue
