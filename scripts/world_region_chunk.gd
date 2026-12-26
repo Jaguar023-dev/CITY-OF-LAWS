@@ -1684,7 +1684,20 @@ func _build_drainage_ditch() -> void:
     channel.mesh = plane
     channel.position = Vector3(0.0,0.018,-120.0)
     channel.material_override = _material(Color(0.12,0.25,0.27))
+    channel.add_to_group("drainage_channels")
     add_child(channel)
+    var runoff_area := Area3D.new()
+    runoff_area.name = "DrainageRunoffVolume"
+    runoff_area.add_to_group("drainage_runoff_areas")
+    runoff_area.collision_layer = 0
+    runoff_area.collision_mask = 0
+    var runoff_shape := CollisionShape3D.new()
+    var runoff_box := BoxShape3D.new()
+    runoff_box.size = Vector3(90.0, 0.45, 5.0)
+    runoff_shape.shape = runoff_box
+    runoff_shape.position = Vector3(0.0, -0.20, -120.0)
+    runoff_area.add_child(runoff_shape)
+    add_child(runoff_area)
     for side in [-1.0,1.0]:
         _road_visual(Vector3(0.0,0.09,-120.0 + side * 3.0), Vector3(90.0,0.18,0.6), Color(0.38,0.39,0.32))
 
