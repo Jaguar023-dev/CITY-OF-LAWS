@@ -488,9 +488,12 @@ func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     # and barriers remain unchanged, preserving normal vehicle/world collision.
     var deck_dimensions := dimensions
     if dimensions.x > dimensions.z * 1.5:
-        deck_dimensions.x += 8.0
+        # Extend each road end far enough for full-size response vehicles to
+        # cross streamed district boundaries without striking the deck's vertical
+        # end face before their centre reaches the shared route waypoint.
+        deck_dimensions.x += 24.0
     elif dimensions.z > dimensions.x * 1.5:
-        deck_dimensions.z += 8.0
+        deck_dimensions.z += 24.0
     var mesh := MeshInstance3D.new()
     var box := BoxMesh.new()
     box.size = deck_dimensions
