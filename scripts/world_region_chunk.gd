@@ -514,10 +514,10 @@ func _build_streamed_pedestrian_crossings(road_width: float) -> void:
         for road_z in road_centers:
             for side in [-1.0, 1.0]:
                 for stripe in [-1.0, 0.0, 1.0]:
-                    var z_position := road_z + side * sidewalk_offset + stripe * 0.48
+                    var z_position: float = float(road_z) + side * sidewalk_offset + stripe * 0.48
                     horizontal_batch.set_instance_transform(horizontal_index, Transform3D(Basis(), Vector3(road_x, 0.15, z_position)))
                     horizontal_index += 1
-                    var x_position := road_x + side * sidewalk_offset + stripe * 0.48
+                    var x_position: float = float(road_x) + side * sidewalk_offset + stripe * 0.48
                     vertical_batch.set_instance_transform(vertical_index, Transform3D(Basis(), Vector3(x_position, 0.15, road_z)))
                     vertical_index += 1
     var material := _material(Color(0.91, 0.88, 0.76))
