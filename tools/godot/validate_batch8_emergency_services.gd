@@ -55,6 +55,16 @@ func _run() -> void:
             _fail("No spawned staff member covers the %s service." % required_role)
             return
 
+    var police_patrols := get_nodes_in_group("police_patrol_vehicles")
+    var military_patrols := get_nodes_in_group("military_patrol_vehicles")
+    if police_patrols.is_empty() or military_patrols.is_empty():
+        _fail("Operational police and military road patrols must both be active.")
+        return
+    for patrol in police_patrols + military_patrols:
+        if not bool(patrol.get("using_external_model")) or patrol.get("route_points").size() < 2 or float(patrol.get("cruise_speed")) <= 0.0:
+            _fail("A police or military patrol is missing its imported vehicle or active road route.")
+            return
+
     for scenario in scenarios:
         var service := str(scenario["type"])
         var target: Vector3 = scenario["location"]

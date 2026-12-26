@@ -20,6 +20,7 @@ func _ready() -> void:
     _spawn("Paramedic Miriam", "Paramedic Medical", Vector3(-188,0,320), Color(0.72,0.76,0.79), "medical")
     _spawn("Emergency Doctor Joseph", "Medical Doctor", Vector3(-320,0,-68), Color(0.72,0.76,0.79), "medical")
     _spawn_military_patrol()
+    _spawn_police_patrol()
 
 func _spawn(full_name: String, role_name: String, station: Vector3, uniform_tint: Color, service_role: String) -> void:
     var staff := CharacterBody3D.new()
@@ -67,5 +68,35 @@ func _spawn_military_patrol() -> void:
     patrol.set("route_is_loop", true)
     patrol.position = selected["from"] + Vector3(0.0, 0.06, 0.0)
     patrol.add_to_group("military_patrol_vehicles")
+    patrol.add_to_group("institutional_patrol_vehicles")
+    add_child(patrol)
+
+func _spawn_police_patrol() -> void:
+    var roads := Transport.get_road_segments()
+    var selected: Dictionary = {}
+    var best_distance := INF
+    var base := Vector3(27.0, 0.0, 27.0)
+    for road in roads:
+        var start: Vector3 = road.get("from", Vector3.ZERO)
+        var finish: Vector3 = road.get("to", Vector3.ZERO)
+        var midpoint := (start + finish) * 0.5
+        var distance := midpoint.distance_to(base)
+        if distance < best_distance and distance < 110.0 and start.distance_to(finish) > 35.0:
+            best_distance = distance
+            selected = {"from": start, "to": finish}
+    if selected.is_empty():
+        push_warning("Central police patrol could not find a nearby registered road segment.")
+        return
+    var patrol := CharacterBody3D.new()
+    patrol.set_script(TrafficVehicleScript)
+    patrol.name = "Mwangaza_Police_Patrol_01"
+    patrol.set("vehicle_kind", "Police")
+    patrol.set("cruise_speed", 5.5)
+    var patrol_route: Array[Vector3] = [selected["from"], selected["to"]]
+    patrol.set("route_points", patrol_route)
+    patrol.set("route_index", 0)
+    patrol.set("route_is_loop", true)
+    patrol.position = selected["from"] + Vector3(0.0, 0.06, 0.0)
+    patrol.add_to_group("police_patrol_vehicles")
     patrol.add_to_group("institutional_patrol_vehicles")
     add_child(patrol)
