@@ -182,7 +182,7 @@ func resolve_incident(incident_id: String) -> bool:
             return true
         if next_status == "transporting":
             incident["patient_status"] = "delivered_to_hospital"
-                incident["hospital_arrival_position"] = vehicle.global_position
+            incident["hospital_arrival_position"] = vehicle.global_position
         vehicle.queue_free()
         unit["status"] = "available"
         unit["active_vehicle_instance_id"] = 0
