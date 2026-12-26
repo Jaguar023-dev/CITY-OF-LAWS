@@ -425,6 +425,7 @@ func _build_roads() -> void:
             var side: float = float(side_value)
             _build_core_sidewalk_line(true,road_coordinate + side * (ROAD_WIDTH * 0.5 + 1.0),road_coordinates)
             _build_core_sidewalk_line(false,road_coordinate + side * (ROAD_WIDTH * 0.5 + 1.0),road_coordinates)
+    _build_core_pedestrian_crossings(road_coordinates)
     _build_divided_expressways()
     # Broken centre lines make the road network legible from street level.
     for lane in range(-3, 4):
@@ -433,6 +434,48 @@ func _build_roads() -> void:
             _road(Vector3(lane * BLOCK_SPACING, 0.075, mark_z), Vector3(0.16, 0.025, 4.2), Color(0.82, 0.78, 0.60))
             var mark_x := segment * 10.0
             _road(Vector3(mark_x, 0.075, lane * BLOCK_SPACING), Vector3(4.2, 0.025, 0.16), Color(0.82, 0.78, 0.60))
+
+func _build_core_pedestrian_crossings(road_coordinates: Array[float]) -> void:
+    # Two MultiMeshes draw zebra crossings at every CBD junction without
+    # creating hundreds of individual draw calls on Android.
+    var horizontal_batch := MultiMesh.new()
+    horizontal_batch.transform_format = MultiMesh.TRANSFORM_3D
+    var horizontal_mesh := BoxMesh.new()
+    horizontal_mesh.size = Vector3(ROAD_WIDTH, 0.025, 0.22)
+    horizontal_batch.mesh = horizontal_mesh
+    var vertical_batch := MultiMesh.new()
+    vertical_batch.transform_format = MultiMesh.TRANSFORM_3D
+    var vertical_mesh := BoxMesh.new()
+    vertical_mesh.size = Vector3(0.22, 0.025, ROAD_WIDTH)
+    vertical_batch.mesh = vertical_mesh
+    var crossing_count := road_coordinates.size() * road_coordinates.size() * 4 * 3
+    horizontal_batch.instance_count = crossing_count
+    vertical_batch.instance_count = crossing_count
+    var horizontal_index := 0
+    var vertical_index := 0
+    for road_x in road_coordinates:
+        for road_z in road_coordinates:
+            for side in [-1.0, 1.0]:
+                for stripe in [-1.0, 0.0, 1.0]:
+                    var z_position := float(road_z) + side * (ROAD_WIDTH * 0.5 + 1.0) + stripe * 0.48
+                    horizontal_batch.set_instance_transform(horizontal_index, Transform3D(Basis(), Vector3(float(road_x), 0.15, z_position)))
+                    horizontal_index += 1
+                    var x_position := float(road_x) + side * (ROAD_WIDTH * 0.5 + 1.0) + stripe * 0.48
+                    vertical_batch.set_instance_transform(vertical_index, Transform3D(Basis(), Vector3(x_position, 0.15, float(road_z))))
+                    vertical_index += 1
+    var material := _material(Color(0.91, 0.88, 0.76))
+    var horizontal := MultiMeshInstance3D.new()
+    horizontal.name = "CBDZebraCrossingsEastWest"
+    horizontal.multimesh = horizontal_batch
+    horizontal.material_override = material
+    horizontal.add_to_group("pedestrian_crossing_markings")
+    add_child(horizontal)
+    var vertical := MultiMeshInstance3D.new()
+    vertical.name = "CBDZebraCrossingsNorthSouth"
+    vertical.multimesh = vertical_batch
+    vertical.material_override = material
+    vertical.add_to_group("pedestrian_crossing_markings")
+    add_child(vertical)
 
 func _build_core_sidewalk_line(vertical: bool, fixed_position: float, crossing_coordinates: Array[float]) -> void:
     var body := StaticBody3D.new()
