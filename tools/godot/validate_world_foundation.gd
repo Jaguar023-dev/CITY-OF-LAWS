@@ -124,12 +124,27 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
             continue
         found_count += 1
         var route: Array = ambient_vehicle.get_meta("route_points", [])
-        if route.size() != 4:
-            return "Ambient vehicle in %s is missing its four-point street route." % district_id
-        for point_index in range(4):
-            var route_point: Vector3 = route[point_index]
-            if route_point.distance_to(expected_route[point_index]) > 0.01:
-                return "Ambient vehicle in %s is not following its registered street grid." % district_id
+        if route.size() < 4:
+            return "Ambient vehicle in %s is missing its registered street route." % district_id
+        # Buses may have extra Manhattan waypoints inserted to reach a registered
+        # stop. Validate the original four street-loop corners as an ordered
+        # subsequence rather than incorrectly requiring every vehicle to have
+        # exactly four points.
+        var expected_index := 0
+        for route_value in route:
+            if expected_index >= expected_route.size():
+                break
+            if route_value is Vector3 and (route_value as Vector3).distance_to(expected_route[expected_index]) <= 0.01:
+                expected_index += 1
+        if expected_index != expected_route.size():
+            return "Ambient vehicle in %s is not following its registered street grid." % district_id
+        if bool(ambient_vehicle.get_meta("is_bus", false)):
+            var stop_indices: Array = ambient_vehicle.get("bus_stop_waypoint_indices")
+            if stop_indices.is_empty():
+                return "Bus in %s has no registered stop waypoint." % district_id
+            var stop_index := int(stop_indices[0])
+            if stop_index < 0 or stop_index >= route.size():
+                return "Bus in %s has an invalid stop waypoint." % district_id
     var expected_count := 40 if district_id == "central_business_district" else 8
     if found_count != expected_count:
         return "District %s has %d ambient vehicles; expected %d." % [district_id, found_count, expected_count]
