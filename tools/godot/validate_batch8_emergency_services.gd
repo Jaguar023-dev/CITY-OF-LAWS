@@ -1,6 +1,7 @@
 extends SceneTree
-## Batch 8 emergency services integration acceptance test.
 const MainScene = preload("res://scenes/main.tscn")
+const MapData = preload("res://scripts/map_data.gd")
+const Transport = preload("res://scripts/transport_network.gd")
 
 func _initialize() -> void:
     call_deferred("_run")
@@ -14,64 +15,130 @@ func _run() -> void:
     root.add_child(main)
     await process_frame
     await physics_frame
-    await process_frame
-
+    var player := _find_player(main)
+    if player != null:
+        player.global_position = Vector3(700,60,700)
     var services := get_first_node_in_group("emergency_services")
     if services == null:
-        _fail("EmergencyServices is not integrated into the main world.")
+        _fail("EmergencyServices is missing from the world.")
         return
     var units: Array = services.call("get_unit_registry")
     if units.size() < 8:
-        _fail("Only %d emergency units are registered; expected police, fire and ambulance coverage." % units.size())
+        _fail("Expected at least eight police, fire and medical units.")
         return
-
-    var required_services := ["police", "fire", "medical"]
-    for service in required_services:
-        if services.call("get_available_unit_count", service) < 1:
-            _fail("No available response unit is registered for %s." % service)
+    var roads: Array = Transport.get_road_segments()
+    var scenarios: Array = []
+    for service in ["police","fire","medical"]:
+        var candidate := _find_distant_destination(units,service,roads)
+        if candidate.is_empty():
+            _fail("No connected road destination at least 55m from a %s station." % service)
             return
-
-    var scenarios := [
-        {"type": "police", "location": Vector3(31.0, 0.0, 31.0)},
-        {"type": "fire", "location": Vector3(-116.0, 0.0, 124.0)},
-        {"type": "medical", "location": Vector3(-384.0, 0.0, -64.0)}
-    ]
-    var accepted := 0
+        scenarios.append({"type":service,"location":candidate["location"],"unit_id":candidate["unit_id"]})
     for scenario in scenarios:
-        var result: Dictionary = services.call("create_incident", str(scenario["type"]), scenario["location"], "Batch 8 automated dispatch acceptance")
-        if not bool(result.get("ok", false)):
-            _fail("Could not dispatch %s incident: %s" % [str(scenario["type"]), str(result.get("error", "unknown route error"))])
+        var service := str(scenario["type"])
+        var target: Vector3 = scenario["location"]
+        var result: Dictionary = services.call("create_incident",service,target,"Batch 8 physical journey test")
+        if not bool(result.get("ok",false)) or str(result.get("unit_id","")) != str(scenario["unit_id"]):
+            _fail("%s dispatch failed or selected an unexpected station: %s" % [service,str(result)])
             return
-        var incident_id := str(result.get("incident_id", ""))
-        var incident: Dictionary = services.call("get_incident", incident_id)
-        if incident.is_empty() or str(incident.get("status", "")) != "en_route":
-            _fail("Incident registry did not retain the en-route state for %s." % str(scenario["type"]))
+        var incident_id := str(result.get("incident_id",""))
+        var incident: Dictionary = services.call("get_incident",incident_id)
+        var vehicle := instance_from_id(int(incident.get("vehicle_instance_id",0))) as Node3D
+        if not is_instance_valid(vehicle) or not bool(vehicle.get("is_emergency_vehicle")) or not bool(vehicle.get("using_external_model")):
+            _fail("%s response did not create its imported emergency traffic vehicle." % service)
             return
-        if int(incident.get("route_points", 0)) < 2 or float(incident.get("route_distance_m", 0.0)) <= 0.0:
-            _fail("Incident %s has no valid road route." % incident_id)
+        var start := vehicle.global_position
+        var arrived := false
+        for frame in range(1800):
+            await physics_frame
+            incident = services.call("get_incident",incident_id)
+            if str(incident.get("status","")) == "on_scene":
+                arrived = true
+                break
+            if str(incident.get("status","")) in ["route_error","unit_unavailable"]:
+                break
+        if not arrived:
+            _fail("%s vehicle did not complete its road journey: status=%s position=%s waypoint=%d" % [service,str(incident.get("status","")),str(vehicle.global_position),int(vehicle.get("route_index"))])
             return
-        var vehicle := instance_from_id(int(incident.get("vehicle_instance_id", 0))) as Node3D
-        if not is_instance_valid(vehicle) or not vehicle.is_in_group("emergency_vehicles"):
-            _fail("Incident %s did not create an emergency response vehicle." % incident_id)
+        var moved := start.distance_to(vehicle.global_position)
+        if moved < 25.0 or vehicle.global_position.distance_to(target) > 2.5 or not bool(vehicle.get("route_completed")):
+            _fail("%s arrived without completing physical travel: moved %.1fm, target error %.1fm." % [service,moved,vehicle.global_position.distance_to(target)])
             return
-        if not bool(vehicle.get("is_emergency_vehicle")) or not bool(vehicle.get("using_external_model")):
-            _fail("Incident %s did not use the shared emergency traffic controller and imported response vehicle model." % incident_id)
+        for frame in range(420):
+            await physics_frame
+            incident = services.call("get_incident",incident_id)
+            if bool(incident.get("scene_action_complete",false)):
+                break
+        if not bool(incident.get("scene_action_complete",false)) or str(incident.get("status","")) != "working":
+            _fail("%s crew did not complete its scene task." % service)
             return
-        await process_frame
-        await physics_frame
-        await process_frame
-        var arrived: Dictionary = services.call("get_incident", incident_id)
-        if str(arrived.get("status", "")) != "on_scene":
-            _fail("The nearby %s response did not transition to on_scene." % str(scenario["type"]))
+        if not bool(services.call("resolve_incident",incident_id)):
+            _fail("%s incident could not be resolved." % service)
             return
-        if not bool(services.call("resolve_incident", incident_id)):
-            _fail("Incident %s could not be resolved." % incident_id)
+        var returned := false
+        for frame in range(1800):
+            await physics_frame
+            if services.call("get_available_unit_count",service) > 0:
+                returned = true
+                break
+        if not returned:
+            _fail("%s unit failed to return to station." % service)
             return
-        var resolved: Dictionary = services.call("get_incident", incident_id)
-        if str(resolved.get("status", "")) != "resolved":
-            _fail("Incident %s did not persist its resolved state." % incident_id)
-            return
-        accepted += 1
-
-    print("BATCH 8 EMERGENCY ACCEPTANCE PASSED: %d incident types dispatched through the registered road graph, spawned imported response vehicles, reached on_scene and resolved." % accepted)
+        print("BATCH 8 RESPONSE ACCEPTED: %s drove %.1fm, completed scene work and returned to base." % [service,moved])
+    var checkpoint := _find_checkpoint(main)
+    if checkpoint == null or player == null:
+        _fail("Defence checkpoint or player is missing.")
+        return
+    var gate: Node3D = checkpoint.get("gate_pivot")
+    if gate == null:
+        _fail("Defence checkpoint has no physical swing gate.")
+        return
+    player.global_position = checkpoint.global_position
+    var angle := float(gate.rotation.y)
+    checkpoint.call("interact",player)
+    await create_timer(0.9).timeout
+    if not bool(checkpoint.get("is_open")) or absf(gate.rotation.y-angle) < 0.5:
+        _fail("Checkpoint did not open its physical gate.")
+        return
+    print("BATCH 8 SECURITY ACCEPTANCE PASSED.")
+    print("BATCH 8 EMERGENCY ACCEPTANCE PASSED: police, fire and medical journeys, scene tasks and station returns verified.")
     quit(0)
+
+func _find_distant_destination(units: Array, service: String, roads: Array) -> Dictionary:
+    var best: Dictionary = {}
+    var best_distance := INF
+    for road in roads:
+        for point in [road.get("from",Vector3.ZERO),road.get("to",Vector3.ZERO)]:
+            var selected := ""
+            var base := Vector3.ZERO
+            var separation := INF
+            for unit in units:
+                if str(unit.get("service","")) != service or str(unit.get("status","")) != "available":
+                    continue
+                var candidate_base: Vector3 = unit.get("base_position",Vector3.ZERO)
+                var gap := candidate_base.distance_to(point)
+                if gap < separation:
+                    separation = gap
+                    base = candidate_base
+                    selected = str(unit.get("id",""))
+            if selected.is_empty() or separation < 55.0 or separation > 320.0:
+                continue
+            var route: Dictionary = MapData.find_route(base,point,roads)
+            if bool(route.get("ok",false)):
+                var distance := float(route.get("distance_m",0.0))
+                if distance >= 55.0 and distance < best_distance:
+                    best_distance = distance
+                    best = {"location":point,"unit_id":selected}
+    return best
+
+func _find_checkpoint(root_node: Node) -> Area3D:
+    for node in root_node.find_children("*","Area3D",true,false):
+        if node.name == "DefenceCampusCheckpointInteraction":
+            return node as Area3D
+    return null
+
+func _find_player(root_node: Node) -> Node3D:
+    for node in root_node.get_tree().get_nodes_in_group("player"):
+        if node is Node3D:
+            return node as Node3D
+    return null
