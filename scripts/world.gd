@@ -436,6 +436,12 @@ func _build_roads() -> void:
     # The persistent core is not streamed, so this connection must be built here
     # just like the +105 m street above; keep standard road collision intact.
     _road(Vector3(0.0, 0.045, -105.0), Vector3(320.0, 0.14, 8.0), Color(0.095, 0.105, 0.108), "city_road_surfaces")
+    # Complete the matching north-south local streets in the persistent core.
+    # Streamed districts create both +/-105 m offsets, but grid ZERO is never
+    # streamed; without these two decks vehicles hit the side of the east-west
+    # street when following routes through the central junctions.
+    _road(Vector3(-105.0, 0.045, 0.0), Vector3(8.0, 0.14, 320.0), Color(0.095, 0.105, 0.108), "city_road_surfaces")
+    _road(Vector3(105.0, 0.045, 0.0), Vector3(8.0, 0.14, 320.0), Color(0.095, 0.105, 0.108), "city_road_surfaces")
     # Sidewalks stop at every perpendicular carriageway instead of covering
     # intersections and hiding the actual road collision.
     for road_coordinate in road_coordinates:
