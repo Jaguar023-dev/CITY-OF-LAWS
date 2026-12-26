@@ -97,9 +97,9 @@ func _place_asset(path: String, parent: Node3D, node_name: String, pos: Vector3,
         wildlife.position = pos
         wildlife.rotation.y = yaw
         wildlife.set_script(load("res://scripts/wildlife_actor.gd"))
-        wildlife.species_id = "cow" if node_name == "VillageDairyCow" else ("chicken" if node_name.begins_with("VillageHen") else "goat")
-        wildlife.walk_speed = 0.32 if node_name == "VillageDairyCow" else (0.42 if node_name.begins_with("VillageHen") else 0.62)
-        wildlife.wander_radius = 5.5 if node_name == "VillageDairyCow" else 6.5
+        wildlife.set("species_id", "cow" if node_name == "VillageDairyCow" else ("chicken" if node_name.begins_with("VillageHen") else "goat"))
+        wildlife.set("walk_speed", 0.32 if node_name == "VillageDairyCow" else (0.42 if node_name.begins_with("VillageHen") else 0.62))
+        wildlife.set("wander_radius", 5.5 if node_name == "VillageDairyCow" else 6.5)
         wildlife.add_child(instance)
         parent.add_child(wildlife)
         return wildlife
