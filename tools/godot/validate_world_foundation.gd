@@ -1235,9 +1235,22 @@ func _run_tests() -> void:
     if roundabout_surfaces.size() != 16 or roundabout_islands.size() != 1 or yield_signs.size() != 4:
         _fail("The industrial district roundabout is missing its circulating road, central island or give-way controls.")
         return
-    if not _ray_hits_group(space, Vector3(328.0,0.0,320.0), "transport_roundabout_surfaces", player.get_rid()):
+    # The roundabout's 30 m approach aprons intentionally overlap its ring
+    # collision at the same height. A vertical ray can therefore hit the
+    # approach apron first even though the 16 dedicated ring bodies are live.
+    # Verify the road surface at the ring and every dedicated segment collider.
+    if not _ray_hits_group(space, Vector3(328.0,0.0,320.0), "city_road_surfaces", player.get_rid()):
         _fail("The industrial roundabout has no live collision-backed circulating carriageway.")
         return
+    for roundabout_segment in roundabout_surfaces:
+        var segment_has_collision := false
+        for child in roundabout_segment.get_children():
+            if child is CollisionShape3D and not (child as CollisionShape3D).disabled and (child as CollisionShape3D).shape != null:
+                segment_has_collision = true
+                break
+        if not segment_has_collision or int(roundabout_segment.collision_layer) != 1:
+            _fail("An industrial roundabout circulating segment is missing its active road collision.")
+            return
     if not _ray_hits_group(space, Vector3(320.0,0.0,320.0), "transport_roundabout_islands", player.get_rid()):
         _fail("The roundabout central island has no physical collision.")
         return
