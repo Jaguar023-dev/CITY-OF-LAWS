@@ -34,6 +34,10 @@ var routine_state: String = "work"
 var schedule_revision: int = 0
 var hazard_cooldown: float = 0.0
 var last_saved_state: Dictionary = {}
+var building_entry_door: Node3D
+var building_exit_door: Node3D
+var building_visit_timer: float = 0.0
+var inside_building: bool = false
 
 func _ready() -> void:
     add_to_group("ambient_citizens")
@@ -89,10 +93,59 @@ func set_city_hour(hour: float) -> void:
         return
     routine_state = next_state
     destination = next_destination
+    building_entry_door = null
+    building_exit_door = null
+    if routine_state == "working" or routine_state == "commuting_to_work":
+        _select_workplace_entrance()
     schedule_revision += 1
     _rebuild_pedestrian_route()
     set_meta("routine_state", routine_state)
     set_meta("schedule_revision", schedule_revision)
+
+func _select_workplace_entrance() -> void:
+    var nearest_distance := 42.0
+    for candidate in get_tree().get_nodes_in_group("core_building_doors"):
+        if not candidate is Node3D or bool(candidate.get("inside_door")):
+            continue
+        var door := candidate as Node3D
+        var outside_position: Vector3 = door.get("outside_position")
+        var distance := outside_position.distance_to(work_position)
+        if distance < nearest_distance:
+            nearest_distance = distance
+            building_entry_door = door
+    if building_entry_door != null:
+        destination = building_entry_door.get("outside_position")
+        var target_building := str(building_entry_door.get("building_name"))
+        for candidate in get_tree().get_nodes_in_group("core_building_doors"):
+            if not candidate is Node3D or not bool(candidate.get("inside_door")):
+                continue
+            if str(candidate.get("building_name")) == target_building:
+                building_exit_door = candidate as Node3D
+                break
+
+func _try_enter_workplace() -> void:
+    if inside_building or building_entry_door == null or not is_instance_valid(building_entry_door):
+        return
+    if global_position.distance_to(destination) > 1.8:
+        return
+    if building_entry_door.has_method("enter_civilian"):
+        building_entry_door.call("enter_civilian", self)
+        inside_building = true
+        building_visit_timer = randf_range(24.0, 48.0)
+        velocity = Vector3.ZERO
+        set_meta("npc_building_activity", "inside:" + str(building_entry_door.get("building_name")))
+
+func _try_exit_workplace() -> void:
+    if not inside_building:
+        return
+    if building_exit_door != null and is_instance_valid(building_exit_door) and building_exit_door.has_method("exit_civilian"):
+        building_exit_door.call("exit_civilian", self)
+    else:
+        set_meta("inside_building", false)
+    inside_building = false
+    building_visit_timer = 0.0
+    set_meta("npc_building_activity", "exited")
+    _rebuild_pedestrian_route()
 
 func _rebuild_pedestrian_route() -> void:
     pedestrian_route.clear()
@@ -148,6 +201,13 @@ func _physics_process(delta: float) -> void:
         return
     idle_phase += delta
     hazard_cooldown = maxf(0.0, hazard_cooldown - delta)
+    if inside_building:
+        building_visit_timer -= delta
+        velocity = Vector3.ZERO
+        _play_character_animation("Idle")
+        if building_visit_timer <= 0.0:
+            _try_exit_workplace()
+        return
     if _update_conversation(delta):
         return
     conversation_search_clock += delta
@@ -209,6 +269,8 @@ func _physics_process(delta: float) -> void:
             body_visual.position.y = sin(idle_phase * 1.7) * 0.012
             body_visual.rotation.z = 0.0
         _play_character_animation("Idle")
+        if routine_state == "working" or routine_state == "commuting_to_work":
+            _try_enter_workplace()
 
 func get_persistent_civilian_state() -> Dictionary:
     return {
