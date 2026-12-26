@@ -5,10 +5,14 @@ class_name AmbientTrafficVehicle
 @export var route_index: int = 0
 @export var travel_axis: Vector3 = Vector3.FORWARD
 @export var cruise_speed: float = 7.0
+@export var is_bus: bool = false
+@export var bus_stop_waypoint_indices: Array[int] = []
+@export var bus_stop_id: String = ""
 
 var current_speed: float = 7.0
 var blocked_timer: float = 0.0
 var forward_sensor: RayCast3D
+var bus_dwell_timer: float = 0.0
 
 func _ready() -> void:
     add_to_group("ambient_traffic_vehicle_actors")
@@ -38,6 +42,27 @@ func _physics_process(delta: float) -> void:
     var target := route_points[route_index % route_points.size()]
     var offset := target - global_position
     offset.y = 0.0
+    if is_bus and bus_stop_waypoint_indices.has(route_index) and offset.length() < 2.8:
+        current_speed = move_toward(current_speed, 0.0, delta * 12.0)
+        velocity.x = travel_axis.x * current_speed
+        velocity.z = travel_axis.z * current_speed
+        if not is_on_floor():
+            velocity.y -= 22.0 * delta
+        else:
+            velocity.y = minf(velocity.y, 0.0)
+        move_and_slide()
+        if current_speed <= 0.45:
+            if bus_dwell_timer <= 0.0:
+                var transit_manager := get_tree().get_first_node_in_group("transit_passenger_managers")
+                if transit_manager != null and transit_manager.has_method("handle_bus_stop"):
+                    transit_manager.call("handle_bus_stop", self)
+            bus_dwell_timer += delta
+            if bus_dwell_timer >= 5.0:
+                route_index = (route_index + 1) % route_points.size()
+                bus_dwell_timer = 0.0
+        return
+    elif is_bus:
+        bus_dwell_timer = 0.0
     if global_position.length() < 150.0 and offset.length() < 5.0:
         var signal_controller := get_tree().get_first_node_in_group("city_traffic_signals")
         if signal_controller != null and not bool(signal_controller.call("is_green_for", travel_axis)):
