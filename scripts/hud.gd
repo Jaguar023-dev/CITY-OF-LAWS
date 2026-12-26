@@ -98,6 +98,7 @@ func _ready() -> void:
     objective_label.add_theme_font_size_override("font_size", 14)
     objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     content.add_child(objective_label)
+    _add_emergency_dispatch_controls(content)
 
     var minimap_panel := PanelContainer.new()
     minimap_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -365,6 +366,37 @@ func _make_action_button(root: Control, caption: String, action: String, offset:
     button.button_down.connect(_press_action.bind(action))
     button.button_up.connect(_release_action.bind(action))
     root.add_child(button)
+
+
+func _add_emergency_dispatch_controls(parent: VBoxContainer) -> void:
+    var title := Label.new()
+    title.text = "EMERGENCY SERVICES  •  CALL FOR RESPONSE"
+    title.add_theme_font_size_override("font_size", 12)
+    parent.add_child(title)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation", 5)
+    parent.add_child(row)
+    for entry in [{"label":"POLICE", "service":"police"}, {"label":"FIRE", "service":"fire"}, {"label":"AMBULANCE", "service":"medical"}]:
+        var button := Button.new()
+        button.text = str(entry["label"])
+        button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        button.custom_minimum_size = Vector2(0.0, 34.0)
+        button.pressed.connect(_request_emergency.bind(str(entry["service"])))
+        row.add_child(button)
+
+func _request_emergency(service: String) -> void:
+    var players := get_tree().get_nodes_in_group("player")
+    var services := get_tree().get_first_node_in_group("emergency_services")
+    if players.is_empty() or services == null:
+        _on_dialogue_requested("Emergency Dispatch", "Emergency dispatch is temporarily unavailable.")
+        return
+    var player := players[0] as Node3D
+    var labels := {"police":"Police", "fire":"Fire and Rescue", "medical":"Ambulance / EMS"}
+    var result: Dictionary = services.call("create_incident", service, player.global_position, "Player-requested assistance")
+    if not bool(result.get("ok", false)):
+        _on_dialogue_requested("Emergency Dispatch", str(result.get("error", "The request could not be sent.")))
+        return
+    _on_dialogue_requested("Emergency Dispatch", "%s response %s has been dispatched. Road route: %.0f metres. Incident: %s." % [str(labels.get(service, service)), str(result.get("unit_id", "")), float(result.get("route_distance_m", 0.0)), str(result.get("incident_id", ""))])
 
 func _save_local_game() -> void:
     var players := get_tree().get_nodes_in_group("player")

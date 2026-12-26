@@ -11,6 +11,8 @@ const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 @export var route_points: Array[Vector3] = []
 @export var route_index: int = 0
 @export var is_emergency_vehicle: bool = false
+@export var route_is_loop: bool = true
+@export var route_completed: bool = false
 
 var route_limit: float = 76.0
 var wheel_nodes: Array[Node3D] = []
@@ -120,7 +122,16 @@ func _physics_process(delta: float) -> void:
             if signal_controller != null and not bool(signal_controller.call("is_green_for", travel_axis)):
                 signal_hold = true
         if offset.length() < waypoint_tolerance and not signal_hold:
-            route_index = (route_index + 1) % route_points.size()
+            if not route_is_loop and route_index >= route_points.size() - 1:
+                route_completed = true
+                route_points.clear()
+                current_speed = 0.0
+                velocity = Vector3.ZERO
+                return
+            if route_is_loop:
+                route_index = (route_index + 1) % route_points.size()
+            else:
+                route_index += 1
             target = route_points[route_index]
             offset = target - global_position
             offset.y = 0.0

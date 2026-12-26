@@ -1633,7 +1633,7 @@ func _build_secure_compound() -> void:
     _solid_wall(Vector3(0.0,1.6,-100.0), Vector3(200.0,3.2,0.8), wall_color)
     _solid_wall(Vector3(-60.0,1.6,100.0), Vector3(80.0,3.2,0.8), wall_color)
     _solid_wall(Vector3(60.0,1.6,100.0), Vector3(80.0,3.2,0.8), wall_color)
-    _solid_wall(Vector3(0.0,1.0,100.0), Vector3(28.0,2.0,1.2), Color(0.18,0.22,0.20))
+    _build_defence_access_gate()
     var gate_sign := Label3D.new()
     gate_sign.name = "DefenceCampusGateSign"
     gate_sign.text = "REPUBLIC OF KENIYAA • DEFENCE FORCES"
@@ -1644,6 +1644,45 @@ func _build_secure_compound() -> void:
     gate_sign.outline_size = 5
     gate_sign.outline_modulate = Color(0.05,0.06,0.05)
     add_child(gate_sign)
+
+
+func _build_defence_access_gate() -> void:
+    var pivot := Node3D.new()
+    pivot.name = "DefenceCampusSwingGate"
+    pivot.position = Vector3(0.0, 1.0, 100.0)
+    add_child(pivot)
+    var gate_body := StaticBody3D.new()
+    gate_body.name = "DefenceGateCollision"
+    gate_body.collision_layer = 1
+    gate_body.collision_mask = 1
+    pivot.add_child(gate_body)
+    var gate_mesh := MeshInstance3D.new()
+    gate_mesh.name = "DefenceGateVisual"
+    var gate_box := BoxMesh.new()
+    gate_box.size = Vector3(28.0, 2.0, 1.0)
+    gate_mesh.mesh = gate_box
+    gate_mesh.material_override = _material(Color(0.13, 0.19, 0.16))
+    gate_body.add_child(gate_mesh)
+    var gate_shape := CollisionShape3D.new()
+    var gate_collision := BoxShape3D.new()
+    gate_collision.size = gate_box.size
+    gate_shape.shape = gate_collision
+    gate_body.add_child(gate_shape)
+    var checkpoint := Area3D.new()
+    checkpoint.name = "DefenceCampusCheckpointInteraction"
+    checkpoint.set_script(load("res://scripts/security_checkpoint.gd"))
+    checkpoint.set("gate_pivot", pivot)
+    checkpoint.collision_layer = 8
+    checkpoint.collision_mask = 0
+    checkpoint.monitoring = false
+    checkpoint.monitorable = true
+    checkpoint.position = Vector3(0.0, 1.0, 94.0)
+    var interaction_shape := CollisionShape3D.new()
+    var interaction_sphere := SphereShape3D.new()
+    interaction_sphere.radius = 2.8
+    interaction_shape.shape = interaction_sphere
+    checkpoint.add_child(interaction_shape)
+    add_child(checkpoint)
 
 func _solid_wall(local_position: Vector3, dimensions: Vector3, color: Color) -> void:
     var body := StaticBody3D.new()

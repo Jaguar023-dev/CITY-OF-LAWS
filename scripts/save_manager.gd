@@ -25,6 +25,7 @@ func save_game(player: Node3D) -> bool:
         "completed_interactions": mission_state.get("completed_interactions"),
         "civilian_state": _collect_civilian_state(),
         "city_time_hours": _get_city_time_hours(),
+        "emergency_services_state": _get_emergency_services_state(),
         "saved_at_play_session": Time.get_ticks_msec()
     }
 
@@ -127,3 +128,13 @@ func apply_saved_mission(data: Dictionary) -> void:
     if world != null and world.has_method("set_city_time"):
         world.call("set_city_time", saved_hour)
     apply_saved_civilians(data)
+    var emergency_data: Variant = data.get("emergency_services_state", {})
+    var emergency_services := get_tree().get_first_node_in_group("emergency_services")
+    if emergency_services != null and emergency_data is Dictionary and emergency_services.has_method("restore_save_state"):
+        emergency_services.call("restore_save_state", emergency_data)
+
+func _get_emergency_services_state() -> Dictionary:
+    var services := get_tree().get_first_node_in_group("emergency_services")
+    if services != null and services.has_method("get_save_state"):
+        return services.call("get_save_state")
+    return {}

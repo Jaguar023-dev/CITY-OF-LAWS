@@ -73,7 +73,10 @@ const DISTRICTS := [
         {"path":"res://assets/external/security/military/military-barracks-building.glb","name":"Defence Forces Barracks","position":Vector3(55,0,55),"height":13.0}
     ],"props":[
         {"path":"res://assets/external/security/facilities/military-guard-tower-lod1.glb","name":"Defence Campus Guard Tower","position":Vector3(85,0,-82),"scale":1.0},
-        {"path":"res://assets/external/security/military/armored-personnel-carrier.glb","name":"Defence Campus Armoured Carrier","position":Vector3(0,0,70),"scale":0.85}
+        {"path":"res://assets/external/security/military/armored-personnel-carrier.glb","name":"Defence Campus Armoured Carrier","position":Vector3(0,0,70),"scale":0.85},
+        {"path":"res://assets/external/security/military/mrap-4x4.glb","name":"Defence Campus Protected Patrol Vehicle","position":Vector3(-52,0,70),"scale":0.82},
+        {"path":"res://assets/external/security/military/army-cargo-truck.glb","name":"Defence Campus Logistics Truck","position":Vector3(52,0,70),"scale":0.9},
+        {"path":"res://assets/external/security/military/battle-tank.glb","name":"Defence Campus Armoured Training Vehicle","position":Vector3(66,0,-18),"scale":0.72}
     ]},
     {"id":"airport_aviation","name":"Airport & Aviation District","grid":Vector2i(2,-1),"kind":"airport","ground":Color(0.38,0.40,0.35),"landmark":"Mwangaza International Airport","buildings":[
         {"path":"res://assets/external/packs/airport-terminal-and-ground-operations/starter-scene.glb","name":"Mwangaza International Airport Terminal","position":Vector3(-68,0,68),"height":17.0},
