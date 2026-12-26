@@ -20,8 +20,26 @@ func _ready() -> void:
     _register_unit("ambulance_general_01", "medical", "Mwangaza General Hospital Ambulance Bay", Vector3(-388,0,-68), "Ambulance", 12.0)
     _register_unit("ambulance_airport_01", "medical", "Mwangaza Airport Medical Response Station", Vector3(772,0,-420), "Ambulance", 12.0)
 
-func _register_unit(unit_id: String, service: String, station_name: String, base_position: Vector3, vehicle_kind: String, response_speed: float) -> void:
-    _units[unit_id] = {"id":unit_id,"service":service,"station_name":station_name,"base_position":base_position,"vehicle_kind":vehicle_kind,"response_speed":response_speed,"status":"available","active_vehicle_instance_id":0}
+func _register_unit(unit_id: String, service: String, station_name: String, station_position: Vector3, vehicle_kind: String, response_speed: float) -> void:
+    var road_bay_position := _nearest_station_road_position(station_position)
+    _units[unit_id] = {"id":unit_id,"service":service,"station_name":station_name,"station_position":station_position,"base_position":road_bay_position,"vehicle_kind":vehicle_kind,"response_speed":response_speed,"status":"available","active_vehicle_instance_id":0}
+
+func _nearest_station_road_position(station_position: Vector3) -> Vector3:
+    var selected_position := station_position
+    var nearest_distance := INF
+    for road in Transport.get_road_segments():
+        for point_value in [road.get("from",Vector3.ZERO),road.get("to",Vector3.ZERO)]:
+            if not point_value is Vector3:
+                continue
+            var road_point: Vector3 = point_value
+            var distance := Vector2(road_point.x-station_position.x,road_point.z-station_position.z).length()
+            if distance < nearest_distance:
+                nearest_distance = distance
+                selected_position = road_point
+    if nearest_distance > 90.0:
+        push_warning("No road-side response bay found within 90 metres of %s; retaining station anchor." % unit_id)
+        return station_position
+    return selected_position
 
 func get_unit_registry() -> Array[Dictionary]:
     var result: Array[Dictionary] = []
