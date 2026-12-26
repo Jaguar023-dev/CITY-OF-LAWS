@@ -84,7 +84,8 @@ func apply_saved_player_state(data: Dictionary, player: Node3D) -> bool:
     if not saved_position is Dictionary:
         return false
     player.global_position = Vector3(float(saved_position.get("x", player.global_position.x)), float(saved_position.get("y", player.global_position.y)), float(saved_position.get("z", player.global_position.z)))
-    player.velocity = Vector3.ZERO
+    if player is CharacterBody3D:
+        (player as CharacterBody3D).velocity = Vector3.ZERO
     return true
 
 func apply_saved_civilians(data: Dictionary) -> void:
