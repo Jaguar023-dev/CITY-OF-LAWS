@@ -129,9 +129,13 @@ func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, d
     vehicle_root.set_meta("district_id", district_id)
     vehicle_root.set("route_points", active_route)
     vehicle_root.set("cruise_speed", rng.randf_range(4.5, 6.0) if is_bus else rng.randf_range(5.0, 8.0))
-    if is_bus and bus_stop_index >= 0:
+    if is_bus and bus_stop_index >= 0 and not bus_stop_id.is_empty():
+        # The exported property is Array[int]. Assign a typed array rather
+        # than an untyped literal so Object.set() cannot silently reject the
+        # stop index on a dynamically scripted CharacterBody3D.
+        var stop_waypoint_indices: Array[int] = [bus_stop_index]
         vehicle_root.set("is_bus", true)
-        vehicle_root.set("bus_stop_waypoint_indices", [bus_stop_index])
+        vehicle_root.set("bus_stop_waypoint_indices", stop_waypoint_indices)
         vehicle_root.set("bus_stop_id", bus_stop_id)
         vehicle_root.set_meta("is_bus", true)
         vehicle_root.set_meta("bus_stop_id", bus_stop_id)
