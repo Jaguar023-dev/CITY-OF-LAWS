@@ -481,17 +481,14 @@ func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     body.name = "DistrictRoadCollision"
     body.add_to_group("city_road_surfaces")
     body.position = position_value
-    # Road decks are static driving surfaces, not solid walls. A BoxShape3D
-    # creates vertical end faces at streamed-cell joins; long emergency vehicles
-    # can strike those faces while following a valid road route. Keep the visible
-    # asphalt slab, but use a one-sided concave top surface for collision so the
-    # road remains solid under tyres without artificial end/side walls.
-    # A small longitudinal overlap prevents gaps between neighbouring chunks.
+    # Road sections meet at district-cell boundaries. A BoxShape3D has vertical
+    # end faces; extend only the longitudinal ends so neighbouring road decks
+    # overlap. Width, top height, collision layer and barriers remain unchanged.
     var deck_dimensions := dimensions
     if dimensions.x > dimensions.z * 1.5:
-        deck_dimensions.x += 4.0
+        deck_dimensions.x += 24.0
     elif dimensions.z > dimensions.x * 1.5:
-        deck_dimensions.z += 4.0
+        deck_dimensions.z += 24.0
     var mesh := MeshInstance3D.new()
     var box := BoxMesh.new()
     box.size = deck_dimensions
@@ -499,19 +496,8 @@ func _road(position_value: Vector3, dimensions: Vector3, color: Color) -> void:
     mesh.material_override = _material(color)
     body.add_child(mesh)
     var collision := CollisionShape3D.new()
-    var shape := ConcavePolygonShape3D.new()
-    var half_x := deck_dimensions.x * 0.5
-    var half_z := deck_dimensions.z * 0.5
-    var top_y := deck_dimensions.y * 0.5
-    var corner_nw := Vector3(-half_x, top_y, -half_z)
-    var corner_sw := Vector3(-half_x, top_y, half_z)
-    var corner_ne := Vector3(half_x, top_y, -half_z)
-    var corner_se := Vector3(half_x, top_y, half_z)
-    var road_faces := PackedVector3Array([
-        corner_nw, corner_sw, corner_ne,
-        corner_ne, corner_sw, corner_se
-    ])
-    shape.set_faces(road_faces)
+    var shape := BoxShape3D.new()
+    shape.size = deck_dimensions
     collision.shape = shape
     body.add_child(collision)
     add_child(body)
