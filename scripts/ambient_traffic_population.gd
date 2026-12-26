@@ -4,6 +4,7 @@ class_name AmbientTrafficPopulation
 ## collision simulation is enabled only near the player.
 
 const Layout = preload("res://scripts/mwangaza_world_layout.gd")
+const TransportNetwork = preload("res://scripts/transport_network.gd")
 const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 const VEHICLE_ASSETS: Array[String] = [
     "res://assets/external/vehicles/sedan-01.glb",
@@ -66,6 +67,37 @@ func _make_street_loop(center: Vector3, offsets: Array[float]) -> Array[Vector3]
 
 func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, district_id: String) -> void:
     var asset_path: String = VEHICLE_ASSETS[seed_index % VEHICLE_ASSETS.size()]
+    var active_route: Array[Vector3] = route.duplicate()
+    var bus_stop_id := ""
+    var bus_stop_index := -1
+    var is_bus := asset_path.contains("city-bus")
+    if is_bus:
+        var district_center := Vector3.ZERO
+        for district in Layout.get_districts():
+            if str(district.get("id", "")) == district_id:
+                var grid: Vector2i = district["grid"]
+                district_center = Vector3(float(grid.x) * Layout.CHUNK_SIZE, 0.0, float(grid.y) * Layout.CHUNK_SIZE)
+                break
+        var nearest_stop_distance := 70.0
+        var selected_stop: Dictionary = {}
+        for stop in TransportNetwork.get_bus_stops():
+            var distance := district_center.distance_to(stop["position"])
+            if distance < nearest_stop_distance:
+                nearest_stop_distance = distance
+                selected_stop = stop
+        if not selected_stop.is_empty():
+            var stop_position: Vector3 = selected_stop["position"]
+            # Insert a Manhattan detour so the bus reaches its registered stop
+            # along a street-aligned route rather than cutting diagonally.
+            active_route = [
+                route[0],
+                Vector3(route[0].x, 0.0, stop_position.z),
+                stop_position,
+                Vector3(route[1].x, 0.0, stop_position.z),
+                route[1], route[2], route[3]
+            ]
+            bus_stop_id = str(selected_stop["id"])
+            bus_stop_index = 2
     if not ResourceLoader.exists(asset_path):
         push_warning("Ambient traffic asset is unavailable: " + asset_path)
         return
@@ -93,10 +125,16 @@ func _spawn_one(route: Array[Vector3], slot: int, slots: int, seed_index: int, d
     vehicle_root.set_script(load("res://scripts/ambient_traffic_vehicle.gd"))
     vehicle_root.name = "AmbientVehicle_%03d" % seed_index
     vehicle_root.add_to_group("ambient_traffic")
-    vehicle_root.set_meta("route_points", route.duplicate())
+    vehicle_root.set_meta("route_points", active_route.duplicate())
     vehicle_root.set_meta("district_id", district_id)
-    vehicle_root.set("route_points", route)
-    vehicle_root.set("cruise_speed", rng.randf_range(5.0, 8.0))
+    vehicle_root.set("route_points", active_route)
+    vehicle_root.set("cruise_speed", rng.randf_range(4.5, 6.0) if is_bus else rng.randf_range(5.0, 8.0))
+    if is_bus and bus_stop_index >= 0:
+        vehicle_root.set("is_bus", true)
+        vehicle_root.set("bus_stop_waypoint_indices", [bus_stop_index])
+        vehicle_root.set("bus_stop_id", bus_stop_id)
+        vehicle_root.set_meta("is_bus", true)
+        vehicle_root.set_meta("bus_stop_id", bus_stop_id)
     vehicle_root.add_child(model)
     var occupant := Node3D.new()
     occupant.name = "NPCDriver"
