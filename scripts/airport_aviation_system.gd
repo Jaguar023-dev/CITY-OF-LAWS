@@ -36,13 +36,33 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
     var player := get_tree().get_first_node_in_group("player") as Node3D
-    if player == null:
-        return
-    var distance := Vector2(player.global_position.x - AIRPORT_CENTER.x, player.global_position.z - AIRPORT_CENTER.z).length()
-    if not airport_active and distance <= activation_radius:
+    var player_nearby := false
+    if player != null:
+        var player_distance := Vector2(player.global_position.x - AIRPORT_CENTER.x, player.global_position.z - AIRPORT_CENTER.z).length()
+        player_nearby = player_distance <= activation_radius
+    # Emergency units may be dispatched to or from the airport while the player
+    # is elsewhere. Keep the runway, taxiway and apron collision surfaces loaded
+    # for the complete response journey; otherwise airport-based ambulances can
+    # drive over an unloaded airfield and fall below the world.
+    var emergency_vehicle_nearby := _has_active_airport_emergency_vehicle()
+    if not airport_active and (player_nearby or emergency_vehicle_nearby):
         _activate_airport()
-    elif airport_active and distance >= deactivation_radius and not _has_active_pilot():
-        _deactivate_airport()
+    elif airport_active and not _has_active_pilot() and not player_nearby and not emergency_vehicle_nearby:
+        var player_distance_from_airport := INF
+        if player != null:
+            player_distance_from_airport = Vector2(player.global_position.x - AIRPORT_CENTER.x, player.global_position.z - AIRPORT_CENTER.z).length()
+        if player == null or player_distance_from_airport >= deactivation_radius:
+            _deactivate_airport()
+
+func _has_active_airport_emergency_vehicle() -> bool:
+    for vehicle in get_tree().get_nodes_in_group("emergency_vehicles"):
+        if not is_instance_valid(vehicle) or not vehicle is Node3D:
+            continue
+        var position := (vehicle as Node3D).global_position
+        var distance := Vector2(position.x - AIRPORT_CENTER.x, position.z - AIRPORT_CENTER.z).length()
+        if distance <= activation_radius:
+            return true
+    return false
 
 func _activate_airport() -> void:
     if airport_active:
