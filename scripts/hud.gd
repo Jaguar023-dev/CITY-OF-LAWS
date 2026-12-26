@@ -368,11 +368,15 @@ func _make_action_button(root: Control, caption: String, action: String, offset:
 
 func _save_local_game() -> void:
     var players := get_tree().get_nodes_in_group("player")
-    if not players.is_empty():
-        var save_manager: Node = get_node_or_null("/root/SaveManager")
-        if save_manager != null:
-            save_manager.call("save_game", players[0])
-        _on_dialogue_requested("CITY OF LAWS", "Your progress has been saved on this device.")
+    if players.is_empty():
+        _on_dialogue_requested("CITY OF LAWS", "Save failed: the player is unavailable.")
+        return
+    var save_manager: Node = get_node_or_null("/root/SaveManager")
+    if save_manager == null:
+        _on_dialogue_requested("CITY OF LAWS", "Save failed: local storage service is unavailable.")
+        return
+    var saved := bool(save_manager.call("save_game", players[0]))
+    _on_dialogue_requested("CITY OF LAWS", "Your progress has been saved on this device." if saved else "Save failed. Check available device storage and try again.")
 
 func _load_local_game() -> void:
     var players := get_tree().get_nodes_in_group("player")
