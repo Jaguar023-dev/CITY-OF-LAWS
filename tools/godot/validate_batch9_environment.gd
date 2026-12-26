@@ -153,14 +153,15 @@ func _run() -> void:
     var nearest_door_distance := INF
     for door in get_nodes_in_group("core_building_doors"):
         if door is Node3D and not bool(door.get("inside_door")):
-            var distance := shelter_citizen.global_position.distance_to((door as Node3D).get("outside_position"))
+            var door_outside_position: Vector3 = (door as Node3D).get("outside_position") as Vector3
+            var distance: float = shelter_citizen.global_position.distance_to(door_outside_position)
             if distance < nearest_door_distance:
                 nearest_door_distance = distance
                 outside_door = door as Node3D
     if outside_door == null:
         _fail("No public building entrance is available for NPC shelter response.")
         return
-    var saved_citizen_position := shelter_citizen.global_position
+    var saved_citizen_position: Vector3 = shelter_citizen.global_position
     shelter_citizen.global_position = outside_door.get("outside_position")
     shelter_citizen.set_meta("environment_rain_intensity", 0.9)
     shelter_citizen.call("_update_weather_shelter")
