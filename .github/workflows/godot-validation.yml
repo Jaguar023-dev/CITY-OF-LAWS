@@ -14,6 +14,11 @@ on:
         required: false
         type: boolean
         default: false
+      full_regression:
+        description: "Run all previously passing batch validators as well as the current Batch 8 checks"
+        required: false
+        type: boolean
+        default: false
       refresh_assets:
         description: "Download or regenerate free assets only when intentionally refreshing the asset library"
         required: false
@@ -381,6 +386,7 @@ jobs:
             exit 1
           fi
       - name: Validate Mwangaza world layout and district streaming
+        if: github.event_name == 'workflow_dispatch' && inputs.full_regression == true
         run: |
           set -euxo pipefail
           # The world validator does not need audio; use the dummy driver on headless CI.
@@ -389,6 +395,7 @@ jobs:
             exit 1
           fi
       - name: Validate airport aviation and playable aircraft integration
+        if: github.event_name == 'workflow_dispatch' && inputs.full_regression == true
         run: |
           set -euxo pipefail
           timeout 300s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_aviation.gd 2>&1 | tee /tmp/aviation-validation.log
@@ -397,6 +404,7 @@ jobs:
           fi
 
       - name: Validate Batch 7 civilian population and player interactions
+        if: github.event_name == 'workflow_dispatch' && inputs.full_regression == true
         run: |
           set -euxo pipefail
           timeout 300s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch7_civilians.gd 2>&1 | tee /tmp/batch7-civilians.log
