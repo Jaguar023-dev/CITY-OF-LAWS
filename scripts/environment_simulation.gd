@@ -331,6 +331,72 @@ func _update_wet_surfaces() -> void:
             var base_grip := float(vehicle_base_grip[wheel_id])
             (wheel as VehicleWheel3D).wheel_friction_slip = base_grip * (1.0 - wet_grip_loss_max * wet)
 
+func _update_environment_audio(delta: float) -> void:
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if player == null:
+        return
+    var inside := bool(player.get_meta("inside_building", false))
+    var audio_players: Array[AudioStreamPlayer3D] = [rain_audio, wind_audio, river_audio, birds_audio, insects_audio, thunder_audio]
+    for audio_player in audio_players:
+        if audio_player != null:
+            audio_player.global_position = player.global_position
+    var rain_active := rain_particles.emitting and not inside
+    _set_loop_audio(rain_audio, rain_active, -25.0 + 15.0 * weather_intensity)
+    var wind_strength := 0.12
+    if weather_state in [WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
+        wind_strength = maxf(wind_strength, weather_intensity * 0.75)
+    _set_loop_audio(wind_audio, not inside and wind_strength > 0.08, -31.0 + wind_strength * 11.0)
+    var near_water := false
+    for water_area in get_tree().get_nodes_in_group("water_areas"):
+        if water_area is Node3D and player.global_position.distance_to((water_area as Node3D).global_position) < 62.0:
+            near_water = true
+            break
+    _set_loop_audio(river_audio, near_water and not inside, -24.0)
+    var world := get_tree().get_first_node_in_group("city_world")
+    var hour := float(world.get("city_time_hours")) if world != null else 12.0
+    _set_loop_audio(birds_audio, not inside and hour >= 5.5 and hour < 19.0 and weather_state != WEATHER_THUNDERSTORM, -24.0)
+    _set_loop_audio(insects_audio, not inside and (hour >= 19.0 or hour < 5.0), -27.0)
+    if weather_state == WEATHER_THUNDERSTORM and not inside:
+        lightning_clock += delta
+        if lightning_clock >= rng.randf_range(8.0, 18.0):
+            lightning_clock = 0.0
+            lightning_flash_left = 0.22
+            lightning_light.global_position = player.global_position + Vector3(0.0, 22.0, 0.0)
+            lightning_light.visible = true
+            lightning_light.light_energy = 5.5
+            if thunder_audio.stream != null:
+                thunder_audio.play()
+    else:
+        lightning_clock = 0.0
+    if lightning_flash_left > 0.0:
+        lightning_flash_left = maxf(0.0, lightning_flash_left - delta)
+        lightning_light.light_energy = 5.5 * (lightning_flash_left / 0.22)
+        if lightning_flash_left <= 0.0:
+            lightning_light.visible = false
+            lightning_light.light_energy = 0.0
+
+func _set_loop_audio(player: AudioStreamPlayer3D, active: bool, volume: float) -> void:
+    if player == null or player.stream == null:
+        return
+    player.volume_db = volume
+    if active and not player.playing:
+        player.play()
+    elif not active and player.playing:
+        player.stop()
+
+func _update_wind(delta: float) -> void:
+    wind_clock += delta
+    wind_update_clock += delta
+    if wind_update_clock < 0.12:
+        return
+    wind_update_clock = 0.0
+    var strength := 0.004
+    if weather_state in [WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
+        strength += 0.012 * weather_intensity
+    for vegetation in get_tree().get_nodes_in_group("wind_vegetation"):
+        if vegetation is Node3D:
+            (vegetation as Node3D).rotation.z = sin(wind_clock * 0.7 + float(vegetation.get_instance_id() % 17)) * strength
+
 func _update_wildlife_and_citizens() -> void:
     for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
         if citizen is Node:
