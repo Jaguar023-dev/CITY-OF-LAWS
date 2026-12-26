@@ -210,6 +210,29 @@ func _physics_process(delta: float) -> void:
             body_visual.rotation.z = 0.0
         _play_character_animation("Idle")
 
+func get_persistent_civilian_state() -> Dictionary:
+    return {
+        "citizen_name": citizen_name,
+        "occupation": occupation,
+        "position": {"x": global_position.x, "y": global_position.y, "z": global_position.z},
+        "routine_state": routine_state,
+        "schedule_revision": schedule_revision,
+        "player_interaction_count": int(get_meta("player_interaction_count", 0)),
+        "last_player_interaction": str(get_meta("last_player_interaction", ""))
+    }
+
+func restore_persistent_civilian_state(state: Dictionary) -> void:
+    if str(state.get("citizen_name", "")) != citizen_name:
+        return
+    var saved_position: Variant = state.get("position", {})
+    if saved_position is Dictionary:
+        global_position = Vector3(float(saved_position.get("x", global_position.x)), float(saved_position.get("y", global_position.y)), float(saved_position.get("z", global_position.z)))
+    routine_state = str(state.get("routine_state", routine_state))
+    schedule_revision = int(state.get("schedule_revision", schedule_revision))
+    set_meta("player_interaction_count", int(state.get("player_interaction_count", 0)))
+    set_meta("last_player_interaction", str(state.get("last_player_interaction", "")))
+    _rebuild_pedestrian_route()
+
 func set_crowd_lod(distance_to_player: float) -> void:
     var near_range := distance_to_player <= 65.0
     var visible_range := distance_to_player <= 140.0
