@@ -28,6 +28,12 @@ var current_animation_name: String = ""
 var speech_phase: float = 0.0
 var animation_player: AnimationPlayer
 var voice_player: AudioStreamPlayer3D
+var pedestrian_route: Array[Vector3] = []
+var pedestrian_route_index: int = 0
+var routine_state: String = "work"
+var schedule_revision: int = 0
+var hazard_cooldown: float = 0.0
+var last_saved_state: Dictionary = {}
 
 func _ready() -> void:
     add_to_group("ambient_citizens")
@@ -61,15 +67,74 @@ func _ready() -> void:
     voice_player.max_distance = 24.0
     body_visual.add_child(voice_player)
     _build_interaction_area()
+    set_city_hour(city_hour)
 
 func set_city_hour(hour: float) -> void:
-    city_hour = hour
-    if city_hour >= 6.0 and city_hour < 18.0:
-        destination = work_position
-    elif city_hour >= 18.0 and city_hour < 22.0:
-        destination = leisure_position
-    else:
-        destination = home_position
+    city_hour = fposmod(hour, 24.0)
+    var next_state := "work"
+    var next_destination := work_position
+    if city_hour >= 22.0 or city_hour < 5.5:
+        next_state = "home"
+        next_destination = home_position
+    elif city_hour >= 5.5 and city_hour < 7.0:
+        next_state = "commuting_to_work"
+        next_destination = work_position
+    elif city_hour >= 7.0 and city_hour < 17.0:
+        next_state = "working"
+        next_destination = work_position
+    elif city_hour >= 17.0 and city_hour < 22.0:
+        next_state = "leisure"
+        next_destination = leisure_position
+    if routine_state == next_state and destination.distance_squared_to(next_destination) < 0.25:
+        return
+    routine_state = next_state
+    destination = next_destination
+    schedule_revision += 1
+    _rebuild_pedestrian_route()
+    set_meta("routine_state", routine_state)
+    set_meta("schedule_revision", schedule_revision)
+
+func _rebuild_pedestrian_route() -> void:
+    pedestrian_route.clear()
+    pedestrian_route_index = 0
+    var navigator := get_tree().get_first_node_in_group("pedestrian_navigation")
+    if navigator != null and navigator.has_method("get_route"):
+        var route: Array = navigator.call("get_route", global_position, destination)
+        for waypoint in route:
+            if waypoint is Vector3:
+                pedestrian_route.append(waypoint)
+    if pedestrian_route.is_empty():
+        pedestrian_route = [global_position, destination]
+    pedestrian_route_index = 1 if pedestrian_route.size() > 1 else 0
+
+func _next_pedestrian_waypoint() -> Vector3:
+    while pedestrian_route_index < pedestrian_route.size() - 1 and global_position.distance_to(pedestrian_route[pedestrian_route_index]) < 1.0:
+        pedestrian_route_index += 1
+    if pedestrian_route_index < pedestrian_route.size():
+        return pedestrian_route[pedestrian_route_index]
+    return destination
+
+func _nearby_hazard_direction() -> Vector3:
+    var away := Vector3.ZERO
+    var checked := 0
+    for group_name in ["ambient_traffic_vehicle_actors", "traffic_vehicles", "emergency_vehicles"]:
+        for actor in get_tree().get_nodes_in_group(group_name):
+            if actor == self or not actor is Node3D:
+                continue
+            var other := actor as Node3D
+            var offset := global_position - other.global_position
+            offset.y = 0.0
+            var distance := offset.length()
+            if distance > 4.2 or distance < 0.05:
+                continue
+            var weight := 1.0 / maxf(0.4, distance)
+            away += offset.normalized() * weight
+            checked += 1
+            if checked >= 12:
+                break
+        if checked >= 12:
+            break
+    return away.normalized() if checked > 0 else Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
     var player := get_tree().get_first_node_in_group("player") as Node3D
@@ -82,16 +147,37 @@ func _physics_process(delta: float) -> void:
     if not active_near_player:
         return
     idle_phase += delta
+    hazard_cooldown = maxf(0.0, hazard_cooldown - delta)
     if _update_conversation(delta):
         return
     conversation_search_clock += delta
-    if enable_conversations and conversation_search_clock >= 2.5:
+    if enable_conversations and conversation_search_clock >= 4.0:
         conversation_search_clock = 0.0
         _try_start_conversation()
-    var offset := destination - global_position
-    offset.y = 0.0
-    if offset.length() > 0.55:
-        var direction := offset.normalized()
+
+    var hazard_direction := _nearby_hazard_direction()
+    var direction := Vector3.ZERO
+    var walking := false
+    if hazard_direction.length_squared() > 0.01:
+        # Yield away from moving traffic and emergency vehicles; do not push
+        # pedestrians into the carriageway if a clear sidewalk vector exists.
+        direction = hazard_direction
+        walking = true
+        hazard_cooldown = 0.7
+        set_meta("hazard_reaction", "yielding_to_vehicle")
+    elif hazard_cooldown > 0.0:
+        velocity.x = move_toward(velocity.x, 0.0, 10.0 * delta)
+        velocity.z = move_toward(velocity.z, 0.0, 10.0 * delta)
+    else:
+        var target := _next_pedestrian_waypoint()
+        var offset := target - global_position
+        offset.y = 0.0
+        if offset.length() > 0.65:
+            direction = offset.normalized()
+            walking = true
+        else:
+            pedestrian_route_index = mini(pedestrian_route_index + 1, pedestrian_route.size())
+    if walking:
         velocity.x = move_toward(velocity.x, direction.x * walking_speed, 5.5 * delta)
         velocity.z = move_toward(velocity.z, direction.z * walking_speed, 5.5 * delta)
         if not is_on_floor():
@@ -99,7 +185,14 @@ func _physics_process(delta: float) -> void:
         else:
             velocity.y = 0.0
         move_and_slide()
-        look_at(global_position + direction, Vector3.UP)
+        if get_slide_collision_count() > 0:
+            var collision := get_slide_collision(0)
+            var collider := collision.get_collider()
+            if collider is Node and ((collider as Node).is_in_group("ambient_traffic_vehicle_actors") or (collider as Node).is_in_group("traffic_vehicles")):
+                hazard_cooldown = 1.0
+                set_meta("hazard_reaction", "collision_avoidance")
+        if direction.length_squared() > 0.01:
+            look_at(global_position + direction, Vector3.UP)
         if body_visual != null:
             body_visual.position.y = absf(sin(idle_phase * 7.0)) * 0.035
             body_visual.rotation.z = sin(idle_phase * 7.0) * 0.025
@@ -389,33 +482,8 @@ func _update_conversation(delta: float) -> bool:
     var speaking := fposmod(speech_phase, 3.2) < 1.65
     speech_bubble.visible = speaking
     if speaking:
-        var lines := [
-            "Morning, boss. Are you new around here?",
-            "I just arrived. I am looking for a room.",
-            "Try Sunrise Guest House near the market.",
-            "Thank you. I will check it out.",
-            "I am heading to the hospital for my shift.",
-            "Traffic is heavy near the central roundabout.",
-            "The matatu stage is beside the bus terminal.",
-            "Do you know where I can find honest work?",
-            "Ask at the motor works. They need extra hands.",
-            "Fresh vegetables! Good prices this morning.",
-            "Please clear the entrance. An ambulance is coming.",
-            "Your appointment is at ten. Please be on time.",
-            "The power went off in our block last night.",
-            "The new apartment tower is almost ready.",
-            "That taxi is blocking the pedestrian crossing.",
-            "Welcome to Mwangaza. Watch the roads.",
-            "Have you seen the police patrol today?",
-            "I finish my shift at six this evening.",
-            "Can you help me carry these boxes?",
-            "Sure. Let us put them beside the shop.",
-            "Rent is due at the end of the week.",
-            "I am saving up for my own car.",
-            "School closes early today.",
-            "See you tomorrow. Take care."
-        ]
-        var voice_index := int(abs(hash(citizen_name)) + int(speech_phase * 0.5)) % lines.size()
+        var lines := _social_dialogue_for_partner(conversation_partner)
+        var voice_index := int(abs(hash(citizen_name + conversation_partner.citizen_name)) + int(speech_phase * 0.5)) % lines.size()
         speech_bubble.text = lines[voice_index]
         if voice_player != null and not voice_player.playing:
             var voice_path := "res://assets/audio/npc_line_%02d.wav" % voice_index
@@ -429,6 +497,19 @@ func _update_conversation(delta: float) -> bool:
         conversation_partner = null
         speech_bubble.visible = false
     return true
+
+func _social_dialogue_for_partner(other: AmbientCitizen) -> Array[String]:
+    var first_role := occupation.to_lower()
+    var second_role := other.occupation.to_lower()
+    if (first_role.contains("nurse") or first_role.contains("doctor")) and (second_role.contains("driver") or second_role.contains("taxi")):
+        return ["The hospital entrance needs to stay clear for ambulances.", "I will keep the pickup bay open. Thanks for the reminder.", "We have a busy shift today. Please drive carefully."]
+    if (first_role.contains("teacher") or first_role.contains("student")) and (second_role.contains("teacher") or second_role.contains("student")):
+        return ["Have you finished the assignment?", "I am on my way to class now.", "The library is quiet this afternoon."]
+    if (first_role.contains("mechanic") or first_role.contains("engineer")) and (second_role.contains("driver") or second_role.contains("taxi")):
+        return ["Your vehicle sounds like it needs a service.", "I will bring it by the workshop after my shift.", "The workshop can check the brakes and tyres."]
+    if first_role.contains("vendor") or first_role.contains("trader") or second_role.contains("vendor") or second_role.contains("trader"):
+        return ["Fresh produce came in this morning.", "I will stop by the market after work.", "The market is lively today."]
+    return ["How is your shift going?", "Busy, but Mwangaza is doing well today.", "See you around the neighbourhood."]
 
 func _capsule(parent: Node3D, part_name: String, pos: Vector3, radius: float, height: float, material: Material) -> void:
     var mesh := MeshInstance3D.new()
