@@ -161,7 +161,7 @@ func _run() -> void:
             services.call("cancel_incident", incident_id)
             await physics_frame
             continue
-        var hospital := Vector3(-388.0, 0.0, -68.0)
+        var hospital := Vector3(-425.0, 0.0, -105.0) # Signed, road-connected hospital ambulance transfer bay.
         var unit_base := Vector3.ZERO
         for unit_state in services.call("get_unit_registry"):
             if str(unit_state.get("id", "")) == unit_id:
@@ -174,8 +174,10 @@ func _run() -> void:
         # Include both ambulance legs. The previous budget counted only the
         # hospital-to-base leg and could expire before the patient reached hospital.
         var transfer_distance := scene_hospital_distance + hospital_base_distance
-        var return_budget := clampi(int(ceil(transfer_distance / 8.0 * 60.0 * 2.0)) + 480, 900, 9000)
-        print("BATCH 8 RETURN CHECK: %s scene-hospital=%.1fm hospital-base=%.1fm simulated-frame-budget=%d time-scale=%.1f" % [unit_id, scene_hospital_distance, hospital_base_distance, return_budget, Engine.time_scale])
+        var physics_step := Engine.time_scale / float(Engine.physics_ticks_per_second)
+        var estimated_travel_frames := transfer_distance / maxf(8.0 * physics_step, 0.1)
+        var return_budget := clampi(int(ceil(estimated_travel_frames * 1.8)) + 360, 900, 16000)
+        print("BATCH 8 RETURN CHECK: %s scene-hospital=%.1fm hospital-base=%.1fm simulated-frame-budget=%d physics-step=%.3f time-scale=%.1f" % [unit_id, scene_hospital_distance, hospital_base_distance, return_budget, physics_step, Engine.time_scale])
         var returned := false
         for frame in range(return_budget):
             await physics_frame
@@ -199,8 +201,30 @@ func _run() -> void:
             services.call("cancel_incident", incident_id)
             await physics_frame
             continue
+        var completed_incident: Dictionary = services.call("get_incident", incident_id)
+        var returned_value: Variant = completed_incident.get("returned_position", null)
+        if not returned_value is Vector3:
+            failed_units.append("%s: return journey did not record a physical base arrival" % unit_id)
+            print("BATCH 8 VEHICLE FAIL: %s return position was not recorded" % unit_id)
+            continue
+        var returned_position: Vector3 = returned_value
+        if returned_position.distance_to(unit_base) > 4.0 or not bool(completed_incident.get("returned_to_base", false)):
+            failed_units.append("%s: returned outside its station bay (error %.1fm)" % [unit_id, returned_position.distance_to(unit_base)])
+            print("BATCH 8 VEHICLE FAIL: %s returned outside base bay at %s (error %.1fm)" % [unit_id, str(returned_position), returned_position.distance_to(unit_base)])
+            continue
+        if service == "medical":
+            var hospital_arrival_value: Variant = completed_incident.get("hospital_arrival_position", null)
+            if not hospital_arrival_value is Vector3:
+                failed_units.append("%s: patient delivery position was not recorded" % unit_id)
+                print("BATCH 8 VEHICLE FAIL: %s patient delivery position missing" % unit_id)
+                continue
+            var hospital_arrival: Vector3 = hospital_arrival_value
+            if str(completed_incident.get("patient_status", "")) != "delivered_to_hospital" or hospital_arrival.distance_to(hospital) > 2.5:
+                failed_units.append("%s: ambulance did not physically reach the signed hospital transfer bay" % unit_id)
+                print("BATCH 8 VEHICLE FAIL: %s hospital bay error=%.1fm patient_status=%s" % [unit_id, hospital_arrival.distance_to(hospital), str(completed_incident.get("patient_status", ""))])
+                continue
         passed_units.append(unit_id)
-        print("BATCH 8 VEHICLE PASS: %s (%s) travelled %.1fm, completed scene work and returned to service." % [unit_id, service, moved])
+        print("BATCH 8 VEHICLE PASS: %s (%s) travelled %.1fm, completed scene work%s and returned to base (%.1fm accuracy)." % [unit_id, service, moved, ", delivered patient to hospital" if service == "medical" else "", returned_position.distance_to(unit_base)])
 
     print("BATCH 8 ALL-UNIT VEHICLE SUMMARY: %d/%d passed; %d failed." % [passed_units.size(), scenarios.size(), failed_units.size()])
     for unit_id in passed_units:
