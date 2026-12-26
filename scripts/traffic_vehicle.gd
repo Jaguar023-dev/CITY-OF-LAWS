@@ -28,6 +28,8 @@ var suspension_clock: float = 0.0
 var last_blocker_name: String = "none"
 var last_blocker_groups: Array[String] = []
 var last_blocker_normal: Vector3 = Vector3.ZERO
+var last_blocker_position: Vector3 = Vector3.ZERO
+var last_collision_point: Vector3 = Vector3.ZERO
 var emergency_flash_clock: float = 0.0
 var emergency_flash_phase: bool = false
 var emergency_beacons: Array[MeshInstance3D] = []
@@ -183,6 +185,8 @@ func _physics_process(delta: float) -> void:
                 for group_name in (collider as Node).get_groups():
                     last_blocker_groups.append(str(group_name))
             last_blocker_normal = normal
+            last_blocker_position = (collider as Node3D).global_position if collider is Node3D else Vector3.ZERO
+            last_collision_point = hit.get_position()
             if collider is TrafficVehicle:
                 # Reduce contact impulses without steering out of the lane.
                 current_speed = minf(current_speed, 0.6)
