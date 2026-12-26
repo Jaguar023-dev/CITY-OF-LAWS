@@ -904,6 +904,15 @@ func _build_street_lamp(position: Vector3) -> void:
     lamp.position = position + Vector3(0.72, 4.98, 0.0)
     lamp.material_override = _material(Color(0.95, 0.78, 0.43))
     add_child(lamp)
+    var street_light := OmniLight3D.new()
+    street_light.name = "MwangazaStreetLight"
+    street_light.position = position + Vector3(0.72, 4.82, 0.0)
+    street_light.light_color = Color(1.0, 0.78, 0.48)
+    street_light.light_energy = 0.0
+    street_light.omni_range = 13.0
+    street_light.shadow_enabled = false
+    street_light.add_to_group("environment_street_lights")
+    add_child(street_light)
 
 func _build_tree(position: Vector3) -> void:
     var trunk := MeshInstance3D.new()
