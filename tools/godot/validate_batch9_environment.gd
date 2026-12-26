@@ -164,8 +164,12 @@ func _run() -> void:
     shelter_citizen.global_position = outside_door.get("outside_position")
     shelter_citizen.set_meta("environment_rain_intensity", 0.9)
     shelter_citizen.call("_update_weather_shelter")
-    if str(shelter_citizen.get_meta("weather_reaction", "")) != "seeking_shelter":
-        _fail("Outdoor NPC did not react to heavy rain by seeking shelter.")
+    var shelter_reaction := str(shelter_citizen.get_meta("weather_reaction", ""))
+    if shelter_reaction not in ["seeking_shelter", "sheltered_from_rain"] or not bool(shelter_citizen.get("weather_sheltering")):
+        _fail("Outdoor NPC did not begin a heavy-rain shelter response.")
+        return
+    if shelter_reaction == "sheltered_from_rain" and not bool(shelter_citizen.get("inside_building")):
+        _fail("NPC reported sheltering without entering the building.")
         return
     shelter_citizen.global_position = saved_citizen_position
     shelter_citizen.set_meta("environment_rain_intensity", 0.0)
