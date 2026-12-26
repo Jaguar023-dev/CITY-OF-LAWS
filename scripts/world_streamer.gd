@@ -55,10 +55,15 @@ func _refresh_chunks() -> void:
     # Keep the road and ground collision beneath independently moving service
     # vehicles. Without these anchors a response unit can drive into an
     # unloaded district and fall through the world while the player is elsewhere.
-    for group_name in ["emergency_vehicles", "police_patrol_vehicles", "military_patrol_vehicles"]:
-        for actor in get_tree().get_nodes_in_group(group_name):
-            if is_instance_valid(actor) and actor is Node3D:
-                anchor_grids.append(_grid_for_position((actor as Node3D).global_position))
+    # Only dispatched emergency units receive an additional streaming anchor.
+    # Ambient police/military patrols remain on their existing streamed roads and
+    # must not multiply the normal 3-by-3 chunk budget.
+    for actor in get_tree().get_nodes_in_group("emergency_vehicles"):
+        if not is_instance_valid(actor) or not actor is Node3D:
+            continue
+        if bool(actor.get("route_completed")):
+            continue
+        anchor_grids.append(_grid_for_position((actor as Node3D).global_position))
     for district in Layout.get_districts():
         var grid: Vector2i = district["grid"]
         # The established Mwangaza core, NPCs, missions and military annex stay persistent.
