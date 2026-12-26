@@ -6,6 +6,22 @@ class_name BuildingEntrance
 @export var inside_position: Vector3 = Vector3.ZERO
 @export var inside_door: bool = false
 
+func enter_civilian(actor: CharacterBody3D) -> void:
+    if actor == null or bool(get("inside_door")):
+        return
+    actor.global_position = get("inside_position")
+    actor.velocity = Vector3.ZERO
+    actor.set_meta("inside_building", true)
+    actor.set_meta("inside_building_name", building_name)
+
+func exit_civilian(actor: CharacterBody3D) -> void:
+    if actor == null or not bool(get("inside_door")):
+        return
+    actor.global_position = get("outside_position")
+    actor.velocity = Vector3.ZERO
+    actor.set_meta("inside_building", false)
+    actor.remove_meta("inside_building_name")
+
 func interact(actor: Node) -> void:
     if not actor is CharacterBody3D:
         return
