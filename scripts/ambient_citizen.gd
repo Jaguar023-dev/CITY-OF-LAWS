@@ -91,6 +91,8 @@ func set_city_hour(hour: float) -> void:
         next_destination = leisure_position
     if routine_state == next_state and destination.distance_squared_to(next_destination) < 0.25:
         return
+    if inside_building:
+        _try_exit_workplace()
     routine_state = next_state
     destination = next_destination
     building_entry_door = null
@@ -280,7 +282,9 @@ func get_persistent_civilian_state() -> Dictionary:
         "routine_state": routine_state,
         "schedule_revision": schedule_revision,
         "player_interaction_count": int(get_meta("player_interaction_count", 0)),
-        "last_player_interaction": str(get_meta("last_player_interaction", ""))
+        "last_player_interaction": str(get_meta("last_player_interaction", "")),
+        "inside_building": inside_building,
+        "building_name": str(get_meta("inside_building_name", ""))
     }
 
 func restore_persistent_civilian_state(state: Dictionary) -> void:
@@ -293,6 +297,14 @@ func restore_persistent_civilian_state(state: Dictionary) -> void:
     schedule_revision = int(state.get("schedule_revision", schedule_revision))
     set_meta("player_interaction_count", int(state.get("player_interaction_count", 0)))
     set_meta("last_player_interaction", str(state.get("last_player_interaction", "")))
+    inside_building = bool(state.get("inside_building", false))
+    if inside_building:
+        var building_name := str(state.get("building_name", ""))
+        for candidate in get_tree().get_nodes_in_group("core_building_doors"):
+            if candidate is Node3D and bool(candidate.get("inside_door")) and str(candidate.get("building_name")) == building_name:
+                building_exit_door = candidate as Node3D
+                break
+        building_visit_timer = 12.0
     _rebuild_pedestrian_route()
 
 func set_crowd_lod(distance_to_player: float) -> void:
