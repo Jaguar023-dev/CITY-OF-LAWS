@@ -201,6 +201,10 @@ func _physics_process(delta: float) -> void:
         name_tag.visible = player_distance_squared < 625.0
     if not active_near_player:
         return
+    if bool(get_meta("waiting_for_transit", false)) or bool(get_meta("inside_transit", false)):
+        velocity = Vector3.ZERO
+        _play_character_animation("Idle")
+        return
     idle_phase += delta
     hazard_cooldown = maxf(0.0, hazard_cooldown - delta)
     if inside_building:
@@ -308,6 +312,17 @@ func restore_persistent_civilian_state(state: Dictionary) -> void:
     _rebuild_pedestrian_route()
 
 func set_crowd_lod(distance_to_player: float) -> void:
+    if bool(get_meta("inside_transit", false)):
+        visible = distance_to_player <= 140.0
+        set_physics_process(false)
+        collision_layer = 0
+        collision_mask = 0
+        var passenger_area := get_node_or_null("CivilianInteraction") as Area3D
+        if passenger_area != null:
+            passenger_area.collision_layer = 0
+        if animation_player != null:
+            animation_player.active = false
+        return
     var near_range := distance_to_player <= 65.0
     var visible_range := distance_to_player <= 140.0
     visible = visible_range
