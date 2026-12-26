@@ -41,6 +41,14 @@ jobs:
       - name: Check out project
         uses: actions/checkout@v5
 
+      - name: Generate original loopable environmental audio
+        run: |
+          set -euxo pipefail
+          python3 tools/audio/generate_environment_audio.py
+          for sound in rain wind thunder river_ambience birds_ambience night_insects; do
+            test -s "assets/audio/$sound.wav"
+          done
+
       - name: Install Blender 4.2 LTS
         if: github.event_name == 'workflow_dispatch' && inputs.refresh_assets == true
         run: |
