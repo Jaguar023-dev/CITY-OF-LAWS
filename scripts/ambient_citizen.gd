@@ -208,7 +208,7 @@ func _nearby_hazard_direction() -> Vector3:
 func _update_weather_shelter() -> bool:
     var rain_intensity := float(get_meta("environment_rain_intensity", 0.0))
     var outdoor_role := occupation in ["Construction worker", "Road worker", "Delivery rider", "Market vendor", "Trader"]
-    var selected_for_shelter := abs(hash(citizen_name)) % 3 == 0
+    var selected_for_shelter: bool = posmod(hash(citizen_name), 3) == 0
     if not weather_sheltering and not inside_building and outdoor_role and selected_for_shelter and rain_intensity >= 0.72:
         var nearest_door: Node3D
         var nearest_distance := 26.0
