@@ -88,8 +88,10 @@ func _ready() -> void:
     _build_landmarks()
     _build_security_landmarks()
     _build_street_furniture()
+    _create_pedestrian_navigation()
     _spawn_terminal_attendant()
     _spawn_ambient_population()
+    _create_crowd_performance_manager()
     _spawn_city_traffic()
     _spawn_player_vehicle_fleet()
     _create_population_simulation()
@@ -134,6 +136,18 @@ func _process(delta: float) -> void:
         city_time_hours = fposmod(city_time_hours + (1.0 / 12.0), 24.0)
         for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
             citizen.set_city_hour(city_time_hours)
+
+func _create_pedestrian_navigation() -> void:
+    var navigation := Node.new()
+    navigation.name = "PedestrianNavigation"
+    navigation.set_script(load("res://scripts/pedestrian_navigation.gd"))
+    add_child(navigation)
+
+func _create_crowd_performance_manager() -> void:
+    var crowd_manager := Node.new()
+    crowd_manager.name = "CrowdPerformanceManager"
+    crowd_manager.set_script(load("res://scripts/crowd_performance_manager.gd"))
+    add_child(crowd_manager)
 
 func _create_population_simulation() -> void:
     var population_system := Node.new()
