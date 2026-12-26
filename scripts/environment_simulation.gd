@@ -55,6 +55,7 @@ var daylight_factor := 1.0
 var last_npc_weather := ""
 var last_npc_rain := -1.0
 var last_night_state := false
+var last_street_lights_state := false
 
 func _ready() -> void:
     add_to_group("environment_simulation")
@@ -179,14 +180,16 @@ func _update_daylight(hour: float) -> void:
             sky_material.sky_horizon_color = Color(0.10, 0.13, 0.22).lerp(base_sky_horizon, daylight)
             sky_material.ground_bottom_color = Color(0.025, 0.03, 0.05).lerp(Color(0.12, 0.13, 0.12), daylight)
             sky_material.ground_horizon_color = Color(0.08, 0.10, 0.16).lerp(Color(0.49, 0.53, 0.49), daylight)
-    var is_night := daylight < 0.22
-    if is_night != last_night_state:
-        last_night_state = is_night
-        var street_lights_on := daylight < 0.32
+    var street_lights_on := daylight < 0.32
+    if street_lights_on != last_street_lights_state:
+        last_street_lights_state = street_lights_on
         for lamp in get_tree().get_nodes_in_group("environment_street_lights"):
             if lamp is OmniLight3D:
                 (lamp as OmniLight3D).visible = street_lights_on
                 (lamp as OmniLight3D).light_energy = 0.85 if street_lights_on else 0.0
+    var is_night := daylight < 0.22
+    if is_night != last_night_state:
+        last_night_state = is_night
         for vehicle in get_tree().get_nodes_in_group("drivable_vehicles"):
             if vehicle.has_method("set_environment_night"):
                 vehicle.call("set_environment_night", is_night)
