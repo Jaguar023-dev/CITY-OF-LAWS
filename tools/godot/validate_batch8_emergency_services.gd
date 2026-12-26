@@ -95,6 +95,11 @@ func _run() -> void:
         if moved < 25.0 or vehicle.global_position.distance_to(target) > 2.5 or not bool(vehicle.get("route_completed")):
             _fail("%s arrived without completing physical travel: moved %.1fm, target error %.1fm." % [service,moved,vehicle.global_position.distance_to(target)])
             return
+        for stationary_frame in range(60):
+            await physics_frame
+        if vehicle.global_position.distance_to(target) > 2.5 or float(vehicle.get("current_speed")) > 0.05:
+            _fail("%s response vehicle did not remain stopped at the incident scene." % service)
+            return
         for frame in range(420):
             await physics_frame
             incident = services.call("get_incident",incident_id)

@@ -103,6 +103,11 @@ func _process(delta: float) -> void:
                 beacon.visible = beacon.name.ends_with("Red") == emergency_flash_phase
 
 func _physics_process(delta: float) -> void:
+    if route_completed and not route_is_loop:
+        current_speed = 0.0
+        velocity = Vector3.ZERO
+        move_and_slide()
+        return
     var signal_hold := false
     if route_points.size() >= 2 and blocked_timer <= 0.0:
         var target := route_points[route_index % route_points.size()]
