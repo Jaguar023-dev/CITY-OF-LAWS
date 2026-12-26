@@ -350,8 +350,10 @@ func _apply_weather_visuals(delta: float) -> void:
     var rain_amount := lerpf(start_rain, target_rain, blend)
     if weather_transition_left <= 0.0:
         rain_amount = _rain_strength(weather_state, weather_intensity)
+    # Godot 4.3 rejects particle amount 0 even while emission is disabled.
+    # Keep a valid bounded pool and use `emitting` as the sole dry-weather switch.
+    rain_particles.amount = maxi(1, int(round(lerpf(1.0, 420.0, rain_amount))))
     rain_particles.emitting = rain_amount > 0.03
-    rain_particles.amount = int(lerpf(0.0, 420.0, rain_amount))
     var player := get_tree().get_first_node_in_group("player") as Node3D
     if player != null:
         rain_particles.global_position = player.global_position + Vector3(0.0, 10.0, 0.0)
