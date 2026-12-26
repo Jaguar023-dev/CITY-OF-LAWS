@@ -77,6 +77,16 @@ func _get_city_time_hours() -> float:
         return float(world.get("city_time_hours"))
     return 8.0
 
+func apply_saved_player_state(data: Dictionary, player: Node3D) -> bool:
+    if player == null or not is_instance_valid(player):
+        return false
+    var saved_position: Variant = data.get("player_position", {})
+    if not saved_position is Dictionary:
+        return false
+    player.global_position = Vector3(float(saved_position.get("x", player.global_position.x)), float(saved_position.get("y", player.global_position.y)), float(saved_position.get("z", player.global_position.z)))
+    player.velocity = Vector3.ZERO
+    return true
+
 func apply_saved_civilians(data: Dictionary) -> void:
     var records: Variant = data.get("civilian_state", [])
     if not records is Array:
@@ -97,7 +107,7 @@ func apply_saved_mission(data: Dictionary) -> void:
     if mission_state == null:
         return
     if data.has("mission_objective"):
-        mission_state.set("current_objective", str(data["mission_objective"]))
+        mission_state.call("update_objective", str(data["mission_objective"]))
     var saved_interactions: Variant = data.get("completed_interactions", [])
     if saved_interactions is Array:
         var completed: Array = mission_state.get("completed_interactions")
