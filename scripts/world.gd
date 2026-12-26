@@ -426,6 +426,12 @@ func _build_roads() -> void:
         road_coordinates.append(road_x)
         _road(Vector3(road_x, 0.02, 0.0), Vector3(ROAD_WIDTH, 0.08, 160.0))
         _road(Vector3(0.0, 0.03, road_z), Vector3(160.0, 0.08, ROAD_WIDTH))
+    # The streamed districts place local streets at +/-105 m. The persistent
+    # central cell is not streamed, so its southern local east-west street must
+    # be built here as well. Without this live road deck, traffic entering from
+    # the west district meets the exposed end face at x=-148 instead of a
+    # continuous carriageway. Keep the same width, thickness and collision layer.
+    _road(Vector3(0.0, 0.045, 105.0), Vector3(320.0, 0.14, 8.0), Color(0.095, 0.105, 0.108), "city_road_surfaces")
     # Sidewalks stop at every perpendicular carriageway instead of covering
     # intersections and hiding the actual road collision.
     for road_coordinate in road_coordinates:
