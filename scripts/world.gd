@@ -448,7 +448,7 @@ func _build_core_pedestrian_crossings(road_coordinates: Array[float]) -> void:
     var vertical_mesh := BoxMesh.new()
     vertical_mesh.size = Vector3(0.22, 0.025, ROAD_WIDTH)
     vertical_batch.mesh = vertical_mesh
-    var crossing_count := road_coordinates.size() * road_coordinates.size() * 4 * 3
+    var crossing_count := road_coordinates.size() * road_coordinates.size() * 2 * 3
     horizontal_batch.instance_count = crossing_count
     vertical_batch.instance_count = crossing_count
     var horizontal_index := 0
