@@ -27,6 +27,7 @@ var external_army_base_scene: PackedScene
 var external_barracks_scene: PackedScene
 
 func _ready() -> void:
+    add_to_group("city_world")
     rng.seed = 20261221
     var house_resource = load("res://assets/external/buildings/1-kanal-house.glb")
     if house_resource is PackedScene:
@@ -127,6 +128,13 @@ func get_transport_map_data() -> Dictionary:
     # Batch 3's map reads this exact registry used by the constructed world.
     return TransportNetwork.get_map_data()
 
+
+func set_city_time(hour: float) -> void:
+    city_time_hours = fposmod(hour, 24.0)
+    city_time_accumulator = 0.0
+    for citizen in get_tree().get_nodes_in_group("ambient_citizens"):
+        if citizen.has_method("set_city_hour"):
+            citizen.call("set_city_hour", city_time_hours)
 
 func _process(delta: float) -> void:
     # A complete local day passes in 72 real minutes; distant citizens sleep/update cheaply.
