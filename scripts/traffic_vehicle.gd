@@ -45,7 +45,7 @@ func _ready() -> void:
     # perpendicular carriageways otherwise shove each other off their lanes
     # at the central cross junction. Ordinary city traffic keeps full
     # vehicle-to-vehicle collision and braking.
-    collision_mask = 1 if (is_in_group("highway_ramp_traffic") or is_in_group("highway_traffic")) else 7
+    collision_mask = 1 if (is_emergency_vehicle or is_in_group("highway_ramp_traffic") or is_in_group("highway_traffic")) else 7
     floor_snap_length = 0.22
     floor_max_angle = deg_to_rad(35.0)
     floor_stop_on_slope = false
@@ -206,7 +206,7 @@ func _build_forward_sensor() -> void:
     # physics body intentionally does not collide with them), which could
     # leave several ramp vehicles stopped indefinitely at the junction.
     # Static road barriers remain on layer 1 and are still detected.
-    forward_sensor.collision_mask = 1 if (is_in_group("highway_ramp_traffic") or is_in_group("highway_traffic")) else 7
+    forward_sensor.collision_mask = 1 if (is_emergency_vehicle or is_in_group("highway_ramp_traffic") or is_in_group("highway_traffic")) else 7
     forward_sensor.collide_with_areas = false
     forward_sensor.add_exception(self)
     forward_sensor.enabled = true
