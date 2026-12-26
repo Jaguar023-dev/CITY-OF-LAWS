@@ -347,6 +347,13 @@ func _add_touch_controls(root: Control) -> void:
     save_button.position = Vector2(-130.0, 258.0)
     save_button.pressed.connect(_save_local_game)
     root.add_child(save_button)
+    var load_button := Button.new()
+    load_button.text = "LOAD GAME"
+    load_button.custom_minimum_size = Vector2(112.0, 48.0)
+    load_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+    load_button.position = Vector2(-130.0, 312.0)
+    load_button.pressed.connect(_load_local_game)
+    root.add_child(load_button)
 
 func _make_action_button(root: Control, caption: String, action: String, offset: Vector2, button_size: Vector2) -> void:
     var button := Button.new()
@@ -366,6 +373,25 @@ func _save_local_game() -> void:
         if save_manager != null:
             save_manager.call("save_game", players[0])
         _on_dialogue_requested("CITY OF LAWS", "Your progress has been saved on this device.")
+
+func _load_local_game() -> void:
+    var players := get_tree().get_nodes_in_group("player")
+    if players.is_empty():
+        _on_dialogue_requested("CITY OF LAWS", "Load failed: the player is unavailable.")
+        return
+    var save_manager: Node = get_node_or_null("/root/SaveManager")
+    if save_manager == null:
+        _on_dialogue_requested("CITY OF LAWS", "Load failed: local save service is unavailable.")
+        return
+    var data: Dictionary = save_manager.call("load_game")
+    if data.is_empty():
+        _on_dialogue_requested("CITY OF LAWS", "No compatible local save was found on this device.")
+        return
+    save_manager.call("apply_saved_mission", data)
+    if not bool(save_manager.call("apply_saved_player_state", data, players[0])):
+        _on_dialogue_requested("CITY OF LAWS", "Load failed: the saved player position is invalid.")
+        return
+    _on_dialogue_requested("CITY OF LAWS", "Your saved progress, city time, mission interactions and important civilian states have been restored.")
 
 func _press_action(action: String) -> void:
     Input.action_press(action)
