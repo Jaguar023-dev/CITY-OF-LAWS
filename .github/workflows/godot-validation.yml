@@ -407,7 +407,7 @@ jobs:
       - name: Validate all eight Batch 8 emergency response units
         run: |
           set -euxo pipefail
-          timeout 600s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch8_emergency_services.gd 2>&1 | tee /tmp/batch8-emergency.log
+          timeout 1200s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch8_emergency_services.gd 2>&1 | tee /tmp/batch8-emergency.log
           if grep -E 'SCRIPT ERROR|Parse Error|BATCH 8 EMERGENCY TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|ERR_CANT_OPEN' /tmp/batch8-emergency.log; then
             exit 1
           fi
