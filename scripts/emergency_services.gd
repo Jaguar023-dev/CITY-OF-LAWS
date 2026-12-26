@@ -115,36 +115,46 @@ func resolve_incident(incident_id: String) -> bool:
         var incident: Dictionary = _incidents[i]
         if str(incident.get("id","")) != incident_id:
             continue
-        if str(incident.get("status","")) == "resolved":
+        if str(incident.get("status","")) in ["resolved","transporting","returning"]:
             return true
         if str(incident.get("status","")) not in ["on_scene","working"]:
             return false
         var unit_id := str(incident.get("unit_id",""))
         var unit: Dictionary = _units.get(unit_id,{})
         var vehicle := instance_from_id(int(incident.get("vehicle_instance_id",0))) as Node3D
-        if is_instance_valid(vehicle):
-            var base: Vector3 = unit.get("base_position",vehicle.global_position)
-            var result: Dictionary = MapData.find_route(vehicle.global_position,base,Transport.get_road_segments())
-            var return_points: Array[Vector3] = []
-            if bool(result.get("ok",false)):
-                for point in result.get("path",[]):
-                    if point is Vector3:
-                        return_points.append(point)
-            if return_points.size() >= 2:
-                vehicle.set("route_points",return_points)
-                vehicle.set("route_index",0)
-                vehicle.set("route_is_loop",false)
-                vehicle.set("route_completed",false)
-                vehicle.set("cruise_speed",8.0)
-                vehicle.set("current_speed",0.0)
-                unit["status"] = "returning"
-            else:
-                vehicle.queue_free()
-                unit["status"] = "available"
-                unit["active_vehicle_instance_id"] = 0
-        else:
-            unit["status"] = "available"
-            unit["active_vehicle_instance_id"] = 0
+        if not is_instance_valid(vehicle):
+            return false
+        var destination: Vector3 = unit.get("base_position",vehicle.global_position)
+        var next_status := "returning"
+        if str(incident.get("type","")) == "medical":
+            destination = Vector3(-388.0,0.0,-68.0)
+            next_status = "transporting"
+            incident["patient_status"] = "stabilised_for_hospital_transfer"
+            incident["hospital_position"] = destination
+        var result: Dictionary = MapData.find_route(vehicle.global_position,destination,Transport.get_road_segments())
+        var route_points: Array[Vector3] = []
+        if bool(result.get("ok",false)):
+            for point in result.get("path",[]):
+                if point is Vector3:
+                    route_points.append(point)
+        if route_points.size() >= 2:
+            vehicle.set("route_points",route_points)
+            vehicle.set("route_index",0)
+            vehicle.set("route_is_loop",false)
+            vehicle.set("route_completed",false)
+            vehicle.set("cruise_speed",8.0)
+            vehicle.set("current_speed",0.0)
+            unit["status"] = next_status
+            incident["status"] = next_status
+            _units[unit_id] = unit
+            _incidents[i] = incident
+            incident_updated.emit(incident_id,next_status)
+            return true
+        if next_status == "transporting":
+            incident["patient_status"] = "delivered_to_hospital"
+        vehicle.queue_free()
+        unit["status"] = "available"
+        unit["active_vehicle_instance_id"] = 0
         _units[unit_id] = unit
         incident["status"] = "resolved"
         _incidents[i] = incident
@@ -208,6 +218,52 @@ func _process(delta: float) -> void:
                 incident_updated.emit(str(incident.get("id","")),"working")
         elif status == "working":
             incident["scene_elapsed"] = float(incident.get("scene_elapsed",0.0)) + delta
+            if float(incident["scene_elapsed"]) >= 15.0 and not bool(incident.get("auto_resolution_requested",false)):
+                incident["auto_resolution_requested"] = true
+                _incidents[i] = incident
+                call_deferred("resolve_incident",str(incident.get("id","")))
+                continue
+        elif status == "transporting":
+            if not is_instance_valid(vehicle):
+                incident["status"] = "unit_unavailable"
+                _incidents[i] = incident
+                incident_updated.emit(str(incident.get("id","")),"unit_unavailable")
+                continue
+            if bool(vehicle.get("route_completed")):
+                var hospital: Vector3 = incident.get("hospital_position",Vector3(-388.0,0.0,-68.0))
+                if vehicle.global_position.distance_to(hospital) > 2.5:
+                    incident["status"] = "route_error"
+                    _incidents[i] = incident
+                    incident_updated.emit(str(incident.get("id","")),"route_error")
+                    continue
+                incident["patient_status"] = "delivered_to_hospital"
+                var unit_id := str(incident.get("unit_id",""))
+                var unit: Dictionary = _units.get(unit_id,{})
+                var base: Vector3 = unit.get("base_position",hospital)
+                var return_result: Dictionary = MapData.find_route(vehicle.global_position,base,Transport.get_road_segments())
+                var return_points: Array[Vector3] = []
+                if bool(return_result.get("ok",false)):
+                    for point in return_result.get("path",[]):
+                        if point is Vector3:
+                            return_points.append(point)
+                if return_points.size() >= 2:
+                    vehicle.set("route_points",return_points)
+                    vehicle.set("route_index",0)
+                    vehicle.set("route_is_loop",false)
+                    vehicle.set("route_completed",false)
+                    vehicle.set("cruise_speed",8.0)
+                    vehicle.set("current_speed",0.0)
+                    unit["status"] = "returning"
+                    incident["status"] = "returning"
+                    _units[unit_id] = unit
+                    incident_updated.emit(str(incident.get("id","")),"returning")
+                else:
+                    vehicle.queue_free()
+                    unit["status"] = "available"
+                    unit["active_vehicle_instance_id"] = 0
+                    _units[unit_id] = unit
+                    incident["status"] = "resolved"
+                    incident_updated.emit(str(incident.get("id",""))
         _incidents[i] = incident
     for value in _units.keys():
         var unit_id := str(value)
@@ -221,6 +277,12 @@ func _process(delta: float) -> void:
             unit["status"] = "available"
             unit["active_vehicle_instance_id"] = 0
             _units[unit_id] = unit
+            for incident_index in range(_incidents.size()):
+                var returning_incident: Dictionary = _incidents[incident_index]
+                if str(returning_incident.get("unit_id","")) == unit_id and str(returning_incident.get("status","")) == "returning":
+                    returning_incident["status"] = "resolved"
+                    _incidents[incident_index] = returning_incident
+                    incident_updated.emit(str(returning_incident.get("id","")),"resolved")
 
 func get_save_state() -> Dictionary:
     var history: Array[Dictionary] = []
