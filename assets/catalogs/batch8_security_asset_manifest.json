@@ -18,7 +18,7 @@
     {"file":"assets/external/people/business-woman.glb","role":"government personnel","source":"vinish.dev","license":"CC BY 4.0"},
     {"file":"assets/external/people/construction-worker.glb","role":"fire and rescue crew model base with service identification markings","source":"vinish.dev","license":"CC BY 4.0"},
     {"file":"assets/external/people/doctor.glb","role":"medical personnel model base with EMS identification markings","source":"vinish.dev","license":"CC BY 4.0"},
-    {"file":"assets/external/security/military/special-forces-soldier.glb","role":"military personnel","source":"security asset collection","license":"See original security asset source record"}
+    {"file":"assets/external/people/soldier.glb","role":"military personnel with KENIYAA identification markings","source":"vinish.dev","license":"CC BY 4.0","attribution":"Soldier by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0"}
   ],
   "limitations": [
     "KENIYAA service labels and flag-colour identification are in-game fictional markings, not a claim that these are official real-world uniforms.",

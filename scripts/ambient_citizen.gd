@@ -413,7 +413,7 @@ func _build_imported_visual(appearance_rng: RandomNumberGenerator) -> bool:
         var police_models := ["res://assets/external/security/police/swat-police-officer.glb", "res://assets/external/security/police/riot-police-officer.glb"]
         selected_path = police_models[appearance_rng.randi_range(0, police_models.size() - 1)]
     elif role.contains("military") or role.contains("soldier"):
-        selected_path = "res://assets/external/security/military/special-forces-soldier.glb"
+        selected_path = "res://assets/external/people/soldier.glb"
     elif role.contains("fire") or role.contains("rescue"):
         selected_path = "res://assets/external/people/construction-worker.glb"
     elif role.contains("paramedic") or role.contains("medical"):
