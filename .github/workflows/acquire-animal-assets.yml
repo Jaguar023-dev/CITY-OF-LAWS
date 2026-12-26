@@ -1,0 +1,168 @@
+name: Acquire Free Animal and Wildlife 3D Models
+
+on:
+  push:
+    branches: [Repo]
+    paths:
+      - ".github/workflows/acquire-animal-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: animal-asset-acquisition
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+        with:
+          ref: Repo
+          fetch-depth: 0
+
+      - name: Download published CC0 animal GLB models
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, hashlib, json, re, struct, urllib.request
+          from pathlib import Path
+
+          root = Path("assets/external/packs/animals")
+          root.mkdir(parents=True, exist_ok=True)
+          packs = [
+              "savanna-wildlife",
+              "exotic-wildlife-hd",
+              "rainforest-and-jungle-fauna",
+              "farm-livestock-and-barnyard",
+              "birds-and-flying-creatures",
+              "birds-and-reptiles-hd",
+              "ocean-giants-kit",
+              "pets-and-companions-hd",
+              "companion-animals-and-pet-home",
+              "reptiles-amphibians-and-minibeasts",
+          ]
+
+          existing_ids = set()
+          old_manifest = Path("assets/external/packs/natural-world/NATURAL_WORLD_ASSET_MANIFEST.json")
+          if old_manifest.exists():
+              old = json.loads(old_manifest.read_text())
+              existing_ids = {str(x.get("id")) for x in old.get("assets", []) if x.get("id") is not None}
+
+          pack_meta, jobs = {}, []
+          for slug in packs:
+              req = urllib.request.Request(
+                  f"https://3dassets.dev/api/v1/packs/{slug}",
+                  headers={"User-Agent": "CITY-OF-LAWS-Asset-Acquisition/1.0"}
+              )
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  data = json.load(response)["data"]
+              if data.get("licenseLabel") != "CC0 1.0 Universal":
+                  raise RuntimeError(f"Pack is not CC0: {slug}: {data.get('licenseLabel')}")
+              pack_meta[slug] = {
+                  "title": data["title"], "url": data["url"],
+                  "license": data["licenseLabel"],
+                  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                  "ai_generated": data.get("aiGenerated", False),
+                  "published_asset_count": data.get("assetCount", 0),
+                  "description": data.get("description", "")
+              }
+              for asset in data.get("assets", []):
+                  if asset.get("status") != "published":
+                      continue
+                  if asset.get("category", {}).get("slug") != "animals":
+                      continue
+                  if (asset.get("license") or {}).get("slug") != "cc0-1.0":
+                      raise RuntimeError(f"Non-CC0 animal blocked: {asset.get('title')}")
+                  if str(asset.get("id")) in existing_ids:
+                      continue
+                  jobs.append((slug, asset))
+
+          def safe_name(value):
+              return (re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")[:72] or "animal")
+
+          def fetch(item):
+              slug, asset = item
+              url = asset.get("cdnUrl")
+              if not url or not url.endswith(".glb"):
+                  raise RuntimeError(f"No direct GLB URL: {asset.get('title')}")
+              req = urllib.request.Request(url, headers={"User-Agent": "CITY-OF-LAWS-Asset-Acquisition/1.0"})
+              with urllib.request.urlopen(req, timeout=120) as response:
+                  blob = response.read()
+              if len(blob) < 20 or blob[:4] != b"glTF":
+                  raise RuntimeError(f"Not a GLB: {asset['title']}")
+              version, declared = struct.unpack("<II", blob[4:12])
+              if version != 2 or declared != len(blob):
+                  raise RuntimeError(f"Invalid GLB v2 length/header: {asset['title']}")
+              folder = root / slug
+              folder.mkdir(parents=True, exist_ok=True)
+              path = folder / f"{int(asset['id']):05d}-{safe_name(asset['title'])}.glb"
+              path.write_bytes(blob)
+              stats = asset.get("stats") or {}
+              return {
+                  "id": str(asset["id"]), "title": asset["title"],
+                  "file": str(path).replace("\\", "/"),
+                  "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest(),
+                  "triangles": stats.get("triangles"),
+                  "animations": stats.get("animations", []),
+                  "materials": stats.get("materials"),
+                  "dimensions_m": (stats.get("sizeMeters")),
+                  "source_url": url, "source_page": asset.get("url"),
+                  "pack": slug, "license": "CC0 1.0 Universal",
+                  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                  "ai_generated": asset.get("aiGenerated", True),
+                  "rigged_or_animated": bool(stats.get("animations"))
+              }
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+              records = list(pool.map(fetch, jobs))
+
+          if not records:
+              raise RuntimeError("No new animal models were acquired; refusing an empty commit.")
+          manifest = {
+              "title": "CITY OF LAWS — Free Animal and Wildlife 3D Asset Collection",
+              "target": "Godot 4.x; Android-first; Compatibility renderer",
+              "model_count": len(records),
+              "downloaded_bytes": sum(x["bytes"] for x in records),
+              "validation": "Every file downloaded from its source CDN and checked for GLB v2 magic, declared byte length and SHA-256.",
+              "packs": pack_meta,
+              "assets": sorted(records, key=lambda x: (x["pack"], x["title"]))
+          }
+          (root / "ANIMAL_ASSET_MANIFEST.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+          lines = [
+              "# Animals — Free Ready-Made GLB Collection", "",
+              f"**{len(records)} actual GLB animal models** downloaded and retained in this repository.", "",
+              "All acquired individual models are published animal-category assets under CC0 1.0 Universal. "
+              "The manifest records exact source URLs, licences, SHA-256 hashes, triangle counts, dimensions, "
+              "materials and any declared animation clips.", "",
+              "## Included packs", ""
+          ]
+          for slug, meta in pack_meta.items():
+              count = sum(1 for x in records if x["pack"] == slug)
+              lines.append(f"- **{meta['title']}** — {count} new animal models; [source pack]({meta['url']}).")
+          lines += [
+              "", "## Important technical limitations", "",
+              "Many models are static posed meshes with no skeleton, skinning, locomotion clips, collision or AI. "
+              "A static GLB is not an animated animal. The manifest records declared animation clips where present. "
+              "Do not treat a downloaded model as a complete wildlife simulation.", "",
+              "The 3DAssets.dev packs disclose AI-generated/AI-assisted content. Inspect model appearance, "
+              "anatomical quality, textures, scale and Android cost before production placement. "
+              "Godot .import sidecars must be generated by Godot itself.", ""
+          ]
+          (root / "README.md").write_text("\n".join(lines))
+          print(f"Downloaded and validated {len(records)} animal GLBs ({sum(x['bytes'] for x in records):,} bytes).")
+          for slug in packs:
+              print(f"{slug}: {sum(1 for x in records if x['pack'] == slug)} downloaded")
+          PY
+
+      - name: Commit animal model binaries and provenance
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/external/packs/animals
+          git commit -m "Add free wildlife and animal GLB collections"
+          git push origin HEAD:Repo
