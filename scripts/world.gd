@@ -101,6 +101,10 @@ func _ready() -> void:
     var six_category_layer := Node3D.new()
     six_category_layer.set_script(load("res://scripts/six_category_expansion.gd"))
     add_child(six_category_layer)
+    var emergency_services := Node3D.new()
+    emergency_services.name = "EmergencyServices"
+    emergency_services.set_script(load("res://scripts/emergency_services.gd"))
+    add_child(emergency_services)
     var city_audio := Node.new()
     city_audio.name = "CityAudioManager"
     city_audio.set_script(load("res://scripts/audio_manager.gd"))

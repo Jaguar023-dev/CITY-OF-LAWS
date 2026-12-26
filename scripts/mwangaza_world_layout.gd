@@ -14,7 +14,9 @@ const DISTRICTS := [
     {"id":"government_administrative","name":"Government & Administrative District","grid":Vector2i(0,-1),"kind":"government","ground":Color(0.35,0.37,0.34),"landmark":"Republic Government Centre","buildings":[
         {"path":"res://assets/external/buildings/modern-office-building.glb","name":"Republic Government Secretariat","position":Vector3(-68,0,-68),"height":25.0},
         {"path":"res://assets/external/buildings/realistic-city-building.glb","name":"National Public Administration Offices","position":Vector3(68,0,68),"height":18.0},
-        {"path":"res://assets/external/buildings/modern-commercial-building.glb","name":"Republic Presidential State House","position":Vector3(-68,0,68),"height":17.0}
+        {"path":"res://assets/external/buildings/modern-commercial-building.glb","name":"Republic Presidential State House","position":Vector3(-68,0,68),"height":17.0},
+        {"path":"res://assets/external/buildings/modern-office-building.glb","name":"Republic National Parliament","position":Vector3(68,0,-68),"height":26.0},
+        {"path":"res://assets/external/buildings/realistic-city-building.glb","name":"Republic National High Court","position":Vector3(-135,0,-135),"height":22.0}
     ],"props":[]},
     {"id":"financial_commercial","name":"Financial & Commercial District","grid":Vector2i(1,-1),"kind":"finance","ground":Color(0.29,0.32,0.34),"landmark":"Mwangaza Financial Quarter","buildings":[
         {"path":"res://assets/external/buildings/modern-office-skyscraper.glb","name":"Keniyaa National Bank Tower","position":Vector3(-68,0,-68),"height":48.0},
@@ -61,7 +63,10 @@ const DISTRICTS := [
     ],"props":[]},
     {"id":"police_emergency_services","name":"Police & Emergency Services District","grid":Vector2i(-1,1),"kind":"emergency","ground":Color(0.32,0.36,0.38),"landmark":"Mwangaza Emergency Services Campus","buildings":[
         {"path":"res://assets/external/security/facilities/police-station-lod1.glb","name":"Mwangaza Police Headquarters","position":Vector3(-68,0,-68),"height":15.0},
-        {"path":"res://assets/external/security/facilities/fire-station-lod1.glb","name":"Mwangaza Fire and Rescue Station","position":Vector3(68,0,68),"height":14.0}
+        {"path":"res://assets/external/security/facilities/fire-station-lod1.glb","name":"Mwangaza Fire and Rescue Station","position":Vector3(68,0,68),"height":14.0},
+        {"path":"res://assets/external/security/facilities/police-station-lod1.glb","name":"Mwangaza District Police Post","position":Vector3(-132,0,0),"height":12.0},
+        {"path":"res://assets/external/buildings/modern-office-building.glb","name":"Mwangaza Traffic Police Division","position":Vector3(0,0,-132),"height":13.0},
+        {"path":"res://assets/external/packs/voxel-city-districts/voxel-city-districts-clinic-cross-ea2616a4.glb","name":"Mwangaza Ambulance and Emergency Medical Response Station","position":Vector3(132,0,0),"height":9.0}
     ],"props":[]},
     {"id":"military_defence","name":"Military & Defence District","grid":Vector2i(1,2),"kind":"military","ground":Color(0.34,0.36,0.31),"landmark":"Republic of KENIYAA Defence Forces Campus","buildings":[
         {"path":"res://assets/external/security/military/army-base.glb","name":"KENIYAA Defence Forces Headquarters","position":Vector3(-55,0,-55),"height":16.0},

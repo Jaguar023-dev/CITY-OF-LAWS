@@ -122,7 +122,7 @@ static func _marker(id: String, title: String, category: String, position: Vecto
 
 static func _category_for_building(label: String, district_kind: String) -> String:
     var value := label.to_lower()
-    if value.contains("fire") or value.contains("rescue"): return "emergency"
+    if value.contains("fire") or value.contains("rescue") or value.contains("ambulance") or value.contains("medical response"): return "emergency"
     if value.contains("police") or district_kind == "emergency": return "police"
     if value.contains("military") or value.contains("defence") or value.contains("barrack") or district_kind == "military": return "military"
     if value.contains("hospital") or value.contains("clinic") or value.contains("medical") or district_kind == "health": return "hospital"

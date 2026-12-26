@@ -901,7 +901,7 @@ func _is_passenger_airport_terminal(label: String) -> bool:
 func _interior_category(label: String) -> String:
     var value := label.to_lower()
     var district_kind := str(district_data.get("kind", "")).to_lower()
-    if value.contains("fire") or value.contains("rescue"):
+    if value.contains("fire") or value.contains("rescue") or value.contains("ambulance") or value.contains("medical response"):
         return "emergency"
     if value.contains("police") or district_kind == "emergency":
         return "police"

@@ -10,6 +10,7 @@ const MeshBoundsUtils = preload("res://scripts/mesh_bounds_utils.gd")
 @export var vehicle_kind: String = "Sedan"
 @export var route_points: Array[Vector3] = []
 @export var route_index: int = 0
+@export var is_emergency_vehicle: bool = false
 
 var route_limit: float = 76.0
 var wheel_nodes: Array[Node3D] = []
@@ -25,9 +26,15 @@ var suspension_clock: float = 0.0
 var last_blocker_name: String = "none"
 var last_blocker_groups: Array[String] = []
 var last_blocker_normal: Vector3 = Vector3.ZERO
+var emergency_flash_clock: float = 0.0
+var emergency_flash_phase: bool = false
+var emergency_beacons: Array[MeshInstance3D] = []
 
 func _ready() -> void:
     add_to_group("ai_traffic_vehicles")
+    if is_emergency_vehicle:
+        add_to_group("emergency_vehicles")
+        add_to_group("emergency_response_vehicles")
     travel_axis = travel_axis.normalized()
     collision_layer = 2
     # Highway and ramp lanes are independently routed on a grade-level
@@ -82,6 +89,17 @@ func _ready() -> void:
         else:
             rotation.y = 0.0
 
+func _process(delta: float) -> void:
+    if not is_emergency_vehicle or emergency_beacons.is_empty():
+        return
+    emergency_flash_clock += delta
+    if emergency_flash_clock >= 0.18:
+        emergency_flash_clock = 0.0
+        emergency_flash_phase = not emergency_flash_phase
+        for beacon in emergency_beacons:
+            if is_instance_valid(beacon):
+                beacon.visible = beacon.name.ends_with("Red") == emergency_flash_phase
+
 func _physics_process(delta: float) -> void:
     var signal_hold := false
     if route_points.size() >= 2 and blocked_timer <= 0.0:
@@ -97,7 +115,7 @@ func _physics_process(delta: float) -> void:
             waypoint_tolerance = 0.45
         elif is_in_group("highway_traffic"):
             waypoint_tolerance = 0.55
-        if offset.length() < 12.0 and not is_in_group("highway_ramp_traffic") and not is_in_group("highway_traffic"):
+        if offset.length() < 12.0 and not is_emergency_vehicle and not is_in_group("highway_ramp_traffic") and not is_in_group("highway_traffic"):
             var signal_controller := get_tree().get_first_node_in_group("city_traffic_signals")
             if signal_controller != null and not bool(signal_controller.call("is_green_for", travel_axis)):
                 signal_hold = true
@@ -117,6 +135,8 @@ func _physics_process(delta: float) -> void:
         current_speed = move_toward(current_speed, 0.0, delta * 18.0)
     else:
         var desired_speed := 0.0 if signal_hold else cruise_speed
+        if is_emergency_vehicle:
+            desired_speed = maxf(desired_speed, 13.0)
         if forward_sensor != null:
             forward_sensor.force_raycast_update()
             if forward_sensor.is_colliding():
@@ -245,8 +265,10 @@ func _add_vehicle_collision() -> void:
         shape.size = Vector3(1.75, 1.45, 3.2)
     elif vehicle_kind == "Bus":
         shape.size = Vector3(2.5, 2.8, 7.0)
-    elif vehicle_kind == "Truck":
+    elif vehicle_kind == "Truck" or vehicle_kind.to_lower() == "fireengine":
         shape.size = Vector3(2.5, 2.7, 6.0)
+    elif vehicle_kind.to_lower() == "ambulance":
+        shape.size = Vector3(2.2, 2.35, 5.6)
     else:
         shape.size = Vector3(2.15, 1.9, 4.7)
     collision.shape = shape
@@ -367,24 +389,37 @@ func _build_vehicle() -> void:
                 _box(body_root, "BusPassengerWindow", Vector3(side * 1.13, 1.65, window_z), Vector3(0.035, 0.72, 0.82), glass)
 
 func _build_external_vehicle() -> bool:
-    # Prefer the dedicated CC0 police vehicle when the security asset workflow
-    # has committed it. Keep the regular vehicle library as a safe fallback.
-    if vehicle_kind.to_lower() == "police":
-        var police_path := "res://assets/external/security/police/police-patrol-car-lod1.glb"
-        if ResourceLoader.exists(police_path):
-            var police_scene := load(police_path) as PackedScene
-            if police_scene != null:
-                var police_model := police_scene.instantiate() as Node3D
-                if police_model != null:
-                    body_root = Node3D.new()
-                    body_root.name = "DedicatedPolicePatrolVehicle"
-                    add_child(body_root)
-                    body_root.add_child(police_model)
-                    _fit_vehicle_model(police_model)
-                    _collect_wheels(police_model)
-                    _add_police_lightbar()
-                    using_external_model = true
-                    return true
+    # Emergency response vehicles use the already-imported, offline CC0 models.
+    # They still use this shared traffic controller and collision implementation.
+    var emergency_model_path := ""
+    var emergency_model_name := ""
+    var emergency_target_length := 4.35
+    match vehicle_kind.to_lower():
+        "police":
+            emergency_model_path = "res://assets/external/security/police/police-patrol-car-lod1.glb"
+            emergency_model_name = "DedicatedPolicePatrolVehicle"
+        "fireengine":
+            emergency_model_path = "res://assets/external/packs/voxel-city-districts/voxel-city-districts-fire-engine-43262943.glb"
+            emergency_model_name = "DedicatedFireEngine"
+            emergency_target_length = 6.8
+        "ambulance":
+            emergency_model_path = "res://assets/external/packs/voxel-city-districts/voxel-city-districts-ambulance-ac35e1dd.glb"
+            emergency_model_name = "DedicatedAmbulance"
+            emergency_target_length = 5.4
+    if not emergency_model_path.is_empty() and ResourceLoader.exists(emergency_model_path):
+        var emergency_scene := load(emergency_model_path) as PackedScene
+        if emergency_scene != null:
+            var emergency_model := emergency_scene.instantiate() as Node3D
+            if emergency_model != null:
+                body_root = Node3D.new()
+                body_root.name = emergency_model_name
+                add_child(body_root)
+                body_root.add_child(emergency_model)
+                _fit_vehicle_model(emergency_model, emergency_target_length)
+                _collect_wheels(emergency_model)
+                _add_police_lightbar()
+                using_external_model = true
+                return true
 
     var folder := "res://assets/external/vehicles"
     if not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(folder)):
@@ -511,6 +546,7 @@ func _add_police_lightbar() -> void:
         material.roughness = 0.22
         lamp.material_override = material
         body_root.add_child(lamp)
+        emergency_beacons.append(lamp)
 
 func _fit_vehicle_model(model: Node3D, target_length: float = -1.0) -> void:
     if target_length <= 0.0:

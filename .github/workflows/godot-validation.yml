@@ -404,6 +404,14 @@ jobs:
             exit 1
           fi
 
+      - name: Validate Batch 8 police, fire and ambulance dispatch foundation
+        run: |
+          set -euxo pipefail
+          timeout 360s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch8_emergency_services.gd 2>&1 | tee /tmp/batch8-emergency.log
+          if grep -E 'SCRIPT ERROR|Parse Error|BATCH 8 EMERGENCY TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|ERR_CANT_OPEN' /tmp/batch8-emergency.log; then
+            exit 1
+          fi
+
       - name: Install Java 17
         if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         uses: actions/setup-java@v4
