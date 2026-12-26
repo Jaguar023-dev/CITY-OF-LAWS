@@ -92,6 +92,7 @@ func _ready() -> void:
     _create_pedestrian_navigation()
     _spawn_terminal_attendant()
     _spawn_ambient_population()
+    _create_transit_passenger_manager()
     _create_crowd_performance_manager()
     _spawn_city_traffic()
     _spawn_player_vehicle_fleet()
@@ -150,6 +151,12 @@ func _create_pedestrian_navigation() -> void:
     navigation.name = "PedestrianNavigation"
     navigation.set_script(load("res://scripts/pedestrian_navigation.gd"))
     add_child(navigation)
+
+func _create_transit_passenger_manager() -> void:
+    var transit_manager := Node.new()
+    transit_manager.name = "TransitPassengerManager"
+    transit_manager.set_script(load("res://scripts/transit_passenger_manager.gd"))
+    add_child(transit_manager)
 
 func _create_crowd_performance_manager() -> void:
     var crowd_manager := Node.new()
