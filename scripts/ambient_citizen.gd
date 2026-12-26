@@ -256,7 +256,7 @@ func _update_weather_shelter() -> bool:
         if weather_shelter_door.has_method("enter_civilian"):
             weather_shelter_door.call("enter_civilian", self)
             inside_building = true
-            building_visit_timer = rng.randf_range(10.0, 22.0)
+            building_visit_timer = randf_range(10.0, 22.0)
             set_meta("inside_building", true)
             set_meta("weather_reaction", "sheltered_from_rain")
             return true
