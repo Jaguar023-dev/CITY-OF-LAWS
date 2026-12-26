@@ -416,7 +416,7 @@ func _build_external_vehicle() -> bool:
     var emergency_target_length := 4.35
     match vehicle_kind.to_lower():
         "police":
-            emergency_model_path = "res://assets/external/security/police/police-patrol-car-lod1.glb"
+            emergency_model_path = "res://assets/external/vehicles/police-car-01.glb"
             emergency_model_name = "DedicatedPolicePatrolVehicle"
         "fireengine":
             emergency_model_path = "res://assets/external/packs/voxel-city-districts/voxel-city-districts-fire-engine-43262943.glb"

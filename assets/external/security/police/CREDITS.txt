@@ -1,0 +1,9 @@
+Batch 8 police response vehicle attribution:
+
+"Police Car 01" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0.
+
+Police officer character models used by institutional staff:
+- "SWAT Police Officer" by Mint, CC0 1.0 Universal: https://mint.gg/free-3d-models/swat-police-officer
+- "Riot Police Officer" by Mint, CC0 1.0 Universal: https://mint.gg/free-3d-models/riot-police-officer
+
+The CC BY 4.0 vehicle must retain this attribution in redistributed builds.

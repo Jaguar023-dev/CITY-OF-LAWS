@@ -1,0 +1,27 @@
+{
+  "batch": 8,
+  "world": "Mwangaza City, Republic of KENIYAA",
+  "asset_policy": "Free assets only; preserve source licence and attribution.",
+  "police": [
+    {"file":"assets/external/vehicles/police-car-01.glb","role":"operational police patrol and emergency response vehicle","source":"vinish.dev","license":"CC BY 4.0","attribution":"Police Car 01 by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0"},
+    {"file":"assets/external/security/police/swat-police-officer.glb","role":"police personnel model","source":"Mint","license":"CC0 1.0 Universal","url":"https://mint.gg/free-3d-models/swat-police-officer"},
+    {"file":"assets/external/security/police/riot-police-officer.glb","role":"police personnel model","source":"Mint","license":"CC0 1.0 Universal","url":"https://mint.gg/free-3d-models/riot-police-officer"}
+  ],
+  "military": [
+    {"file":"assets/external/security/military/apc-8x8.glb","role":"active defence patrol vehicle","source":"vinish.dev","license":"CC BY 4.0","attribution":"8x8 Armoured Carrier by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0"},
+    {"file":"assets/external/security/military/mrap-4x4.glb","role":"parked protected patrol vehicle","source":"vinish.dev","license":"CC BY 4.0","attribution":"4x4 Patrol Vehicle by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0"},
+    {"file":"assets/external/security/military/army-cargo-truck.glb","role":"parked logistics vehicle","source":"vinish.dev","license":"CC BY 4.0","attribution":"6x6 Cargo Truck by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0"},
+    {"file":"assets/external/security/military/battle-tank.glb","role":"parked armoured training vehicle","source":"vinish.dev","license":"CC BY 4.0","attribution":"Main Battle Tank by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0"}
+  ],
+  "institutional_personnel": [
+    {"file":"assets/external/people/business-man.glb","role":"government personnel","source":"vinish.dev","license":"CC BY 4.0"},
+    {"file":"assets/external/people/business-woman.glb","role":"government personnel","source":"vinish.dev","license":"CC BY 4.0"},
+    {"file":"assets/external/people/construction-worker.glb","role":"fire and rescue crew model base with service identification markings","source":"vinish.dev","license":"CC BY 4.0"},
+    {"file":"assets/external/people/doctor.glb","role":"medical personnel model base with EMS identification markings","source":"vinish.dev","license":"CC BY 4.0"},
+    {"file":"assets/external/security/military/special-forces-soldier.glb","role":"military personnel","source":"security asset collection","license":"See original security asset source record"}
+  ],
+  "limitations": [
+    "KENIYAA service labels and flag-colour identification are in-game fictional markings, not a claim that these are official real-world uniforms.",
+    "Construction-worker and doctor models are role-marked bases for fire and EMS personnel; dedicated rigged turnout-gear and paramedic uniform models remain a visual refinement."
+  ]
+}
