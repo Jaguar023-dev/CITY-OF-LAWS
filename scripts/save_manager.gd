@@ -1,7 +1,7 @@
 extends Node
 
 const SAVE_PATH := "user://city_of_laws_save.json"
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 
 signal save_completed(success: bool, message: String)
 
@@ -23,6 +23,8 @@ func save_game(player: Node3D) -> bool:
         },
         "mission_objective": mission_state.get("current_objective"),
         "completed_interactions": mission_state.get("completed_interactions"),
+        "civilian_state": _collect_civilian_state(),
+        "city_time_hours": _get_city_time_hours(),
         "saved_at_play_session": Time.get_ticks_msec()
     }
 
@@ -48,9 +50,45 @@ func load_game() -> Dictionary:
     file.close()
     if typeof(parsed) != TYPE_DICTIONARY:
         return {}
-    if int(parsed.get("version", 0)) != SAVE_VERSION:
+    if int(parsed.get("version", 0)) < 1 or int(parsed.get("version", 0)) > SAVE_VERSION:
         return {}
     return parsed
+
+func _collect_civilian_state() -> Array[Dictionary]:
+    var saved: Array[Dictionary] = []
+    var citizens := get_tree().get_nodes_in_group("ambient_citizens")
+    for actor in citizens:
+        if not actor is AmbientCitizen:
+            continue
+        var citizen := actor as AmbientCitizen
+        var interacted := int(citizen.get_meta("player_interaction_count", 0)) > 0
+        # Persist named/mission-relevant people and any generated resident the
+        # player has actually interacted with. Bulk ambient crowd is regenerated.
+        if citizen.has_meta("crowd_generated") and not interacted:
+            continue
+        saved.append(citizen.get_persistent_civilian_state())
+    return saved
+
+func _get_city_time_hours() -> float:
+    var world := get_tree().get_first_node_in_group("city_world")
+    if world != null:
+        return float(world.get("city_time_hours"))
+    return 8.0
+
+func apply_saved_civilians(data: Dictionary) -> void:
+    var records: Variant = data.get("civilian_state", [])
+    if not records is Array:
+        return
+    var by_name: Dictionary = {}
+    for actor in get_tree().get_nodes_in_group("ambient_citizens"):
+        if actor is AmbientCitizen:
+            by_name[(actor as AmbientCitizen).citizen_name] = actor
+    for record in records:
+        if not record is Dictionary:
+            continue
+        var citizen_name := str(record.get("citizen_name", ""))
+        if by_name.has(citizen_name):
+            (by_name[citizen_name] as AmbientCitizen).restore_persistent_civilian_state(record)
 
 func apply_saved_mission(data: Dictionary) -> void:
     var mission_state: Node = get_node_or_null("/root/MissionState")
@@ -64,3 +102,8 @@ func apply_saved_mission(data: Dictionary) -> void:
         completed.clear()
         for item in saved_interactions:
             completed.append(str(item))
+    var saved_hour := float(data.get("city_time_hours", 8.0))
+    var world := get_tree().get_first_node_in_group("city_world")
+    if world != null and world.has_method("set_city_time"):
+        world.call("set_city_time", saved_hour)
+    apply_saved_civilians(data)
