@@ -39,9 +39,10 @@ func _ready() -> void:
     add_to_group("environment_simulation")
     rng.seed = 20261226
     var root := get_tree().current_scene
-    if root != null:
-        world_environment = root.get_node_or_null("WorldEnvironment") as WorldEnvironment
-        sun = root.get_node_or_null("DirectionalLight3D") as DirectionalLight3D
+    if root == null:
+        root = get_tree().root
+    world_environment = root.find_child("WorldEnvironment", true, false) as WorldEnvironment
+    sun = root.find_child("DirectionalLight3D", true, false) as DirectionalLight3D
     if world_environment != null and world_environment.environment != null:
         world_environment.environment = world_environment.environment.duplicate(true)
         var sky := world_environment.environment.sky
