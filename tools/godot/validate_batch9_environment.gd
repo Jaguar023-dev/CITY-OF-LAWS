@@ -17,6 +17,7 @@ func _run() -> void:
         return
     root.name = "Batch9ValidationRoot"
     get_root().add_child(root)
+    current_scene = root
     await process_frame
     await process_frame
     var world_environment := root.get_node_or_null("WorldEnvironment") as WorldEnvironment
@@ -91,6 +92,23 @@ func _run() -> void:
             return
         if camera.global_position.y < player.global_position.y + 0.30:
             _fail("Camera crossed the player ground-clearance plane at pitch " + str(pitch_degrees))
+            return
+        await process_frame
+        await process_frame
+        var frame_image := get_root().get_texture().get_image()
+        if frame_image == null or frame_image.is_empty():
+            _fail("Camera rendered no frame at pitch " + str(pitch_degrees))
+            return
+        var visible_samples := 0
+        var sample_step_x := maxi(1, int(frame_image.get_width() / 18))
+        var sample_step_y := maxi(1, int(frame_image.get_height() / 12))
+        for y in range(int(frame_image.get_height() * 0.20), int(frame_image.get_height() * 0.80), sample_step_y):
+            for x in range(int(frame_image.get_width() * 0.20), int(frame_image.get_width() * 0.80), sample_step_x):
+                var pixel := frame_image.get_pixel(x, y)
+                if pixel.r + pixel.g + pixel.b > 0.12:
+                    visible_samples += 1
+        if visible_samples < 5:
+            _fail("Rendered view is effectively black at pitch " + str(pitch_degrees))
             return
     print("BATCH 9 ENVIRONMENT ACCEPTANCE PASSED: persistent world clock, solar lighting, seven weather states, rain particles, weather save/restore and camera pitch clearance verified.")
     quit(0)
