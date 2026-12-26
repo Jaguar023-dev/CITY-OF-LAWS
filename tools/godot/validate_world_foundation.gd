@@ -1342,9 +1342,15 @@ func _run_tests() -> void:
     if not bool(signal_controller.call("is_green_for", Vector3(1.0, 0.0, 0.0))) or bool(signal_controller.call("is_green_for", Vector3(0.0, 0.0, 1.0))):
         _fail("Traffic signal phase transition does not release the opposing traffic axis.")
         return
-    var ai_traffic := world.get_tree().get_nodes_in_group("ai_traffic_vehicles")
+    var ai_traffic: Array[Node] = []
+    for traffic_candidate in world.get_tree().get_nodes_in_group("ai_traffic_vehicles"):
+        # Institutional police/APC patrols share the TrafficVehicle controller,
+        # but are validated separately and are not part of the ambient fleet.
+        if traffic_candidate.is_in_group("institutional_patrol_vehicles"):
+            continue
+        ai_traffic.append(traffic_candidate)
     if ai_traffic.size() != 40:
-        _fail("Expected 24 city, eight expressway and eight ramp AI vehicles; found %d." % ai_traffic.size())
+        _fail("Expected 24 city, eight expressway and eight ramp ambient AI vehicles; found %d (including %d institutional patrols)." % [ai_traffic.size(), world.get_tree().get_nodes_in_group("institutional_patrol_vehicles").size()])
         return
     var ai_rider_count := 0
     for ai_vehicle in ai_traffic:
