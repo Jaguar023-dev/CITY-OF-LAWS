@@ -38,6 +38,10 @@ var building_entry_door: Node3D
 var building_exit_door: Node3D
 var building_visit_timer: float = 0.0
 var inside_building: bool = false
+var weather_sheltering := false
+var weather_return_destination := Vector3.ZERO
+var weather_shelter_door: Node3D
+var weather_shelter_exit_door: Node3D
 
 func _ready() -> void:
     add_to_group("ambient_citizens")
@@ -201,6 +205,63 @@ func _nearby_hazard_direction() -> Vector3:
             break
     return away.normalized() if checked > 0 else Vector3.ZERO
 
+func _update_weather_shelter() -> bool:
+    var rain_intensity := float(get_meta("environment_rain_intensity", 0.0))
+    var outdoor_role := occupation in ["Construction worker", "Road worker", "Delivery rider", "Market vendor", "Trader"]
+    var selected_for_shelter := abs(hash(citizen_name)) % 3 == 0
+    if not weather_sheltering and not inside_building and outdoor_role and selected_for_shelter and rain_intensity >= 0.72:
+        var nearest_door: Node3D
+        var nearest_distance := 26.0
+        for candidate in get_tree().get_nodes_in_group("core_building_doors"):
+            if not candidate is Node3D or bool(candidate.get("inside_door")):
+                continue
+            var door := candidate as Node3D
+            var outside_position: Vector3 = door.get("outside_position")
+            var distance := global_position.distance_to(outside_position)
+            if distance < nearest_distance:
+                nearest_distance = distance
+                nearest_door = door
+        if nearest_door != null:
+            weather_return_destination = destination
+            weather_shelter_door = nearest_door
+            var target_building := str(nearest_door.get("building_name"))
+            for candidate in get_tree().get_nodes_in_group("core_building_doors"):
+                if candidate is Node3D and bool(candidate.get("inside_door")) and str(candidate.get("building_name")) == target_building:
+                    weather_shelter_exit_door = candidate as Node3D
+                    break
+            if weather_shelter_exit_door != null:
+                weather_sheltering = true
+                building_entry_door = weather_shelter_door
+                building_exit_door = weather_shelter_exit_door
+                destination = weather_shelter_door.get("outside_position")
+                _rebuild_pedestrian_route()
+                set_meta("weather_reaction", "seeking_shelter")
+    if not weather_sheltering:
+        return false
+    if rain_intensity < 0.25:
+        if inside_building:
+            _try_exit_workplace()
+        weather_sheltering = false
+        weather_shelter_door = null
+        weather_shelter_exit_door = null
+        building_entry_door = null
+        building_exit_door = null
+        destination = weather_return_destination
+        _rebuild_pedestrian_route()
+        set_meta("weather_reaction", "returning_to_routine")
+        return false
+    if inside_building:
+        return true
+    if weather_shelter_door != null and is_instance_valid(weather_shelter_door) and global_position.distance_to(destination) < 1.8:
+        if weather_shelter_door.has_method("enter_civilian"):
+            weather_shelter_door.call("enter_civilian", self)
+            inside_building = true
+            building_visit_timer = rng.randf_range(10.0, 22.0)
+            set_meta("inside_building", true)
+            set_meta("weather_reaction", "sheltered_from_rain")
+            return true
+    return false
+
 func _physics_process(delta: float) -> void:
     var player := get_tree().get_first_node_in_group("player") as Node3D
     if player == null:
@@ -217,6 +278,8 @@ func _physics_process(delta: float) -> void:
         return
     idle_phase += delta
     hazard_cooldown = maxf(0.0, hazard_cooldown - delta)
+    if _update_weather_shelter():
+        return
     if inside_building:
         building_visit_timer -= delta
         velocity = Vector3.ZERO
