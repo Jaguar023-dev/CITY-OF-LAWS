@@ -39,6 +39,21 @@ func _run() -> void:
     if rain_particles == null:
         _fail("Weather particle system is missing.")
         return
+    if simulation.find_children("SharedWeatherCloud_*", "MeshInstance3D", true, false).size() != 6:
+        _fail("Moving cloud layer is incomplete.")
+        return
+    if get_nodes_in_group("environment_street_lights").is_empty():
+        _fail("No switchable street lights are registered.")
+        return
+    if get_nodes_in_group("wind_vegetation").is_empty():
+        _fail("No vegetation is registered for shared wind response.")
+        return
+    if get_nodes_in_group("city_road_surfaces").is_empty():
+        _fail("Weather simulation cannot find the existing road surface group.")
+        return
+    if simulation.get_node_or_null("EnvironmentalRainAudio") == null or simulation.get_node_or_null("ThunderAudio") == null:
+        _fail("Original weather audio players are missing.")
+        return
     simulation.set("weather_transition_seconds", 0.1)
     for state in WEATHER_STATES:
         if not simulation.call("set_weather", state, 0.8):
