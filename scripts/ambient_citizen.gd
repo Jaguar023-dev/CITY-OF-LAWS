@@ -104,6 +104,16 @@ func set_city_hour(hour: float) -> void:
     set_meta("routine_state", routine_state)
     set_meta("schedule_revision", schedule_revision)
 
+func set_building_occupancy(occupied: bool, building_name: String = "") -> void:
+    inside_building = occupied
+    if occupied:
+        set_meta("inside_building", true)
+        set_meta("inside_building_name", building_name)
+    else:
+        set_meta("inside_building", false)
+        if has_meta("inside_building_name"):
+            remove_meta("inside_building_name")
+
 func _select_workplace_entrance() -> void:
     var nearest_distance := 42.0
     for candidate in get_tree().get_nodes_in_group("core_building_doors"):
