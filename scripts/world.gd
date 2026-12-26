@@ -114,6 +114,12 @@ func _ready() -> void:
     city_audio.set_script(load("res://scripts/audio_manager.gd"))
     add_child(city_audio)
 
+    # Batch 9 environment simulation shares the existing city clock, roads, vehicles and NPCs.
+    var environment_simulation := Node3D.new()
+    environment_simulation.name = "EnvironmentSimulation"
+    environment_simulation.set_script(load("res://scripts/environment_simulation.gd"))
+    add_child(environment_simulation)
+
     # Nearby outer districts are streamed from the single authoritative layout.
     var district_streamer := Node3D.new()
     district_streamer.name = "WorldDistrictStreamer"
