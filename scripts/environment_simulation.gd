@@ -48,6 +48,8 @@ var base_sky_top := Color(0.12, 0.27, 0.43)
 var base_sky_horizon := Color(0.66, 0.76, 0.82)
 var road_original_materials: Dictionary = {}
 var road_wet_materials: Dictionary = {}
+var drainage_original_materials: Dictionary = {}
+var drainage_wet_materials: Dictionary = {}
 var vehicle_base_grip: Dictionary = {}
 var last_wet_value := -1.0
 var last_hour := -1.0
@@ -434,6 +436,22 @@ func _update_wet_surfaces() -> void:
                     material.roughness = lerpf((original as StandardMaterial3D).roughness, 0.28, wet)
                     material.albedo_color = (original as StandardMaterial3D).albedo_color.lerp(Color(0.10, 0.12, 0.14), wet * 0.24)
                     mesh_node.material_override = material if wet > 0.01 else original
+        for channel in get_tree().get_nodes_in_group("drainage_channels"):
+            if not channel is MeshInstance3D:
+                continue
+            var channel_mesh := channel as MeshInstance3D
+            var channel_id := channel_mesh.get_instance_id()
+            if not drainage_original_materials.has(channel_id):
+                drainage_original_materials[channel_id] = channel_mesh.material_override
+            var channel_original := drainage_original_materials[channel_id] as Material
+            if channel_original is StandardMaterial3D:
+                if not drainage_wet_materials.has(channel_id):
+                    drainage_wet_materials[channel_id] = (channel_original as StandardMaterial3D).duplicate()
+                var runoff_material := drainage_wet_materials[channel_id] as StandardMaterial3D
+                runoff_material.albedo_color = (channel_original as StandardMaterial3D).albedo_color.lerp(Color(0.035, 0.16, 0.21), wet * 0.85)
+                runoff_material.roughness = lerpf((channel_original as StandardMaterial3D).roughness, 0.22, wet)
+                channel_mesh.material_override = runoff_material if wet > 0.02 else channel_original
+            channel.set_meta("runoff_intensity", wet)
     for vehicle in get_tree().get_nodes_in_group("drivable_vehicles"):
         if not vehicle is Node:
             continue
