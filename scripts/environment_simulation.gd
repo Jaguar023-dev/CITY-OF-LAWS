@@ -58,6 +58,8 @@ var last_npc_weather := ""
 var last_npc_rain := -1.0
 var last_night_state := false
 var last_street_lights_state := false
+var wind_clock := 0.0
+var wind_update_clock := 0.0
 
 func _ready() -> void:
     add_to_group("environment_simulation")
@@ -128,7 +130,7 @@ func _process(delta: float) -> void:
             transition_start_intensity = weather_intensity
     elif weather_clock >= weather_hold_seconds:
         weather_clock = 0.0
-        var next := WEATHER_STATES[rng.randi_range(0, WEATHER_STATES.size() - 1)]
+        var next: String = WEATHER_STATES[rng.randi_range(0, WEATHER_STATES.size() - 1)]
         if next == weather_state:
             next = WEATHER_STATES[(WEATHER_STATES.find(next) + 1) % WEATHER_STATES.size()]
         set_weather(next, rng.randf_range(0.35, 1.0))
