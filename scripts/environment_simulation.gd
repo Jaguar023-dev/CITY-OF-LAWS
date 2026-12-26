@@ -126,6 +126,9 @@ func _update_daylight(hour: float) -> void:
         if lamp is OmniLight3D:
             (lamp as OmniLight3D).visible = daylight < 0.32
             (lamp as OmniLight3D).light_energy = 0.85 if daylight < 0.32 else 0.0
+    for vehicle in get_tree().get_nodes_in_group("drivable_vehicles"):
+        if vehicle.has_method("set_environment_night"):
+            vehicle.call("set_environment_night", daylight < 0.22)
 
 func set_weather(next_state: String, intensity: float = 1.0) -> bool:
     if not WEATHER_STATES.has(next_state):
