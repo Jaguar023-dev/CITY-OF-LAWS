@@ -180,6 +180,7 @@ func _build_natural_tree_scatter() -> void:
         var target_height := 6.5 if index % 2 == 0 else 7.5
         var scale_factor := target_height / bounds.size.y
         tree.name = "LandscapeTree_%02d" % index
+        tree.add_to_group("wind_vegetation")
         tree.scale = Vector3.ONE * scale_factor
         tree.position = tree_sites[index] + Vector3(
             -(bounds.position.x + bounds.size.x * 0.5) * scale_factor,
@@ -1432,6 +1433,7 @@ func _build_park_greenery() -> void:
             trunk.mesh = trunk_mesh
             trunk.position = Vector3(x,1.5,z)
             trunk.material_override = _material(Color(0.28,0.18,0.11))
+            trunk.add_to_group("wind_vegetation")
             add_child(trunk)
             var crown := MeshInstance3D.new()
             var crown_mesh := SphereMesh.new()
@@ -1440,6 +1442,7 @@ func _build_park_greenery() -> void:
             crown.mesh = crown_mesh
             crown.position = Vector3(x,3.8,z)
             crown.material_override = tree_material
+            crown.add_to_group("wind_vegetation")
             add_child(crown)
 
 func _build_rolling_ground() -> void:
