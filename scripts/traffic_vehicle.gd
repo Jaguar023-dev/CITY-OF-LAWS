@@ -281,7 +281,11 @@ func _add_vehicle_collision() -> void:
         shape.size = Vector3(1.75, 1.45, 3.2)
     elif vehicle_kind == "Bus":
         shape.size = Vector3(2.5, 2.8, 7.0)
-    elif vehicle_kind == "Truck" or vehicle_kind.to_lower() == "fireengine":
+    elif vehicle_kind.to_lower() == "fireengine":
+        # Fire appliances need a tighter low-speed collision footprint at
+        # right-angle city junctions; the imported body remains full-size.
+        shape.size = Vector3(2.1, 2.35, 4.8)
+    elif vehicle_kind == "Truck":
         shape.size = Vector3(2.5, 2.7, 6.0)
     elif vehicle_kind.to_lower() == "ambulance":
         shape.size = Vector3(2.2, 2.35, 5.6)
