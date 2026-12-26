@@ -156,6 +156,7 @@ func _update_daylight(hour: float) -> void:
     warmth = minf(warmth, 1.0 - clampf(absf(hour - 18.0) / 1.5, 0.0, 1.0) * 0.30)
     if sun != null:
         sun.rotation = Vector3(deg_to_rad(-maxf(4.0, altitude * 78.0)), deg_to_rad(25.0 + hour * 7.5), 0.0)
+        sun.visible = daylight > 0.015
         sun.light_energy = lerpf(0.035, 1.18, daylight)
         sun.light_color = Color(0.48, 0.58, 0.82).lerp(Color(1.0, 0.91, 0.76), daylight * warmth)
         sun.shadow_enabled = daylight > 0.08
