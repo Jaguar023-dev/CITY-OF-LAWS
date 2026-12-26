@@ -172,7 +172,7 @@ func _next_pedestrian_waypoint() -> Vector3:
 func _nearby_hazard_direction() -> Vector3:
     var away := Vector3.ZERO
     var checked := 0
-    for group_name in ["ambient_traffic_vehicle_actors", "traffic_vehicles", "emergency_vehicles"]:
+    for group_name in ["ambient_traffic_vehicle_actors", "ai_traffic_vehicles", "traffic_vehicles", "emergency_vehicles", "drivable_vehicles"]:
         for actor in get_tree().get_nodes_in_group(group_name):
             if actor == self or not actor is Node3D:
                 continue
