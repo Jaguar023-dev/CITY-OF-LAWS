@@ -31,14 +31,12 @@ func _run() -> void:
     for unit in units:
         var service := str(unit.get("service", ""))
         var destination := _find_distant_destination_for_unit(unit, roads)
-        if destination.is_empty():
-            _fail("No connected road destination 55–140m from unit %s." % str(unit.get("id", "")))
-            return
         scenarios.append({
             "unit_id": str(unit.get("id", "")),
             "service": service,
-            "location": destination["location"],
-            "route_distance": destination["distance"]
+            "location": destination.get("location", Vector3.ZERO),
+            "route_distance": float(destination.get("distance", 0.0)),
+            "destination_error": "" if not destination.is_empty() else "no connected road destination 55–140m from station"
         })
     var institutional_staff := get_nodes_in_group("institutional_staff")
     if institutional_staff.size() < 10:
@@ -76,6 +74,11 @@ func _run() -> void:
     for scenario in scenarios:
         var unit_id := str(scenario["unit_id"])
         var service := str(scenario["service"])
+        if not str(scenario.get("destination_error", "")).is_empty():
+            var destination_failure := "%s: %s" % [unit_id, str(scenario["destination_error"])]
+            failed_units.append(destination_failure)
+            print("BATCH 8 VEHICLE FAIL: " + destination_failure)
+            continue
         var target: Vector3 = scenario["location"]
         var result: Dictionary = services.call("create_incident", service, target, "Batch 8 all-unit road journey acceptance", unit_id)
         if not bool(result.get("ok", false)) or str(result.get("unit_id", "")) != unit_id:
@@ -176,7 +179,12 @@ func _run() -> void:
     for failure in failed_units:
         print("BATCH 8 VEHICLE RESULT: FAIL %s" % failure)
     if not failed_units.is_empty():
-        _fail("All-unit vehicle acceptance found %d failure(s): %s" % [failed_units.size(), "; ".join(failed_units)])
+        var failure_summary := ""
+        for failure in failed_units:
+            if not failure_summary.is_empty():
+                failure_summary += "; "
+            failure_summary += failure
+        _fail("All-unit vehicle acceptance found %d failure(s): %s" % [failed_units.size(), failure_summary])
         return
 
     var checkpoint := _find_checkpoint(main)
