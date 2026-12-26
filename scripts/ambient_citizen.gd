@@ -465,6 +465,9 @@ func _add_institutional_role_markings() -> void:
     elif role.contains("paramedic") or role.contains("medical"):
         marking_text = "KENIYAA EMS"
         marking_color = Color(0.035, 0.22, 0.34)
+    elif role.contains("government") or role.contains("clerk") or role.contains("civil secretary"):
+        marking_text = "KENIYAA CIVIL SERVICE"
+        marking_color = Color(0.18, 0.23, 0.34)
     if marking_text.is_empty() or body_visual == null:
         return
     var patch := MeshInstance3D.new()
