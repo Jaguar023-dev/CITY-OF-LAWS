@@ -134,8 +134,10 @@ func _validate_ambient_district_routes(ambient_traffic: Array, district: Diction
         for route_value in route:
             if expected_index >= expected_route.size():
                 break
-            if route_value is Vector3 and (route_value as Vector3).distance_to(expected_route[expected_index]) <= 0.01:
-                expected_index += 1
+            if route_value is Vector3:
+                var route_point: Vector3 = route_value
+                if route_point.distance_to(expected_route[expected_index]) <= 0.01:
+                    expected_index += 1
         if expected_index != expected_route.size():
             return "Ambient vehicle in %s is not following its registered street grid." % district_id
         if bool(ambient_vehicle.get_meta("is_bus", false)):
