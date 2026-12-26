@@ -195,14 +195,14 @@ func _build_weather_effects() -> void:
         rain_audio.stream = load(rain_path)
 
 func _apply_weather_visuals(delta: float) -> void:
-    var rain_amount := 0.0
-    if weather_state == WEATHER_LIGHT_RAIN:
-        rain_amount = 0.35
-    elif weather_state == WEATHER_HEAVY_RAIN:
-        rain_amount = 0.78
-    elif weather_state == WEATHER_THUNDERSTORM:
-        rain_amount = 1.0
-    rain_amount = lerpf(rain_amount, target_intensity if target_weather in [WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM] else 0.0, 0.35)
+    var blend := 1.0
+    if weather_transition_left > 0.0:
+        blend = clampf(weather_transition_elapsed / maxf(weather_transition_seconds, 0.01), 0.0, 1.0)
+    var start_rain := _rain_strength(transition_start_weather, transition_start_intensity)
+    var target_rain := _rain_strength(target_weather, target_intensity)
+    var rain_amount := lerpf(start_rain, target_rain, blend)
+    if weather_transition_left <= 0.0:
+        rain_amount = _rain_strength(weather_state, weather_intensity)
     rain_particles.emitting = rain_amount > 0.03
     rain_particles.amount = int(lerpf(0.0, 420.0, rain_amount))
     var player := get_tree().get_first_node_in_group("player") as Node3D
@@ -217,23 +217,44 @@ func _apply_weather_visuals(delta: float) -> void:
         rain_audio.volume_db = lerpf(-26.0, -9.0, rain_amount)
     if world_environment != null and world_environment.environment != null:
         var env := world_environment.environment
-        var fog_factor := 0.0
-        if weather_state == WEATHER_FOG:
-            fog_factor = 0.72 * weather_intensity
-        elif weather_state in [WEATHER_OVERCAST, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
-            fog_factor = 0.18 * weather_intensity
+        var start_fog := _fog_strength(transition_start_weather, transition_start_intensity)
+        var target_fog := _fog_strength(target_weather, target_intensity)
+        var fog_factor := lerpf(start_fog, target_fog, blend)
+        if weather_transition_left <= 0.0:
+            fog_factor = _fog_strength(weather_state, weather_intensity)
         env.fog_density = lerpf(base_fog_density, 0.012, fog_factor)
         if sky_material != null:
-            var cloud_factor := 0.0
-            if weather_state == WEATHER_PARTLY_CLOUDY:
-                cloud_factor = 0.28
-            elif weather_state in [WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
-                cloud_factor = 0.72
-            var cloud_tint := cloud_factor * weather_intensity * 0.42
-            sky_material.sky_top_color = sky_material.sky_top_color.lerp(Color(0.20, 0.23, 0.28), cloud_tint)
-            sky_material.sky_horizon_color = sky_material.sky_horizon_color.lerp(Color(0.43, 0.47, 0.50), cloud_tint)
-    if sun != null and weather_state in [WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
-        sun.light_energy = minf(sun.light_energy, 0.95 - 0.35 * weather_intensity)
+            var cloud_factor := _cloud_strength(weather_state, weather_intensity)
+            if weather_transition_left > 0.0:
+                cloud_factor = lerpf(_cloud_strength(transition_start_weather, transition_start_intensity), _cloud_strength(target_weather, target_intensity), blend)
+            sky_material.sky_top_color = sky_material.sky_top_color.lerp(Color(0.20, 0.23, 0.28), cloud_factor * 0.42)
+            sky_material.sky_horizon_color = sky_material.sky_horizon_color.lerp(Color(0.43, 0.47, 0.50), cloud_factor * 0.42)
+    if sun != null and rain_amount > 0.02:
+        sun.light_energy = minf(sun.light_energy, 1.0 - 0.35 * rain_amount)
+
+func _rain_strength(state: String, intensity: float) -> float:
+    var factor := 0.0
+    if state == WEATHER_LIGHT_RAIN:
+        factor = 0.35
+    elif state == WEATHER_HEAVY_RAIN:
+        factor = 0.78
+    elif state == WEATHER_THUNDERSTORM:
+        factor = 1.0
+    return factor * intensity
+
+func _fog_strength(state: String, intensity: float) -> float:
+    if state == WEATHER_FOG:
+        return 0.72 * intensity
+    if state in [WEATHER_OVERCAST, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
+        return 0.18 * intensity
+    return 0.0
+
+func _cloud_strength(state: String, intensity: float) -> float:
+    if state == WEATHER_PARTLY_CLOUDY:
+        return 0.28 * intensity
+    if state in [WEATHER_OVERCAST, WEATHER_LIGHT_RAIN, WEATHER_HEAVY_RAIN, WEATHER_THUNDERSTORM]:
+        return 0.72 * intensity
+    return 0.0
 
 func _update_wet_surfaces() -> void:
     var wet := 0.0
