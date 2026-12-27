@@ -4,7 +4,8 @@ config_version=5
 config/name="CITY OF LAWS"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-config/description="A fully offline, scalable 3D open-world game prototype."\nboot_splash/show_image=false\nboot_splash/bg_color=Color(0.025, 0.035, 0.05, 1)
+config/description="A fully offline, scalable 3D open-world game prototype."
+boot_splash/show_image=false\nboot_splash/bg_color=Color(0.025, 0.035, 0.05, 1)
 run/max_fps=60
 
 [display]
@@ -23,6 +24,7 @@ textures/default_filters/use_nearest_mipmap_filter=false
 environment/defaults/default_clear_color=Color(0.035, 0.055, 0.075, 1)
 
 [autoload]
+OpeningIntroClock="*res://scripts/opening_intro_clock.gd"
 MissionState="*res://scripts/mission_state.gd"
 Batch10Gameplay="*res://scripts/batch10_gameplay.gd"
 PhoneSystem="*res://scripts/phone_system.gd"
