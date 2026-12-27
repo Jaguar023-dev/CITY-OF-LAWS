@@ -162,6 +162,29 @@ func apply_player_damage(amount: float, source: String = "world") -> bool:
     gameplay_changed.emit()
     return true
 
+func purchase_weapon(weapon_id: String, price: int, reserve_ammo: int = 0) -> bool:
+    if not WEAPONS.has(weapon_id) or weapon_id in ["unarmed","baton"] or price <= 0 or reserve_ammo < 0:
+        return false
+    var state := _mission_state()
+    if state == null or not bool(state.call("charge_player",price,"Purchase " + str(WEAPONS[weapon_id].name),"weapon_purchase")):
+        return false
+    if not bool(state.call("add_item",weapon_id,1)):
+        state.call("credit_player",price,"Refund failed weapon inventory grant","refund")
+        return false
+    weapon_ammunition[weapon_id] = int(weapon_ammunition.get(weapon_id,0)) + reserve_ammo
+    gameplay_changed.emit()
+    return true
+
+func purchase_ammunition(weapon_id: String, rounds: int, price: int) -> bool:
+    if not weapon_ammunition.has(weapon_id) or rounds <= 0 or price <= 0 or not _has_weapon_item(weapon_id):
+        return false
+    var state := _mission_state()
+    if state == null or not bool(state.call("charge_player",price,"Ammunition purchase: " + weapon_id,"ammunition_purchase")):
+        return false
+    weapon_ammunition[weapon_id] = int(weapon_ammunition[weapon_id]) + rounds
+    gameplay_changed.emit()
+    return true
+
 func equip_weapon(weapon_id: String) -> bool:
     if not WEAPONS.has(weapon_id):
         return false
@@ -282,7 +305,7 @@ func _validated_records(value: Variant, catalog: Dictionary) -> Dictionary:
         return result
     for key in value:
         var id := str(key)
-        if not catalog.has(id) or not value[key] is Dictionary:
+        if not catalog.has(id) or not (value[key] is Dictionary):
             continue
         var record: Dictionary = value[key]
         result[id] = {"id":id,"condition":clampf(float(record.get("condition",100.0)),0.0,100.0),

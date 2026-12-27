@@ -437,6 +437,15 @@ jobs:
             exit 1
           fi
 
+      - name: Validate Batch 10 economy, ownership, combat and persistence foundations
+        if: (github.event_name == 'workflow_dispatch' && inputs.full_regression == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-regression]'))
+        run: |
+          set -euxo pipefail
+          timeout 300s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch10_gameplay.gd 2>&1 | tee /tmp/batch10-gameplay.log
+          if grep -E 'SCRIPT ERROR|Parse Error|BATCH 10 GAMEPLAY ACCEPTANCE FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null' /tmp/batch10-gameplay.log; then
+            exit 1
+          fi
+
       - name: Install Java 17
         if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
         uses: actions/setup-java@v4
