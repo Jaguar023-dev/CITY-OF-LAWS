@@ -254,11 +254,19 @@ func _run() -> void:
         return
     simulation.call("set_weather", "clear", 0.0)
     world.call("set_city_time", 9.0)
+    # SaveManager restores the world through call_deferred(). Pause only the
+    # continuously advancing city clock while asserting the exact restored hour;
+    # otherwise normal frame progression makes this deterministic test flaky.
+    var world_was_processing := world.is_processing()
+    world.set_process(false)
     save_manager.call("apply_saved_mission", loaded)
     await process_frame
     await process_frame
-    if str(simulation.get("target_weather")) != str(expected_environment.get("target_weather", "")) or not is_equal_approx(float(world.get("city_time_hours")), expected_city_hour):
-        _fail("SaveManager did not restore weather and city time into the running world.")
+    var restored_city_hour := float(world.get("city_time_hours"))
+    var restored_weather := str(simulation.get("target_weather"))
+    world.set_process(world_was_processing)
+    if restored_weather != str(expected_environment.get("target_weather", "")) or not is_equal_approx(restored_city_hour, expected_city_hour):
+        _fail("SaveManager restoration mismatch: expected weather " + str(expected_environment.get("target_weather", "")) + ", got " + restored_weather + "; expected city hour " + str(expected_city_hour) + ", got " + str(restored_city_hour) + ".")
         return
 
     # Player, vehicle and aircraft camera contexts must each present a live rendered frame.
