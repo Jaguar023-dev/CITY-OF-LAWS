@@ -217,6 +217,45 @@ func _unhandled_input(event: InputEvent) -> void:
         _look(event.relative, mouse_sensitivity)
     elif event is InputEventScreenDrag and event.position.x > get_viewport().get_visible_rect().size.x * 0.38:
         _look(event.relative, 0.005)
+    elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+        _fire_equipped_weapon()
+    elif event is InputEventKey and event.pressed and not event.echo:
+        if event.keycode == KEY_R:
+            _reload_equipped_weapon()
+        elif event.keycode == KEY_1:
+            _equip_weapon("sidearm")
+        elif event.keycode == KEY_2:
+            _equip_weapon("carbine")
+        elif event.keycode == KEY_3:
+            _equip_weapon("baton")
+
+func _combat_is_available() -> bool:
+    return get_meta("driving_vehicle", null) == null and not bool(get_meta("inside_aircraft", false))
+
+func _fire_equipped_weapon() -> void:
+    if not _combat_is_available() or camera == null:
+        return
+    var gameplay := get_node_or_null("/root/Batch10Gameplay")
+    if gameplay == null or not gameplay.has_method("fire_weapon"):
+        return
+    var result: Dictionary = gameplay.call("fire_weapon", camera.global_position, -camera.global_basis.z)
+    set_meta("combat_feedback", str(result.get("message", "Target hit." if bool(result.get("hit", false)) else "No target hit.")))
+
+func _reload_equipped_weapon() -> void:
+    if not _combat_is_available():
+        return
+    var gameplay := get_node_or_null("/root/Batch10Gameplay")
+    if gameplay != null and gameplay.has_method("reload_weapon"):
+        var success := bool(gameplay.call("reload_weapon"))
+        set_meta("combat_feedback", "Weapon reloaded." if success else "No reserve ammunition.")
+
+func _equip_weapon(weapon_id: String) -> void:
+    if not _combat_is_available():
+        return
+    var gameplay := get_node_or_null("/root/Batch10Gameplay")
+    if gameplay != null and gameplay.has_method("equip_weapon"):
+        var success := bool(gameplay.call("equip_weapon", weapon_id))
+        set_meta("combat_feedback", "Equipped " + weapon_id + "." if success else "Weapon not owned.")
 
 func _look(delta: Vector2, sensitivity: float) -> void:
     rotate_y(-delta.x * sensitivity)

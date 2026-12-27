@@ -30,6 +30,39 @@ func get_contacts() -> Dictionary:
 func get_messages() -> Array[Dictionary]:
     return messages.duplicate(true)
 
+func get_call_history() -> Array[Dictionary]:
+    return call_history.duplicate(true)
+
+func get_gallery() -> Array[Dictionary]:
+    var gallery: Array[Dictionary] = []
+    for path in photo_paths:
+        if FileAccess.file_exists(path):
+            gallery.append({"path":path,"file_name":path.get_file(),"available":true})
+    return gallery
+
+func delete_gallery_photo(path: String) -> bool:
+    if not photo_paths.has(path) or not FileAccess.file_exists(path):
+        return false
+    var error := DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+    if error != OK:
+        return false
+    photo_paths.erase(path)
+    phone_updated.emit()
+    return true
+
+func send_message(contact_id: String, body: String) -> Dictionary:
+    if not CONTACTS.has(contact_id) or body.strip_edges().is_empty() or body.length() > 240:
+        return {"ok":false,"message":"Choose a saved contact and enter a message of 1–240 characters."}
+    var contact: Dictionary = CONTACTS[contact_id]
+    _add_message("outgoing:%s" % contact_id, body.strip_edges())
+    var reply := "Message delivered to %s." % str(contact.get("name", contact_id))
+    if contact_id == "government":
+        reply = "Secretariat received your message. Visit public reception for official services."
+    elif contact_id == "hospital":
+        reply = "Hospital reception received your message. For urgent medical help, call emergency dispatch."
+    _add_message("incoming:%s" % contact_id, reply)
+    return {"ok":true,"message":reply}
+
 func call_contact(contact_id: String) -> Dictionary:
     if not CONTACTS.has(contact_id):
         return {"ok":false,"message":"That contact is not in your phonebook."}
@@ -39,6 +72,18 @@ func call_contact(contact_id: String) -> Dictionary:
     if call_history.size() > 80:
         call_history.pop_front()
     phone_updated.emit()
+    if contact_id == "taxi":
+        var player := get_tree().get_first_node_in_group("player") as Node3D
+        if player == null:
+            return {"ok":false,"message":"Taxi dispatch cannot locate the player."}
+        return request_taxi(player.global_position)
+    if contact_id in ["police", "fire", "medical"]:
+        var player := get_tree().get_first_node_in_group("player") as Node3D
+        if player == null:
+            return {"ok":false,"message":"Emergency dispatch cannot locate the player."}
+        var incident_kind := "security" if contact_id == "police" else ("fire" if contact_id == "fire" else "medical")
+        return report_incident(incident_kind, player.global_position, "Emergency call placed from Mwangaza Mobile.")
+    _add_message("call", "Connected to %s. Use Messages for written enquiries." % str(contact.name))
     return {"ok":true,"message":"Calling %s…" % str(contact.name)}
 
 func report_incident(kind: String, location: Vector3, description: String) -> Dictionary:

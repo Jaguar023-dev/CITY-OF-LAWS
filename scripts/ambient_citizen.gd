@@ -42,9 +42,14 @@ var weather_sheltering := false
 var weather_return_destination := Vector3.ZERO
 var weather_shelter_door: Node3D
 var weather_shelter_exit_door: Node3D
+var combat_health: float = 100.0
+var combat_state: String = "normal"
+var combat_target: Node3D
+var combat_attack_clock: float = 0.0
 
 func _ready() -> void:
     add_to_group("ambient_citizens")
+    add_to_group("combatants")
     collision_layer = 4
     collision_mask = 5
     var body_collision := CollisionShape3D.new()
@@ -272,6 +277,9 @@ func _physics_process(delta: float) -> void:
         name_tag.visible = player_distance_squared < 625.0
     if not active_near_player:
         return
+    if combat_state != "normal":
+        _update_combat_state(delta)
+        return
     if bool(get_meta("waiting_for_transit", false)) or bool(get_meta("inside_transit", false)):
         velocity = Vector3.ZERO
         _play_character_animation("Idle")
@@ -351,6 +359,75 @@ func _physics_process(delta: float) -> void:
         if routine_state == "working" or routine_state == "commuting_to_work":
             _try_enter_workplace()
 
+func take_combat_damage(amount: float) -> void:
+    if amount <= 0.0 or combat_state == "incapacitated":
+        return
+    combat_health = maxf(0.0, combat_health - amount)
+    combat_target = get_tree().get_first_node_in_group("player") as Node3D
+    var role := occupation.to_lower()
+    if combat_health <= 0.0:
+        combat_state = "incapacitated"
+        velocity = Vector3.ZERO
+        collision_layer = 0
+        collision_mask = 0
+        set_meta("combat_state", combat_state)
+        set_meta("incapacitated", true)
+        return
+    if role.contains("police") or role.contains("security") or role.contains("guard") or role.contains("military"):
+        combat_state = "defending"
+    elif role.contains("gang") or role.contains("criminal") or role.contains("hostile"):
+        combat_state = "hostile"
+    else:
+        combat_state = "fleeing"
+    combat_attack_clock = 0.35
+    set_meta("combat_state", combat_state)
+    set_meta("combat_health", combat_health)
+
+func _update_combat_state(delta: float) -> void:
+    if combat_state == "incapacitated":
+        velocity = Vector3.ZERO
+        return
+    if combat_target == null or not is_instance_valid(combat_target):
+        combat_target = get_tree().get_first_node_in_group("player") as Node3D
+    if combat_target == null:
+        combat_state = "normal"
+        return
+    var offset := combat_target.global_position - global_position
+    offset.y = 0.0
+    var distance := offset.length()
+    if combat_state == "fleeing":
+        if distance > 30.0:
+            combat_state = "normal"
+            combat_target = null
+            velocity = Vector3.ZERO
+            set_meta("combat_state", combat_state)
+            return
+        var escape := -offset.normalized() if distance > 0.1 else Vector3.RIGHT
+        velocity.x = escape.x * walking_speed * 1.8
+        velocity.z = escape.z * walking_speed * 1.8
+        velocity.y = -18.0 * delta if not is_on_floor() else 0.0
+        move_and_slide()
+        look_at(global_position + escape, Vector3.UP)
+        _play_character_animation("Walk")
+        return
+    if distance > 2.4:
+        var approach := offset.normalized()
+        velocity.x = approach.x * walking_speed * 1.35
+        velocity.z = approach.z * walking_speed * 1.35
+        velocity.y = -18.0 * delta if not is_on_floor() else 0.0
+        move_and_slide()
+        look_at(global_position + approach, Vector3.UP)
+        _play_character_animation("Walk")
+        return
+    velocity = Vector3.ZERO
+    combat_attack_clock -= delta
+    if combat_attack_clock <= 0.0:
+        var gameplay := get_node_or_null("/root/Batch10Gameplay")
+        if gameplay != null and gameplay.has_method("apply_player_damage"):
+            gameplay.call("apply_player_damage", 7.0 if combat_state == "defending" else 10.0, "hostile_npc")
+        combat_attack_clock = 1.15 if combat_state == "defending" else 0.9
+    _play_character_animation("Idle")
+
 func get_persistent_citizen_id() -> String:
     return "%s|%s|%.1f|%.1f|%.1f|%.1f" % [citizen_name, occupation, home_position.x, home_position.z, work_position.x, work_position.z]
 
@@ -365,7 +442,9 @@ func get_persistent_civilian_state() -> Dictionary:
         "player_interaction_count": int(get_meta("player_interaction_count", 0)),
         "last_player_interaction": str(get_meta("last_player_interaction", "")),
         "inside_building": inside_building,
-        "building_name": str(get_meta("inside_building_name", ""))
+        "building_name": str(get_meta("inside_building_name", "")),
+        "combat_health": combat_health,
+        "combat_state": combat_state
     }
 
 func restore_persistent_civilian_state(state: Dictionary) -> void:
@@ -381,6 +460,15 @@ func restore_persistent_civilian_state(state: Dictionary) -> void:
     schedule_revision = int(state.get("schedule_revision", schedule_revision))
     set_meta("player_interaction_count", int(state.get("player_interaction_count", 0)))
     set_meta("last_player_interaction", str(state.get("last_player_interaction", "")))
+    combat_health = clampf(float(state.get("combat_health", 100.0)), 0.0, 100.0)
+    combat_state = str(state.get("combat_state", "normal"))
+    if not combat_state in ["normal", "fleeing", "defending", "hostile", "incapacitated"]:
+        combat_state = "normal"
+    if combat_state == "incapacitated":
+        collision_layer = 0
+        collision_mask = 0
+    set_meta("combat_health", combat_health)
+    set_meta("combat_state", combat_state)
     inside_building = bool(state.get("inside_building", false))
     if inside_building:
         var building_name := str(state.get("building_name", ""))
