@@ -158,8 +158,9 @@ func _run() -> void:
     var hazard := Node3D.new()
     hazard.name = "Batch7HazardVehicle"
     hazard.add_to_group("ai_traffic_vehicles")
-    hazard.global_position = sample.global_position + Vector3(1.0, 0.0, 0.0)
+    # Add the Node3D to the tree before assigning its world-space transform.
     world.add_child(hazard)
+    hazard.global_position = sample.global_position + Vector3(1.0, 0.0, 0.0)
     var avoidance: Vector3 = sample._nearby_hazard_direction()
     if avoidance.length_squared() < 0.01:
         _fail("Civilian did not detect a nearby traffic hazard.")
