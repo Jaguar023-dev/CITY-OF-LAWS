@@ -1,8 +1,8 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
-[ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]\n[ext_resource type="Script" path="res://scripts/opening_intro.gd" id="4_opening_intro"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_world"]
 sky_top_color = Color(0.12, 0.27, 0.43, 1)
@@ -75,3 +75,4 @@ fov = 72
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("3_hud")
+\n[node name="OpeningIntro" type="Node" parent="."]\nscript = ExtResource("4_opening_intro")\n

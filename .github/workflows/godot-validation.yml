@@ -393,6 +393,14 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR: GLTF:|ERROR: Failed loading resource|NPC model unavailable|ERROR: Parameter "m" is null|ERR_CANT_OPEN|ERROR: Condition "status < 0" is true|Amount of particles cannot be smaller than 1|Texture with GL ID .* leaked' /tmp/godot-launch.log; then
             exit 1
           fi
+      - name: Validate CITY OF LAWS opening introduction and 60-second launch budget
+        run: |
+          set -euxo pipefail
+          timeout 300s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_opening_intro.gd 2>&1 | tee /tmp/opening-intro.log
+          if grep -E 'SCRIPT ERROR|Parse Error|OPENING INTRO ACCEPTANCE FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null' /tmp/opening-intro.log; then
+            exit 1
+          fi
+
       - name: Validate Mwangaza world layout and district streaming
         if: (github.event_name == 'workflow_dispatch' && inputs.full_regression == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-regression]'))
         run: |
