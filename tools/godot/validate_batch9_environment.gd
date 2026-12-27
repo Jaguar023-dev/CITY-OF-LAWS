@@ -187,12 +187,20 @@ func _run() -> void:
         _fail("Player vehicle headlights did not switch off during daytime.")
         return
     var traffic := get_nodes_in_group("ai_traffic_vehicles")
-    if not traffic.is_empty() and traffic[0].has_method("set_environment_night"):
-        traffic[0].call("set_environment_night", true)
-        if not _all_named_lights_visible(traffic[0], "Headlight_*"):
-            _fail("AI traffic headlights did not illuminate at night.")
-            return
-        traffic[0].call("set_environment_night", false)
+    if traffic.is_empty():
+        _fail("No AI traffic vehicle is available for headlight acceptance.")
+        return
+    if not traffic[0].has_method("set_environment_night"):
+        _fail("AI traffic vehicle does not expose its environment-night light control.")
+        return
+    traffic[0].call("set_environment_night", true)
+    if not _all_named_lights_visible(traffic[0], "TrafficHeadlight_*"):
+        _fail("AI traffic headlights did not illuminate at night.")
+        return
+    traffic[0].call("set_environment_night", false)
+    if _any_named_lights_visible(traffic[0], "TrafficHeadlight_*"):
+        _fail("AI traffic headlights remained on during daytime.")
+        return
 
     # Actual offline environmental audio streams and playback state.
     var rain_audio := simulation.get_node_or_null("EnvironmentalRainAudio") as AudioStreamPlayer3D
