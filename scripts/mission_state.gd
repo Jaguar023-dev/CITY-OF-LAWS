@@ -301,3 +301,21 @@ func purchase_aircraft(aircraft_id: String, price: int) -> bool:
     _record_transaction("aircraft_purchase",-price,"Owned aircraft: " + aircraft_id)
     economy_changed.emit(cash_balance)
     return true
+
+
+func charge_player(amount: int, reason: String, transaction_type: String = "service_payment") -> bool:
+    if amount <= 0 or cash_balance < amount or reason.strip_edges().is_empty():
+        return false
+    cash_balance -= amount
+    _record_transaction(transaction_type,-amount,reason)
+    economy_changed.emit(cash_balance)
+    dialogue_requested.emit("Payment","Paid KSh %d. Remaining balance: KSh %d." % [amount,cash_balance])
+    return true
+
+func credit_player(amount: int, reason: String, transaction_type: String = "service_income") -> bool:
+    if amount <= 0 or reason.strip_edges().is_empty():
+        return false
+    cash_balance += amount
+    _record_transaction(transaction_type,amount,reason)
+    economy_changed.emit(cash_balance)
+    return true

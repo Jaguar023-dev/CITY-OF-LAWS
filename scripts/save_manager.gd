@@ -1,7 +1,7 @@
 extends Node
 
 const SAVE_PATH := "user://city_of_laws_save.json"
-const SAVE_VERSION := 4
+const SAVE_VERSION := 5
 
 signal save_completed(success: bool, message: String)
 
@@ -23,6 +23,7 @@ func save_game(player: Node3D) -> bool:
         },
         "mission_objective": mission_state.get("current_objective"),
         "gameplay_state": mission_state.call("get_gameplay_save_state"),
+        "phone_state": _get_phone_state(),
         "completed_interactions": mission_state.get("completed_interactions"),
         "civilian_state": _collect_civilian_state(),
         "city_time_hours": _get_city_time_hours(),
@@ -155,10 +156,20 @@ func apply_saved_mission(data: Dictionary) -> void:
     # restoration so the persistent clock and Batch 9 environment node exist.
     call_deferred("_restore_world_state", data.duplicate(true))
     apply_saved_civilians(data)
+    var phone_data: Variant = data.get("phone_state", {})
+    var phone := get_node_or_null("/root/PhoneSystem")
+    if phone != null and phone_data is Dictionary and phone.has_method("restore_save_state"):
+        phone.call("restore_save_state", phone_data)
     var emergency_data: Variant = data.get("emergency_services_state", {})
     var emergency_services := get_tree().get_first_node_in_group("emergency_services")
     if emergency_services != null and emergency_data is Dictionary and emergency_services.has_method("restore_save_state"):
         emergency_services.call("restore_save_state", emergency_data)
+
+func _get_phone_state() -> Dictionary:
+    var phone := get_node_or_null("/root/PhoneSystem")
+    if phone != null and phone.has_method("get_save_state"):
+        return phone.call("get_save_state")
+    return {}
 
 func _get_emergency_services_state() -> Dictionary:
     var services := get_tree().get_first_node_in_group("emergency_services")

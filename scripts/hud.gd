@@ -82,6 +82,7 @@ var emergency_refresh_clock: float = 0.0
 var mission_board_panel: PanelContainer
 var mission_board_list: VBoxContainer
 var gameplay_status_label: Label
+var phone_panel: PanelContainer
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -126,6 +127,11 @@ func _ready() -> void:
     mission_button.custom_minimum_size = Vector2(300, 38)
     mission_button.pressed.connect(_toggle_mission_board)
     content.add_child(mission_button)
+    var phone_button := Button.new()
+    phone_button.text = "SMARTPHONE  •  CONTACTS / SERVICES / CAMERA"
+    phone_button.custom_minimum_size = Vector2(300, 38)
+    phone_button.pressed.connect(_toggle_phone_panel)
+    content.add_child(phone_button)
     _add_emergency_dispatch_controls(content)
     emergency_status_label = Label.new()
     emergency_status_label.text = "ACTIVE RESPONSES: none"
@@ -196,6 +202,7 @@ func _ready() -> void:
 
     _build_world_map_overlay(root,map_player)
     _build_mission_board(root)
+    _build_phone_panel(root)
     _refresh_gameplay_status()
 
     var mission_state: Node = get_node_or_null("/root/MissionState")
@@ -587,3 +594,95 @@ func _on_dialogue_requested(speaker: String, line: String) -> void:
 
 func show_world_message(speaker: String, line: String) -> void:
     _on_dialogue_requested(speaker, line)
+
+
+func _build_phone_panel(root: Control) -> void:
+    phone_panel = PanelContainer.new()
+    phone_panel.set_anchors_preset(Control.PRESET_CENTER)
+    phone_panel.position = Vector2(-190.0,-225.0)
+    phone_panel.custom_minimum_size = Vector2(380.0,450.0)
+    phone_panel.visible = false
+    phone_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+    root.add_child(phone_panel)
+    var layout := VBoxContainer.new()
+    layout.add_theme_constant_override("separation",8)
+    phone_panel.add_child(layout)
+    var heading := Label.new()
+    heading.text = "MWANGAZA MOBILE  •  OFFLINE"
+    heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    heading.add_theme_font_size_override("font_size",18)
+    layout.add_child(heading)
+    var info := Label.new()
+    info.text = "Contacts, emergency calls, taxi dispatch, bills, missions and camera."
+    info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    layout.add_child(info)
+    _phone_action_button(layout,"CALL POLICE","_phone_report_police")
+    _phone_action_button(layout,"CALL FIRE & RESCUE","_phone_report_fire")
+    _phone_action_button(layout,"CALL AMBULANCE","_phone_report_medical")
+    _phone_action_button(layout,"REQUEST TAXI TO MY LOCATION","_phone_request_taxi")
+    _phone_action_button(layout,"PAY WATER BILL  •  KSh 180","_phone_pay_water")
+    _phone_action_button(layout,"CHECK MISSION MESSAGES","_phone_mission_messages")
+    _phone_action_button(layout,"TAKE GAMEPLAY PHOTO","_phone_take_photo")
+    var close := Button.new()
+    close.text = "CLOSE PHONE"
+    close.pressed.connect(func(): phone_panel.visible = false)
+    layout.add_child(close)
+
+func _phone_action_button(parent: VBoxContainer, caption: String, method_name: String) -> void:
+    var button := Button.new()
+    button.text = caption
+    button.custom_minimum_size = Vector2(0,38)
+    button.pressed.connect(Callable(self,method_name))
+    parent.add_child(button)
+
+func _toggle_phone_panel() -> void:
+    if phone_panel != null:
+        phone_panel.visible = not phone_panel.visible
+
+func _phone_report_police() -> void:
+    _phone_report_incident("police","Police assistance requested from the player smartphone.")
+
+func _phone_report_fire() -> void:
+    _phone_report_incident("fire","Fire and rescue assistance requested from the player smartphone.")
+
+func _phone_report_medical() -> void:
+    _phone_report_incident("medical","Medical assistance requested from the player smartphone.")
+
+func _phone_report_incident(kind: String, description: String) -> void:
+    var phone := get_node_or_null("/root/PhoneSystem")
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if phone == null or player == null:
+        _on_dialogue_requested("Mobile","The call could not be placed.")
+        return
+    var result: Dictionary = phone.call("report_incident",kind,player.global_position,description)
+    _on_dialogue_requested("Mobile",str(result.get("message","The call could not be completed.")))
+
+func _phone_request_taxi() -> void:
+    var phone := get_node_or_null("/root/PhoneSystem")
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if phone == null or player == null:
+        _on_dialogue_requested("Mobile","Taxi dispatch is unavailable.")
+        return
+    var result: Dictionary = phone.call("request_taxi",player.global_position)
+    _on_dialogue_requested("Mobile",str(result.get("message","Taxi request failed.")))
+
+func _phone_pay_water() -> void:
+    var phone := get_node_or_null("/root/PhoneSystem")
+    if phone == null:
+        return
+    var result: Dictionary = phone.call("pay_bill","water")
+    _on_dialogue_requested("Mobile",str(result.get("message","Payment failed.")))
+
+func _phone_mission_messages() -> void:
+    var phone := get_node_or_null("/root/PhoneSystem")
+    if phone == null:
+        return
+    var result: Dictionary = phone.call("refresh_mission_messages")
+    _on_dialogue_requested("Mobile",str(result.get("message","No new mission messages.")))
+
+func _phone_take_photo() -> void:
+    var phone := get_node_or_null("/root/PhoneSystem")
+    if phone == null:
+        return
+    var result: Dictionary = phone.call("take_gameplay_photo")
+    _on_dialogue_requested("Mobile Camera",str(result.get("message","Camera unavailable.")))
