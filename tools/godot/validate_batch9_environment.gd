@@ -296,10 +296,24 @@ func _run() -> void:
         _fail("Could not enter the test vehicle for camera acceptance.")
         return
 
-    # Aircraft camera switch/exit must also retain a usable rendered view.
+    # Aircraft are streamed in by the airport when the player approaches it.
+    # The normal spawn point is outside that activation radius, so explicitly
+    # visit the airport in this test instead of assuming aircraft exist at startup.
+    var airport_nodes := get_nodes_in_group("airport_system")
+    if airport_nodes.is_empty():
+        _fail("Airport aviation system is missing; cannot activate aircraft for camera acceptance.")
+        return
+    var airport_player_position := player.global_position
+    player.global_position = Vector3(640.0, 1.0, -320.0)
+    for _frame in range(4):
+        await physics_frame
+    var airport := airport_nodes[0]
+    if not bool(airport.get("airport_active")):
+        _fail("Airport did not activate when the camera test moved the player into its streaming radius.")
+        return
     var aircrafts := get_nodes_in_group("playable_aircraft")
     if aircrafts.is_empty():
-        _fail("No player-operated aircraft is available for camera acceptance.")
+        _fail("Airport activated but did not provide a player-operated aircraft for camera acceptance.")
         return
     var aircraft := aircrafts[0]
     if not aircraft.has_method("enter_cockpit") or not aircraft.call("enter_cockpit", player):
@@ -312,6 +326,7 @@ func _run() -> void:
         return
     aircraft.call("exit_cockpit")
     await process_frame
+    player.global_position = airport_player_position
 
     print("BATCH 9 ENVIRONMENT ACCEPTANCE PASSED: day/night and street lights; seven weather states with valid rain particles; wet grip and recovery; wind-driven vegetation; moving wildlife; NPC shelter reaction; player/AI headlights; environmental audio playback; real save/load restoration; on-foot, vehicle and aircraft camera rendering.")
     quit(0)
