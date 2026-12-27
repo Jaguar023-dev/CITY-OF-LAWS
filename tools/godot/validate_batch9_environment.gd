@@ -236,21 +236,28 @@ func _run() -> void:
     world.call("set_city_time", 16.25)
     simulation.call("set_weather", "fog", 0.83)
     await create_timer(0.2).timeout
+    # The live city clock advances continuously; capture its exact value at save time
+    # instead of comparing the serialized value to the earlier requested hour.
+    var expected_city_hour := float(world.get("city_time_hours"))
     var expected_environment: Dictionary = simulation.call("get_save_state")
     if not save_manager.call("save_game", player):
         _fail("SaveManager failed to write a local save file.")
         return
     var loaded: Dictionary = save_manager.call("load_game")
     var loaded_environment: Dictionary = loaded.get("environment_state", {})
-    if loaded_environment.get("target_weather", "") != expected_environment.get("target_weather", "") or not is_equal_approx(float(loaded.get("city_time_hours", -1.0)), 16.25):
-        _fail("Save file did not contain the actual city clock and weather state.")
+    if loaded_environment.get("target_weather", "") != expected_environment.get("target_weather", ""):
+        _fail("Save file weather mismatch: expected " + str(expected_environment.get("target_weather", "<missing>")) + ", loaded " + str(loaded_environment.get("target_weather", "<missing>")) + ".")
+        return
+    var loaded_city_hour := float(loaded.get("city_time_hours", -1.0))
+    if not is_equal_approx(loaded_city_hour, expected_city_hour):
+        _fail("Save file city clock mismatch: expected " + str(expected_city_hour) + ", loaded " + str(loaded_city_hour) + ".")
         return
     simulation.call("set_weather", "clear", 0.0)
     world.call("set_city_time", 9.0)
     save_manager.call("apply_saved_mission", loaded)
     await process_frame
     await process_frame
-    if str(simulation.get("target_weather")) != "fog" or not is_equal_approx(float(world.get("city_time_hours")), 16.25):
+    if str(simulation.get("target_weather")) != str(expected_environment.get("target_weather", "")) or not is_equal_approx(float(world.get("city_time_hours")), expected_city_hour):
         _fail("SaveManager did not restore weather and city time into the running world.")
         return
 
