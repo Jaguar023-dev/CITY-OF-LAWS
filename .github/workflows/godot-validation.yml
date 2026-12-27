@@ -416,7 +416,7 @@ jobs:
         run: |
           set -euxo pipefail
           timeout 300s xvfb-run -a "$GODOT_BIN" --verbose --path . --rendering-method gl_compatibility --audio-driver Dummy --script tools/godot/validate_batch7_civilians.gd 2>&1 | tee /tmp/batch7-civilians.log
-          if grep -E 'SCRIPT ERROR|Parse Error|BATCH 7 CIVILIAN TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|ERR_CANT_OPEN' /tmp/batch7-civilians.log; then
+          if grep -E 'SCRIPT ERROR|Parse Error|BATCH 7 CIVILIAN TEST FAILED|ERROR: Failed loading resource|ERROR: Parameter "m" is null|ERR_CANT_OPEN|ERROR: Index p_index|ERROR: Child node disappeared|ERROR: Condition "!is_inside_tree\(\)" is true' /tmp/batch7-civilians.log; then
             exit 1
           fi
 
