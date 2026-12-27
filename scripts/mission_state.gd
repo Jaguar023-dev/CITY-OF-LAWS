@@ -271,3 +271,30 @@ func restore_gameplay_save_state(data: Dictionary) -> bool:
 
 func get_player_summary() -> Dictionary:
     return {"cash":cash_balance,"experience":experience,"level":player_level,"inventory_items":inventory.size(),"active_mission":active_mission_id}
+
+func purchase_vehicle(vehicle_id: String, price: int) -> bool:
+    if price <= 0 or owned_vehicle_ids.has(vehicle_id):
+        return false
+    var catalog := preload("res://scripts/vehicle_catalog.gd")
+    if not catalog.get_vehicle_ids().has(vehicle_id) or cash_balance < price:
+        return false
+    cash_balance -= price
+    owned_vehicle_ids.append(vehicle_id)
+    _record_transaction("vehicle_purchase",-price,"Owned vehicle: " + vehicle_id)
+    economy_changed.emit(cash_balance)
+    return true
+
+func purchase_aircraft(aircraft_id: String, price: int) -> bool:
+    if price <= 0 or cash_balance < price:
+        return false
+    var catalog := preload("res://scripts/aircraft_catalog.gd")
+    if catalog.get_profile(aircraft_id).is_empty():
+        return false
+    var ownership_id := "aircraft:" + aircraft_id
+    if owned_vehicle_ids.has(ownership_id):
+        return false
+    cash_balance -= price
+    owned_vehicle_ids.append(ownership_id)
+    _record_transaction("aircraft_purchase",-price,"Owned aircraft: " + aircraft_id)
+    economy_changed.emit(cash_balance)
+    return true

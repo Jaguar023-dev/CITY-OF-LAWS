@@ -1,7 +1,7 @@
 extends Node
 
 const SAVE_PATH := "user://city_of_laws_save.json"
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 
 signal save_completed(success: bool, message: String)
 
@@ -22,6 +22,7 @@ func save_game(player: Node3D) -> bool:
             "z": player.global_position.z
         },
         "mission_objective": mission_state.get("current_objective"),
+        "gameplay_state": mission_state.call("get_gameplay_save_state"),
         "completed_interactions": mission_state.get("completed_interactions"),
         "civilian_state": _collect_civilian_state(),
         "city_time_hours": _get_city_time_hours(),
@@ -30,14 +31,26 @@ func save_game(player: Node3D) -> bool:
         "saved_at_play_session": Time.get_ticks_msec()
     }
 
-    var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+    var temp_path := SAVE_PATH + ".tmp"
+    var file := FileAccess.open(temp_path, FileAccess.WRITE)
     if file == null:
         save_completed.emit(false, "Save failed: local storage could not be opened.")
         return false
 
     file.store_string(JSON.stringify(payload, "\t"))
     file.close()
-    save_completed.emit(true, "Game saved on this device.")
+    if FileAccess.file_exists(SAVE_PATH):
+        var backup_error := DirAccess.copy_absolute(ProjectSettings.globalize_path(SAVE_PATH), ProjectSettings.globalize_path(SAVE_PATH + ".bak"))
+        if backup_error != OK:
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(temp_path))
+            save_completed.emit(false, "Save failed: the previous save could not be backed up.")
+            return false
+    var rename_error := DirAccess.rename_absolute(ProjectSettings.globalize_path(temp_path), ProjectSettings.globalize_path(SAVE_PATH))
+    if rename_error != OK:
+        DirAccess.remove_absolute(ProjectSettings.globalize_path(temp_path))
+        save_completed.emit(false, "Save failed: new save could not be committed.")
+        return false
+    save_completed.emit(true, "Game saved safely on this device.")
     return true
 
 func load_game() -> Dictionary:
@@ -50,10 +63,21 @@ func load_game() -> Dictionary:
 
     var parsed: Variant = JSON.parse_string(file.get_as_text())
     file.close()
-    if typeof(parsed) != TYPE_DICTIONARY:
+    if typeof(parsed) != TYPE_DICTIONARY or int(parsed.get("version", 0)) < 1 or int(parsed.get("version", 0)) > SAVE_VERSION:
+        parsed = _read_backup_save()
+    if typeof(parsed) != TYPE_DICTIONARY or int(parsed.get("version", 0)) < 1 or int(parsed.get("version", 0)) > SAVE_VERSION:
         return {}
-    if int(parsed.get("version", 0)) < 1 or int(parsed.get("version", 0)) > SAVE_VERSION:
-        return {}
+    return parsed
+
+func _read_backup_save() -> Variant:
+    var backup_path := SAVE_PATH + ".bak"
+    if not FileAccess.file_exists(backup_path):
+        return null
+    var backup := FileAccess.open(backup_path, FileAccess.READ)
+    if backup == null:
+        return null
+    var parsed: Variant = JSON.parse_string(backup.get_as_text())
+    backup.close()
     return parsed
 
 func _collect_civilian_state() -> Array[Dictionary]:
@@ -124,6 +148,9 @@ func apply_saved_mission(data: Dictionary) -> void:
         completed.clear()
         for item in saved_interactions:
             completed.append(str(item))
+    var gameplay_data: Variant = data.get("gameplay_state", {})
+    if gameplay_data is Dictionary and mission_state.has_method("restore_gameplay_save_state"):
+        mission_state.call("restore_gameplay_save_state", gameplay_data)
     # The player loads before the world root finishes _ready(); defer world-bound
     # restoration so the persistent clock and Batch 9 environment node exist.
     call_deferred("_restore_world_state", data.duplicate(true))

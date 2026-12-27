@@ -79,6 +79,9 @@ var previous_mouse_mode := Input.MOUSE_MODE_VISIBLE
 var minimap_view: CityMiniMap
 var emergency_status_label: Label
 var emergency_refresh_clock: float = 0.0
+var mission_board_panel: PanelContainer
+var mission_board_list: VBoxContainer
+var gameplay_status_label: Label
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -115,6 +118,14 @@ func _ready() -> void:
     objective_label.add_theme_font_size_override("font_size", 14)
     objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     content.add_child(objective_label)
+    gameplay_status_label = Label.new()
+    gameplay_status_label.add_theme_font_size_override("font_size", 13)
+    content.add_child(gameplay_status_label)
+    var mission_button := Button.new()
+    mission_button.text = "MISSION BOARD  •  ECONOMY & PROGRESSION"
+    mission_button.custom_minimum_size = Vector2(300, 38)
+    mission_button.pressed.connect(_toggle_mission_board)
+    content.add_child(mission_button)
     _add_emergency_dispatch_controls(content)
     emergency_status_label = Label.new()
     emergency_status_label.text = "ACTIVE RESPONSES: none"
@@ -184,6 +195,8 @@ func _ready() -> void:
         _add_touch_controls(root)
 
     _build_world_map_overlay(root,map_player)
+    _build_mission_board(root)
+    _refresh_gameplay_status()
 
     var mission_state: Node = get_node_or_null("/root/MissionState")
     if mission_state != null:
@@ -201,6 +214,7 @@ func _process(delta: float) -> void:
     if emergency_refresh_clock < 1.0:
         return
     emergency_refresh_clock = 0.0
+    _refresh_gameplay_status()
     if emergency_status_label == null:
         return
     var services := get_tree().get_first_node_in_group("emergency_services")
@@ -215,6 +229,89 @@ func _process(delta: float) -> void:
     for incident in active.slice(0, 3):
         lines.append("%s %s • %s" % [str(incident.get("id","")), str(incident.get("type","")).to_upper(), str(incident.get("status","")).replace("_"," ").to_upper()])
     emergency_status_label.text = "ACTIVE RESPONSES: " + " | ".join(lines)
+
+func _build_mission_board(root: Control) -> void:
+    mission_board_panel = PanelContainer.new()
+    mission_board_panel.name = "MissionBoard"
+    mission_board_panel.set_anchors_preset(Control.PRESET_CENTER)
+    mission_board_panel.position = Vector2(-310.0, -260.0)
+    mission_board_panel.custom_minimum_size = Vector2(620.0, 520.0)
+    mission_board_panel.visible = false
+    mission_board_panel.z_index = 30
+    root.add_child(mission_board_panel)
+    var content := VBoxContainer.new()
+    mission_board_panel.add_child(content)
+    var heading := Label.new()
+    heading.text = "MWANGAZA CITY • MISSION BOARD"
+    heading.add_theme_font_size_override("font_size", 20)
+    content.add_child(heading)
+    var help := Label.new()
+    help.text = "Choose one available assignment. Reach its real city destination to complete it and receive the listed reward."
+    help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    content.add_child(help)
+    mission_board_list = VBoxContainer.new()
+    content.add_child(mission_board_list)
+    var close := Button.new()
+    close.text = "CLOSE"
+    close.custom_minimum_size = Vector2(120, 42)
+    close.pressed.connect(func() -> void: mission_board_panel.visible = false)
+    content.add_child(close)
+    _refresh_mission_board()
+
+func _toggle_mission_board() -> void:
+    if mission_board_panel == null:
+        return
+    mission_board_panel.visible = not mission_board_panel.visible
+    if mission_board_panel.visible:
+        _refresh_mission_board()
+
+func _refresh_mission_board() -> void:
+    if mission_board_list == null:
+        return
+    for child in mission_board_list.get_children():
+        child.queue_free()
+    var state := get_node_or_null("/root/MissionState")
+    if state == null:
+        return
+    var active_id := str(state.get("active_mission_id"))
+    var summary: Dictionary = state.call("get_player_summary")
+    var balance := Label.new()
+    balance.text = "Cash: KSh %d    Level: %d    XP: %d" % [int(summary.get("cash", 0)), int(summary.get("level", 1)), int(summary.get("experience", 0))]
+    mission_board_list.add_child(balance)
+    if not active_id.is_empty():
+        var active_label := Label.new()
+        active_label.text = "ACTIVE: " + str(state.get("current_objective"))
+        active_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        mission_board_list.add_child(active_label)
+        var abandon := Button.new()
+        abandon.text = "ABANDON ACTIVE ASSIGNMENT"
+        abandon.pressed.connect(func() -> void: state.call("abandon_mission"); _refresh_mission_board())
+        mission_board_list.add_child(abandon)
+    for mission in state.call("get_mission_catalog"):
+        var mission_id := str(mission.get("id", ""))
+        var mission_state := str(mission.get("state", "available"))
+        var row := HBoxContainer.new()
+        mission_board_list.add_child(row)
+        var detail := Label.new()
+        detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        detail.text = "%s • %s\n%s\nKSh %d  |  %d XP  |  %s" % [str(mission.get("name", "")), str(mission.get("category", "")), str(mission.get("description", "")), int(mission.get("reward", 0)), int(mission.get("xp", 0)), mission_state.to_upper()]
+        row.add_child(detail)
+        if mission_state == "available" and active_id.is_empty():
+            var accept := Button.new()
+            accept.text = "ACCEPT"
+            accept.custom_minimum_size = Vector2(92, 42)
+            accept.pressed.connect(func() -> void: state.call("accept_mission", mission_id); _refresh_mission_board())
+            row.add_child(accept)
+
+func _refresh_gameplay_status() -> void:
+    if gameplay_status_label == null:
+        return
+    var state := get_node_or_null("/root/MissionState")
+    if state == null:
+        return
+    var summary: Dictionary = state.call("get_player_summary")
+    gameplay_status_label.text = "CASH KSh %d  •  LEVEL %d  •  XP %d" % [int(summary.get("cash", 0)), int(summary.get("level", 1)), int(summary.get("experience", 0))]
 
 func _input(event: InputEvent) -> void:
     if map_overlay != null and map_overlay.visible and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
