@@ -455,20 +455,20 @@ jobs:
           fi
 
       - name: Install Java 17
-        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
+        if: ((github.event_name == 'workflow_dispatch' && inputs.build_android == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[android-build]')))
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Install Android SDK
-        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
+        if: ((github.event_name == 'workflow_dispatch' && inputs.build_android == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[android-build]')))
         uses: android-actions/setup-android@v3
         with:
           packages: "platform-tools"
 
       - name: Install Android SDK packages
-        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
+        if: ((github.event_name == 'workflow_dispatch' && inputs.build_android == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[android-build]')))
         run: |
           set -euxo pipefail
           (yes || true) | sdkmanager --licenses
@@ -477,7 +477,7 @@ jobs:
           test -d "$ANDROID_HOME/platform-tools"
 
       - name: Install Godot Android export templates
-        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
+        if: ((github.event_name == 'workflow_dispatch' && inputs.build_android == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[android-build]')))
         run: |
           set -euxo pipefail
           mkdir -p "$RUNNER_TEMP/godot-templates" "$HOME/.local/share/godot/export_templates/4.3.stable"
@@ -486,7 +486,7 @@ jobs:
           cp -a "$RUNNER_TEMP/godot-templates/unpacked/templates/." "$HOME/.local/share/godot/export_templates/4.3.stable/"
 
       - name: Configure Android export environment
-        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
+        if: ((github.event_name == 'workflow_dispatch' && inputs.build_android == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[android-build]')))
         run: |
           set -euxo pipefail
           mkdir -p "$HOME/.android"
@@ -506,7 +506,7 @@ jobs:
           EOF
 
       - name: Export Android APK
-        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
+        if: ((github.event_name == 'workflow_dispatch' && inputs.build_android == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[android-build]')))
         run: |
           set -euxo pipefail
           mkdir -p build
@@ -515,7 +515,7 @@ jobs:
           ls -lh build/CITY-OF-LAWS-debug.apk
 
       - name: Run exported APK in Android emulator and capture model scene
-        if: github.event_name == 'workflow_dispatch' && inputs.build_android == true
+        if: ((github.event_name == 'workflow_dispatch' && inputs.build_android == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[android-build]')))
         id: android_emulator
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
