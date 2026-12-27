@@ -258,7 +258,10 @@ func restore_gameplay_save_state(data: Dictionary) -> bool:
         active_mission_id = ""
     var history: Variant = data.get("transaction_history",[])
     if history is Array:
-        transaction_history = history.duplicate(true)
+        transaction_history.clear()
+        for entry in history:
+            if entry is Dictionary:
+                transaction_history.append(entry.duplicate(true))
     var interactions: Variant = data.get("completed_interactions",[])
     if interactions is Array:
         completed_interactions.clear()
