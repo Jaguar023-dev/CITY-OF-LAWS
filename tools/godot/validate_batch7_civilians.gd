@@ -142,7 +142,11 @@ func _run() -> void:
     if sample.routine_state != "working" or sample.pedestrian_route.size() < 2:
         _fail("Civilian work schedule did not produce a pedestrian route.")
         return
-    var partner := sample.duplicate() as AmbientCitizen
+    # The social-dialogue helper only reads the other citizen's occupation.
+    # Duplicating a live imported GLB-backed citizen also duplicates its full
+    # scene subtree and can race with streamed child cleanup in headless tests.
+    # Use a lightweight, detached actor instead; no visual subtree is needed.
+    var partner := AmbientCitizen.new()
     partner.citizen_name = sample.citizen_name + "_SocialTest"
     partner.occupation = "Taxi operator"
     var contextual_lines: Array[String] = sample._social_dialogue_for_partner(partner)
