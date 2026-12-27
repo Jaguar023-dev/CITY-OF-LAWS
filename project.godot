@@ -24,6 +24,7 @@ environment/defaults/default_clear_color=Color(0.035, 0.055, 0.075, 1)
 
 [autoload]
 MissionState="*res://scripts/mission_state.gd"
+Batch10Gameplay="*res://scripts/batch10_gameplay.gd"
 PhoneSystem="*res://scripts/phone_system.gd"
 SaveManager="*res://scripts/save_manager.gd"
 

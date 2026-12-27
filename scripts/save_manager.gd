@@ -24,6 +24,7 @@ func save_game(player: Node3D) -> bool:
         "mission_objective": mission_state.get("current_objective"),
         "gameplay_state": mission_state.call("get_gameplay_save_state"),
         "phone_state": _get_phone_state(),
+        "batch10_state": _get_batch10_state(),
         "completed_interactions": mission_state.get("completed_interactions"),
         "civilian_state": _collect_civilian_state(),
         "city_time_hours": _get_city_time_hours(),
@@ -160,6 +161,10 @@ func apply_saved_mission(data: Dictionary) -> void:
     var phone := get_node_or_null("/root/PhoneSystem")
     if phone != null and phone_data is Dictionary and phone.has_method("restore_save_state"):
         phone.call("restore_save_state", phone_data)
+    var batch10_data: Variant = data.get("batch10_state", {})
+    var batch10 := get_node_or_null("/root/Batch10Gameplay")
+    if batch10 != null and batch10_data is Dictionary and batch10.has_method("restore_save_state"):
+        batch10.call("restore_save_state", batch10_data)
     var emergency_data: Variant = data.get("emergency_services_state", {})
     var emergency_services := get_tree().get_first_node_in_group("emergency_services")
     if emergency_services != null and emergency_data is Dictionary and emergency_services.has_method("restore_save_state"):
@@ -169,6 +174,12 @@ func _get_phone_state() -> Dictionary:
     var phone := get_node_or_null("/root/PhoneSystem")
     if phone != null and phone.has_method("get_save_state"):
         return phone.call("get_save_state")
+    return {}
+
+func _get_batch10_state() -> Dictionary:
+    var systems := get_node_or_null("/root/Batch10Gameplay")
+    if systems != null and systems.has_method("get_save_state"):
+        return systems.call("get_save_state")
     return {}
 
 func _get_emergency_services_state() -> Dictionary:
