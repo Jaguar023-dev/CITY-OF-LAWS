@@ -12,8 +12,10 @@ func _run() -> void:
     for _frame in range(4):
         await process_frame
     var intro := root.get_node_or_null("OpeningIntro")
-    var player := get_root().get_first_node_in_group("player") as CharacterBody3D
-    var hud := get_root().get_first_node_in_group("game_hud") as CanvasLayer
+    var players := get_nodes_in_group("player")
+    var hud_nodes := get_nodes_in_group("game_hud")
+    var player := (players[0] as CharacterBody3D) if not players.is_empty() else null
+    var hud := (hud_nodes[0] as CanvasLayer) if not hud_nodes.is_empty() else null
     if intro == null or player == null or hud == null or not bool(intro.get("active")):
         _fail("Intro did not start with the existing player and HUD.")
         return
